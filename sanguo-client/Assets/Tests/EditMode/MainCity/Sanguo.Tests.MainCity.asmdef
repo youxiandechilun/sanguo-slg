@@ -1,0 +1,17 @@
+{
+  "name": "Sanguo.Tests.MainCity",
+  "rootNamespace": "Sanguo.Tests.MainCity",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Sanguo.Config",
+    "Sanguo.MainCity",
+    "Sanguo.MainCity.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

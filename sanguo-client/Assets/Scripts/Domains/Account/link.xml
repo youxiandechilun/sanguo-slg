@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="Sanguo.Domains.Account" preserve="all" />
+</linker>

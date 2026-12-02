@@ -1,0 +1,10 @@
+{
+  "name": "Sanguo.WorldMap.Editor",
+  "rootNamespace": "Sanguo.Editor.WorldMap",
+  "references": [
+    "Sanguo.Config"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

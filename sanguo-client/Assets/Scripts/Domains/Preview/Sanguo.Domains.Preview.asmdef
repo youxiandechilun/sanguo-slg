@@ -1,0 +1,10 @@
+{
+  "name": "Sanguo.Domains.Preview",
+  "rootNamespace": "Sanguo.Domains.Preview",
+  "references": [
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.Domains.Shared"
+  ],
+  "noEngineReferences": true
+}

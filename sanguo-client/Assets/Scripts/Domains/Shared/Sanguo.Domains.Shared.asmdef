@@ -1,0 +1,8 @@
+{
+  "name": "Sanguo.Domains.Shared",
+  "rootNamespace": "Sanguo.Domains.Shared",
+  "references": [
+    "Sanguo.Network"
+  ],
+  "noEngineReferences": true
+}

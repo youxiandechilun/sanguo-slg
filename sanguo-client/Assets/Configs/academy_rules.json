@@ -1,0 +1,507 @@
+{
+  "version": "3.3",
+  "module_id": 24,
+  "unlock_day": 4,
+  "owner": "role",
+  "max_level": null,
+  "pages": ["economy", "military", "stratagem"],
+  "skills_per_page": 8,
+  "technologies": [
+    {
+      "id": "economy_1",
+      "page": "economy",
+      "name": "屯田",
+      "effect": "afk_copper",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": null,
+      "prerequisite_level": 0
+    },
+    {
+      "id": "economy_2",
+      "page": "economy",
+      "name": "讲武",
+      "effect": "afk_expbook",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": "economy_1",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "economy_3",
+      "page": "economy",
+      "name": "仓储",
+      "effect": "city_grain",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "50"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": "economy_2",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "economy_4",
+      "page": "economy",
+      "name": "林政",
+      "effect": "city_wood",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "50"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": "economy_3",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "economy_5",
+      "page": "economy",
+      "name": "冶铸",
+      "effect": "city_iron",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "50"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": "economy_4",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "economy_6",
+      "page": "economy",
+      "name": "犒军",
+      "effect": "stamina_cap_flat",
+      "unit": "points",
+      "legacy_rate": {"numerator": "1", "denominator": "1"},
+      "curve": "linear_points",
+      "apply": "stamina",
+      "prerequisite": "economy_5",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "economy_7",
+      "page": "economy",
+      "name": "匠作",
+      "effect": "equipment_copper_discount",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "200"},
+      "curve": "bounded_ratio",
+      "apply": "equipment_price",
+      "prerequisite": "economy_6",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "2", "denominator": "5"}
+    },
+    {
+      "id": "economy_8",
+      "page": "economy",
+      "name": "巡市",
+      "effect": "city_copper",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "3", "denominator": "200"},
+      "curve": "linear_ratio",
+      "apply": "income",
+      "prerequisite": "economy_7",
+      "prerequisite_level": 5
+    },
+    {
+      "id": "military_1",
+      "page": "military",
+      "name": "枪阵",
+      "effect": "spear_base",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "troop_base",
+      "prerequisite": null,
+      "prerequisite_level": 0,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "military_2",
+      "page": "military",
+      "name": "骑射",
+      "effect": "cav_base",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "troop_base",
+      "prerequisite": "military_1",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "military_3",
+      "page": "military",
+      "name": "盾墙",
+      "effect": "shield_base",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "troop_base",
+      "prerequisite": "military_2",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "military_4",
+      "page": "military",
+      "name": "弓术",
+      "effect": "archer_base",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "troop_base",
+      "prerequisite": "military_3",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "military_5",
+      "page": "military",
+      "name": "致命",
+      "effect": "CritRate",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "250"},
+      "curve": "bounded_ratio",
+      "apply": "combat_pair",
+      "prerequisite": "military_4",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "8", "denominator": "25"}
+    },
+    {
+      "id": "military_6",
+      "page": "military",
+      "name": "沉着",
+      "effect": "CritRes",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "250"},
+      "curve": "bounded_ratio",
+      "apply": "combat_pair",
+      "prerequisite": "military_5",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "8", "denominator": "25"}
+    },
+    {
+      "id": "military_7",
+      "page": "military",
+      "name": "破坚",
+      "effect": "ArmorPen",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "250"},
+      "curve": "bounded_ratio",
+      "apply": "combat_pair",
+      "prerequisite": "military_6",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "8", "denominator": "25"}
+    },
+    {
+      "id": "military_8",
+      "page": "military",
+      "name": "固甲",
+      "effect": "ArmorPenRes",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "250"},
+      "curve": "bounded_ratio",
+      "apply": "combat_pair",
+      "prerequisite": "military_7",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "8", "denominator": "25"}
+    },
+    {
+      "id": "stratagem_1",
+      "page": "stratagem",
+      "name": "火阵",
+      "effect": "fire_power",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": null,
+      "prerequisite_level": 0,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "stratagem_2",
+      "page": "stratagem",
+      "name": "水军",
+      "effect": "flood_power",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": "stratagem_1",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "stratagem_3",
+      "page": "stratagem",
+      "name": "伏兵",
+      "effect": "ambush_power",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": "stratagem_2",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "stratagem_4",
+      "page": "stratagem",
+      "name": "劫粮",
+      "effect": "supply_power",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "100"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": "stratagem_3",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "4", "denominator": "5"}
+    },
+    {
+      "id": "stratagem_5",
+      "page": "stratagem",
+      "name": "避火",
+      "effect": "fire_resist",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "125"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": "stratagem_4",
+      "prerequisite_level": 5,
+      "half_width": 40,
+      "unattained_upper_bound": {"numerator": "12", "denominator": "25"}
+    },
+    {
+      "id": "stratagem_6",
+      "page": "stratagem",
+      "name": "备粮",
+      "effect": "supply_resist",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "1", "denominator": "125"},
+      "curve": "bounded_ratio",
+      "apply": "terrain",
+      "prerequisite": "stratagem_5",
+      "prerequisite_level": 5,
+      "half_width": 40,
+      "unattained_upper_bound": {"numerator": "12", "denominator": "25"}
+    },
+    {
+      "id": "stratagem_7",
+      "page": "stratagem",
+      "name": "疾行",
+      "effect": "march_speed",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "3", "denominator": "500"},
+      "curve": "bounded_ratio",
+      "apply": "march_time",
+      "prerequisite": "stratagem_6",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "12", "denominator": "25"}
+    },
+    {
+      "id": "stratagem_8",
+      "page": "stratagem",
+      "name": "攻坚",
+      "effect": "gate_damage",
+      "unit": "ratio",
+      "legacy_rate": {"numerator": "3", "denominator": "250"},
+      "curve": "bounded_ratio",
+      "apply": "gate_damage",
+      "prerequisite": "stratagem_7",
+      "prerequisite_level": 5,
+      "half_width": 60,
+      "unattained_upper_bound": {"numerator": "24", "denominator": "25"}
+    }
+  ],
+  "costs": [
+    {
+      "item_id": "copper",
+      "legacy_target_1_to_20": [
+        "20000",
+        "60629",
+        "115991",
+        "183792",
+        "262653",
+        "351619",
+        "449973",
+        "557152",
+        "672695",
+        "796214",
+        "927381",
+        "1065909",
+        "1211544",
+        "1364064",
+        "1523267",
+        "1688970",
+        "1861008",
+        "2039229",
+        "2223493",
+        "2413671"
+      ],
+      "legacy_terminal_increment": "190178",
+      "increment_acceleration": "7500"
+    },
+    {
+      "item_id": "grain",
+      "legacy_target_1_to_20": ["50", "100", "150", "200", "250", "300", "350", "400", "450", "500", "550", "600", "650", "700", "750", "800", "850", "900", "950", "1000"],
+      "legacy_terminal_increment": "50",
+      "increment_acceleration": "2"
+    },
+    {
+      "item_id": "wood",
+      "legacy_target_1_to_20": ["50", "100", "150", "200", "250", "300", "350", "400", "450", "500", "550", "600", "650", "700", "750", "800", "850", "900", "950", "1000"],
+      "legacy_terminal_increment": "50",
+      "increment_acceleration": "2"
+    },
+    {
+      "item_id": "iron",
+      "legacy_target_1_to_20": ["50", "100", "150", "200", "250", "300", "350", "400", "450", "500", "550", "600", "650", "700", "750", "800", "850", "900", "950", "1000"],
+      "legacy_terminal_increment": "50",
+      "increment_acceleration": "2"
+    }
+  ],
+  "cost_formula": {
+    "model": "quadratic_increment",
+    "index": "目标等级T，升级从T-1到T。T>=1",
+    "legacy_end": 20,
+    "after_20": "n=T-20；C(T)=C(20)+d*n+a*n*(n+1)/2。d=表中第20级减第19级费用，a=该材料increment_acceleration。所有项按整数计算。",
+    "growth_proof": "任意T>=21，C(T)-C(T-1)=d+a*(T-20)>0。材料分别验算。",
+    "prefix": "P(0)=0。T<=20时P(T)逐项求和；T>20时P(T)=P(20)+n*C(20)+d*n*(n+1)/2+a*n*(n+1)*(n+2)/6。由等级A升到B总耗P(B)-P(A)。仅用于展示和验算，实际研究逐级生效。",
+    "cost_modifiers": "科技费用按原额投入，装备铜钱折扣只影响装备，无法循环折扣科技自身。"
+  },
+  "effects": {
+    "legacy_end": 20,
+    "linear_ratio": "E(L)=r*L，r是legacy_rate精确分数，作为收入加成，可超过1。",
+    "linear_points": "E(L)=r*L，作为基础自身体力容量之外的整数额外容量，达到自然容量200后仍可扩容。",
+    "bounded_ratio": "L<=20时E(L)=r*L。L>20时n=L-20，E(L)=r*(20+k*n/(n+k))，k=half_width。每个有限等级低于r*(20+k)，同项每升一级均严格增加。",
+    "marginal": "对n>=0，从20+n升1级的增量为r*k*k/((k+n)*(k+n+1))>0。以精确分数保留，显示取整不参与下次计算。",
+    "guaranteed_hourly_income": {
+      "item_id": "copper",
+      "formula": "sum(max(0,tech_level-20))",
+      "trigger": "主城挂机实际累计满一整小时。24项按角色分别计数再求和，每项21级起每再升一级，下一整小时增加1铜钱。",
+      "time_accounting": "按变更时间切段，以秒累计额外铜钱分子；每3600份入账1铜钱，余数保留。装备折扣等已因其他来源触底时，这项产出仍随等级增加。快速挂机按其有权领取的模拟秒数结一次。",
+      "excluded_modifiers": ["afk_copper", "vip_afk_bonus", "city_income"],
+      "scope": "按角色一次结算，不按编队或武将人数放大。"
+    },
+    "combinations": {
+      "income": "每笔原始产量B乘(1+Σ同属性加成)，汇总后向下取整，临时收入和科技额外挂机铜钱不充作下次加成基数。",
+      "stamina": "角色基础容量（按主公等级单独取上限）+犒军点数。研究完成只增上限，不赠体力。余额与容量使用无损整数。",
+      "equipment_price": "原价C=0则0。原价C>0时，实付=max(1,ceil(C*各折扣乘数之积))；科技乘数1-E，其他减免单项限定0..1，所有折扣依次乘算。研究、招募、龙璧和充值榜不受此项影响。",
+      "troop_base": "仅对所属武将兵种的非临时基础HP、ATK、DEF加算一次，不对自身加成结果再次乘算。",
+      "combat_pair": "先将进攻和抵抗科技分别加到对应快照，再做有效暴击=clamp(进攻暴击-对手抗暴,0,1)、有效穿透=clamp(进攻穿透-对手韧甲,0,0.80)。概率只在最后按玩法规则转为命中，禁止负数或超过100%。",
+      "terrain": "加成只作用对应天时计策。涉及概率/减益比例的最终量夹到所属计策既有范围且最多1；额外抗性作用后的受影响比例=max(0,1-E)，与其他独立减免按剩余比例相乘。伤害、持续时间按相应计策的字段单位和既有限制结算。",
+      "march_time": "一段路径先取无科技时长，乘1/(1+E)，再按规则向上取整，移动到不同格至少耗1秒。战报、已发出的行军订单冻结其开始时版本。",
+      "gate_damage": "攻打城门时对基础攻门伤害加算一次，打武将和城内单位不享受。"
+    }
+  },
+  "investment": {
+    "project_key": ["origin_role_id", "tech_id", "target_level"],
+    "receipt_key": ["origin_role_id", "request_id"],
+    "target_level": "仅能投入当前等级+1，每项最多一个未完成项目。切换研究页或下线不丢进度。",
+    "fields": ["target_level", "cost_version", "quoted_cost_by_item", "paid_by_item", "project_revision"],
+    "open": "验证开放日与前置后，首次投入固化该目标级配表版本及四项总价。各科技可分别储备。",
+    "deposit": "每次指定非空材料子集及各项正整数。每项应不超过本次钱包可扣上限、现有余额和项目剩余；超出任一项整笔拒绝。单笔可只交一份材料，累计进度不受钱包上限约束。",
+    "commit": "用同一事务/项目版本比较并交换扣除钱包、写入四项累计、登记请求收据。全部付足时恰好升一级，标记完成并刷新角色收益快照；同笔请求重放返回原收据。",
+    "conflict": "同请求ID不同参数拒绝；旧版本并发写入失败不扣款，刷新剩余后重试。前置、目标级或有效余额变化重新校验。",
+    "pause": "只支持暂停后继续投入。恢复及合服按原始角色键保留已交费用与冻结报价。"
+  },
+  "number_format": {
+    "level_and_cost": "任意非负整数字符串；JSON内等级、成本、已缴、累计、预算余额统一用十进制；不得通过JS Number、float、int64或固定DECIMAL读取。固定的小枚举及参数可用JSON整数。",
+    "canonical_regex": "^(0|[1-9][0-9]*)$",
+    "rational": "效果以已约分的整数 numerator 与正整数 denominator 表达，采用大整数乘除。业务公式不含二进制浮点。显示百分比与战报显示可舍入。",
+    "storage": "使用任意精度整数库与可分段长度的十进制文本/数字块保存项目余额。钱包保留其既有单笔和余额约束；待领的被动收益超钱包容量时记为无损可分次领取的应收。",
+    "hot_reload": "配表变更只作用新项目；已开项目沿用固化的旧版费用。效果在下一次快照重算；已开始的战斗/行军、已结算的时间段保持其历史版本。",
+    "history": "现有0～20级存档原值迁移，每项零部分投入起步。按角色和科技唯一标志重试迁移不重复赠费。"
+  },
+  "examples": [
+    {
+      "target_level": "20",
+      "cost": {"copper": "2413671", "grain": "1000", "wood": "1000", "iron": "1000"},
+      "effects": {
+        "economy_1": {"numerator": "1", "denominator": "5"},
+        "economy_6": {"numerator": "20", "denominator": "1"},
+        "economy_7": {"numerator": "1", "denominator": "10"},
+        "military_5": {"numerator": "2", "denominator": "25"},
+        "stratagem_5": {"numerator": "4", "denominator": "25"}
+      },
+      "hourly_extra_copper_per_tech": "0"
+    },
+    {
+      "target_level": "21",
+      "cost": {"copper": "2611349", "grain": "1052", "wood": "1052", "iron": "1052"},
+      "effects": {
+        "economy_1": {"numerator": "21", "denominator": "100"},
+        "economy_6": {"numerator": "21", "denominator": "1"},
+        "economy_7": {"numerator": "32", "denominator": "305"},
+        "military_5": {"numerator": "128", "denominator": "1525"},
+        "stratagem_5": {"numerator": "172", "denominator": "1025"}
+      },
+      "hourly_extra_copper_per_tech": "1"
+    },
+    {
+      "target_level": "30",
+      "cost": {"copper": "4727951", "grain": "1610", "wood": "1610", "iron": "1610"},
+      "effects": {
+        "economy_1": {"numerator": "3", "denominator": "10"},
+        "economy_6": {"numerator": "30", "denominator": "1"},
+        "economy_7": {"numerator": "1", "denominator": "7"},
+        "military_5": {"numerator": "4", "denominator": "35"},
+        "stratagem_5": {"numerator": "28", "denominator": "125"}
+      },
+      "hourly_extra_copper_per_tech": "10"
+    },
+    {
+      "target_level": "100",
+      "cost": {"copper": "41927911", "grain": "11480", "wood": "11480", "iron": "11480"},
+      "effects": {
+        "economy_1": {"numerator": "1", "denominator": "1"},
+        "economy_6": {"numerator": "100", "denominator": "1"},
+        "economy_7": {"numerator": "19", "denominator": "70"},
+        "military_5": {"numerator": "38", "denominator": "175"},
+        "stratagem_5": {"numerator": "28", "denominator": "75"}
+      },
+      "hourly_extra_copper_per_tech": "80"
+    },
+    {
+      "target_level": "1000",
+      "cost": {"copper": "3793963111", "grain": "1011380", "wood": "1011380", "iron": "1011380"},
+      "effects": {
+        "economy_1": {"numerator": "10", "denominator": "1"},
+        "economy_6": {"numerator": "1000", "denominator": "1"},
+        "economy_7": {"numerator": "199", "denominator": "520"},
+        "military_5": {"numerator": "199", "denominator": "650"},
+        "stratagem_5": {"numerator": "596", "denominator": "1275"}
+      },
+      "hourly_extra_copper_per_tech": "980"
+    },
+    {
+      "target_level": "1000000000",
+      "cost": {"copper": "3750000043928000035111", "grain": "1000000011000000380", "wood": "1000000011000000380", "iron": "1000000011000000380"},
+      "effects": {
+        "economy_1": {"numerator": "10000000", "denominator": "1"},
+        "economy_6": {"numerator": "1000000000", "denominator": "1"},
+        "economy_7": {"numerator": "199999999", "denominator": "500000020"},
+        "military_5": {"numerator": "199999999", "denominator": "625000025"},
+        "stratagem_5": {"numerator": "599999996", "denominator": "1250000025"}
+      },
+      "hourly_extra_copper_per_tech": "999999980"
+    }
+  ]
+}

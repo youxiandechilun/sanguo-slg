@@ -1,0 +1,13 @@
+{
+  "name": "Sanguo.App",
+  "rootNamespace": "Sanguo.App",
+  "references": [
+    "Sanguo.Core", "Sanguo.Config", "Sanguo.Network", "Sanguo.BattlePlayer",
+    "Sanguo.Domains.Account", "Sanguo.Domains.Inventory", "Sanguo.Domains.Mail",
+    "Sanguo.Domains.Recruit", "Sanguo.Domains.Growth", "Sanguo.Domains.Formation",
+    "Sanguo.Pve", "Sanguo.Arena", "Sanguo.Sheji", "Sanguo.Sandtable", "Sanguo.Imperial",
+    "Sanguo.Domains.LiveOps.Commercial", "Sanguo.LiveOps.Tasks", "Sanguo.LiveOps.Chat",
+    "Sanguo.Domains.Activity", "Sanguo.Domains.Preview"
+  ],
+  "noEngineReferences": true
+}

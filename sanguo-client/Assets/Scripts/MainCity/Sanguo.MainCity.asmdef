@@ -1,0 +1,8 @@
+{
+  "name": "Sanguo.MainCity",
+  "rootNamespace": "Sanguo.MainCity",
+  "references": [
+    "Sanguo.Config",
+    "Sanguo.Core"
+  ]
+}

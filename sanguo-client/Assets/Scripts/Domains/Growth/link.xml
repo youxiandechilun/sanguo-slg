@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="Sanguo.Domains.Growth" preserve="all" />
+</linker>

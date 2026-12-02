@@ -1,0 +1,742 @@
+[
+  {
+    "id": 101,
+    "name": "借东风·火神诀",
+    "category": "terrain",
+    "quality": "legend",
+    "lv1_val": 0.2,
+    "lv10_val": 0.45,
+    "effect": "攻击附带灼烧；在火攻沙盘地形中最终增伤 +20%→+45%，计策威力 +15%→+35%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "own_attack_hit",
+        "target": "hit_target",
+        "effect": "ordinary_burn",
+        "description": "携带者直接命中时叠一层 S08，使用携带者攻击，每次施法每目标最多一次。",
+        "parameters": {
+          "power": {
+            "unit": "ratio",
+            "lv1": 0.12,
+            "max": 0.26
+          },
+          "period": {
+            "unit": "ticks",
+            "lv1": 10,
+            "max": 10
+          },
+          "duration": {
+            "unit": "ticks",
+            "lv1": 40,
+            "max": 40
+          },
+          "stacks": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "event": "fire_battle_start",
+        "target": "self",
+        "effect": "final_damage",
+        "description": "火场中提高终增。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.2,
+            "max": 0.45
+          }
+        }
+      },
+      {
+        "event": "map_tactic_cast",
+        "target": "own_army",
+        "effect": "tactic_power",
+        "description": "火攻节点对本编队发出的火攻计策提高威力。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "name": "避火金甲",
+    "category": "terrain",
+    "quality": "legend",
+    "lv1_val": 0.3,
+    "lv10_val": 0.6,
+    "effect": "免疫火攻蔓延持续掉血，受灼烧与火攻破防惩罚降低 30%→60%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "fire_spread_tick",
+        "target": "self",
+        "effect": "spread_immunity",
+        "description": "携带者所率方阵免受地图蔓延掉兵，同行其他方阵各自结算。",
+        "parameters": {
+          "reduction": {
+            "unit": "ratio",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "event": "fire_penalty_or_burn",
+        "target": "self",
+        "effect": "fire_resist",
+        "description": "降低普通/业火灼烧伤害与火攻造成的属性惩罚。",
+        "parameters": {
+          "reduction": {
+            "unit": "ratio",
+            "lv1": 0.3,
+            "max": 0.6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "name": "踏浪行军",
+    "category": "terrain",
+    "quality": "legend",
+    "lv1_val": 0.15,
+    "lv10_val": 0.35,
+    "effect": "免疫水淹地形减速与防御削弱；在水中攻击 +15%→+35%、暴击 +10%→+25%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "map_flood_enter",
+        "target": "own_army",
+        "effect": "flood_march",
+        "description": "全队行军免水淹地形移速扣减。",
+        "parameters": {
+          "reduction": {
+            "unit": "ratio",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "event": "water_battle_start",
+        "target": "self",
+        "effect": "water_specialist",
+        "description": "携带者免水淹攻速、攻击与防御惩罚，并获得攻击与暴击加成。",
+        "parameters": {
+          "atk": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          },
+          "crit": {
+            "unit": "ratio",
+            "lv1": 0.1,
+            "max": 0.25
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "name": "镇水玄盾",
+    "category": "terrain",
+    "quality": "epic",
+    "lv1_val": 0.1,
+    "lv10_val": 0.22,
+    "effect": "抵御水淹冲营破坏；水淹状态下格挡 +15%→+30%、最终减伤 +10%→+22%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "camp_flooded",
+        "target": "own_camp",
+        "effect": "camp_flood_guard",
+        "description": "已建成营地有携带者驻守时抵挡一次水淹拆营，各同名锦囊共享每座营地的次数。换人或换装不能重置；水域照常形成。",
+        "parameters": {
+          "uses_per_camp": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "event": "water_battle_start",
+        "target": "self",
+        "effect": "water_shield",
+        "description": "携带者加格挡与终减。",
+        "parameters": {
+          "block": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.3
+          },
+          "final_res": {
+            "unit": "ratio",
+            "lv1": 0.1,
+            "max": 0.22
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "name": "轻骑劫粮",
+    "category": "terrain",
+    "quality": "epic",
+    "lv1_val": 0.6,
+    "lv10_val": 1.4,
+    "effect": "攻打敌方粮仓/渡口伤害 +60%→+140%，成功断粮回复全队 20%→40% 兵力",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "map_attack_supply_node",
+        "target": "self",
+        "effect": "supply_damage",
+        "description": "携带方阵攻击粮仓、渡口守军/设施时加伤。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.6,
+            "max": 1.4
+          }
+        }
+      },
+      {
+        "event": "supply_line_cut_by_army",
+        "target": "all_allies",
+        "effect": "rally",
+        "description": "本队成功首次切断该补给连接时，存活友军各按自身最大兵力回复，仍受禁补兵限制。",
+        "parameters": {
+          "hp": {
+            "unit": "ratio",
+            "lv1": 0.2,
+            "max": 0.4
+          },
+          "uses_per_cut": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "name": "固守粮道",
+    "category": "terrain",
+    "quality": "legend",
+    "lv1_val": 0.5,
+    "lv10_val": 0.5,
+    "effect": "断粮虚弱窗口攻防削弱惩罚减半（-45%降至-22.5%），开战前 15s→30s 免疫士气崩盘",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "supply_battle_start",
+        "target": "self",
+        "effect": "mitigate_supply",
+        "description": "携带者身上所有断粮属性削弱减半，保留小数；不能解除禁止补兵。本场前段免士气崩盘。",
+        "parameters": {
+          "reduction": {
+            "unit": "ratio",
+            "lv1": 0.5,
+            "max": 0.5
+          },
+          "morale_time": {
+            "unit": "ticks",
+            "lv1": 150,
+            "max": 300
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "name": "夜袭奇兵",
+    "category": "terrain",
+    "quality": "legend",
+    "lv1_val": 300,
+    "lv10_val": 600,
+    "effect": "黑夜/大雾或树林伏击开战前 3s→6s 必暴击，且初始怒气 +300→+600",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "night_fog_or_ambush",
+        "target": "self",
+        "effect": "initial_rage_crit",
+        "description": "开战时加怒；指定时段内本方阵直接攻击必暴。",
+        "parameters": {
+          "amount": {
+            "unit": "rage",
+            "lv1": 300,
+            "max": 600
+          },
+          "duration": {
+            "unit": "ticks",
+            "lv1": 30,
+            "max": 60
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "name": "明察秋毫",
+    "category": "terrain",
+    "quality": "epic",
+    "lv1_val": 0.25,
+    "lv10_val": 0.5,
+    "effect": "沙盘视野半径 +1 格；被树林伏击时抵消敌方必暴且首击免伤 25%→50%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "map_formation_active",
+        "target": "own_army",
+        "effect": "extend_vision",
+        "description": "以本部队为中心视野增加一跳，不与同队同名相加。",
+        "parameters": {
+          "nodes": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "event": "ambushed_by_forest",
+        "target": "self",
+        "effect": "counter_ambush",
+        "description": "携带者免伏击首击必暴并削减该首击伤害。其他暴击来源按常规规则。",
+        "parameters": {
+          "reduction": {
+            "unit": "ratio",
+            "lv1": 0.25,
+            "max": 0.5
+          },
+          "charges": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "name": "先声夺人",
+    "category": "combat",
+    "quality": "legend",
+    "lv1_val": 300,
+    "lv10_val": 600,
+    "effect": "开局直接获得 300→600 点初始怒气，攻速 +8%→+20%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "battle_start",
+        "target": "self",
+        "effect": "opening_haste_rage",
+        "description": "携带者加初始怒气与攻速。攻速增益持续整场。",
+        "parameters": {
+          "amount": {
+            "unit": "rage",
+            "lv1": 300,
+            "max": 600
+          },
+          "haste": {
+            "unit": "ratio",
+            "lv1": 0.08,
+            "max": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "name": "破阵摧坚",
+    "category": "combat",
+    "quality": "legend",
+    "lv1_val": 0.12,
+    "lv10_val": 0.28,
+    "effect": "破甲 +12%→+28%；每次大招命中令目标防御再降 18%→35%（持续 6s）",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "battle_start",
+        "target": "self",
+        "effect": "penetration",
+        "description": "携带者提高破甲。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.12,
+            "max": 0.28
+          }
+        }
+      },
+      {
+        "event": "own_ultimate_hit",
+        "target": "hit_target",
+        "effect": "break_def",
+        "description": "每次大招每目标只扣一次防御；同源再命中刷新时长。",
+        "parameters": {
+          "def_loss": {
+            "unit": "ratio",
+            "lv1": 0.18,
+            "max": 0.35
+          },
+          "duration": {
+            "unit": "ticks",
+            "lv1": 60,
+            "max": 60
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "name": "陷阵死士",
+    "category": "combat",
+    "quality": "legend",
+    "lv1_val": 0.2,
+    "lv10_val": 0.42,
+    "effect": "血量低于 45% 触发 20%→42% 最大血量护盾并提升 20%→40% 吸血（每场 1 次）",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "below_hp",
+        "target": "self",
+        "effect": "desperation",
+        "description": "实伤使自己首次跌破阈值，按最大生命得盾并提高吸血。",
+        "parameters": {
+          "threshold": {
+            "unit": "ratio",
+            "lv1": 0.45,
+            "max": 0.45
+          },
+          "hp": {
+            "unit": "ratio",
+            "lv1": 0.2,
+            "max": 0.42
+          },
+          "lifesteal": {
+            "unit": "ratio",
+            "lv1": 0.2,
+            "max": 0.4
+          },
+          "duration": {
+            "unit": "ticks",
+            "lv1": 80,
+            "max": 80
+          },
+          "uses": {
+            "unit": "count",
+            "lv1": 1,
+            "max": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "name": "刮骨疗毒",
+    "category": "combat",
+    "quality": "legend",
+    "lv1_val": 0.12,
+    "lv10_val": 0.25,
+    "effect": "每 9s→6s 净化自身及 1 名队友负面状态并回血 12%→25%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "periodic",
+        "target": "self_and_weakest_other",
+        "effect": "cleanse_heal",
+        "description": "首跳等于周期；移除所有可净化负面，按目标最大生命回复，单人时只治疗自己一次。",
+        "parameters": {
+          "period": {
+            "unit": "ticks",
+            "lv1": 90,
+            "max": 60
+          },
+          "hp": {
+            "unit": "ratio",
+            "lv1": 0.12,
+            "max": 0.25
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "name": "铁索连环",
+    "category": "combat",
+    "quality": "epic",
+    "lv1_val": 0.15,
+    "lv10_val": 0.3,
+    "effect": "普攻与大招伤害的 15%→30% 溅射给敌方另外 2 支相邻方阵",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "own_attack_hit",
+        "target": "adjacent_enemies",
+        "effect": "splash",
+        "description": "以主目标实扣兵力为基数，各向最近两名其余对手传导一次；派生不再次传导。",
+        "parameters": {
+          "fraction": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.3
+          },
+          "count": {
+            "unit": "count",
+            "lv1": 2,
+            "max": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "name": "不动如山",
+    "category": "combat",
+    "quality": "epic",
+    "lv1_val": 0.15,
+    "lv10_val": 0.35,
+    "effect": "抗暴 +15%→+35%，韧甲 +15%→+35%，开战前 10s 免疫击退与控制",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "battle_start",
+        "target": "self",
+        "effect": "mountain",
+        "description": "全战加抗暴与韧甲；前十秒免全部硬控、软控与击退。",
+        "parameters": {
+          "crit_res": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          },
+          "pen_res": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          },
+          "duration": {
+            "unit": "ticks",
+            "lv1": 100,
+            "max": 100
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 207,
+    "name": "百步穿杨",
+    "category": "combat",
+    "quality": "rare",
+    "lv1_val": 0.15,
+    "lv10_val": 0.35,
+    "effect": "命中 +15%→+35%，暴击伤害 +15%→+35%，克制闪避流",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "battle_start",
+        "target": "self",
+        "effect": "archery",
+        "description": "全战提高命中及暴击伤害。",
+        "parameters": {
+          "hit": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          },
+          "critdmg": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.35
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "name": "连战连捷",
+    "category": "combat",
+    "quality": "rare",
+    "lv1_val": 0.15,
+    "lv10_val": 0.3,
+    "effect": "每击杀 1 支敌方方阵，立即回复 15%→30% 兵力与 200→400 怒气",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "own_kill",
+        "target": "self",
+        "effect": "kill_recover",
+        "description": "击杀真实敌队后按自己最大生命回血、回怒，分身不计。",
+        "parameters": {
+          "hp": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.3
+          },
+          "amount": {
+            "unit": "rage",
+            "lv1": 200,
+            "max": 400
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 301,
+    "name": "清剿悍匪",
+    "category": "utility",
+    "quality": "rare",
+    "lv1_val": 0.35,
+    "lv10_val": 0.8,
+    "effect": "对沙盘匪贼/野怪伤害 +35%→+80%，掉落计策令概率额外 +15%→+40%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "map_bandit_battle",
+        "target": "self",
+        "effect": "bandit_hunt",
+        "description": "携带者对匪贼、野怪方阵增伤。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.35,
+            "max": 0.8
+          }
+        }
+      },
+      {
+        "event": "map_bandit_win",
+        "target": "own_army",
+        "effect": "token_drop",
+        "description": "计策令基础掉率上加概率点，仅检定一次，上限 100%。",
+        "parameters": {
+          "chance_bonus": {
+            "unit": "ratio",
+            "lv1": 0.15,
+            "max": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 302,
+    "name": "攻城破壁",
+    "category": "utility",
+    "quality": "epic",
+    "lv1_val": 0.3,
+    "lv10_val": 0.75,
+    "effect": "社稷百城与皇城战中对城墙/城防值伤害 +30%→+75%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "own_attack_structure",
+        "target": "hit_structure",
+        "effect": "siege_bonus",
+        "description": "仅社稷或皇城，携带方阵打城墙、城防或城门的有效伤害提高。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.3,
+            "max": 0.75
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 303,
+    "name": "急行千里",
+    "category": "utility",
+    "quality": "rare",
+    "lv1_val": 0.25,
+    "lv10_val": 0.6,
+    "effect": "沙盘行军速度 +25%→+60%，行军粮草消耗 -20%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "map_march_begin",
+        "target": "own_army",
+        "effect": "march_mod",
+        "description": "出发时按全队级效果一次计算行军速度与粮草折扣。",
+        "parameters": {
+          "speed": {
+            "unit": "ratio",
+            "lv1": 0.25,
+            "max": 0.6
+          },
+          "cost_reduction": {
+            "unit": "ratio",
+            "lv1": 0.2,
+            "max": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": 304,
+    "name": "以逸待劳",
+    "category": "utility",
+    "quality": "epic",
+    "lv1_val": 0.08,
+    "lv10_val": 0.18,
+    "effect": "社稷驻守疲惫生效延迟 2 小时，防守方最终减伤 +8%→+18%",
+    "max_level": 10,
+    "rules": [
+      {
+        "event": "city_defense_begin",
+        "target": "self",
+        "effect": "hold_city",
+        "description": "社稷守城时携带者提高最终减伤。",
+        "parameters": {
+          "bonus": {
+            "unit": "ratio",
+            "lv1": 0.08,
+            "max": 0.18
+          }
+        }
+      },
+      {
+        "event": "city_garrison_begin",
+        "target": "own_army",
+        "effect": "delay_fatigue",
+        "description": "从该次连续驻防起算，延后开始疲惫的时点，不能通过反复换装再次延迟。",
+        "parameters": {
+          "delay": {
+            "unit": "hours",
+            "lv1": 2,
+            "max": 2
+          }
+        }
+      }
+    ]
+  }
+]

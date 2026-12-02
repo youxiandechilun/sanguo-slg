@@ -1,0 +1,8 @@
+{
+  "name": "Sanguo.WorldMap",
+  "rootNamespace": "Sanguo.WorldMap",
+  "references": [
+    "Sanguo.Config",
+    "Sanguo.Core"
+  ]
+}

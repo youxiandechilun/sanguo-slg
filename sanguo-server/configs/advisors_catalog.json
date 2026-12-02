@@ -1,0 +1,598 @@
+{
+  "version": "3.3",
+  "ownership": {
+    "catalog": "advisor",
+    "key": "id",
+    "growth_module_id": 19,
+    "unlock_server_day": 20,
+    "max_equipped": 1,
+    "material_item_id": "advisor_book",
+    "rank_range": [
+      0,
+      10
+    ],
+    "rank_cost_ref": "growth_upgrades.json.modules[module_id=19]",
+    "assign": "只有已获得军师可任职。换人免费；任职开始前把挂机收益按旧任职段落结算，将有效军师和阶数写入新出征/驻守快照；已开始的交战、行军、蓄水和奖励记录保持原快照。",
+    "rank_zero": "新拜访路线的角色0阶持有、无能力，升至效果生效阶才触发。旧礼包可在第20天前登记为1阶，开幕后培养及任职。",
+    "legacy": {"ids":[1,2,3,4,5,6,7,8],"legacy_unlock_rank":1,"unlock_cost":{"item_id":"advisor_book","quantity":25},"on_received_named_new_rank":1,"new_distinct_duplicate_grant":{"item_id":"advisor_book","quantity":25},"on_same_source_retry":"reuse_receipt","migration":"旧记录保持当前阶与已领记录，旧8人保留消耗25本兵书定向开1阶的入口。"},
+    "rounding": "计算倍率保留精度，怒气/秒/帧/格取四舍五入。费用上取整、退费下取整。每次投放相同来源号只处理一次。",
+    "tactic_caps": "生效军师最多1名。计策威力/抗性叠入已有地图乘区，掉落触发概率截到[0,1]，怒气限制0～1000，沙盘移速/冷却保留玩法下限。"
+  },
+  "acquisition": {
+    "batches": [
+      {
+        "id": 1,
+        "server_day": 20,
+        "clear_stage_id": 10,
+        "first_id": 1,
+        "last_id": 10
+      },
+      {
+        "id": 2,
+        "server_day": 27,
+        "clear_stage_id": 30,
+        "first_id": 11,
+        "last_id": 20
+      },
+      {
+        "id": 3,
+        "server_day": 34,
+        "clear_stage_id": 50,
+        "first_id": 21,
+        "last_id": 30
+      },
+      {
+        "id": 4,
+        "server_day": 41,
+        "clear_stage_id": 70,
+        "first_id": 31,
+        "last_id": 40
+      },
+      {
+        "id": 5,
+        "server_day": 48,
+        "clear_stage_id": 90,
+        "first_id": 41,
+        "last_id": 50
+      },
+      {
+        "id": 6,
+        "server_day": 55,
+        "clear_stage_id": 110,
+        "first_id": 51,
+        "last_id": 60
+      }
+    ],
+    "route": "consult",
+    "free_visits_per_day": 2,
+    "max_bonus_visits_per_day": 1,
+    "time_zone": "Asia/Shanghai",
+    "reset_local_time": "00:00",
+    "targeting": "批次与主线条件均达成后永久出现在对应席位；每日向任意已开放席位定向拜访两次，每次目标进度+1。达到目标次数立即授予对应ID。每次先验目标未拥有、批次开放及剩余次数，成功授予与扣次同事务。每名角色进度独立，转向其他人保留原进度。",
+    "bonus_visit": "当日任一席位的助研条件达成后可免费领取额外一次拜访；同日完成多个席位只领一次。所有角色不用触发助研或付费也能按常驻次数获取。",
+    "office_bonus": {
+      "书院": "完成一次卧龙藏书（含扫荡）",
+      "转运": "完成一场主线或精英征战（含扫荡）",
+      "校场": "完成一次演武挑战或无排名演练",
+      "江防": "完成一次包含地形教学的主线关（含已通关扫荡）",
+      "斥候": "完成一次沙盘侦察，或完成任意三次主线扫荡",
+      "工坊": "完成一次冶铁神炉（含扫荡）"
+    },
+    "item_grants": "旧 advisor_1 至 advisor_8 及原自选物品继续生效。未拥有时具名奖励首次授予1阶；已经拥有时保留现阶，对不同业务号的真正重复奖励返25本军师兵书。相同业务号重试仅返回原回执。"
+  },
+  "effects": {
+    "TacticPower": {
+      "unit": "ratio",
+      "event": "tactic_apply",
+      "target": "friendly_tactic",
+      "operation": "add",
+      "description": "四绝计产生时提高计策威力，效果量相对基础值增加。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "TacticRes": {
+      "unit": "ratio",
+      "event": "tactic_received",
+      "target": "own_army",
+      "operation": "add",
+      "description": "本编队受敌方四绝计影响时加入计策抗性。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "tactic_cooldown_ratio": {
+      "unit": "ratio",
+      "event": "tactic_committed",
+      "target": "own_tactic",
+      "operation": "multiply_delta",
+      "description": "只调整本来设有冷却的计策，完成同一场释放后开始计时；不得刷新已在走的计时器。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "supply_penalty_ratio": {
+      "unit": "ratio",
+      "event": "supply_penalty_apply",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "降低断粮带来的攻防属性惩罚幅度，不解除禁补兵。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "depot_damage": {
+      "unit": "ratio",
+      "event": "structure_or_guard_hit",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "对粮仓、渡口设施及其守军的直接伤害加成。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "ambush_silence_ticks": {
+      "unit": "ticks",
+      "event": "ambush_battle_start",
+      "target": "enemy_army",
+      "operation": "apply_S05",
+      "description": "主动伏击开战时对全体敌方施加沉默，受免疫拦截。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "ambush_rage_steal": {
+      "unit": "rage",
+      "event": "ambush_battle_start",
+      "target": "enemy_highest_atk",
+      "operation": "transfer",
+      "description": "主动伏击时从最高攻击敌队偷取实际持有的怒气，转给己方主将。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "fire_spread_nodes": {
+      "unit": "node_count",
+      "event": "fire_spread",
+      "target": "own_fire",
+      "operation": "add",
+      "description": "顺风火攻允许多传播的相邻可燃节点数，延续既有风向与编号选点规则。",
+      "rank_start": 5,
+      "curve": "step_at_rank_start"
+    },
+    "fire_dot_ratio": {
+      "unit": "ratio",
+      "event": "burn_tick",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "本方发出的普通灼烧与业火跳伤加成，地图蔓延单独结算。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "water_charge_minutes": {
+      "unit": "minutes",
+      "event": "dam_charge_start",
+      "target": "own_dam",
+      "operation": "add",
+      "description": "在堤坝蓄水开始时固定所需时间，下限10分钟，不追溯在途蓄水。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "flood_slow_total": {
+      "unit": "ratio",
+      "event": "flood_apply",
+      "target": "enemy_army",
+      "operation": "greater_than_base",
+      "description": "本方水淹的行军减速总幅度，以默认65%为起点线性增加至角色上限。",
+      "rank_start": 1,
+      "curve": "lerp_base_0.65_to_cap",
+      "base": 0.65
+    },
+    "window_armor_pen": {
+      "unit": "ratio",
+      "event": "direct_hit",
+      "target": "own_army",
+      "operation": "add",
+      "description": "攻击处于火、水或断粮破防期的目标时临时增加破甲。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "map_sight_nodes": {
+      "unit": "node_count",
+      "event": "map_vision",
+      "target": "own_army",
+      "operation": "add",
+      "description": "已部署部队视野扩大地图跳数，不穿透地图边界。",
+      "rank_start": 5,
+      "curve": "step_at_rank_start"
+    },
+    "when_ambushed_shield_hp": {
+      "unit": "ratio",
+      "event": "defend_ambush_start",
+      "target": "all_allies",
+      "operation": "hp_shield",
+      "description": "被伏击开战时给每支己方存活方阵按自身最大兵力加盾，持续60帧。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "bandit_order_chance": {
+      "unit": "ratio",
+      "event": "bandit_victory",
+      "target": "own_army",
+      "operation": "probability_points",
+      "description": "基础计策令掉落概率加点，封顶1；每个结算号只掷一次。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "first_ult_pen": {
+      "unit": "ratio",
+      "event": "first_ultimate",
+      "target": "own_commander",
+      "operation": "add",
+      "description": "本场己方主将第一次大招临时增加破甲，结算后移除。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "front_guard": {
+      "unit": "ratio",
+      "event": "opening_60ticks",
+      "target": "ally_front_two_columns",
+      "operation": "add",
+      "description": "前60帧己方初始中前两列提高最终减伤。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "rear_rage": {
+      "unit": "rage",
+      "event": "battle_start",
+      "target": "ally_rear_two_columns",
+      "operation": "add_once",
+      "description": "开战给己方初始后两列各加怒；车轮后续遭遇不重复领取。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "spear_intercept": {
+      "unit": "ratio",
+      "event": "first_cavalry_intercept",
+      "target": "own_spears",
+      "operation": "multiply_delta",
+      "description": "每支枪兵第一次拦截骑兵时本次直接伤害增加。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "shield_block": {
+      "unit": "ratio",
+      "event": "defend_60ticks",
+      "target": "own_shields",
+      "operation": "add",
+      "description": "被挑战时开战60帧，盾兵获得额外格挡率。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "archer_hit": {
+      "unit": "ratio",
+      "event": "battle_start",
+      "target": "own_archers",
+      "operation": "add",
+      "description": "弓兵方阵全场提高命中。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "cav_charge": {
+      "unit": "ratio",
+      "event": "first_basic_hit",
+      "target": "own_cavalry",
+      "operation": "multiply_delta",
+      "description": "每支骑兵第一记原生普攻增伤。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "heal_low": {
+      "unit": "ratio",
+      "event": "first_cross_35pct",
+      "target": "weakest_ally",
+      "operation": "heal_hp",
+      "description": "己方首次有方阵兵力降过35%时，按当前最低血量比例友军的最大兵力治疗，每场一次。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "debuff_duration": {
+      "unit": "ratio",
+      "event": "hard_cc_received",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "缩短施加到己方的眩晕、冰冻、恐惧和魅惑帧数，不能突破免疫。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "siege_hit": {
+      "unit": "ratio",
+      "event": "siege_action",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "己方有效攻门行动在军械倍率后加伤，每次行动只结算一次。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "repair_cost": {
+      "unit": "ratio",
+      "event": "engine_repair",
+      "target": "own_engine",
+      "operation": "multiply_delta",
+      "description": "回营修复军械时降低木材费用，向上取整且至少1。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "river_march": {
+      "unit": "ratio",
+      "event": "flood_edge_enter",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "水域路段预计行军时间乘以一加此值，遵守玩法最短秒数。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "scout_grain": {
+      "unit": "ratio",
+      "event": "scout_confirm",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "沙盘侦察预扣粮草降低，费用向上取整且至少1。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "scout_seconds": {
+      "unit": "seconds",
+      "event": "scout_report",
+      "target": "own_army",
+      "operation": "add",
+      "description": "侦察所得视野情报额外保留指定秒数。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "grain_travel": {
+      "unit": "ratio",
+      "event": "march_commit",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "单次出征预扣粮草按此修正，总成本向上取整；撤退返还按实际预扣。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "camp_build_seconds": {
+      "unit": "seconds",
+      "event": "camp_build_begin",
+      "target": "own_camp",
+      "operation": "add",
+      "description": "缩短新建临时营地所需时间，至少15秒，破坏和退费仍走沙盘。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "bandit_damage": {
+      "unit": "ratio",
+      "event": "bandit_battle_start",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "攻击标记匪贼或野怪时增伤，不能作用于真人或活动AI诸侯。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "recover_grain": {
+      "unit": "ratio",
+      "event": "restore_army",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "地图上实际补兵行动减少粮草，至少1，不绕过断粮禁补。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "retreat_refund": {
+      "unit": "ratio",
+      "event": "march_recall",
+      "target": "own_army",
+      "operation": "probability_points",
+      "description": "在未走路段基础退粮率上加百分点，上限100%，最后向下取整。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "copper_afk": {
+      "unit": "ratio",
+      "event": "afk_settle",
+      "target": "owner",
+      "operation": "multiply_delta",
+      "description": "只提高有效挂机分钟内的基础铜钱，按军师任职时段切片，切换不追溯。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "exp_afk": {
+      "unit": "ratio",
+      "event": "afk_settle",
+      "target": "owner",
+      "operation": "multiply_delta",
+      "description": "只提高有效挂机分钟内的基础经验书，切换军师前先结算旧段。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "daily_extra": {
+      "unit": "ratio",
+      "event": "daily_dungeon_settle",
+      "target": "owner",
+      "operation": "probability_points",
+      "description": "六大日常副本每个有效次数掷一次，触发时额外一份基础主材料；每账号每天最多1次。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "tower_shield": {
+      "unit": "ratio",
+      "event": "tower_battle_start",
+      "target": "all_allies",
+      "operation": "hp_shield",
+      "description": "过关斩将每场按各自最大兵力获得护盾，持续80帧。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "arena_res": {
+      "unit": "ratio",
+      "event": "arena_battle_start",
+      "target": "own_army",
+      "operation": "add",
+      "description": "校场演武时全军增加效果抵抗，守方使用已登记快照。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "city_guard": {
+      "unit": "ratio",
+      "event": "city_defense_begin",
+      "target": "own_army",
+      "operation": "add",
+      "description": "社稷守城的首100帧全军获得技能减伤。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "bandit_rage": {
+      "unit": "rage",
+      "event": "bandit_battle_start",
+      "target": "own_commander",
+      "operation": "add_once",
+      "description": "剿匪开局给己方主将一次性加怒。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "rain_lightning": {
+      "unit": "ratio",
+      "event": "storm_battle",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "在水淹或暴雨下，本方命中处于麻痹的目标时技能增伤。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "burn_resist": {
+      "unit": "ratio",
+      "event": "fire_dot_received",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "减少携带部队在方阵战中受到的火系持续伤害。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "break_rage": {
+      "unit": "rage",
+      "event": "supply_battle_start",
+      "target": "own_commander",
+      "operation": "add_once",
+      "description": "挑战已断粮的敌部队时给领队主将加怒，车轮继承时不再发。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "self_cleanse": {
+      "unit": "count",
+      "event": "defend_ambush_start",
+      "target": "own_commander",
+      "operation": "remove_debuff",
+      "description": "敌方伏击开场效果结算后，从主将身上按施加先后净化至多若干个可驱散负面。",
+      "rank_start": 5,
+      "curve": "step_at_rank_start"
+    },
+    "first_disarm": {
+      "unit": "rage",
+      "event": "first_ultimate_hit",
+      "target": "enemy_highest_rage",
+      "operation": "subtract",
+      "description": "己方主将第一次成功用大招造成伤害后，扣对手怒气最高方阵现有怒气。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "defender_heal": {
+      "unit": "ratio",
+      "event": "defense_tick_80",
+      "target": "ally_lowest_hp",
+      "operation": "heal_hp",
+      "description": "防守战第80帧按最低兵力比例友军自身最大兵力治疗一次。",
+      "rank_start": 5,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "march_seconds": {
+      "unit": "ratio",
+      "event": "march_commit",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "所有普通沙盘行军段预计秒数按一加此值修正，遵守最短时间。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "structure_res": {
+      "unit": "ratio",
+      "event": "tower_arrow_hit",
+      "target": "own_army",
+      "operation": "multiply_delta",
+      "description": "皇城箭塔造成的伤害乘以一加此值，不影响其他伤害。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    },
+    "anti_bandit": {
+      "unit": "ratio",
+      "event": "bandit_battle_start",
+      "target": "own_army",
+      "operation": "add",
+      "description": "对匪贼开战时全队增加最终减伤。",
+      "rank_start": 1,
+      "curve": "max_value_times_rank_over_10"
+    }
+  },
+  "advisors": [
+    {"id":1,"name":"水镜先生","faction":"群","quality":"mythic","specialty":"all","ability":"水镜授策","office":"书院","source":{"batch":1,"route":"consult","required_visits":7,"item_id":"advisor_1"},"max_effect_values":{"TacticPower":0.45,"TacticRes":0.35,"tactic_cooldown_ratio":-0.2},"max_effect":"计策威力+45%、计策抗性+35%、计策CD-20%"},
+    {"id":2,"name":"荀彧","faction":"魏","quality":"mythic","specialty":"supply","ability":"奉迎经略","office":"转运","source":{"batch":1,"route":"consult","required_visits":7,"item_id":"advisor_2"},"max_effect_values":{"supply_penalty_ratio":-0.25,"depot_damage":0.6},"max_effect":"断粮惩罚再降25%、打敌粮仓伤+60%"},
+    {"id":3,"name":"贾诩","faction":"群","quality":"mythic","specialty":"ambush","ability":"间幕潜兵","office":"斥候","source":{"batch":1,"route":"consult","required_visits":7,"item_id":"advisor_3"},"max_effect_values":{"ambush_silence_ticks":25,"ambush_rage_steal":200},"max_effect":"伏击开战沉默敌方2.5s并偷200怒"},
+    {"id":4,"name":"鲁肃","faction":"吴","quality":"legend","specialty":"fire","ability":"合纵借风","office":"江防","source":{"batch":1,"route":"consult","required_visits":5,"item_id":"advisor_4","additional_source":"既有开服活动第5日军师奖励"},"max_effect_values":{"fire_spread_nodes":1,"fire_dot_ratio":0.35},"max_effect":"火攻顺风额外多蔓延+1格、灼烧+35%"},
+    {"id":5,"name":"法正","faction":"蜀","quality":"legend","specialty":"flood","ability":"因水设伏","office":"江防","source":{"batch":1,"route":"consult","required_visits":5,"item_id":"advisor_5"},"max_effect_values":{"water_charge_minutes":-15,"flood_slow_total":0.8},"max_effect":"堤坝蓄水缩至15分钟、水淹减速-80%"},
+    {"id":6,"name":"陈宫","faction":"群","quality":"epic","specialty":"break","ability":"乘隙破围","office":"校场","source":{"batch":1,"route":"consult","required_visits":3,"item_id":"advisor_6"},"max_effect_values":{"window_armor_pen":0.2},"max_effect":"攻击破防窗口敌军破甲额外+20%"},
+    {"id":7,"name":"徐庶","faction":"蜀","quality":"epic","specialty":"vision","ability":"相地防伏","office":"斥候","source":{"batch":1,"route":"consult","required_visits":3,"item_id":"advisor_7"},"max_effect_values":{"map_sight_nodes":1,"when_ambushed_shield_hp":0.2},"max_effect":"沙盘视野+1格、被伏击全军获20%护盾"},
+    {"id":8,"name":"田丰","faction":"群","quality":"rare","specialty":"bandit","ability":"先清外患","office":"转运","source":{"batch":1,"route":"consult","required_visits":2,"item_id":"advisor_8"},"max_effect_values":{"bandit_order_chance":0.25},"max_effect":"沙盘剿匪掉计策令概率+25%"},
+    {"id":9,"name":"诸葛亮","faction":"蜀","quality":"mythic","specialty":"logistics","ability":"木牛济师","office":"转运","source":{"batch":1,"route":"consult","required_visits":7},"max_effect_values":{"grain_travel":-0.28,"recover_grain":-0.22,"front_guard":0.06}},
+    {"id":10,"name":"司马懿","faction":"魏","quality":"mythic","specialty":"defense","ability":"坚垒待隙","office":"校场","source":{"batch":1,"route":"consult","required_visits":7},"max_effect_values":{"city_guard":0.22,"first_disarm":180,"defender_heal":0.08}},
+    {"id":11,"name":"周瑜","faction":"吴","quality":"mythic","specialty":"fire","ability":"江火断船","office":"江防","source":{"batch":2,"route":"consult","required_visits":7},"max_effect_values":{"fire_dot_ratio":0.3,"depot_damage":0.32,"river_march":-0.12}},
+    {"id":12,"name":"郭嘉","faction":"魏","quality":"mythic","specialty":"initiative","ability":"十胜先机","office":"斥候","source":{"batch":2,"route":"consult","required_visits":7},"max_effect_values":{"rear_rage":170,"first_ult_pen":0.18,"scout_seconds":30}},
+    {"id":13,"name":"庞统","faction":"蜀","quality":"legend","specialty":"flood","ability":"连舫渡江","office":"江防","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"river_march":-0.24,"window_armor_pen":0.14}},
+    {"id":14,"name":"陆逊","faction":"吴","quality":"legend","specialty":"fire","ability":"静候燎营","office":"江防","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"fire_dot_ratio":0.26,"burn_resist":-0.24}},
+    {"id":15,"name":"沮授","faction":"群","quality":"legend","specialty":"camp","ability":"据险连营","office":"转运","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"camp_build_seconds":-22,"supply_penalty_ratio":-0.18}},
+    {"id":16,"name":"荀攸","faction":"魏","quality":"legend","specialty":"ambush","ability":"十二密策","office":"斥候","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"scout_grain":-0.35,"ambush_rage_steal":150}},
+    {"id":17,"name":"程昱","faction":"魏","quality":"epic","specialty":"intercept","ability":"据县拒骑","office":"校场","source":{"batch":2,"route":"consult","required_visits":3},"max_effect_values":{"spear_intercept":0.28,"city_guard":0.1}},
+    {"id":18,"name":"蒋琬","faction":"蜀","quality":"legend","specialty":"economy","ability":"汉中留府","office":"转运","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"exp_afk":0.14,"recover_grain":-0.24}},
+    {"id":19,"name":"费祎","faction":"蜀","quality":"epic","specialty":"rest","ability":"息役整军","office":"转运","source":{"batch":2,"route":"consult","required_visits":3},"max_effect_values":{"recover_grain":-0.2,"defender_heal":0.1}},
+    {"id":20,"name":"张昭","faction":"吴","quality":"legend","specialty":"economy","ability":"守土安民","office":"书院","source":{"batch":2,"route":"consult","required_visits":5},"max_effect_values":{"copper_afk":0.16,"city_guard":0.12}},
+    {"id":21,"name":"张纮","faction":"吴","quality":"epic","specialty":"vision","ability":"江淮远图","office":"斥候","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"scout_seconds":48,"river_march":-0.15}},
+    {"id":22,"name":"诸葛瑾","faction":"吴","quality":"epic","specialty":"ward","ability":"和军固垒","office":"江防","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"debuff_duration":-0.16,"front_guard":0.12}},
+    {"id":23,"name":"蒯良","faction":"群","quality":"epic","specialty":"defense","ability":"襄阳拒守","office":"校场","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"front_guard":0.15,"shield_block":0.13}},
+    {"id":24,"name":"蒯越","faction":"群","quality":"epic","specialty":"flood","ability":"荆襄水路","office":"江防","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"water_charge_minutes":-8,"river_march":-0.16}},
+    {"id":25,"name":"陈群","faction":"魏","quality":"epic","specialty":"economy","ability":"分品任才","office":"书院","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"exp_afk":0.13,"daily_extra":0.12}},
+    {"id":26,"name":"刘晔","faction":"魏","quality":"legend","specialty":"siege","ability":"霹雳破垒","office":"工坊","source":{"batch":3,"route":"consult","required_visits":5},"max_effect_values":{"siege_hit":0.32,"repair_cost":-0.22}},
+    {"id":27,"name":"董昭","faction":"魏","quality":"epic","specialty":"logistics","ability":"甬道输粮","office":"转运","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"grain_travel":-0.18,"supply_penalty_ratio":-0.15}},
+    {"id":28,"name":"满宠","faction":"魏","quality":"legend","specialty":"defense","ability":"新城设险","office":"校场","source":{"batch":3,"route":"consult","required_visits":5},"max_effect_values":{"city_guard":0.18,"defender_heal":0.12}},
+    {"id":29,"name":"钟繇","faction":"魏","quality":"epic","specialty":"cavalry","ability":"镇关输马","office":"转运","source":{"batch":3,"route":"consult","required_visits":3},"max_effect_values":{"cav_charge":0.22,"grain_travel":-0.13}},
+    {"id":30,"name":"杜畿","faction":"魏","quality":"rare","specialty":"economy","ability":"河东养民","office":"转运","source":{"batch":3,"route":"consult","required_visits":2},"max_effect_values":{"copper_afk":0.1,"grain_travel":-0.1}},
+    {"id":31,"name":"刘馥","faction":"魏","quality":"epic","specialty":"supply","ability":"合肥蓄谷","office":"转运","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"recover_grain":-0.23,"camp_build_seconds":-12}},
+    {"id":32,"name":"陈登","faction":"群","quality":"legend","specialty":"river_defense","ability":"广陵临江","office":"江防","source":{"batch":4,"route":"consult","required_visits":5},"max_effect_values":{"river_march":-0.22,"defender_heal":0.12}},
+    {"id":33,"name":"陈珪","faction":"群","quality":"epic","specialty":"disrupt","ability":"离间破盟","office":"斥候","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"first_disarm":135,"scout_seconds":28}},
+    {"id":34,"name":"辛毗","faction":"魏","quality":"epic","specialty":"discipline","ability":"持节整阵","office":"校场","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"arena_res":0.17,"debuff_duration":-0.12}},
+    {"id":35,"name":"邓芝","faction":"蜀","quality":"epic","specialty":"transport","ability":"和吴通道","office":"江防","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"river_march":-0.17,"retreat_refund":0.12}},
+    {"id":36,"name":"马良","faction":"蜀","quality":"epic","specialty":"bandit","ability":"白眉通蛮","office":"书院","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"bandit_order_chance":0.16,"anti_bandit":0.18}},
+    {"id":37,"name":"董允","faction":"蜀","quality":"epic","specialty":"resist","ability":"宫省持衡","office":"书院","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"arena_res":0.19,"heal_low":0.09}},
+    {"id":38,"name":"杨仪","faction":"蜀","quality":"epic","specialty":"march","ability":"部署道里","office":"转运","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"march_seconds":-0.13,"retreat_refund":0.14}},
+    {"id":39,"name":"向朗","faction":"蜀","quality":"rare","specialty":"study","ability":"聚书校简","office":"书院","source":{"batch":4,"route":"consult","required_visits":2},"max_effect_values":{"exp_afk":0.1,"tower_shield":0.1}},
+    {"id":40,"name":"谯周","faction":"蜀","quality":"epic","specialty":"weather","ability":"观象候雨","office":"书院","source":{"batch":4,"route":"consult","required_visits":3},"max_effect_values":{"rain_lightning":0.24,"burn_resist":-0.16}},
+    {"id":41,"name":"张松","faction":"蜀","quality":"legend","specialty":"vision","ability":"别驾献图","office":"斥候","source":{"batch":5,"route":"consult","required_visits":5},"max_effect_values":{"map_sight_nodes":1,"scout_grain":-0.3}},
+    {"id":42,"name":"黄权","faction":"蜀","quality":"legend","specialty":"flood","ability":"临江筹渡","office":"江防","source":{"batch":5,"route":"consult","required_visits":5},"max_effect_values":{"water_charge_minutes":-10,"structure_res":-0.18}},
+    {"id":43,"name":"王累","faction":"蜀","quality":"rare","specialty":"ward","ability":"登城进谏","office":"校场","source":{"batch":5,"route":"consult","required_visits":2},"max_effect_values":{"city_guard":0.12,"shield_block":0.09}},
+    {"id":44,"name":"杨修","faction":"魏","quality":"epic","specialty":"break","ability":"察微识隙","office":"斥候","source":{"batch":5,"route":"consult","required_visits":3},"max_effect_values":{"window_armor_pen":0.14,"scout_seconds":36}},
+    {"id":45,"name":"刘巴","faction":"蜀","quality":"legend","specialty":"economy","ability":"平准军需","office":"转运","source":{"batch":5,"route":"consult","required_visits":5},"max_effect_values":{"copper_afk":0.15,"repair_cost":-0.26}},
+    {"id":46,"name":"伊籍","faction":"蜀","quality":"rare","specialty":"support","ability":"使节持书","office":"书院","source":{"batch":5,"route":"consult","required_visits":2},"max_effect_values":{"debuff_duration":-0.1,"scout_seconds":24}},
+    {"id":47,"name":"阚泽","faction":"吴","quality":"epic","specialty":"fire","ability":"密陈诈降","office":"江防","source":{"batch":5,"route":"consult","required_visits":3},"max_effect_values":{"fire_dot_ratio":0.18,"scout_grain":-0.26}},
+    {"id":48,"name":"骆统","faction":"吴","quality":"rare","specialty":"rest","ability":"陈疏恤民","office":"转运","source":{"batch":5,"route":"consult","required_visits":2},"max_effect_values":{"recover_grain":-0.12,"heal_low":0.08}},
+    {"id":49,"name":"顾雍","faction":"吴","quality":"legend","specialty":"supply","ability":"平尚书事","office":"书院","source":{"batch":5,"route":"consult","required_visits":5},"max_effect_values":{"daily_extra":0.17,"supply_penalty_ratio":-0.18}},
+    {"id":50,"name":"步骘","faction":"吴","quality":"epic","specialty":"march","ability":"岭南辟道","office":"斥候","source":{"batch":5,"route":"consult","required_visits":3},"max_effect_values":{"march_seconds":-0.12,"bandit_damage":0.2}},
+    {"id":51,"name":"虞翻","faction":"吴","quality":"epic","specialty":"ambush_defense","ability":"占候识变","office":"斥候","source":{"batch":6,"route":"consult","required_visits":3},"max_effect_values":{"self_cleanse":1,"when_ambushed_shield_hp":0.12}},
+    {"id":52,"name":"陆绩","faction":"吴","quality":"rare","specialty":"weather","ability":"观星授时","office":"书院","source":{"batch":6,"route":"consult","required_visits":2},"max_effect_values":{"rain_lightning":0.15,"scout_seconds":22}},
+    {"id":53,"name":"张温","faction":"吴","quality":"rare","specialty":"support","ability":"辅义出使","office":"江防","source":{"batch":6,"route":"consult","required_visits":2},"max_effect_values":{"river_march":-0.1,"rear_rage":65}},
+    {"id":54,"name":"逢纪","faction":"群","quality":"epic","specialty":"ambush","ability":"乘营夜进","office":"斥候","source":{"batch":6,"route":"consult","required_visits":3},"max_effect_values":{"ambush_silence_ticks":16,"break_rage":95}},
+    {"id":55,"name":"审配","faction":"群","quality":"legend","specialty":"defense","ability":"邺城死守","office":"工坊","source":{"batch":6,"route":"consult","required_visits":5},"max_effect_values":{"structure_res":-0.23,"shield_block":0.15}},
+    {"id":56,"name":"许攸","faction":"群","quality":"legend","specialty":"supply","ability":"夜指乌巢","office":"斥候","source":{"batch":6,"route":"consult","required_visits":5},"max_effect_values":{"depot_damage":0.46,"break_rage":125}},
+    {"id":57,"name":"徐干","faction":"魏","quality":"rare","specialty":"study","ability":"中论劝学","office":"书院","source":{"batch":6,"route":"consult","required_visits":2},"max_effect_values":{"exp_afk":0.1,"daily_extra":0.08}},
+    {"id":58,"name":"王粲","faction":"魏","quality":"rare","specialty":"recon","ability":"从军观塞","office":"书院","source":{"batch":6,"route":"consult","required_visits":2},"max_effect_values":{"tower_shield":0.12,"archer_hit":0.09}},
+    {"id":59,"name":"华歆","faction":"魏","quality":"epic","specialty":"support","ability":"取士抚郡","office":"书院","source":{"batch":6,"route":"consult","required_visits":3},"max_effect_values":{"daily_extra":0.14,"copper_afk":0.08}},
+    {"id":60,"name":"陈震","faction":"蜀","quality":"rare","specialty":"logistics","ability":"校尉通盟","office":"转运","source":{"batch":6,"route":"consult","required_visits":2},"max_effect_values":{"grain_travel":-0.12,"scout_grain":-0.14}}
+  ]
+}

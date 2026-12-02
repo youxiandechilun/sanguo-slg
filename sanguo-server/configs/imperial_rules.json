@@ -1,0 +1,726 @@
+{
+  "version": "3.2",
+  "shop_id": "imperial",
+  "schedule": {
+    "registration": [
+      "THU 22:00",
+      "FRI 19:55"
+    ],
+    "qualifier": [
+      "FRI 20:00",
+      "FRI 20:30"
+    ],
+    "semifinal": [
+      "SAT 20:00",
+      "SAT 20:30"
+    ],
+    "predict": [
+      "SAT 22:00",
+      "SUN 19:55"
+    ],
+    "membership_freeze": [
+      "SUN 19:00",
+      "SUN 21:00"
+    ],
+    "gate_start": "SUN 20:00",
+    "hall_start": "SUN 20:20",
+    "end": "SUN 21:00",
+    "auction": [
+      "SUN 21:05",
+      "SUN 21:35"
+    ]
+  },
+  "qualification": {
+    "new_week_seed":["signup_time_asc","legion_id_asc"],
+    "room_capacity":8,"max_initial_seeds":16,
+    "qualifier_room_placement":"snake","qualifier_merge":"interleave_by_room_place_then_score",
+    "qualifier_node_roles":{"camp":"protected_spawn","forest":"outpost","supply":"supply","dam":"tactical_unscored","gate":"gate","hall":"closed"},
+    "qualifier_first_capture_scope":["match_instance","legion_id","node_id"],
+    "semifinal_pairing":"seed_i_vs_17_minus_i","bye_awards_score":false,
+    "final_room_tail_when_one":"rebalance_last_two_secondary_rooms","ninth_legion_only":"secondary_practice",
+    "member_roster_lock":"registration_end","member_transfer_limit_per_week":1,
+    "camp_selection_timeout_seconds":20,
+    "training_when_one_registered":{"can_bid":false,"rank_reward":false},
+    "final_gates_clockwise":["north","east","south","west"]
+  },
+  "bracket": {
+    "min_registered_members": 5,
+    "min_legions_for_ranked": 2,
+    "final_size": 8,
+    "semifinal_size": 16,
+    "secondary_size": 8,
+    "seeded_ranks_bonus": [
+      {
+        "min": 1,
+        "max": 2,
+        "extra_tokens": 3,
+        "bonus_ram_rank": 2
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "extra_tokens": 2,
+        "bonus_ram_rank": 1
+      },
+      {
+        "min": 5,
+        "max": 8,
+        "extra_tokens": 1,
+        "bonus_ram_rank": 0
+      }
+    ],
+    "qualifier_score": {
+      "hold_seconds_per_tick": 60,
+      "outpost": 2,
+      "supply": 4,
+      "gate": 8,
+      "first_capture": 10,
+      "enemy_team_defeat": 5,
+      "repeat_opponent_scoring_cap": 2
+    },
+    "rank_tie": [
+      "score_desc",
+      "distinct_objectives_desc",
+      "qualifying_seed_asc",
+      "legion_id_asc"
+    ]
+  },
+  "final": {
+    "map": {
+      "map_id": "luoyang_eight_camps",
+      "nodes": [
+        {
+          "id": "camp1",
+          "kind": "camp"
+        },
+        {
+          "id": "supply1",
+          "kind": "supply"
+        },
+        {
+          "id": "forest1",
+          "kind": "forest"
+        },
+        {
+          "id": "dam1",
+          "kind": "dam"
+        },
+        {
+          "id": "camp2",
+          "kind": "camp"
+        },
+        {
+          "id": "supply2",
+          "kind": "supply"
+        },
+        {
+          "id": "forest2",
+          "kind": "forest"
+        },
+        {
+          "id": "dam2",
+          "kind": "dam"
+        },
+        {
+          "id": "camp3",
+          "kind": "camp"
+        },
+        {
+          "id": "supply3",
+          "kind": "supply"
+        },
+        {
+          "id": "forest3",
+          "kind": "forest"
+        },
+        {
+          "id": "dam3",
+          "kind": "dam"
+        },
+        {
+          "id": "camp4",
+          "kind": "camp"
+        },
+        {
+          "id": "supply4",
+          "kind": "supply"
+        },
+        {
+          "id": "forest4",
+          "kind": "forest"
+        },
+        {
+          "id": "dam4",
+          "kind": "dam"
+        },
+        {
+          "id": "camp5",
+          "kind": "camp"
+        },
+        {
+          "id": "supply5",
+          "kind": "supply"
+        },
+        {
+          "id": "forest5",
+          "kind": "forest"
+        },
+        {
+          "id": "dam5",
+          "kind": "dam"
+        },
+        {
+          "id": "camp6",
+          "kind": "camp"
+        },
+        {
+          "id": "supply6",
+          "kind": "supply"
+        },
+        {
+          "id": "forest6",
+          "kind": "forest"
+        },
+        {
+          "id": "dam6",
+          "kind": "dam"
+        },
+        {
+          "id": "camp7",
+          "kind": "camp"
+        },
+        {
+          "id": "supply7",
+          "kind": "supply"
+        },
+        {
+          "id": "forest7",
+          "kind": "forest"
+        },
+        {
+          "id": "dam7",
+          "kind": "dam"
+        },
+        {
+          "id": "camp8",
+          "kind": "camp"
+        },
+        {
+          "id": "supply8",
+          "kind": "supply"
+        },
+        {
+          "id": "forest8",
+          "kind": "forest"
+        },
+        {
+          "id": "dam8",
+          "kind": "dam"
+        },
+        {
+          "id": "gate1",
+          "kind": "gate"
+        },
+        {
+          "id": "gate2",
+          "kind": "gate"
+        },
+        {
+          "id": "gate3",
+          "kind": "gate"
+        },
+        {
+          "id": "gate4",
+          "kind": "gate"
+        },
+        {
+          "id": "hall",
+          "kind": "hall"
+        }
+      ],
+      "edges": [
+        [
+          "camp1",
+          "supply1"
+        ],
+        [
+          "camp1",
+          "forest1"
+        ],
+        [
+          "supply1",
+          "dam1"
+        ],
+        [
+          "forest1",
+          "supply2"
+        ],
+        [
+          "supply1",
+          "gate1"
+        ],
+        [
+          "dam1",
+          "gate1"
+        ],
+        [
+          "camp2",
+          "supply2"
+        ],
+        [
+          "camp2",
+          "forest2"
+        ],
+        [
+          "supply2",
+          "dam2"
+        ],
+        [
+          "forest2",
+          "supply3"
+        ],
+        [
+          "supply2",
+          "gate1"
+        ],
+        [
+          "dam2",
+          "gate1"
+        ],
+        [
+          "camp3",
+          "supply3"
+        ],
+        [
+          "camp3",
+          "forest3"
+        ],
+        [
+          "supply3",
+          "dam3"
+        ],
+        [
+          "forest3",
+          "supply4"
+        ],
+        [
+          "supply3",
+          "gate2"
+        ],
+        [
+          "dam3",
+          "gate2"
+        ],
+        [
+          "camp4",
+          "supply4"
+        ],
+        [
+          "camp4",
+          "forest4"
+        ],
+        [
+          "supply4",
+          "dam4"
+        ],
+        [
+          "forest4",
+          "supply5"
+        ],
+        [
+          "supply4",
+          "gate2"
+        ],
+        [
+          "dam4",
+          "gate2"
+        ],
+        [
+          "camp5",
+          "supply5"
+        ],
+        [
+          "camp5",
+          "forest5"
+        ],
+        [
+          "supply5",
+          "dam5"
+        ],
+        [
+          "forest5",
+          "supply6"
+        ],
+        [
+          "supply5",
+          "gate3"
+        ],
+        [
+          "dam5",
+          "gate3"
+        ],
+        [
+          "camp6",
+          "supply6"
+        ],
+        [
+          "camp6",
+          "forest6"
+        ],
+        [
+          "supply6",
+          "dam6"
+        ],
+        [
+          "forest6",
+          "supply7"
+        ],
+        [
+          "supply6",
+          "gate3"
+        ],
+        [
+          "dam6",
+          "gate3"
+        ],
+        [
+          "camp7",
+          "supply7"
+        ],
+        [
+          "camp7",
+          "forest7"
+        ],
+        [
+          "supply7",
+          "dam7"
+        ],
+        [
+          "forest7",
+          "supply8"
+        ],
+        [
+          "supply7",
+          "gate4"
+        ],
+        [
+          "dam7",
+          "gate4"
+        ],
+        [
+          "camp8",
+          "supply8"
+        ],
+        [
+          "camp8",
+          "forest8"
+        ],
+        [
+          "supply8",
+          "dam8"
+        ],
+        [
+          "forest8",
+          "supply1"
+        ],
+        [
+          "supply8",
+          "gate4"
+        ],
+        [
+          "dam8",
+          "gate4"
+        ],
+        [
+          "gate1",
+          "hall"
+        ],
+        [
+          "gate2",
+          "hall"
+        ],
+        [
+          "gate3",
+          "hall"
+        ],
+        [
+          "gate4",
+          "hall"
+        ]
+      ],
+      "flood_routes": [
+        {
+          "dam": "dam1",
+          "downstream": [
+            "supply1",
+            "gate1",
+            "supply2"
+          ]
+        },
+        {
+          "dam": "dam2",
+          "downstream": [
+            "supply2",
+            "gate1",
+            "supply1"
+          ]
+        },
+        {
+          "dam": "dam3",
+          "downstream": [
+            "supply3",
+            "gate2",
+            "supply4"
+          ]
+        },
+        {
+          "dam": "dam4",
+          "downstream": [
+            "supply4",
+            "gate2",
+            "supply3"
+          ]
+        },
+        {
+          "dam": "dam5",
+          "downstream": [
+            "supply5",
+            "gate3",
+            "supply6"
+          ]
+        },
+        {
+          "dam": "dam6",
+          "downstream": [
+            "supply6",
+            "gate3",
+            "supply5"
+          ]
+        },
+        {
+          "dam": "dam7",
+          "downstream": [
+            "supply7",
+            "gate4",
+            "supply8"
+          ]
+        },
+        {
+          "dam": "dam8",
+          "downstream": [
+            "supply8",
+            "gate4",
+            "supply7"
+          ]
+        }
+      ]
+    },
+    "max_teams_per_member": 1,
+    "tokens_per_legion": 10,
+    "seconds_per_edge": 45,
+    "gate_hp": 10000,
+    "base_gate_hit": 450,
+    "gate_action_seconds": 20,
+    "first_gate_open_contribution": 20,
+    "breach_deadline_action": "open_lowest_remaining_hp_gate",
+    "hall_claim_seconds": 10,
+    "hall_points_per_second": 10,
+    "early_win_points": 18000,
+    "respawn_seconds": 45,
+    "accelerated_respawn_seconds": 25,
+    "accelerations_per_member_per_match": 1,
+    "acceleration_copper": 10000,
+    "equipment_durability": 100,
+    "attacks_per_wear": 3,
+    "wear_points": 35,
+    "repair_seconds": 30,
+    "repair_wood": 600,
+    "equipment": [
+      {
+        "id": "ram",
+        "gate_damage_multiplier": [
+          2.2,
+          2.8,
+          3.4,
+          3.9,
+          4.5
+        ]
+      },
+      {
+        "id": "catapult",
+        "opening_defender_hp_loss_bp": [
+          800,
+          1050,
+          1300,
+          1550,
+          1800
+        ]
+      },
+      {
+        "id": "siege_tower",
+        "ignore_wall_defense_bp": [
+          10000,
+          10000,
+          10000,
+          10000,
+          10000
+        ]
+      },
+      {
+        "id": "crossbow_cart",
+        "damage_to_ram_or_raider_bp": [
+          12000,
+          13500,
+          15000,
+          16500,
+          18000
+        ]
+      }
+    ],
+    "contribution": {
+      "gate_hit": 2,
+      "gate_hp_fraction_bp_for_credit": 100,
+      "hall_seconds_per_point": 10,
+      "successful_supply_cut": 15,
+      "successful_defense": 8,
+      "rescue_ally": 5,
+      "same_target_cooldown_seconds": 120,
+      "min_points_for_reward": 1
+    },
+    "tie_order": [
+      "hall_points_desc",
+      "gate_damage_desc",
+      "qualifying_seed_asc",
+      "legion_id_asc"
+    ]
+  },
+  "settlement": {
+    "rank_rewards": [
+      {
+        "id": "champion",
+        "min": 1,
+        "max": 1,
+        "imperial_seal": 1200,
+        "gold": 240,
+        "merit_badge": 180
+      },
+      {
+        "id": "contender",
+        "min": 2,
+        "max": 3,
+        "imperial_seal": 900,
+        "gold": 150,
+        "merit_badge": 140
+      },
+      {
+        "id": "capital",
+        "min": 4,
+        "max": 8,
+        "imperial_seal": 700,
+        "gold": 100,
+        "merit_badge": 100
+      },
+      {
+        "id": "county",
+        "min": 9,
+        "max": 16,
+        "imperial_seal": 450,
+        "gold": 60,
+        "merit_badge": 70
+      },
+      {
+        "id": "province",
+        "min": 17,
+        "max": null,
+        "imperial_seal": 350,
+        "gold": 40,
+        "merit_badge": 50
+      }
+    ],
+    "lower_division_rewards": "use_overall_rank",
+    "auction_eligibility": "earned_contribution_in_final",
+    "prediction": {
+      "free_tickets": 1000,
+      "max_ticket_per_vote": 1000,
+      "min_odds_bp": 13000,
+      "max_odds_bp": 50000,
+      "virtual_tickets_each": 1000,
+      "seal_per_winning_ticket_numerator": 1,
+      "seal_per_winning_ticket_denominator": 10,
+      "wrong_reward": 0,
+      "no_contest": "void_return_tickets"
+    }
+  },
+  "auction": {
+    "bid_currency": "gold",
+    "convert_dragon_jade_to_gold_ratio": 1,
+    "tax_bp": 1000,
+    "top_contributor_count": 2,
+    "top_weight": 115,
+    "base_weight": 100,
+    "min_raise_bp": 1000,
+    "unsold": "expire_without_payout",
+    "lot_profiles": [
+      {
+        "id": "equipment",
+        "item_id": "mythic_equip_blueprint",
+        "qty": 1,
+        "start_gold": 1600,
+        "buyout_gold": 6000
+      },
+      {
+        "id": "tactic",
+        "item_id": "legend_stratagem_choice",
+        "qty": 1,
+        "start_gold": 1200,
+        "buyout_gold": 4800
+      },
+      {
+        "id": "tally",
+        "item_id": "tiger_tally",
+        "qty": 12,
+        "start_gold": 300,
+        "buyout_gold": 1200
+      },
+      {
+        "id": "shards",
+        "item_id": "red_shard_choice",
+        "qty": 5,
+        "start_gold": 900,
+        "buyout_gold": 3600
+      },
+      {
+        "id": "mount",
+        "item_id": "mount_gear_chest",
+        "qty": 1,
+        "start_gold": 600,
+        "buyout_gold": 2400
+      }
+    ],
+    "lots_by_group": {
+      "champion": [
+        "equipment",
+        "tactic",
+        "tally",
+        "shards",
+        "mount"
+      ],
+      "contender": [
+        "tactic",
+        "tally",
+        "shards"
+      ],
+      "capital": [
+        "tally",
+        "shards"
+      ],
+      "county": [
+        "tally",
+        "mount"
+      ],
+      "province": [
+        "tally"
+      ]
+    }
+  }
+}

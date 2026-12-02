@@ -1,0 +1,717 @@
+{
+  "version": "3.4",
+  "rmb_to_dragon_jade": 10,
+  "daily_active_gold_total": 500,
+  "vip_levels": [
+    {"vip": 0, "rmb": 0, "stamina_buys": 2, "quick_afk": 1, "dungeon_buys": 0, "afk_bonus": 0.0, "unlocks": {}},
+    {
+      "vip": 1,
+      "rmb": 6,
+      "stamina_buys": 3,
+      "quick_afk": 2,
+      "dungeon_buys": 1,
+      "afk_bonus": 0.05,
+      "unlocks": {"skip_normal_draw_animation": true},
+      "free_once": [{"item_id": "gold", "quantity": 50}, {"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "wash_stone", "quantity": 10}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 80,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "advanced_recruit_token", "quantity": 1}]
+      }
+    },
+    {
+      "vip": 2,
+      "rmb": 30,
+      "stamina_buys": 4,
+      "quick_afk": 2,
+      "dungeon_buys": 1,
+      "afk_bonus": 0.1,
+      "unlocks": {"playback_speed": 3, "equip_batch_enhance": true},
+      "free_once": [{"item_id": "gold", "quantity": 100}, {"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "wash_stone", "quantity": 20}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 160,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 40}, {"item_id": "advanced_recruit_token", "quantity": 2}]
+      }
+    },
+    {
+      "vip": 3,
+      "rmb": 98,
+      "stamina_buys": 5,
+      "quick_afk": 3,
+      "dungeon_buys": 2,
+      "afk_bonus": 0.15,
+      "unlocks": {"elite_batch_sweep": true},
+      "free_once": [{"item_id": "gold", "quantity": 150}, {"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "wash_stone", "quantity": 30}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 240,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 60}, {"item_id": "advanced_recruit_token", "quantity": 3}]
+      }
+    },
+    {
+      "vip": 4,
+      "rmb": 200,
+      "stamina_buys": 6,
+      "quick_afk": 3,
+      "dungeon_buys": 2,
+      "afk_bonus": 0.2,
+      "unlocks": {"pvp_skip_sec": 0, "dungeon_batch_sweep": true},
+      "free_once": [{"item_id": "gold", "quantity": 200}, {"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "wash_stone", "quantity": 40}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 320,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 80}, {"item_id": "advanced_recruit_token", "quantity": 4}]
+      }
+    },
+    {
+      "vip": 5,
+      "rmb": 500,
+      "stamina_buys": 7,
+      "quick_afk": 4,
+      "dungeon_buys": 3,
+      "afk_bonus": 0.25,
+      "unlocks": {"city_command_cap_add": 3, "wash_batch": 10},
+      "free_once": [{"item_id": "gold", "quantity": 250}, {"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "wash_stone", "quantity": 50}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 400,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 100}, {"item_id": "advanced_recruit_token", "quantity": 5}]
+      }
+    },
+    {
+      "vip": 6,
+      "rmb": 1000,
+      "stamina_buys": 8,
+      "quick_afk": 5,
+      "dungeon_buys": 3,
+      "afk_bonus": 0.3,
+      "unlocks": {"unlock_shop": "vip_black_market"},
+      "free_once": [{"item_id": "gold", "quantity": 300}, {"item_id": "advanced_recruit_token", "quantity": 2}, {"item_id": "wash_stone", "quantity": 60}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 480,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 120}, {"item_id": "advanced_recruit_token", "quantity": 6}]
+      }
+    },
+    {
+      "vip": 7,
+      "rmb": 2000,
+      "stamina_buys": 9,
+      "quick_afk": 6,
+      "dungeon_buys": 4,
+      "afk_bonus": 0.35,
+      "unlocks": {"elite_free_reset": 1, "sandtable_speed_bonus_bp": 1000},
+      "free_once": [{"item_id": "gold", "quantity": 350}, {"item_id": "advanced_recruit_token", "quantity": 2}, {"item_id": "wash_stone", "quantity": 70}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 560,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 140}, {"item_id": "advanced_recruit_token", "quantity": 7}]
+      }
+    },
+    {
+      "vip": 8,
+      "rmb": 3500,
+      "stamina_buys": 10,
+      "quick_afk": 7,
+      "dungeon_buys": 4,
+      "afk_bonus": 0.4,
+      "unlocks": {"purple_five_star_pack": true},
+      "free_once": [{"item_id": "gold", "quantity": 400}, {"item_id": "advanced_recruit_token", "quantity": 2}, {"item_id": "wash_stone", "quantity": 80}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 640,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 160}, {"item_id": "advanced_recruit_token", "quantity": 8}]
+      }
+    },
+    {
+      "vip": 9,
+      "rmb": 6000,
+      "stamina_buys": 11,
+      "quick_afk": 8,
+      "dungeon_buys": 5,
+      "afk_bonus": 0.5,
+      "unlocks": {"lock_two_wash_cost_discount_bp": 1500},
+      "free_once": [{"item_id": "gold", "quantity": 450}, {"item_id": "advanced_recruit_token", "quantity": 3}, {"item_id": "wash_stone", "quantity": 90}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 720,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 180}, {"item_id": "advanced_recruit_token", "quantity": 9}]
+      }
+    },
+    {
+      "vip": 10,
+      "rmb": 10000,
+      "stamina_buys": 12,
+      "quick_afk": 9,
+      "dungeon_buys": 5,
+      "afk_bonus": 0.6,
+      "unlocks": {"chat_frame": "豪门", "login_banner": true},
+      "free_once": [{"item_id": "gold", "quantity": 500}, {"item_id": "advanced_recruit_token", "quantity": 3}, {"item_id": "wash_stone", "quantity": 100}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 800,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 200}, {"item_id": "advanced_recruit_token", "quantity": 10}]
+      }
+    },
+    {
+      "vip": 11,
+      "rmb": 16000,
+      "stamina_buys": 13,
+      "quick_afk": 10,
+      "dungeon_buys": 6,
+      "afk_bonus": 0.7,
+      "unlocks": {"city_resource_bonus_bp": 1500},
+      "free_once": [{"item_id": "gold", "quantity": 550}, {"item_id": "advanced_recruit_token", "quantity": 3}, {"item_id": "wash_stone", "quantity": 110}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 880,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 220}, {"item_id": "advanced_recruit_token", "quantity": 11}]
+      }
+    },
+    {
+      "vip": 12,
+      "rmb": 25000,
+      "stamina_buys": 14,
+      "quick_afk": 11,
+      "dungeon_buys": 6,
+      "afk_bonus": 0.8,
+      "unlocks": {"max_counter_stratagem_pack": true},
+      "free_once": [{"item_id": "gold", "quantity": 600}, {"item_id": "advanced_recruit_token", "quantity": 4}, {"item_id": "wash_stone", "quantity": 120}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 960,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 240}, {"item_id": "advanced_recruit_token", "quantity": 12}]
+      }
+    },
+    {
+      "vip": 13,
+      "rmb": 40000,
+      "stamina_buys": 15,
+      "quick_afk": 12,
+      "dungeon_buys": 7,
+      "afk_bonus": 0.9,
+      "unlocks": {"red_wash_pity": 80},
+      "free_once": [{"item_id": "gold", "quantity": 650}, {"item_id": "advanced_recruit_token", "quantity": 4}, {"item_id": "wash_stone", "quantity": 130}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1040,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 260}, {"item_id": "advanced_recruit_token", "quantity": 13}]
+      }
+    },
+    {
+      "vip": 14,
+      "rmb": 60000,
+      "stamina_buys": 15,
+      "quick_afk": 13,
+      "dungeon_buys": 7,
+      "afk_bonus": 1.0,
+      "unlocks": {"army_base_stat_bonus_bp": 500, "priority_support": true},
+      "free_once": [{"item_id": "gold", "quantity": 700}, {"item_id": "advanced_recruit_token", "quantity": 4}, {"item_id": "wash_stone", "quantity": 140}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1120,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 280}, {"item_id": "advanced_recruit_token", "quantity": 14}]
+      }
+    },
+    {
+      "vip": 15,
+      "rmb": 90000,
+      "stamina_buys": 15,
+      "quick_afk": 14,
+      "dungeon_buys": 8,
+      "afk_bonus": 1.15,
+      "unlocks": {"final_damage_up_and_down_bp": 400},
+      "free_once": [{"item_id": "gold", "quantity": 750}, {"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 150}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1200,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 300}, {"item_id": "advanced_recruit_token", "quantity": 15}]
+      }
+    },
+    {
+      "vip": 16,
+      "rmb": 140000,
+      "stamina_buys": 16,
+      "quick_afk": 15,
+      "dungeon_buys": 8,
+      "afk_bonus": 1.3,
+      "unlocks": {"army_base_stat_bonus_bp": 1000, "city_skin": "金龙"},
+      "free_once": [{"item_id": "gold", "quantity": 800}, {"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 160}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1280,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 320}, {"item_id": "advanced_recruit_token", "quantity": 16}]
+      }
+    },
+    {
+      "vip": 17,
+      "rmb": 200000,
+      "stamina_buys": 18,
+      "quick_afk": 16,
+      "dungeon_buys": 9,
+      "afk_bonus": 1.5,
+      "unlocks": {"final_damage_up_and_down_bp": 600, "title": "九州帝尊"},
+      "free_once": [{"item_id": "gold", "quantity": 850}, {"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 170}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1360,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 340}, {"item_id": "advanced_recruit_token", "quantity": 17}]
+      }
+    },
+    {
+      "vip": 18,
+      "rmb": 300000,
+      "stamina_buys": 20,
+      "quick_afk": 18,
+      "dungeon_buys": 10,
+      "afk_bonus": 1.8,
+      "unlocks": {"server_naming_application": true, "city_skin": "至尊"},
+      "free_once": [{"item_id": "gold", "quantity": 900}, {"item_id": "advanced_recruit_token", "quantity": 6}, {"item_id": "wash_stone", "quantity": 180}],
+      "vip_offer": {
+        "currency": "dragon_jade",
+        "price": 1440,
+        "limit": 1,
+        "period": "lifetime",
+        "grants": [{"item_id": "wash_stone", "quantity": 360}, {"item_id": "advanced_recruit_token", "quantity": 18}]
+      }
+    }
+  ],
+  "first_recharge_tiers": [
+    {
+      "tier": 1,
+      "rmb": 6,
+      "reward_general_id": 4201,
+      "reward_name": "长坂孤胆·赵云(紫)",
+      "adv_tokens": 5,
+      "grants": [{"item_id": "general_4201", "quantity": 1}, {"item_id": "purple_equip_weapon", "quantity": 1}, {"item_id": "advanced_recruit_token", "quantity": 5}],
+      "followup_days": [
+        {"day": 1, "grants": [{"item_id": "gold", "quantity": 100}]},
+        {"day": 2, "grants": [{"item_id": "gold", "quantity": 100}]},
+        {"day": 3, "grants": [{"item_id": "gold", "quantity": 100}]}
+      ]
+    },
+    {
+      "tier": 2,
+      "rmb": 30,
+      "reward_general_id": 4301,
+      "reward_name": "江东美周郎·周瑜(紫)",
+      "adv_tokens": 10,
+      "grants": [{"item_id": "general_4301", "quantity": 1}, {"item_id": "purple_equip_set", "quantity": 1}, {"item_id": "advanced_recruit_token", "quantity": 10}]
+    },
+    {
+      "tier": 3,
+      "rmb": 98,
+      "reward_general_id": 5204,
+      "reward_name": "七进七出·赵云(红)",
+      "stratagem_id": 201,
+      "grants": [{"item_id": "general_5204", "quantity": 1}, {"item_id": "stratagem_201", "quantity": 1}]
+    }
+  ],
+  "open_server_7day_ranks": [
+    {"day": 1, "theme": "主公等级冲刺榜", "top1_reward": "温侯飞将·吕布x3 + 高招令x20", "config_ref": "liveops_events.opening_daily_contests.day.1"},
+    {"day": 2, "theme": "兵营与装备强化榜", "top1_reward": "橙色四件套自选箱 + 强化石礼盒", "config_ref": "liveops_events.opening_daily_contests.day.2"},
+    {"day": 3, "theme": "社稷百城首霸榜", "top1_reward": "传说锦囊《借东风·火神诀》 + 社稷币x10000", "config_ref": "liveops_events.opening_daily_contests.day.3"},
+    {"day": 4, "theme": "宝石与精炼冲榜", "top1_reward": "8级自选宝石x2 + 精炼神铁x500", "config_ref": "liveops_events.opening_daily_contests.day.4"},
+    {"day": 5, "theme": "九州大逃杀首届吃鸡", "top1_reward": "传说军师鲁肃 + 鉴宝玉x200", "config_ref": "liveops_events.opening_daily_contests.day.5"},
+    {"day": 6, "theme": "名驹战马与兵营榜", "top1_reward": "神话名驹赤兔 + 相马令x80", "config_ref": "liveops_events.opening_daily_contests.day.6"},
+    {"day": 7, "theme": "群雄充值风云总榜", "top1_reward": "总战力榜按开服主题榜单发奖；并行充值榜独立发放彩金武将。", "config_ref": "liveops_events.opening_daily_contests.day.7"}
+  ],
+  "purchase_rules": {
+    "timezone": "Asia/Shanghai",
+    "monetary_unit": "CNY分",
+    "vip_and_recharge_points": "每实付10分计1龙璧等值积分，取订单实收整数换算；元宝、已持龙璧消费不重复计分。仅充值及标记含龙璧返还的商品增加钱包龙璧。",
+    "settled_order_key": "channel+order_id",
+    "refund": "已退款订单从未结算积分扣除；已领的付费物品和点数登记欠额抵扣同项后续收入。活动归属以支付渠道确认成功时间确定。",
+    "card_renewal": "分别按账号累加有效天数，每自然日每卡只领一次；30天含购买日，离线过期当日奖励不补。",
+    "pass_upgrade": "高阶包含基础付费档，已买68元档以60元升级，只补差额奖励。",
+    "first_recharge": "累计实付依次跨6/30/98元档，各档每角色终身领取一次，可同时触发。"
+  },
+  "products": [
+    {
+      "sku_id": "jade_6",
+      "name": "6元龙璧",
+      "price_fen": 600,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 60}]
+    },
+    {
+      "sku_id": "jade_30",
+      "name": "30元龙璧",
+      "price_fen": 3000,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 300}]
+    },
+    {
+      "sku_id": "jade_98",
+      "name": "98元龙璧",
+      "price_fen": 9800,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 980}]
+    },
+    {
+      "sku_id": "jade_198",
+      "name": "198元龙璧",
+      "price_fen": 19800,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 1980}]
+    },
+    {
+      "sku_id": "jade_328",
+      "name": "328元龙璧",
+      "price_fen": 32800,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 3280}]
+    },
+    {
+      "sku_id": "jade_648",
+      "name": "648元龙璧",
+      "price_fen": 64800,
+      "purchase_period": "none",
+      "purchase_limit": null,
+      "grants": [{"item_id": "dragon_jade", "quantity": 6480}]
+    },
+    {
+      "sku_id": "silver_card",
+      "name": "白银月卡",
+      "price_fen": 3000,
+      "purchase_period": "stack_days",
+      "purchase_limit": null,
+      "days": 30,
+      "on_purchase": [{"item_id": "dragon_jade", "quantity": 300}],
+      "daily": [{"item_id": "gold", "quantity": 300}]
+    },
+    {
+      "sku_id": "supreme_card",
+      "name": "至尊月卡",
+      "price_fen": 6800,
+      "purchase_period": "stack_days",
+      "purchase_limit": null,
+      "days": 30,
+      "on_purchase": [{"item_id": "dragon_jade", "quantity": 680}],
+      "daily": [{"item_id": "gold", "quantity": 500}, {"item_id": "advanced_recruit_token", "quantity": 2}],
+      "active_effect": {"city_resources_bp": 2000, "affects_week_score": false}
+    },
+    {"sku_id": "season_pass_base", "name": "九州战令", "price_fen": 6800, "purchase_period": "season", "purchase_limit": 1, "track": "premium"},
+    {"sku_id": "season_pass_plus", "name": "九州尊享战令", "price_fen": 12800, "purchase_period": "season", "purchase_limit": 1, "track": "premium_plus"},
+    {
+      "sku_id": "season_pass_upgrade",
+      "name": "战令升级",
+      "price_fen": 6000,
+      "purchase_period": "season",
+      "purchase_limit": 1,
+      "prerequisite_sku": "season_pass_base",
+      "track": "premium_plus"
+    },
+    {
+      "sku_id": "growth_fund",
+      "name": "成长基金",
+      "price_fen": 9800,
+      "purchase_period": "lifetime",
+      "purchase_limit": 1,
+      "milestones": [
+        {"account_level": 20, "grants": [{"item_id": "gold", "quantity": 800}]},
+        {"account_level": 30, "grants": [{"item_id": "gold", "quantity": 1000}]},
+        {"account_level": 40, "grants": [{"item_id": "gold", "quantity": 1200}]},
+        {"account_level": 50, "grants": [{"item_id": "gold", "quantity": 1400}]},
+        {"account_level": 60, "grants": [{"item_id": "gold", "quantity": 1600}]},
+        {"account_level": 70, "grants": [{"item_id": "gold", "quantity": 1800}]},
+        {"account_level": 80, "grants": [{"item_id": "gold", "quantity": 2000}]},
+        {"account_level": 90, "grants": [{"item_id": "gold", "quantity": 2200}]},
+        {"account_level": 100, "grants": [{"item_id": "gold", "quantity": 2400}]},
+        {"account_level": 110, "grants": [{"item_id": "gold", "quantity": 2600}]},
+        {"account_level": 120, "grants": [{"item_id": "gold", "quantity": 2800}]},
+        {"account_level": 130, "grants": [{"item_id": "gold", "quantity": 3000}]},
+        {"account_level": 140, "grants": [{"item_id": "gold", "quantity": 3000}]},
+        {"account_level": 150, "grants": [{"item_id": "gold", "quantity": 3000}]}
+      ]
+    },
+    {
+      "sku_id": "daily_6",
+      "name": "每日招募礼",
+      "price_fen": 600,
+      "purchase_period": "day",
+      "purchase_limit": 1,
+      "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}, {"item_id": "stamina_pill", "quantity": 1}]
+    },
+    {
+      "sku_id": "daily_18",
+      "name": "每日养成礼",
+      "price_fen": 1800,
+      "purchase_period": "day",
+      "purchase_limit": 1,
+      "grants": [{"item_id": "advanced_recruit_token", "quantity": 2}, {"item_id": "wash_stone", "quantity": 30}]
+    },
+    {
+      "sku_id": "daily_30",
+      "name": "每日精进礼",
+      "price_fen": 3000,
+      "purchase_period": "day",
+      "purchase_limit": 1,
+      "grants": [{"item_id": "advanced_recruit_token", "quantity": 3}, {"item_id": "break_pill", "quantity": 100}]
+    },
+    {
+      "sku_id": "daily_all",
+      "name": "每日三礼合购",
+      "price_fen": 4800,
+      "purchase_period": "day",
+      "purchase_limit": 1,
+      "excludes_same_day_skus": ["daily_6", "daily_18", "daily_30"],
+      "grants": [
+        {"item_id": "advanced_recruit_token", "quantity": 7},
+        {"item_id": "stamina_pill", "quantity": 1},
+        {"item_id": "wash_stone", "quantity": 30},
+        {"item_id": "break_pill", "quantity": 100}
+      ]
+    },
+    {
+      "sku_id": "opening_day_1",
+      "name": "冲级军需",
+      "price_fen": 600,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 1,
+      "grants": [{"item_id": "stamina_pill", "quantity": 5}]
+    },
+    {
+      "sku_id": "opening_day_2",
+      "name": "精炼军需",
+      "price_fen": 1800,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 2,
+      "grants": [{"item_id": "refine_iron", "quantity": 60}]
+    },
+    {
+      "sku_id": "opening_day_3",
+      "name": "奇谋军需",
+      "price_fen": 1800,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 3,
+      "grants": [{"item_id": "stratagem_exp", "quantity": 120}]
+    },
+    {
+      "sku_id": "opening_day_4",
+      "name": "宝石军需",
+      "price_fen": 3000,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 4,
+      "grants": [{"item_id": "gem_choice_4", "quantity": 3}]
+    },
+    {
+      "sku_id": "opening_day_5",
+      "name": "军师军需",
+      "price_fen": 3000,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 5,
+      "grants": [{"item_id": "advisor_book", "quantity": 80}]
+    },
+    {
+      "sku_id": "opening_day_6",
+      "name": "名驹军需",
+      "price_fen": 3000,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 6,
+      "grants": [{"item_id": "horse_token", "quantity": 12}]
+    },
+    {
+      "sku_id": "opening_day_7",
+      "name": "专武军需",
+      "price_fen": 6800,
+      "purchase_period": "opening_day",
+      "purchase_limit": 1,
+      "server_day": 7,
+      "grants": [{"item_id": "forge_stone", "quantity": 100}]
+    }
+  ],
+  "vip_special_offers": [
+    {
+      "id": "vip8_purple",
+      "min_vip": 8,
+      "price": [{"item_id": "dragon_jade", "quantity": 3500}],
+      "grants": [{"item_id": "purple_full_cultivation_choice", "quantity": 1}],
+      "period": "lifetime",
+      "limit": 1,
+      "grant_item_policy": "items.json 中purple_full_cultivation_choice。旧ID兼容，新购物品目标为紫将五星。"
+    },
+    {
+      "id": "vip12_counter",
+      "min_vip": 12,
+      "price": [{"item_id": "dragon_jade", "quantity": 5000}],
+      "grants": [{"item_id": "counter_stratagem_max_choice", "quantity": 1}],
+      "period": "month",
+      "limit": 1
+    }
+  ],
+  "pass_rules": {
+    "days": 14,
+    "exp_per_active_point": 1,
+    "max_level": 14,
+    "exp_per_level": 100,
+    "base_level": 0,
+    "claim_until": "cycle_end",
+    "leftover_exp": "reset",
+    "late_purchase": "补领本季已经达到的档位",
+    "plus_includes_premium": true,
+    "paid_tracks_require_free_track_progress": true,
+    "levels": [
+      {
+        "level": 1,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 2,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 3,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 4,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 5,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 6,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 7,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 8,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 9,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 10,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 11,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 12,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 13,
+        "free": [{"item_id": "normal_recruit_token", "quantity": 2}],
+        "premium": [{"item_id": "wash_stone", "quantity": 20}, {"item_id": "tiger_tally", "quantity": 5}],
+        "plus_extra": [{"item_id": "forge_stone", "quantity": 15}]
+      },
+      {
+        "level": 14,
+        "free": [{"item_id": "equip_stone", "quantity": 40}],
+        "premium": [{"item_id": "red_shard_choice", "quantity": 5}],
+        "plus_extra": [{"item_id": "legend_stratagem_choice", "quantity": 1}]
+      }
+    ]
+  },
+  "purchase_exclusivity": "每日合购与三个单买档互斥，已购任一单档当天不可再选合购。战令两原价档互斥，升级仅在基础档已购时出现。",
+  "entitlements": {
+    "account_key": "origin_server_id+role_id",
+    "first_recharge": "role+tier",
+    "first_recharge_day": "role+tier+benefit_day",
+    "vip_box": "role+vip",
+    "vip_offer": "role+offer_id+period_id",
+    "card_daily": "role+card_sku+local_date",
+    "pass_level": "role+season_id+reward_track+level",
+    "fund": "role+fund_sku+required_account_level",
+    "rank": "event_instance+board+role+tier",
+    "claim": "达到门槛但未领取的档位可补领。结算在同一账本事务中记录，重试读取原发放结果。VIP和基金商品展示等级只控制入口推荐，购买后实际奖励仍检查档位主公等级；未达等级的物品可存入背包，使用须满足所属系统开放日和等级。",
+    "stack_day_rule": "月卡续期不重复赠当日权益或重新触发已领首充。补领战令差额读取已有track+level记录；基础及高级的共用奖励只发一次。"
+  },
+  "claim_policy": {
+    "first_recharge": {
+      "measure": "net_paid_fen_total",
+      "threshold_unit": "rmb",
+      "wallet_payment_counts": false,
+      "claim_prior_tiers": true,
+      "min_account_level": 1,
+      "single_role_lifetime": true
+    },
+    "growth_fund": {"requires_sku": "growth_fund", "min_account_level_field": "account_level", "retroactive_unclaimed_only": true},
+    "vip_perks": {"unlocks_accumulate": true, "same_numeric_key": "highest_unlocked_value", "cooldown_seconds": "lowest_unlocked_value"},
+    "pass": {"shared_track_key": "role/season/track/level", "upgrade_grants_only_missing": true, "award_free_once": true},
+    "cards": {"same_day_renewal_grants_extra_daily": false, "overlap_separate_sku": true},
+    "first_recharge_calendar": {"purchase_day": 1, "accrue_days": [1, 2, 3], "auto_mail_matured_unclaimed": true}
+  },
+  "grant_contract": "武将按items.json.general_reward_rules逐份结算；旧购买权益按原SKU、订单、配置版本与领取标识承接。"
+}

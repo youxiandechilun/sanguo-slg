@@ -1,0 +1,16 @@
+{
+  "name": "Sanguo.Tests.WorldMap.PlayMode",
+  "rootNamespace": "Sanguo.Tests.WorldMap",
+  "references": [
+    "Sanguo.Config",
+    "Sanguo.WorldMap",
+    "UnityEngine.TestRunner"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "versionDefines": [
+    { "name": "com.unity.modules.imageconversion", "expression": "", "define": "SANGUO_TEST_PNG" }
+  ]
+}

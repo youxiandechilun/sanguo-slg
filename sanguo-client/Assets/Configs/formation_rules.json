@@ -1,0 +1,240 @@
+{
+  "version": "3.2",
+  "presets": [
+    "pve",
+    "arena",
+    "sheji",
+    "sandtable",
+    "imperial"
+  ],
+  "grid": {
+    "lanes": 3,
+    "cols": 4,
+    "capacity": 6,
+    "min_squads": 1,
+    "index": "lane*4+col",
+    "lane_y": [
+      150,
+      450,
+      750
+    ],
+    "attacker_x": [
+      120,
+      220,
+      320,
+      420
+    ],
+    "defender_x": [
+      1080,
+      980,
+      880,
+      780
+    ],
+    "coordinate_basis": "双方从自己后方开始编号 col=0，前列 col=3。"
+  },
+  "validation": {
+    "allow_multiple_versions_same_person": true,
+    "allow_duplicate_general_id": false,
+    "allow_duplicate_slot": false,
+    "stratagem_slots_per_general": 1,
+    "arena_defense_min_squads": 6,
+    "sandtable_subteams": {"main":1,"reserve":2,"max_parallel":3,"unique_general_instance_across_subteams":true,"unique_stratagem_instance_across_subteams":true},
+    "duplicate_stratagem": "同一编队内同一锦囊实物只能占一个槽；拥有的多个同名实物可分配给不同武将。不同镜像编队可复用同一实物。",
+    "commander": "owner 选择已上阵的一人作为主将；其阵亡只移除其方阵，存活其他方阵仍继续作战。",
+    "selection": "出战须至少一支有兵力的方阵，预设草稿允许空位。拒绝未拥有武将、未拥有锦囊、越界格和跨账号对象。"
+  },
+  "snapshot": {
+    "pve": "入关扣体力与创建战斗时",
+    "arena": "守方的最新已保存驻防版本在挑战被接受时与攻方一起固定",
+    "sheji": "出征确认时固定攻方；成功换防且保护规则允许时替换守城驻防版本",
+    "sandtable": "离开驻地时固定装备、锦囊与阵位；回到可补给节点重新整编才生效",
+    "imperial": "每次派遣确认时固定；返营后可重新编队"
+  },
+  "carry": {
+    "shared": "拥有、武将培养、军阵研习、装备养成",
+    "isolated": "阵位、主将、出征/驻扎、当前兵力、行军、已生效的锦囊",
+    "ordinary": "新战出满初始兵力及各自初始怒气；九州车轮与具体玩法另有持续兵力规则时优先。",
+    "wheel": "九州延续同一支部队剩余兵力与怒气。首次入场才应用初始怒气；单场技能次数、状态、护盾与冷却重置；死亡方阵在合法补兵前不能重新上阵。",
+    "free_edit": "改保存草稿免费，不能回滚已出征或开打的快照。地图持续伤害使用该批次驻扎快照，每队地图光环同名取最高级。"
+  },
+  "study": {
+    "min_level": 0,
+    "max_level": 60,
+    "active_limit": 1,
+    "scale_formula": "cap*level/60",
+    "flat_rounding": "round_half_up",
+    "effect_from": "growth_details.json formations 按相同 ID 与本表对应；本表给出列、行与单位。"
+  },
+  "formations": [
+    {
+      "id": 1,
+      "name": "鱼鳞阵",
+      "lanes": [
+        0,
+        1,
+        2
+      ],
+      "cols": [
+        2,
+        3
+      ],
+      "cap": {
+        "DEF_ratio": 0.25,
+        "BlockRate_add": 0.15
+      }
+    },
+    {
+      "id": 2,
+      "name": "锋矢阵",
+      "lanes": [
+        1
+      ],
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cap": {
+        "ATK_ratio": 0.28,
+        "ArmorPen_add": 0.18
+      }
+    },
+    {
+      "id": 3,
+      "name": "八卦阵",
+      "lanes": [
+        0,
+        1,
+        2
+      ],
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cap": {
+        "EffectRes_add": 0.22,
+        "SkillDmgDown_add": 0.18,
+        "TacticRes_add": 0.2
+      }
+    },
+    {
+      "id": 4,
+      "name": "鹤翼阵",
+      "lanes": [
+        0,
+        2
+      ],
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cap": {
+        "SPD_flat": 260,
+        "CritRate_add": 0.18
+      }
+    }
+  ],
+  "sample_presets": [
+    {
+      "name": "鱼鳞护射",
+      "formation_id": 1,
+      "commander_general_id": 5201,
+      "slots": [
+        [
+          3,
+          5101
+        ],
+        [
+          7,
+          5305
+        ],
+        [
+          11,
+          3413
+        ],
+        [
+          0,
+          5201
+        ],
+        [
+          4,
+          3111
+        ],
+        [
+          8,
+          3308
+        ]
+      ],
+      "intent": "前列盾兵守三路，后列箭手与控制输出。"
+    },
+    {
+      "name": "鹤翼切后",
+      "formation_id": 4,
+      "commander_general_id": 4402,
+      "slots": [
+        [
+          3,
+          4402
+        ],
+        [
+          11,
+          5204
+        ],
+        [
+          6,
+          5101
+        ],
+        [
+          2,
+          3401
+        ],
+        [
+          10,
+          3105
+        ],
+        [
+          4,
+          3203
+        ]
+      ],
+      "intent": "上下翼抢先切后，中路盾将与治疗拖住敌前锋。"
+    },
+    {
+      "name": "锋矢断粮",
+      "formation_id": 2,
+      "commander_general_id": 6304,
+      "slots": [
+        [
+          7,
+          3106
+        ],
+        [
+          6,
+          6304
+        ],
+        [
+          5,
+          4402
+        ],
+        [
+          1,
+          4201
+        ],
+        [
+          9,
+          4301
+        ],
+        [
+          4,
+          3113
+        ]
+      ],
+      "intent": "中路快速攻粮仓，边路利用盾反、火种掩护。"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "version": "3.2",
+  "timezone": "Asia/Shanghai",
+  "week_start": "MON 00:00",
+  "battle_duration_source": "combat_rules.json",
+  "arena": {
+    "unlock_level": 18,
+    "ranked_defense_min_ref": "formation_rules.validation.arena_defense_min_squads",
+    "unranked_practice": {"min_owned_deployed_squads":1,"spend_attempts":false,"update_rank":false,"rank_rewards":false},
+    "daily_reset": "00:00",
+    "snapshot_time": "21:00",
+    "free_attempts": 5,
+    "refresh_seconds": 10,
+    "entry_rank": "last",
+    "candidate_percent_ahead": [
+      5,
+      15,
+      30
+    ],
+    "history_milestones": [
+      {
+        "rank": 50,
+        "gold": 20
+      },
+      {
+        "rank": 20,
+        "gold": 40
+      },
+      {
+        "rank": 10,
+        "gold": 60
+      },
+      {
+        "rank": 5,
+        "gold": 80
+      },
+      {
+        "rank": 1,
+        "gold": 100
+      }
+    ],
+    "rank_rewards": [
+      {
+        "min": 1,
+        "max": 1,
+        "gold": 300
+      },
+      {
+        "min": 2,
+        "max": 5,
+        "gold": 200
+      },
+      {
+        "min": 6,
+        "max": 20,
+        "gold": 120
+      },
+      {
+        "min": 21,
+        "max": 50,
+        "gold": 60
+      }
+    ],
+    "rank_policy": "swap_if_victory_and_challenger_lower",
+    "unranked_daily_gold": 0
+  },
+  "sheji": {
+    "unlock_level": 25,
+    "shop_id": "sheji",
+    "max_cities_per_owner": 1,
+    "initial_orders": 6,
+    "order_cap": 6,
+    "regen_order_minutes": 120,
+    "vip5_order_cap_bonus": 3,
+    "capture_order_cost": 1,
+    "first_neutral_normal_order_cost": 0,
+    "fatigue_delay_stratagem_id": 304,
+    "fatigue_extra_hours": 2,
+    "resource_scale": [
+      {
+        "day": 1,
+        "multiple": 1
+      },
+      {
+        "day": 8,
+        "multiple": 2
+      },
+      {
+        "day": 31,
+        "multiple": 4
+      },
+      {
+        "day": 61,
+        "multiple": 8
+      },
+      {
+        "day": 91,
+        "multiple": 16
+      },
+      {
+        "day": 181,
+        "multiple": 32
+      }
+    ],
+    "rare_drop_interval_hours": 4,
+    "score_to_sheji_coins": 1,
+    "weekly_rank_rewards": [
+      {
+        "min": 1,
+        "max": 1,
+        "sheji_coins": 2400,
+        "gold": 240,
+        "merit_badge": 120
+      },
+      {
+        "min": 2,
+        "max": 3,
+        "sheji_coins": 1600,
+        "gold": 160,
+        "merit_badge": 96
+      },
+      {
+        "min": 4,
+        "max": 10,
+        "sheji_coins": 1000,
+        "gold": 100,
+        "merit_badge": 72
+      },
+      {
+        "min": 11,
+        "max": 30,
+        "sheji_coins": 600,
+        "gold": 60,
+        "merit_badge": 48
+      },
+      {
+        "min": 31,
+        "max": null,
+        "sheji_coins": 300,
+        "gold": 30,
+        "merit_badge": 36
+      }
+    ],
+    "tie_order": [
+      "score_desc",
+      "first_reached_at_asc",
+      "player_id_asc"
+    ]
+  },
+  "season": {
+    "scope": "one_logical_server",
+    "key": "logical_server_id/ISO_week",
+    "preserve": [
+      "arena_history",
+      "account_inventory",
+      "legion_membership",
+      "commercial_history"
+    ],
+    "reset": [
+      "sheji_owner",
+      "sheji_week_score",
+      "sandtable_instance",
+      "imperial_bracket",
+      "season_assist_tickets"
+    ],
+    "cancel_if_maintenance_then": "refund_unsettled_orders_and_bids",
+    "new_server_open": "first_future_registration_start",
+    "after_merge_reopen": "resume_current_open_registration_until_its_original_deadline",
+    "award_periods": {
+      "arena_daily": {"period":"settlement_local_date","slot":"daily_rank"},
+      "arena_history": {"period":"lifetime","slot":"milestone_rank"},
+      "sheji_weekly": {"period":"source_iso_week","slot":"weekly_rank"},
+      "sandtable_weekly": {"period":"source_match_instance","slot":"shard_rank"},
+      "imperial_weekly": {"period":"source_final_instance","slot":"division_rank"}
+    },
+    "payout_key_fields": [
+      "origin_server_id",
+      "award_period_id",
+      "mode",
+      "recipient_id",
+      "award_slot"
+    ]
+  }
+}

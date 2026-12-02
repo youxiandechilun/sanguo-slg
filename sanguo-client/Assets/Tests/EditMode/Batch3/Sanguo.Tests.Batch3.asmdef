@@ -1,0 +1,23 @@
+{
+  "name": "Sanguo.Tests.Batch3",
+  "rootNamespace": "Sanguo.Tests.Batch3",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Network",
+    "Sanguo.Domains.Shared",
+    "Sanguo.BattlePlayer",
+    "Sanguo.Pve",
+    "Sanguo.Arena",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ]
+}

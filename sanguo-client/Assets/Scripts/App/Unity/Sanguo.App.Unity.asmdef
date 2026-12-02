@@ -1,0 +1,5 @@
+{
+  "name": "Sanguo.App.Unity",
+  "rootNamespace": "Sanguo.App",
+  "references": ["Sanguo.App", "Sanguo.Core", "Sanguo.Config"]
+}

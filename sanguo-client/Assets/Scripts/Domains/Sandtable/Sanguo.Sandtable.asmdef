@@ -1,0 +1,12 @@
+{
+  "name": "Sanguo.Sandtable",
+  "rootNamespace": "Sanguo.Domains.Sandtable",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.SandboxShared"
+  ],
+  "noEngineReferences": true
+}

@@ -1,0 +1,169 @@
+{
+  "version": "3.4",
+  "currency_rules": [
+    {"item_id": "dragon_jade", "source": "人民币充值、订阅及实付商品", "sink": "龙璧兑现元宝或支付礼包", "rule": "实付1元获得10；虚拟物品及赠币不二次计入榜分"},
+    {"item_id": "gold", "source": "每日活跃、演武、爬塔首通、月卡", "sink": "体力、招募、军团拍卖与礼包", "rule": "充值、免费与拍卖分红分来源记账"},
+    {"item_id": "copper", "source": "主线挂机、资源副本、社稷占领", "sink": "武将与装备升级、科技、普招", "rule": "公式按等级计算，铜钱购买普招每日限十抽"},
+    {"item_id": "sheji_coins", "source": "社稷结算、日活80分", "sink": "社稷商店", "rule": "积分为排行计数，货币可花，购买不扣排行积分"},
+    {"item_id": "sandtable_merit", "source": "沙盘排行、剿匪", "sink": "军功商店", "rule": "按赛季结算，只重置活动积分"},
+    {"item_id": "imperial_seal", "source": "皇城赛、竞猜、分级郡城", "sink": "玉玺商店", "rule": "同一比赛结果只发放一次"}
+  ],
+  "currency_exchange": [{"cost": [{"item_id": "dragon_jade", "quantity": 1}], "grants": [{"item_id": "gold", "quantity": 1}]}],
+  "rounding": "单位和计数均为整数；比例奖励逐项向下取整，百分比在总额乘算后取整；最低单位1。",
+  "budget": {
+    "activity_daily_gold": 500,
+    "arena_gold_by_rank": [{"min": 1, "max": 1, "gold": 300}, {"min": 2, "max": 5, "gold": 200}, {"min": 6, "max": 20, "gold": 120}, {"min": 21, "max": 50, "gold": 60}],
+    "free_recurring_gold_examples": [{"rank": 50, "daily": 560}, {"rank": 20, "daily": 620}, {"rank": 1, "daily": 800}],
+    "exclude_from_recurring": ["first_clear", "newcomer", "achievement", "auction_dividend", "rank_oneoff", "premium_card"]
+  },
+  "source_groups": {
+    "recurring": ["daily_activity", "standard_afk", "dungeons", "arena_daily", "city_income"],
+    "first_only": ["campaign_first_clear", "tower_boss_first_clear", "achievement"],
+    "paid": ["paid_goods", "monthly_cards", "pass", "recharge_rank"]
+  },
+  "shard_targets": {
+    "blue_fusion": 100,
+    "purple_fusion": 100,
+    "legend_stratagem_fusion": 40,
+    "red_fusion": 100,
+    "blue_shop_currency_per_copy": 1200,
+    "purple_shop_currency_per_copy": 2500,
+    "purple_min_full_weekly_allowances": 3,
+    "legend_shop_currency_per_copy": 9600,
+    "blue_star_one_to_five_shards": 420,
+    "blue_zero_to_five_shards": 520,
+    "blue_known_to_max_shop_coins": 5040,
+    "blue_zero_to_max_shop_coins": 6240,
+    "blue_known_to_max_shop_allowances": 3,
+    "blue_zero_to_max_shop_allowances": 4
+  },
+  "settlement": {
+    "timezone": "Asia/Shanghai",
+    "once_key": "role_id+source+instance_id+reward_tier",
+    "debit_and_grant": "atomic",
+    "mail_on_offline": true,
+    "merge_scope": "保留原角色、余额、物品及招募保底；已结算奖励保留原服期号。"
+  },
+  "general_star_ref": "items.json.general_reward_rules",
+  "soul_ref": "lord_equipment.json.soul",
+  "independent_collections": {
+    "lord_artifact": {
+      "selector": "lord_artifact_shard_choice",
+      "shop_offer": "sheji_lord_artifact_shard_choice",
+      "shards_per_unlock": 40,
+      "full_shop_week_coin_cost": 1440,
+      "material": "lord_artifact_essence"
+    },
+    "antique": {
+      "selector": "antique_shard_choice",
+      "shop_offer": "sandtable_antique_shard_choice",
+      "shards_per_unlock": 40,
+      "full_shop_week_coin_cost": 600,
+      "material": "antique_polish"
+    },
+    "lord_gem_use": "主公装备晶料与武将灵玉分别入库；十二种将身灵玉、自选灵玉箱和主公晶料不得互换。"
+  },
+  "awakening_free_sources": {
+    "break_pill": ["daily_activity_40", "sheji_break_pill"],
+    "wushuang_stone": ["sandtable_wushuang_stone", "hero_growth.json.awakening.free_exchange"],
+    "scope": "六品通用材料只影响成长，不解锁武将身份或授予彩金碎片。"
+  },
+  "fragment_route_budgets": {
+    "unit_rule": "限购的周表示需使用的不同周库存窗口。货币准备另算，能买到足量不保证在第一周达到相应排名、产币量或玩法门槛。成品箱和重复整卡不纳入本表。",
+    "shop_cases": [
+      {
+        "family": "general",
+        "quality": "blue",
+        "offer_id": "sheji_blue_shard_choice",
+        "named_shards_needed": 100,
+        "boxes_bought": 5,
+        "currency_cost": 1200,
+        "weekly_windows": 1
+      },
+      {
+        "family": "general",
+        "quality": "purple",
+        "offer_id": "sheji_purple_shard_choice",
+        "named_shards_needed": 100,
+        "boxes_bought": 5,
+        "currency_cost": 2500,
+        "weekly_windows": 3
+      },
+      {
+        "family": "general",
+        "quality": "red",
+        "offer_id": "imperial_red_shard_choice",
+        "named_shards_needed": 100,
+        "boxes_bought": 100,
+        "currency_cost": 45000,
+        "weekly_windows": 20
+      },
+      {
+        "family": "stratagem",
+        "quality": "rare",
+        "offer_id": "sheji_rare_stratagem_shard_choice",
+        "named_shards_needed": 10,
+        "boxes_bought": 2,
+        "currency_cost": 320,
+        "weekly_windows": 1
+      },
+      {
+        "family": "stratagem",
+        "quality": "epic",
+        "offer_id": "sheji_epic_stratagem_shard_choice",
+        "named_shards_needed": 20,
+        "boxes_bought": 4,
+        "currency_cost": 1920,
+        "weekly_windows": 1
+      },
+      {
+        "family": "stratagem",
+        "quality": "legend",
+        "offer_id": "sheji_legend_stratagem_shard_choice",
+        "named_shards_needed": 40,
+        "boxes_bought": 4,
+        "currency_cost": 9600,
+        "weekly_windows": 1
+      },
+      {
+        "family": "stratagem",
+        "quality": "legend",
+        "offer_id": "sandtable_legend_stratagem_shard_choice",
+        "named_shards_needed": 40,
+        "boxes_bought": 8,
+        "currency_cost": 6400,
+        "weekly_windows": 2
+      },
+      {
+        "family": "lord_artifact",
+        "quality": "any",
+        "offer_id": "sheji_lord_artifact_shard_choice",
+        "named_shards_needed": 40,
+        "boxes_bought": 4,
+        "currency_cost": 1440,
+        "weekly_windows": 1
+      },
+      {
+        "family": "antique",
+        "quality": "any",
+        "offer_id": "sandtable_antique_shard_choice",
+        "named_shards_needed": 40,
+        "boxes_bought": 4,
+        "currency_cost": 600,
+        "weekly_windows": 1
+      }
+    ],
+    "residence_case": {
+      "family": "residence",
+      "quality": "any",
+      "after_batch_unlocked": true,
+      "shards_needed": 100,
+      "shards_per_targeted_visit": 25,
+      "visits_needed": 4,
+      "free_visits_per_day": 3,
+      "natural_days_using_only_free_visits": 2,
+      "natural_days_with_daily_commission_bonus": 1
+    },
+    "kind_boundaries": "将身灵玉按颜色和同级合成，主公装备宝石用lord_gem晶料。将印碎片seal_shard是通用养成消耗；军旗绣线flag_thread按指定旗投入。军师拜访、特殊马/珍宝/官职按原指标或具名信物获取。这些均不参加按实体品质的五族碎片合成。"
+  }
+}

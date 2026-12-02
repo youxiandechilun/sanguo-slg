@@ -1,0 +1,374 @@
+{
+  "version": "3.4",
+  "timezone": "Asia/Shanghai",
+  "day_reset": "00:00",
+  "week_reset": "MON 00:00",
+  "limit_scope": "character_and_offer",
+  "purchase_rule": "全额扣款与整单发放同时确认；同购买号只计一次。无主动刷新或跨角色转移库存。",
+  "shops": [
+    {
+      "shop_id": "general_store",
+      "name": "元宝商城",
+      "min_vip": 0,
+      "offers": [
+        {
+          "offer_id": "general_store_normal_recruit_token",
+          "price": [{"item_id": "gold", "quantity": 30}],
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 1}],
+          "period": "day",
+          "limit": 10
+        },
+        {
+          "offer_id": "general_store_advanced_recruit_token",
+          "price": [{"item_id": "gold", "quantity": 300}],
+          "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}],
+          "period": "day",
+          "limit": 200
+        },
+        {
+          "offer_id": "general_store_break_pill",
+          "price": [{"item_id": "gold", "quantity": 30}],
+          "grants": [{"item_id": "break_pill", "quantity": 50}],
+          "period": "day",
+          "limit": 8
+        },
+        {
+          "offer_id": "general_store_wash_stone",
+          "price": [{"item_id": "gold", "quantity": 100}],
+          "grants": [{"item_id": "wash_stone", "quantity": 20}],
+          "period": "day",
+          "limit": 6
+        },
+        {
+          "offer_id": "general_store_rename_card",
+          "price": [{"item_id": "gold", "quantity": 200}],
+          "grants": [{"item_id": "rename_card", "quantity": 1}],
+          "period": "week",
+          "limit": 2
+        },
+        {
+          "offer_id": "general_store_gem_choice_all_1",
+          "price": [{"item_id": "copper", "quantity": 3000}],
+          "grants": [{"item_id": "gem_choice_all_1", "quantity": 1}],
+          "period": "day",
+          "limit": 8,
+          "min_server_day": 4
+        },
+        {
+          "offer_id": "general_store_lord_artifact_essence",
+          "price": [{"item_id": "copper", "quantity": 60000}],
+          "grants": [{"item_id": "lord_artifact_essence", "quantity": 20}],
+          "period": "day",
+          "limit": 5
+        },
+        {
+          "offer_id": "general_store_antique_polish",
+          "price": [{"item_id": "copper", "quantity": 60000}],
+          "grants": [{"item_id": "antique_polish", "quantity": 20}],
+          "period": "day",
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "shop_id": "sheji",
+      "name": "社稷商店",
+      "min_vip": 0,
+      "offers": [
+        {
+          "offer_id": "sheji_blue_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 240}],
+          "grants": [{"item_id": "blue_shard_choice", "quantity": 20}],
+          "period": "week",
+          "limit": 8
+        },
+        {
+          "offer_id": "sheji_purple_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 500}],
+          "grants": [{"item_id": "purple_shard_choice", "quantity": 20}],
+          "period": "week",
+          "limit": 2
+        },
+        {
+          "offer_id": "sheji_epic_stratagem_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 480}],
+          "grants": [{"item_id": "epic_stratagem_shard_choice", "quantity": 5}],
+          "period": "week",
+          "limit": 4
+        },
+        {
+          "offer_id": "sheji_legend_stratagem_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 2400}],
+          "grants": [{"item_id": "legend_stratagem_shard_choice", "quantity": 10}],
+          "period": "week",
+          "limit": 4
+        },
+        {
+          "offer_id": "sheji_wash_stone",
+          "price": [{"item_id": "sheji_coins", "quantity": 340}],
+          "grants": [{"item_id": "wash_stone", "quantity": 50}],
+          "period": "week",
+          "limit": 6
+        },
+        {
+          "offer_id": "sheji_tiger_tally",
+          "price": [{"item_id": "sheji_coins", "quantity": 420}],
+          "grants": [{"item_id": "tiger_tally", "quantity": 10}],
+          "period": "week",
+          "limit": 5
+        },
+        {
+          "offer_id": "sheji_forge_stone",
+          "price": [{"item_id": "sheji_coins", "quantity": 320}],
+          "grants": [{"item_id": "forge_stone", "quantity": 20}],
+          "period": "week",
+          "limit": 6
+        },
+        {
+          "offer_id": "sheji_advanced_recruit_token",
+          "price": [{"item_id": "sheji_coins", "quantity": 1500}],
+          "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}],
+          "period": "week",
+          "limit": 2
+        },
+        {
+          "offer_id": "sheji_mount_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 5800}],
+          "grants": [{"item_id": "mount_choice", "quantity": 1}],
+          "period": "month",
+          "limit": 1
+        },
+        {
+          "offer_id": "sheji_companion_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 6500}],
+          "grants": [{"item_id": "companion_choice", "quantity": 1}],
+          "period": "month",
+          "limit": 1
+        },
+        {
+          "offer_id": "sheji_gem_choice_all_12",
+          "price": [{"item_id": "sheji_coins", "quantity": 1200}],
+          "grants": [{"item_id": "gem_choice_all_12", "quantity": 1}],
+          "period": "week",
+          "limit": 1,
+          "min_server_day": 15
+        },
+        {
+          "offer_id": "sheji_gem_polish_dust",
+          "price": [{"item_id": "sheji_coins", "quantity": 300}],
+          "grants": [{"item_id": "gem_polish_dust", "quantity": 24}],
+          "period": "week",
+          "limit": 6,
+          "min_server_day": 15
+        },
+        {
+          "offer_id": "sheji_lord_artifact_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 360}],
+          "grants": [{"item_id": "lord_artifact_shard_choice", "quantity": 10}],
+          "period": "week",
+          "limit": 4
+        },
+        {
+          "offer_id": "sheji_flag_thread",
+          "price": [{"item_id": "sheji_coins", "quantity": 120}],
+          "grants": [{"item_id": "flag_thread", "quantity": 20}],
+          "period": "week",
+          "limit": 12
+        },
+        {
+          "offer_id": "sheji_break_pill",
+          "price": [{"item_id": "sheji_coins", "quantity": 100}],
+          "grants": [{"item_id": "break_pill", "quantity": 50}],
+          "period": "week",
+          "limit": 12
+        },
+        {
+          "offer_id": "sheji_rare_stratagem_shard_choice",
+          "price": [{"item_id": "sheji_coins", "quantity": 160}],
+          "grants": [{"item_id": "rare_stratagem_shard_choice", "quantity": 5}],
+          "limit": 4,
+          "period": "week"
+        }
+      ]
+    },
+    {
+      "shop_id": "sandtable",
+      "name": "军功商店",
+      "min_vip": 0,
+      "offers": [
+        {
+          "offer_id": "sandtable_advisor_book",
+          "price": [{"item_id": "sandtable_merit", "quantity": 100}],
+          "grants": [{"item_id": "advisor_book", "quantity": 15}],
+          "period": "week",
+          "limit": 12
+        },
+        {
+          "offer_id": "sandtable_treasure_jade",
+          "price": [{"item_id": "sandtable_merit", "quantity": 180}],
+          "grants": [{"item_id": "treasure_jade", "quantity": 20}],
+          "period": "week",
+          "limit": 10
+        },
+        {
+          "offer_id": "sandtable_seal_shard",
+          "price": [{"item_id": "sandtable_merit", "quantity": 160}],
+          "grants": [{"item_id": "seal_shard", "quantity": 12}],
+          "period": "week",
+          "limit": 10
+        },
+        {
+          "offer_id": "sandtable_legend_stratagem_shard_choice",
+          "price": [{"item_id": "sandtable_merit", "quantity": 800}],
+          "grants": [{"item_id": "legend_stratagem_shard_choice", "quantity": 5}],
+          "period": "week",
+          "limit": 4
+        },
+        {
+          "offer_id": "sandtable_advanced_recruit_token",
+          "price": [{"item_id": "sandtable_merit", "quantity": 900}],
+          "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}],
+          "period": "week",
+          "limit": 3
+        },
+        {
+          "offer_id": "sandtable_advisor_choice",
+          "price": [{"item_id": "sandtable_merit", "quantity": 3600}],
+          "grants": [{"item_id": "advisor_choice", "quantity": 1}],
+          "period": "month",
+          "limit": 1
+        },
+        {
+          "offer_id": "sandtable_seal_choice",
+          "price": [{"item_id": "sandtable_merit", "quantity": 1600}],
+          "grants": [{"item_id": "seal_choice", "quantity": 1}],
+          "period": "month",
+          "limit": 1
+        },
+        {
+          "offer_id": "sandtable_gem_choice_all_18",
+          "price": [{"item_id": "sandtable_merit", "quantity": 900}],
+          "grants": [{"item_id": "gem_choice_all_18", "quantity": 1}],
+          "period": "week",
+          "limit": 1,
+          "min_server_day": 31
+        },
+        {
+          "offer_id": "sandtable_gem_polish_dust",
+          "price": [{"item_id": "sandtable_merit", "quantity": 150}],
+          "grants": [{"item_id": "gem_polish_dust", "quantity": 18}],
+          "period": "week",
+          "limit": 3,
+          "min_server_day": 15
+        },
+        {
+          "offer_id": "sandtable_antique_shard_choice",
+          "price": [{"item_id": "sandtable_merit", "quantity": 150}],
+          "grants": [{"item_id": "antique_shard_choice", "quantity": 10}],
+          "period": "week",
+          "limit": 4
+        },
+        {
+          "offer_id": "sandtable_inscription_ink",
+          "price": [{"item_id": "sandtable_merit", "quantity": 80}],
+          "grants": [{"item_id": "inscription_ink", "quantity": 20}],
+          "period": "week",
+          "limit": 12
+        },
+        {
+          "offer_id": "sandtable_wushuang_stone",
+          "price": [{"item_id": "sandtable_merit", "quantity": 90}],
+          "grants": [{"item_id": "wushuang_stone", "quantity": 5}],
+          "period": "week",
+          "limit": 10
+        }
+      ]
+    },
+    {
+      "shop_id": "imperial",
+      "name": "玉玺商店",
+      "min_vip": 0,
+      "offers": [
+        {
+          "offer_id": "imperial_siege_blueprint",
+          "price": [{"item_id": "imperial_seal", "quantity": 120}],
+          "grants": [{"item_id": "siege_blueprint", "quantity": 10}],
+          "period": "week",
+          "limit": 8
+        },
+        {
+          "offer_id": "imperial_tiger_tally",
+          "price": [{"item_id": "imperial_seal", "quantity": 150}],
+          "grants": [{"item_id": "tiger_tally", "quantity": 10}],
+          "period": "week",
+          "limit": 8
+        },
+        {
+          "offer_id": "imperial_mythic_equip_blueprint",
+          "price": [{"item_id": "imperial_seal", "quantity": 1000}],
+          "grants": [{"item_id": "mythic_equip_blueprint", "quantity": 1}],
+          "period": "week",
+          "limit": 2
+        },
+        {
+          "offer_id": "imperial_red_shard_choice",
+          "price": [{"item_id": "imperial_seal", "quantity": 450}],
+          "grants": [{"item_id": "red_shard_choice", "quantity": 1}],
+          "period": "week",
+          "limit": 5
+        },
+        {
+          "offer_id": "imperial_treasure_choice",
+          "price": [{"item_id": "imperial_seal", "quantity": 3200}],
+          "grants": [{"item_id": "treasure_choice", "quantity": 1}],
+          "period": "month",
+          "limit": 1
+        },
+        {
+          "offer_id": "imperial_gem_choice_all_24",
+          "price": [{"item_id": "imperial_seal", "quantity": 1000}],
+          "grants": [{"item_id": "gem_choice_all_24", "quantity": 1}],
+          "period": "week",
+          "limit": 1,
+          "min_server_day": 61
+        },
+        {
+          "offer_id": "imperial_gem_polish_dust",
+          "price": [{"item_id": "imperial_seal", "quantity": 150}],
+          "grants": [{"item_id": "gem_polish_dust", "quantity": 24}],
+          "period": "week",
+          "limit": 3,
+          "min_server_day": 15
+        },
+        {
+          "offer_id": "imperial_lord_gem",
+          "price": [{"item_id": "imperial_seal", "quantity": 90}],
+          "grants": [{"item_id": "lord_gem", "quantity": 10}],
+          "period": "week",
+          "limit": 12
+        }
+      ]
+    },
+    {
+      "shop_id": "vip_black_market",
+      "name": "贵族黑市",
+      "min_vip": 6,
+      "offers": [
+        {
+          "offer_id": "vip_black_market_advanced_recruit_token",
+          "price": [{"item_id": "gold", "quantity": 150}],
+          "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}],
+          "period": "day",
+          "limit": 2
+        },
+        {
+          "offer_id": "vip_black_market_wash_stone",
+          "price": [{"item_id": "gold", "quantity": 50}],
+          "grants": [{"item_id": "wash_stone", "quantity": 20}],
+          "period": "day",
+          "limit": 3
+        }
+      ]
+    }
+  ]
+}

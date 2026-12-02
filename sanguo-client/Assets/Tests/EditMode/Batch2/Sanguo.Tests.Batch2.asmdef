@@ -1,0 +1,27 @@
+{
+  "name": "Sanguo.Tests.Batch2",
+  "rootNamespace": "Sanguo.Tests.Batch2",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Network",
+    "Sanguo.Domains.Shared",
+    "Sanguo.Domains.Account",
+    "Sanguo.Domains.Inventory",
+    "Sanguo.Domains.Mail",
+    "Sanguo.Domains.Recruit",
+    "Sanguo.Domains.Growth",
+    "Sanguo.Domains.Formation",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ]
+}

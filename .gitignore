@@ -1,0 +1,40 @@
+# 根目录通用忽略规则
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+
+# 原始美术巨型源稿库（保留 README 说明，实际 PSD/AI/12K 废稿不入代码库）
+sanguo-art-source/*
+!sanguo-art-source/README.md
+
+# Unity 客户端生成与缓存目录
+sanguo-client/[Ll]ibrary/
+sanguo-client/[Tt]emp/
+sanguo-client/[Oo]bj/
+sanguo-client/[Bb]uild/
+sanguo-client/[Bb]uilds/
+sanguo-client/[Ll]ogs/
+sanguo-client/[Uu]ser[Ss]ettings/
+sanguo-client/[Mm]emoryCaptures/
+sanguo-client/[Rr]ecordings/
+sanguo-client/.utmp/
+sanguo-client/RelWithDebInfo/
+sanguo-client/*.csproj
+sanguo-client/*.unityproj
+sanguo-client/*.sln
+sanguo-client/*.apk
+sanguo-client/*.aab
+
+# Go / Node / Python 本地产物与密钥配置
+sanguo-server/deploy/.env
+sanguo-server/admin-web/node_modules/
+sanguo-server/admin-web/dist/
+sanguo-server/admin-web/.env.local
+**/__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/

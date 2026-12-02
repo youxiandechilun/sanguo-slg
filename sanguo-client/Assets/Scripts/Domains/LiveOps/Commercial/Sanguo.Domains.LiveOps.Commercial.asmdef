@@ -1,0 +1,9 @@
+{
+  "name": "Sanguo.Domains.LiveOps.Commercial",
+  "rootNamespace": "Sanguo.Domains.LiveOps.Commercial",
+  "references": [
+    "Sanguo.Network",
+    "Sanguo.Domains.Shared"
+  ],
+  "noEngineReferences": true
+}

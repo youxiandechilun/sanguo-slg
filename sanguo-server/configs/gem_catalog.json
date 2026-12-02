@@ -1,0 +1,3324 @@
+{
+  "version": "3.4",
+  "module_id": 10,
+  "socket_rules": {
+    "owner": "hero_instance",
+    "slots": 18,
+    "unlocked_slots_at_launch": 8,
+    "start_server_day": 4,
+    "account_level_gate": 1,
+    "slot_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "max_per_type": 2,
+    "quality_gate": null,
+    "slot_unlock_cost": [],
+    "team_aura": false,
+    "unequip_cost": [],
+    "equip_requires_owned_nonloaned_hero": true,
+    "instance_consumption": "同一颗实体只属于一个背包栈或一个武将槽。五个镜像编队中复用同一武将时读取同一套镶嵌，不能把同一颗给两名将。",
+    "hero_or_gear_change": "换装或替换上阵对象时，原武将保留所镶灵玉。手动卸石或转移时，从源槽移出同一灵玉实例并在同笔事务写入背包或目标槽。武将重生按预览将全部将身灵玉原级退回一次，保留名册身份及星级。完整卡重复到达、碎片升星与炼魂只处理对应卡片权益或碎片库存，任何一项都不能注销已拥有武将或碰触其灵玉。旧版重复武将实例仅在一次性迁移注销时清算：与该将的迁移回执关联，已退回的灵玉不再发第二次。",
+    "owned_hero_action_checks": {
+      "gear_or_lineup_change": "preserve_hero_socket_instances",
+      "hero_rebirth": "return_original_instances_once_keep_hero_and_stars",
+      "duplicate_card_star_upgrade_or_soul": "leave_roster_and_socket_instances_unchanged_except_explicit_star_upgrade",
+      "manual_unequip_or_transfer": "move_each_instance_once",
+      "legacy_duplicate_instance_retirement": "return_only_unsettled_instances_with_migration_receipt"
+    },
+    "free_capacity_by_account_level": [
+      {
+        "min_account_level": 1,
+        "slots": 8
+      },
+      {
+        "min_account_level": 20,
+        "slots": 10
+      },
+      {
+        "min_account_level": 40,
+        "slots": 12
+      },
+      {
+        "min_account_level": 60,
+        "slots": 14
+      },
+      {
+        "min_account_level": 80,
+        "slots": 16
+      },
+      {
+        "min_account_level": 100,
+        "slots": 18
+      }
+    ],
+    "effective_slots_formula": "系统开放后取 max(当前主公等级对应容量, 本将首次迁移固化的旧容量)，上限18。使用前N个连续孔；无付费、品阶、修为、材料或装备前置。达到等级即扩容，已有孔位和物品编号保持。"
+  },
+  "types": [
+    {
+      "type_id": "ruby",
+      "name": "赤玉",
+      "role": "主攻",
+      "item_template": "gem_ruby_{level}",
+      "effect_columns": [
+        {
+          "stat": "ATK",
+          "unit": "flat"
+        },
+        {
+          "stat": "ATK",
+          "unit": "base_bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            18,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            33,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            62,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            114,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            211,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            390,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            722,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            1335,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            2470,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            4569,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            8453,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            15637,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            17592,
+            33
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            19546,
+            67
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            21501,
+            100
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            23456,
+            133
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            25410,
+            167
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            27365,
+            200
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            29319,
+            233
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            31274,
+            267
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            33229,
+            300
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            35183,
+            333
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            37138,
+            367
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            39093,
+            400
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            41047,
+            433
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            43002,
+            467
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            44956,
+            500
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            46911,
+            533
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            48866,
+            567
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            50820,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "emerald",
+      "name": "翡翠",
+      "role": "兵力",
+      "item_template": "gem_emerald_{level}",
+      "effect_columns": [
+        {
+          "stat": "HP",
+          "unit": "flat"
+        },
+        {
+          "stat": "HP",
+          "unit": "base_bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            120,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            222,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            411,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            760,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            1406,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            2600,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            4811,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            8900,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            16465,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            30460,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            56351,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            104249,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            117280,
+            33
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            130311,
+            67
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            143342,
+            100
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            156374,
+            133
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            169405,
+            167
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            182436,
+            200
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            195467,
+            233
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            208498,
+            267
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            221529,
+            300
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            234560,
+            333
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            247591,
+            367
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            260623,
+            400
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            273654,
+            433
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            286685,
+            467
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            299716,
+            500
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            312747,
+            533
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            325778,
+            567
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            338809,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "sapphire",
+      "name": "蓝宝石",
+      "role": "抗击",
+      "item_template": "gem_sapphire_{level}",
+      "effect_columns": [
+        {
+          "stat": "DEF",
+          "unit": "flat"
+        },
+        {
+          "stat": "DEF",
+          "unit": "base_bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            10,
+            0
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            19,
+            0
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            34,
+            0
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            63,
+            0
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            117,
+            0
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            217,
+            0
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            401,
+            0
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            742,
+            0
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            1372,
+            0
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            2538,
+            0
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            4696,
+            0
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            8687,
+            0
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            9773,
+            33
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            10859,
+            67
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            11945,
+            100
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            13031,
+            133
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            14116,
+            167
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            15202,
+            200
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            16288,
+            233
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            17374,
+            267
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            18460,
+            300
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            19546,
+            333
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            20632,
+            367
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            21718,
+            400
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            22803,
+            433
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            23889,
+            467
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            24975,
+            500
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            26061,
+            533
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            27147,
+            567
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            28233,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "sun",
+      "name": "曜石",
+      "role": "暴击破甲",
+      "item_template": "gem_sun_{level}",
+      "effect_columns": [
+        {
+          "stat": "CritRate",
+          "unit": "bp"
+        },
+        {
+          "stat": "ArmorPen",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            50,
+            50
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            90,
+            90
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            140,
+            140
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            200,
+            200
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            270,
+            270
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            350,
+            350
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            440,
+            440
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            540,
+            540
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            650,
+            650
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            770,
+            770
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            890,
+            890
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            1028,
+            1028
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            1056,
+            1056
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            1083,
+            1083
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            1111,
+            1111
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            1139,
+            1139
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            1167,
+            1167
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            1194,
+            1194
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            1222,
+            1222
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            1250,
+            1250
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            1278,
+            1278
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            1306,
+            1306
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            1333,
+            1333
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            1361,
+            1361
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            1389,
+            1389
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            1417,
+            1417
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            1444,
+            1444
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            1472,
+            1472
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1500,
+            1500
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "iron",
+      "name": "寒铁",
+      "role": "抗暴抗穿",
+      "item_template": "gem_iron_{level}",
+      "effect_columns": [
+        {
+          "stat": "CritRes",
+          "unit": "bp"
+        },
+        {
+          "stat": "ArmorPenRes",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            50,
+            50
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            90,
+            90
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            140,
+            140
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            200,
+            200
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            270,
+            270
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            350,
+            350
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            440,
+            440
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            540,
+            540
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            650,
+            650
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            770,
+            770
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            890,
+            890
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            1028,
+            1028
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            1056,
+            1056
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            1083,
+            1083
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            1111,
+            1111
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            1139,
+            1139
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            1167,
+            1167
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            1194,
+            1194
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            1222,
+            1222
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            1250,
+            1250
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            1278,
+            1278
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            1306,
+            1306
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            1333,
+            1333
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            1361,
+            1361
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            1389,
+            1389
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            1417,
+            1417
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            1444,
+            1444
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            1472,
+            1472
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1500,
+            1500
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "violet",
+      "name": "紫晶",
+      "role": "技能控制",
+      "item_template": "gem_violet_{level}",
+      "effect_columns": [
+        {
+          "stat": "SkillDmgUp",
+          "unit": "bp"
+        },
+        {
+          "stat": "EffectHit",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            50,
+            50
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            90,
+            90
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            140,
+            140
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            200,
+            200
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            270,
+            270
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            350,
+            350
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            440,
+            440
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            540,
+            540
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            650,
+            650
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            770,
+            770
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            890,
+            890
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            1000,
+            1000
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            1028,
+            1028
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            1056,
+            1056
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            1083,
+            1083
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            1111,
+            1111
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            1139,
+            1139
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            1167,
+            1167
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            1194,
+            1194
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            1222,
+            1222
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            1250,
+            1250
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            1278,
+            1278
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            1306,
+            1306
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            1333,
+            1333
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            1361,
+            1361
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            1389,
+            1389
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            1417,
+            1417
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            1444,
+            1444
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            1472,
+            1472
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1500,
+            1500
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "amber",
+      "name": "琥珀",
+      "role": "命中暴伤",
+      "item_template": "gem_amber_{level}",
+      "effect_columns": [
+        {
+          "stat": "HitRate",
+          "unit": "bp"
+        },
+        {
+          "stat": "CritDmg",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            29,
+            41
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            63,
+            88
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            96,
+            135
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            130,
+            182
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            163,
+            228
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            197,
+            275
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            230,
+            322
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            264,
+            369
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            297,
+            416
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            331,
+            463
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            364,
+            510
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            397,
+            556
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            431,
+            603
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            464,
+            650
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            498,
+            697
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            531,
+            744
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            565,
+            791
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            598,
+            838
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            632,
+            885
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            665,
+            931
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            699,
+            978
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            732,
+            1025
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            766,
+            1072
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            799,
+            1119
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            833,
+            1166
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            866,
+            1213
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            900,
+            1259
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            933,
+            1306
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            967,
+            1353
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1000,
+            1400
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "moonstone",
+      "name": "月长石",
+      "role": "闪避抗控",
+      "item_template": "gem_moonstone_{level}",
+      "effect_columns": [
+        {
+          "stat": "DodgeRate",
+          "unit": "bp"
+        },
+        {
+          "stat": "EffectRes",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            22,
+            32
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            47,
+            69
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            72,
+            106
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            97,
+            143
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            122,
+            179
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            147,
+            216
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            173,
+            253
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            198,
+            290
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            223,
+            327
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            248,
+            364
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            273,
+            400
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            298,
+            437
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            323,
+            474
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            348,
+            511
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            373,
+            548
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            399,
+            585
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            424,
+            621
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            449,
+            658
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            474,
+            695
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            499,
+            732
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            524,
+            769
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            549,
+            805
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            574,
+            842
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            599,
+            879
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            624,
+            916
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            650,
+            953
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            675,
+            990
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            700,
+            1026
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            725,
+            1063
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            750,
+            1100
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "garnet",
+      "name": "血榴石",
+      "role": "吸血治疗",
+      "item_template": "gem_garnet_{level}",
+      "effect_columns": [
+        {
+          "stat": "LifeSteal",
+          "unit": "bp"
+        },
+        {
+          "stat": "HealBonus",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            16,
+            35
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            35,
+            75
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            53,
+            115
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            71,
+            156
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            90,
+            196
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            108,
+            236
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            127,
+            276
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            145,
+            316
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            163,
+            356
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            182,
+            397
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            200,
+            437
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            219,
+            477
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            237,
+            517
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            255,
+            557
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            274,
+            597
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            292,
+            638
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            311,
+            678
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            329,
+            718
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            347,
+            758
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            366,
+            798
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            384,
+            838
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            403,
+            879
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            421,
+            919
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            440,
+            959
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            458,
+            999
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            476,
+            1039
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            495,
+            1079
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            513,
+            1120
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            532,
+            1160
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            550,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "quartz",
+      "name": "白水晶",
+      "role": "先手初怒",
+      "item_template": "gem_quartz_{level}",
+      "effect_columns": [
+        {
+          "stat": "SPD",
+          "unit": "flat"
+        },
+        {
+          "stat": "RageInit",
+          "unit": "flat"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            5,
+            6
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            7,
+            9
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            10,
+            12
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            12,
+            15
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            15,
+            18
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            17,
+            21
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            20,
+            24
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            22,
+            27
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            25,
+            30
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            27,
+            33
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            30,
+            36
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            32,
+            39
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            35,
+            42
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            37,
+            45
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            40,
+            48
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            42,
+            51
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            45,
+            54
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            47,
+            57
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            50,
+            60
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            52,
+            63
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            55,
+            66
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            57,
+            69
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            60,
+            72
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            62,
+            75
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            65,
+            78
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            67,
+            81
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            70,
+            84
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            72,
+            87
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            75,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "obsidian",
+      "name": "黑曜石",
+      "role": "格挡减技伤",
+      "item_template": "gem_obsidian_{level}",
+      "effect_columns": [
+        {
+          "stat": "BlockRate",
+          "unit": "bp"
+        },
+        {
+          "stat": "SkillDmgDown",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            29,
+            35
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            63,
+            75
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            96,
+            115
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            130,
+            156
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            163,
+            196
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            197,
+            236
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            230,
+            276
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            264,
+            316
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            297,
+            356
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            331,
+            397
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            364,
+            437
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            397,
+            477
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            431,
+            517
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            464,
+            557
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            498,
+            597
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            531,
+            638
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            565,
+            678
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            598,
+            718
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            632,
+            758
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            665,
+            798
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            699,
+            838
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            732,
+            879
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            766,
+            919
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            799,
+            959
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            833,
+            999
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            866,
+            1039
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            900,
+            1079
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            933,
+            1120
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            967,
+            1160
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1000,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "type_id": "turquoise",
+      "name": "绿松石",
+      "role": "计策带兵",
+      "item_template": "gem_turquoise_{level}",
+      "effect_columns": [
+        {
+          "stat": "TacticPower",
+          "unit": "bp"
+        },
+        {
+          "stat": "TroopBonus",
+          "unit": "bp"
+        }
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "values": [
+            37,
+            25
+          ]
+        },
+        {
+          "level": 2,
+          "values": [
+            78,
+            53
+          ]
+        },
+        {
+          "level": 3,
+          "values": [
+            120,
+            82
+          ]
+        },
+        {
+          "level": 4,
+          "values": [
+            162,
+            110
+          ]
+        },
+        {
+          "level": 5,
+          "values": [
+            204,
+            139
+          ]
+        },
+        {
+          "level": 6,
+          "values": [
+            246,
+            167
+          ]
+        },
+        {
+          "level": 7,
+          "values": [
+            288,
+            196
+          ]
+        },
+        {
+          "level": 8,
+          "values": [
+            329,
+            224
+          ]
+        },
+        {
+          "level": 9,
+          "values": [
+            371,
+            253
+          ]
+        },
+        {
+          "level": 10,
+          "values": [
+            413,
+            281
+          ]
+        },
+        {
+          "level": 11,
+          "values": [
+            455,
+            309
+          ]
+        },
+        {
+          "level": 12,
+          "values": [
+            497,
+            338
+          ]
+        },
+        {
+          "level": 13,
+          "values": [
+            539,
+            366
+          ]
+        },
+        {
+          "level": 14,
+          "values": [
+            581,
+            395
+          ]
+        },
+        {
+          "level": 15,
+          "values": [
+            622,
+            423
+          ]
+        },
+        {
+          "level": 16,
+          "values": [
+            664,
+            452
+          ]
+        },
+        {
+          "level": 17,
+          "values": [
+            706,
+            480
+          ]
+        },
+        {
+          "level": 18,
+          "values": [
+            748,
+            509
+          ]
+        },
+        {
+          "level": 19,
+          "values": [
+            790,
+            537
+          ]
+        },
+        {
+          "level": 20,
+          "values": [
+            832,
+            565
+          ]
+        },
+        {
+          "level": 21,
+          "values": [
+            873,
+            594
+          ]
+        },
+        {
+          "level": 22,
+          "values": [
+            915,
+            622
+          ]
+        },
+        {
+          "level": 23,
+          "values": [
+            957,
+            651
+          ]
+        },
+        {
+          "level": 24,
+          "values": [
+            999,
+            679
+          ]
+        },
+        {
+          "level": 25,
+          "values": [
+            1041,
+            708
+          ]
+        },
+        {
+          "level": 26,
+          "values": [
+            1083,
+            736
+          ]
+        },
+        {
+          "level": 27,
+          "values": [
+            1124,
+            765
+          ]
+        },
+        {
+          "level": 28,
+          "values": [
+            1166,
+            793
+          ]
+        },
+        {
+          "level": 29,
+          "values": [
+            1208,
+            822
+          ]
+        },
+        {
+          "level": 30,
+          "values": [
+            1250,
+            850
+          ]
+        }
+      ]
+    }
+  ],
+  "units": {
+    "flat": "整数点数，不除万",
+    "bp": "每10000单位=1.0，加到对应比例属性",
+    "base_bp": "每10000单位=基础属性100%。基数取该武将同一结算版本下加入任何宝石效果前的本项四维，不含临时战场效果。"
+  },
+  "application": {
+    "effect_order": [
+      "snapshot_hero_before_gems",
+      "sum_valid_gem_effects_per_stat_and_unit",
+      "apply_flat_and_floor_base_times_bp_once",
+      "apply_combat_final_caps"
+    ],
+    "core_formula": "核心属性 = 无宝石基值 + Σflat + floor(无宝石基值 × Σbase_bp / 10000)。特殊比例直接叠加Σbp/10000；怒气和速度按整数加算。",
+    "cap_interaction": "各项战斗硬上限、初始怒气上限、速度范围在合并来源后生效。临时、镜像与敌人属性不能参与宝石百分比反复放大。装备替换、宝石变更或有效配置版本变化后重算下次开战快照。既有战报和正在打的场次保留旧版本。"
+  },
+  "caps": {
+    "max_contributing_slots": 18,
+    "required_distinct_types_at_full": 9,
+    "max_same_type": 2,
+    "per_stat_at_level_30": [
+      {
+        "stat": "ATK",
+        "unit": "base_bp",
+        "maximum": 1200
+      },
+      {
+        "stat": "ATK",
+        "unit": "flat",
+        "maximum": 101640
+      },
+      {
+        "stat": "ArmorPen",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "ArmorPenRes",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "BlockRate",
+        "unit": "bp",
+        "maximum": 2000
+      },
+      {
+        "stat": "CritDmg",
+        "unit": "bp",
+        "maximum": 2800
+      },
+      {
+        "stat": "CritRate",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "CritRes",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "DEF",
+        "unit": "base_bp",
+        "maximum": 1200
+      },
+      {
+        "stat": "DEF",
+        "unit": "flat",
+        "maximum": 56466
+      },
+      {
+        "stat": "DodgeRate",
+        "unit": "bp",
+        "maximum": 1500
+      },
+      {
+        "stat": "EffectHit",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "EffectRes",
+        "unit": "bp",
+        "maximum": 2200
+      },
+      {
+        "stat": "HP",
+        "unit": "base_bp",
+        "maximum": 1200
+      },
+      {
+        "stat": "HP",
+        "unit": "flat",
+        "maximum": 677618
+      },
+      {
+        "stat": "HealBonus",
+        "unit": "bp",
+        "maximum": 2400
+      },
+      {
+        "stat": "HitRate",
+        "unit": "bp",
+        "maximum": 2000
+      },
+      {
+        "stat": "LifeSteal",
+        "unit": "bp",
+        "maximum": 1100
+      },
+      {
+        "stat": "RageInit",
+        "unit": "flat",
+        "maximum": 180
+      },
+      {
+        "stat": "SPD",
+        "unit": "flat",
+        "maximum": 150
+      },
+      {
+        "stat": "SkillDmgDown",
+        "unit": "bp",
+        "maximum": 2400
+      },
+      {
+        "stat": "SkillDmgUp",
+        "unit": "bp",
+        "maximum": 3000
+      },
+      {
+        "stat": "TacticPower",
+        "unit": "bp",
+        "maximum": 2500
+      },
+      {
+        "stat": "TroopBonus",
+        "unit": "bp",
+        "maximum": 1700
+      }
+    ],
+    "scope": "单将18孔中满同一属性最多取同型2颗；每个数值是该项可达上界。原8槽单项上限同表，后续多出的孔可补其他类型。18槽至少需要9类；不可把本表所有独立上界相加视为可同时达成。",
+    "per_capacity": [
+      {
+        "slots": 8,
+        "minimum_distinct_types": 4,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 48
+      },
+      {
+        "slots": 10,
+        "minimum_distinct_types": 5,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 60
+      },
+      {
+        "slots": 12,
+        "minimum_distinct_types": 6,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 72
+      },
+      {
+        "slots": 14,
+        "minimum_distinct_types": 7,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 84
+      },
+      {
+        "slots": 16,
+        "minimum_distinct_types": 8,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 96
+      },
+      {
+        "slots": 18,
+        "minimum_distinct_types": 9,
+        "max_type_copies": 2,
+        "team_six_hero_slots": 108
+      }
+    ],
+    "team_budget": "6将初始48孔，满级108孔。每颗只作用其归属武将；同一武将跨多编队不重复计石。各将分别按单将上界，再按战斗硬限结算，不把108个槽乘到一个人的属性上。对照原16装备孔，毕业单将增加2个可用孔。"
+  },
+  "upgrades": [
+    {
+      "source_level": 1,
+      "target_level": 2,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 2,
+      "target_level": 3,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 3,
+      "target_level": 4,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 4,
+      "target_level": 5,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 5,
+      "target_level": 6,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 6,
+      "target_level": 7,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 7,
+      "target_level": 8,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 8,
+      "target_level": 9,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 9,
+      "target_level": 10,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 10,
+      "target_level": 11,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 11,
+      "target_level": 12,
+      "same_type_input_count": 3,
+      "dust": 0,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 12,
+      "target_level": 13,
+      "same_type_input_count": 1,
+      "dust": 8,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 13,
+      "target_level": 14,
+      "same_type_input_count": 1,
+      "dust": 10,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 14,
+      "target_level": 15,
+      "same_type_input_count": 1,
+      "dust": 12,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 15,
+      "target_level": 16,
+      "same_type_input_count": 1,
+      "dust": 14,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 16,
+      "target_level": 17,
+      "same_type_input_count": 1,
+      "dust": 16,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 17,
+      "target_level": 18,
+      "same_type_input_count": 1,
+      "dust": 18,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 18,
+      "target_level": 19,
+      "same_type_input_count": 1,
+      "dust": 20,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 19,
+      "target_level": 20,
+      "same_type_input_count": 1,
+      "dust": 22,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 20,
+      "target_level": 21,
+      "same_type_input_count": 1,
+      "dust": 24,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 21,
+      "target_level": 22,
+      "same_type_input_count": 1,
+      "dust": 26,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 22,
+      "target_level": 23,
+      "same_type_input_count": 1,
+      "dust": 28,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 23,
+      "target_level": 24,
+      "same_type_input_count": 1,
+      "dust": 30,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 24,
+      "target_level": 25,
+      "same_type_input_count": 1,
+      "dust": 32,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 25,
+      "target_level": 26,
+      "same_type_input_count": 1,
+      "dust": 34,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 26,
+      "target_level": 27,
+      "same_type_input_count": 1,
+      "dust": 36,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 27,
+      "target_level": 28,
+      "same_type_input_count": 1,
+      "dust": 38,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 28,
+      "target_level": 29,
+      "same_type_input_count": 1,
+      "dust": 40,
+      "output_same_type_count": 1
+    },
+    {
+      "source_level": 29,
+      "target_level": 30,
+      "same_type_input_count": 1,
+      "dust": 42,
+      "output_same_type_count": 1
+    }
+  ],
+  "upgrade_rules": {
+    "input": "背包指定同型同级宝石；取下操作免费。低阶3进1，后段1进1并消耗研磨砂。单次仅升一级，Lv30封顶。",
+    "bulk": "批量时先预演各级扣除数量、目标数量及砂，总资源满足时一次确认。拒绝混色、跨级、负数、溢出或锁定物品；相同请求号返回原结果。",
+    "dust_item_id": "gem_polish_dust"
+  },
+  "sources": {
+    "legacy_boxes": "gem_choice_1..12 始终只选原六种。同 ID 不重新解释，高阶宝石箱 high_gem_chest 仍发 gem_choice_5。",
+    "expanded_box_template": "gem_choice_all_{level}",
+    "weekly_shop_offer_ids": [
+      "sheji_gem_choice_all_12",
+      "sheji_gem_polish_dust",
+      "sandtable_gem_choice_all_18",
+      "sandtable_gem_polish_dust",
+      "imperial_gem_choice_all_24",
+      "imperial_gem_polish_dust"
+    ],
+    "free_intro": {
+      "server_day": 4,
+      "offer_id": "general_store_gem_choice_all_1",
+      "purpose": "常驻铜钱购买十二种入门自选，配合原冶铁副本与开服奖励试配。"
+    },
+    "sample": {
+      "start_type_level": 12,
+      "target_level": 30,
+      "one_gem_dust": 450,
+      "eight_gems_dust": 3600,
+      "weekly_dust_from_sheji": 144,
+      "weekly_dust_gold_cost": 0,
+      "sheji_coins_for_full_dust_week": 1800,
+      "first_base_stone_cost": 1200,
+      "ordinary_city_assumption": "每小时10社稷币 × 24h × 7，加每日活跃200 × 7，合计3080/周；不含周榜。",
+      "first_stone_weeks_if_all_dust_spent_on_it": 4,
+      "source_qualification": "按开放后持续活跃计算。第1周买母石和6份砂共3000社稷币。每周买1颗母石与最多6份砂，所以母石积累可与研磨并行。8槽需8周购齐母石、25周购足砂；18槽需18周购齐母石、57周购足砂，同时须主公100级解锁18孔。军功、玉玺和额外产出另计。",
+      "eighteen_gems_dust": 8100,
+      "eight_slot_weeks_for_dust_only": 25,
+      "eighteen_slot_weeks_for_dust_only": 57,
+      "loadout_budgets": [
+        {
+          "slots": 1,
+          "starting_level": 12,
+          "target_level": 30,
+          "source_stones": 1,
+          "base_stone_weeks": 1,
+          "required_dust": 450,
+          "dust_packs": 19,
+          "dust_weeks": 4,
+          "total_sheji_coins": 6900
+        },
+        {
+          "slots": 8,
+          "starting_level": 12,
+          "target_level": 30,
+          "source_stones": 8,
+          "base_stone_weeks": 8,
+          "required_dust": 3600,
+          "dust_packs": 150,
+          "dust_weeks": 25,
+          "total_sheji_coins": 54600
+        },
+        {
+          "slots": 18,
+          "starting_level": 12,
+          "target_level": 30,
+          "source_stones": 18,
+          "base_stone_weeks": 18,
+          "required_dust": 8100,
+          "dust_packs": 338,
+          "dust_weeks": 57,
+          "total_sheji_coins": 123000
+        }
+      ]
+    }
+  },
+  "migration": {
+    "schema_from": 1,
+    "schema_to": 3,
+    "source": "equipment_instance_socket",
+    "target": "hero_instance_socket",
+    "equipment_order": [
+      "weapon",
+      "helm",
+      "armor",
+      "boots"
+    ],
+    "sockets_per_old_equipment": 4,
+    "old_socket_order": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "scan_order": "佩戴者源装备按部位、旧孔序升序扫描，依次装入1～有效容量。超过同型2颗、未穿戴装备中的石及容量已满后的石全部按原身份原级返还。旧六类每类最多2颗，原装16颗时部分孔可能空余，可自由选择新增类型填补。",
+    "inventory_overflow": "按原物品ID、原等级、原绑定状态原量返还；背包上限的余量寄迁移领取箱并持久保留至领完。同一实体在镜像中多次出现只迁移一次。",
+    "transaction_key": [
+      "origin_role_id",
+      "from_schema",
+      "to_schema"
+    ],
+    "failure": "角色级事务同时写入每个旧将的不可变槽位下限、新槽、返还记录、源物品清除和版本。允许重试，已完成按原业务键返回结果。",
+    "conflict": "同一装备同时出现两个真实穿戴者、未知物品/等级或角色已部分迁移的状态进入待对账清单，不静默折算或丢弃；无主物品可追溯到原角色背包。",
+    "allowed_source_versions": [
+      1,
+      2
+    ],
+    "legacy_floor": {
+      "owner_key": [
+        "origin_role_id",
+        "hero_instance_id"
+      ],
+      "max_legacy_capacity": 16,
+      "new_heroes_floor": 0,
+      "snapshot_once": true,
+      "counts_empty_unlocked_positions": true,
+      "default_for_old_fixed_four_by_four_layout": 16,
+      "write_policy": "按迁移前拥有的可用槽位权益逐将登记。旧版固定四件×四孔时即使全空、装备已卸下，也保留16容量。存在旧版解锁标记时读标记；无合法来源或大于16的值待核账。只给切换时点名册中符合条件的旧将登记。冻结后不可用装备转移、镜像、重生、再次迁服或反复读档增加；与等级容量取最大值，不相加。"
+    },
+    "already_migrated_v2": "若角色已迁至8孔将身制，升级3时仅根据不可变的原迁移清单固化旧容量并扩容；保留当前将身石和已返还物品。禁止重扫旧装备或重发补偿，既有返还不得自动从背包取回。",
+    "floor_missing": "2版缺失单将原迁移底账时，仅对有切换前持有凭据且旧版明确固定16孔的将按16恢复，其余保留既有配置、记录待核账。新招武将用等级容量。"
+  },
+  "hot_reload": {
+    "version_policy": "新战斗使用已校验版本，旧战报保留版本与属性快照。修改等级值/孔位/叠加约束需预览有改变的角色与物品差额。收紧孔位走有版本的返还迁移，不在读档时静默丢弃。",
+    "ledger_key": "角色+宝石请求号，记录模板、类型、等级、源/目标槽、研磨砂变化和业务来源。",
+    "recall": "运营召回按奖励流水的真实 item_id、物品实例/栈和当前宿主追溯；展示名或颜色别名不能用作扣回键。已合成的先预览原投入与产物差额，再核账。"
+  },
+  "display_name": "武将灵玉",
+  "compatibility": "沿用原武将宝石模板和宝石实体ID。主公十二件装备使用 lord_gem，武将重生仅卸还自己的灵玉。"
+}

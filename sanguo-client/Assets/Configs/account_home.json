@@ -1,0 +1,410 @@
+{
+  "version": "3.4",
+  "clock": {
+    "timezone": "Asia/Shanghai",
+    "day_start": "00:00",
+    "week_start": "MON 00:00",
+    "opening_day": "开服时刻到下一次当地零点计开服第一日。开服活动按自然日，赛程按星期。"
+  },
+  "character": {
+    "roles_per_origin_server": 1,
+    "start_level": 1,
+    "start_main_clears": 0,
+    "start_grants": [
+      {
+        "item_id": "stamina",
+        "quantity": 120
+      },
+      {
+        "item_id": "copper",
+        "quantity": 15000
+      },
+      {
+        "item_id": "expbook",
+        "quantity": 6000
+      }
+    ],
+    "name_chars": [
+      2,
+      12
+    ],
+    "name_unique": "当前逻辑服，去首尾空白、统一大小写及全半角后唯一。合服重名由09处理。",
+    "default_avatar": "officer",
+    "avatar_general": "永久解锁持有过的武将头像",
+    "rename_cost": {
+      "item_id": "rename_card",
+      "quantity": 1
+    },
+    "titles": "称号属性按获得时激活，同类型只取最高档，展示称号独立切换。",
+    "avatar_frames": [
+      {
+        "id": "bronze",
+        "name": "青铜纹",
+        "unlock": "建角"
+      },
+      {
+        "id": "campaign",
+        "name": "山河关",
+        "unlock": "主线首通80关"
+      },
+      {
+        "id": "imperial",
+        "name": "洛阳冠",
+        "unlock": "作为参战军团成员赢得一次甲级皇城赛"
+      }
+    ],
+    "frame_effect": "纯展示，解锁永久保留。"
+  },
+  "home": [
+    {
+      "id": "recruit",
+      "name": "招贤馆",
+      "min_level": 1,
+      "clear_stage": 0,
+      "destinations": [
+        "normal_recruit",
+        "advanced_recruit"
+      ]
+    },
+    {
+      "id": "generals",
+      "name": "点将台",
+      "min_level": 1,
+      "clear_stage": 0,
+      "destinations": [
+        "roster",
+        "hero_growth",
+        "lord_growth",
+        "formation"
+      ]
+    },
+    {
+      "id": "training",
+      "name": "校场",
+      "min_level": 15,
+      "clear_stage": 0,
+      "destinations": [
+        "daily_dungeons",
+        "arena",
+        "tower",
+        "demon_boss",
+        "bagua_maze"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "出征城门",
+      "min_level": 1,
+      "clear_stage": 0,
+      "destinations": [
+        "campaign",
+        "elite",
+        "afk"
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "太学院",
+      "min_level": 1,
+      "clear_stage": 0,
+      "destinations": [
+        "academy",
+        "formation_study",
+        "official_rank"
+      ]
+    },
+    {
+      "id": "sheji",
+      "name": "社稷驿站",
+      "min_level": 25,
+      "clear_stage": 0,
+      "destinations": [
+        "sheji"
+      ]
+    },
+    {
+      "id": "observation",
+      "name": "观星沙盘台",
+      "min_level": 25,
+      "clear_stage": 0,
+      "destinations": [
+        "sandtable"
+      ]
+    },
+    {
+      "id": "legion",
+      "name": "皇城军团殿",
+      "min_level": 25,
+      "clear_stage": 0,
+      "destinations": [
+        "legion",
+        "imperial"
+      ]
+    }
+  ],
+  "feature_gates": {
+    "afk": {
+      "clear_stage": 8
+    },
+    "arena": {
+      "level_ref": "pvp_seasons.arena.unlock_level"
+    },
+    "elite": {
+      "complete_chapter": 1
+    },
+    "daily_dungeons": {
+      "level": 15
+    },
+    "tower": {
+      "level": 20
+    },
+    "demon_boss": {
+      "level_ref": "pve_dungeons.demon_boss.unlock_acc_lv",
+      "open_day_ref": "pve_dungeons.demon_boss.unlock_day"
+    },
+    "bagua_maze": {
+      "level_ref": "pve_dungeons.bagua_maze.unlock_acc_lv",
+      "open_day_ref": "pve_dungeons.bagua_maze.unlock_day"
+    },
+    "growth": {
+      "open_day_ref": "growth_system.modules.unlock_day",
+      "entrances": {
+        "hero_growth": "growth_system.growth_classes[hero]",
+        "lord_growth": "growth_system.growth_classes[lord]"
+      },
+      "legacy_destination": "旧 growth 导航跳转至武将与主公两栏，旧 module_id 精确定位原项目。"
+    },
+    "opening_offer": {
+      "level": 25,
+      "campaign_clear": 20,
+      "show_once": true
+    },
+    "imperial": {
+      "require_legion": true,
+      "require_event_open": true
+    }
+  },
+  "ftue": [
+    {
+      "id": "trial",
+      "after": null,
+      "trigger": "character_created",
+      "action": "借用6401、6101完成虎牢试玩，可跳过。试玩战报标记trial，结束移除所有借用数据。",
+      "grants": []
+    },
+    {
+      "id": "first_draw",
+      "after": "trial",
+      "trigger": "trial_finished_or_skipped",
+      "action": "调用普通招募首抽，使用新手免费次数。落库后再推进。",
+      "grants": []
+    },
+    {
+      "id": "deploy",
+      "after": "first_draw",
+      "trigger": "own_general_3401",
+      "action": "把武将放入首队，通关1-3；从第三关首通奖励一次领取10枚普通令。",
+      "grants": []
+    },
+    {
+      "id": "ten_draw",
+      "after": "deploy",
+      "trigger": "main_stage_3_clear",
+      "action": "首次普通十连按招募表给3201，再尝试升级、锻装和兵营。",
+      "grants": []
+    },
+    {
+      "id": "terrain",
+      "after": "ten_draw",
+      "trigger": "main_stage_8_enter",
+      "action": "首次挑战1-8时，101号锦囊仅供该战斗快照使用。可顺风点火一次或直接进攻。重连续原战，终局清理；首通后重打不再借用。",
+      "grants": [],
+      "rule_ref": "pve_dungeons.main_campaign.tutorial_loan"
+    },
+    {
+      "id": "home",
+      "after": "terrain",
+      "trigger": "main_stage_15_clear",
+      "action": "领取挂机收益并体验日常副本；18级开放演武。",
+      "grants": []
+    },
+    {
+      "id": "city",
+      "after": "home",
+      "trigger": "account_level_25",
+      "action": "前往社稷选择普通中立城，首次免军令；胜利后首次占城，开启产出计时。",
+      "grants": []
+    }
+  ],
+  "tutorial_retry": "引导在动作成功后落盘，可跨设备续接。首抽和首通各自幂等。跳过演出推进至同一结果。未达到门槛可继续推关。",
+  "ui": {
+    "red_dot": "只统计已解锁、当前可领或可行动条目。重复事件覆盖同一子节点，多玩法共享奖励使用相同领取键。",
+    "groups": {
+      "daily": [
+        "dungeon_attempts",
+        "daily_chests",
+        "meal"
+      ],
+      "events": [
+        "liveops_claim",
+        "rank_mail",
+        "pass_reward"
+      ],
+      "growth": [
+        "hero_upgrade",
+        "codex_reward"
+      ],
+      "social": [
+        "friend_request",
+        "legion_invite",
+        "mail_unread"
+      ]
+    },
+    "events": [
+      "inventory_change",
+      "account_level_up",
+      "day_change",
+      "reward_claimed",
+      "season_open",
+      "mail_received"
+    ]
+  },
+  "mail": {
+    "retention_days": 30,
+    "attachments": "领取时检查持有上限，余额保留。领取键 account_id + mail_id + attachment_id。合服及已付商品未领资产持久保留；邮箱只作通知。",
+    "categories": [
+      "system",
+      "rank_reward",
+      "purchase",
+      "social",
+      "merge"
+    ]
+  },
+  "settings": {
+    "master_volume_default": 0.8,
+    "music_volume_default": 0.7,
+    "effects_volume_default": 0.8,
+    "graphics": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default_graphics": "medium",
+    "combat_speed_default": 1,
+    "report_retention_days": 7,
+    "recent_reports_per_player": 50,
+    "display_names": true,
+    "playback": {
+      "speed_choices": [
+        1,
+        2,
+        3
+      ],
+      "two_x_clear_stage": 3,
+      "three_x_any": {
+        "account_level": 15,
+        "vip_level": 2
+      },
+      "pvp_skip_default_seconds": 3,
+      "pvp_skip_immediate_any": {
+        "account_level": 40,
+        "vip_level": 4
+      },
+      "skip": "播放速度不改变结算。主线/精英三星后可扫荡，日常副本首通该档后可扫荡。"
+    }
+  },
+  "service": {
+    "ticket_categories": [
+      "支付与补发",
+      "卡关与战斗",
+      "昵称与聊天举报",
+      "账号与隐私"
+    ],
+    "receipt_fields": [
+      "ticket_id",
+      "server_id",
+      "role_id",
+      "category",
+      "order_or_battle_id",
+      "status"
+    ],
+    "age_gate": "实名与限玩使用发行地区和渠道提供的资格结果；支付和登录共用资格。未获取资格时保留角色进度，按渠道返回原因展示。"
+  },
+  "management": {
+    "roles": {
+      "support": [
+        "查角色",
+        "查战报",
+        "登记工单"
+      ],
+      "operator": [
+        "公告",
+        "配置草案",
+        "补发预览"
+      ],
+      "publisher": [
+        "发布经校验配置",
+        "确认运营邮件",
+        "回退配置"
+      ]
+    },
+    "configuration": "活动按开启时快照取表版本，已产生的掉落和战报保留对应版本。配置发布检查全部引用并保留最近可用版。",
+    "grants": "筛选区服与角色，预览人数、道具和数量；发放批次+角色+奖励项全局唯一。奖励由邮件接收，审计记录实际领取。",
+    "bi": {
+      "ftue_step_finish": [
+        "step_id",
+        "elapsed_seconds"
+      ],
+      "main_stage_clear": [
+        "stage_id",
+        "stars",
+        "elapsed_ticks",
+        "casualties"
+      ],
+      "growth_upgrade": [
+        "module_id",
+        "target_rank",
+        "item_costs"
+      ],
+      "currency_change": [
+        "item_id",
+        "quantity_delta",
+        "reason",
+        "balance_after"
+      ],
+      "recruit_pull": [
+        "hall_id",
+        "quality",
+        "pity_hit"
+      ],
+      "iap_order_paid": [
+        "product_id",
+        "order_id",
+        "paid_fen"
+      ],
+      "account_create": [
+        "origin_server_id"
+      ],
+      "first_sheji_occupy": [
+        "city_id"
+      ],
+      "account_level_up": [
+        "level"
+      ],
+      "recharge_rank_change": [
+        "rank",
+        "total_jade"
+      ]
+    }
+  },
+  "login": {
+    "routing": "用登录选区的原区ID查询合服目标。校验本账号归属后进入原角色，多个原区角色分别选择。",
+    "states": [
+      "推荐",
+      "可进入",
+      "维护",
+      "已合服"
+    ],
+    "reconnect": "服务器时钟修正界面倒计时，补拉邮件、季赛、引导与编队快照，重复登录只保留最后生效会话。"
+  }
+}

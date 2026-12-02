@@ -1,0 +1,459 @@
+{
+  "version": "3.2",
+  "field": {
+    "width": 1200,
+    "lanes": 3,
+    "grid_cols": 4,
+    "max_squads_per_side": 6,
+    "tick_rate_hz": 10,
+    "timeout_ticks": 600
+  },
+  "rage": {
+    "max": 1000,
+    "on_hit": 180,
+    "on_crit_bonus": 40,
+    "on_damaged": 110,
+    "damaged_cd_ticks": 5,
+    "on_kill": 250,
+    "ult_can_dodge": false
+  },
+  "timeout_winner": {
+    "pve": "defender",
+    "arena": "defender",
+    "sheji": "defender",
+    "sandtable": "draw_keep_hp",
+    "imperial": "defender"
+  },
+  "troop_ai": {
+    "shield": {
+      "move_speed": 90,
+      "range": 85,
+      "base_cd_ticks": 12,
+      "intercept_radius": 100,
+      "priority": "same_lane_front"
+    },
+    "spear": {
+      "move_speed": 110,
+      "range": 105,
+      "base_cd_ticks": 10,
+      "intercept_cav": true,
+      "priority": "intercept_cav_then_front",
+      "intercept_slow": {
+        "ratio": 0.3,
+        "duration_ticks": 20,
+        "per_target_once": true
+      }
+    },
+    "cav": {
+      "move_speed": 185,
+      "range": 90,
+      "base_cd_ticks": 9,
+      "flank_archer": true,
+      "priority": "bypass_to_archer_unless_spear"
+    },
+    "archer": {
+      "move_speed": 80,
+      "range": 520,
+      "base_cd_ticks": 11,
+      "kiting_defense": true,
+      "priority": "nearest_in_lane",
+      "close_cav_override_distance": 110
+    }
+  },
+  "status_apply_clamp": [
+    0.1,
+    0.95
+  ],
+  "statuses": [
+    {
+      "id": "S01",
+      "name": "眩晕",
+      "kind": "hard_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": true,
+      "refresh": "max_duration",
+      "behavior": "禁止行动、普攻、施法，已有持续效果继续。"
+    },
+    {
+      "id": "S02",
+      "name": "冰冻",
+      "kind": "hard_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": true,
+      "refresh": "max_duration",
+      "behavior": "禁止行动、普攻、施法，冰冻可触发郭嘉专武。"
+    },
+    {
+      "id": "S03",
+      "name": "恐惧",
+      "kind": "hard_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": true,
+      "refresh": "max_duration",
+      "behavior": "禁止攻击与施法，以本兵种移速向己方出生点移动。"
+    },
+    {
+      "id": "S04",
+      "name": "魅惑",
+      "kind": "hard_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": true,
+      "refresh": "max_duration",
+      "behavior": "普通攻击改选其他存活友军，按阵位排序后以战报种子抽取；无友军时待机。"
+    },
+    {
+      "id": "S05",
+      "name": "沉默",
+      "kind": "soft_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "禁止大招，保留怒气。"
+    },
+    {
+      "id": "S06",
+      "name": "麻痹",
+      "kind": "soft_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "暂停普攻、受击、击杀、技能回怒；被暴率增加施加者指定值。"
+    },
+    {
+      "id": "S07",
+      "name": "致盲",
+      "kind": "soft_cc",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "命中扣减由施加者提供。"
+    },
+    {
+      "id": "S08",
+      "name": "普通灼烧",
+      "kind": "dot",
+      "max_stacks": 5,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "stack_and_refresh",
+      "behavior": "按来源分别保存每层施法时攻击，最多 5 层，满层时替换最老层；每秒各结算一次，净化移除全部层。"
+    },
+    {
+      "id": "S09",
+      "name": "永续业火",
+      "kind": "dot_myth",
+      "max_stacks": 5,
+      "dispellable": false,
+      "blocked_by_bati": false,
+      "refresh": "stack_battle_end",
+      "behavior": "同 S08 保存每层攻击，持续本场且不能净化；核爆只在首次到达五层时触发。"
+    },
+    {
+      "id": "S10",
+      "name": "重伤禁疗",
+      "kind": "debuff",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "抑制治疗与吸血 80% 至 100%，具体值由施加者指定。"
+    },
+    {
+      "id": "S11",
+      "name": "嘲讽",
+      "kind": "taunt",
+      "max_stacks": 1,
+      "dispellable": true,
+      "blocked_by_bati": false,
+      "refresh": "replace_source",
+      "behavior": "强制改普攻目标为施加者，施法者死亡则清除。"
+    },
+    {
+      "id": "S12",
+      "name": "霸体",
+      "kind": "buff",
+      "max_stacks": 1,
+      "dispellable": false,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "拦截硬控、击退和击飞；取得时移除现有硬控。"
+    },
+    {
+      "id": "S13",
+      "name": "无双锁血",
+      "kind": "buff",
+      "max_stacks": 1,
+      "dispellable": false,
+      "blocked_by_bati": false,
+      "refresh": "once_per_source",
+      "expiration_hp_policy": "retain_current_hp",
+      "behavior": "存续期间兵力下限为 1，结束时仍保有实际剩余生命。"
+    },
+    {
+      "id": "S14",
+      "name": "隐匿",
+      "kind": "buff",
+      "max_stacks": 1,
+      "dispellable": false,
+      "blocked_by_bati": false,
+      "refresh": "max_duration",
+      "behavior": "不能被主动单体普攻/技能选中，仍受范围伤害。"
+    }
+  ],
+  "turn_order": [
+    "expire_end_exclusive",
+    "periodic_and_opening",
+    "sort_ready_by_spd_side_slot",
+    "resolve_ultimates",
+    "move_and_basic",
+    "apply_rage_refunds",
+    "evaluate_result"
+  ],
+  "resolve": {
+    "friendly_cleanse_filter": "dispellable_negative_status",
+    "seed": "战报固定种子与配置版本，按帧/事件/阵位顺序取样，同一次命中只对实际需要的命中、暴击、格挡、效果命中分别取样。",
+    "target_tiebreak": [
+      "distance_ascending",
+      "enemy_or_ally_original_slot_ascending",
+      "entity_id_ascending"
+    ],
+    "action_order": [
+      "SPD_desc",
+      "attacker_first",
+      "slot_ascending"
+    ],
+    "duration": "[生效 tick, 生效 tick+时长)，持续伤害首跳在一个周期后，恰好到期的最后一跳在移除前结算。",
+    "damage_order": [
+      "免疫与可选闪避",
+      "无视防御后应用破甲",
+      "基础伤害与兵种统率",
+      "暴击与格挡",
+      "最终与技能乘区",
+      "四兵种克制与地形",
+      "伤害归整并先扣护盾再扣兵力",
+      "免死/复活与实伤吸血",
+      "死亡和击杀派生"
+    ],
+    "defense_k": {
+      "floor": 200,
+      "attack_coefficient": 0.85,
+      "max_reduction": 0.85
+    },
+    "clamps": {
+      "dodge": [
+        0,
+        0.6
+      ],
+      "penetration": [
+        0,
+        0.8
+      ],
+      "crit": [
+        0,
+        1
+      ],
+      "crit_multiplier_floor": 1.2,
+      "block": [
+        0,
+        0.75
+      ],
+      "lifesteal": [
+        0,
+        0.6
+      ],
+      "final_zone": [
+        0.25,
+        3.5
+      ],
+      "skill_zone": [
+        0.3,
+        3
+      ],
+      "troop_bonus": [
+        0,
+        1.5
+      ],
+      "skill_apply_prob": [
+        0.1,
+        0.95
+      ]
+    },
+    "troop_bonus_coefficient": 0.35,
+    "base_crit_multiplier": 1.5,
+    "block_reduction": 0.35,
+    "counter": {
+      "spear": "cav",
+      "cav": "archer",
+      "archer": "shield",
+      "shield": "spear",
+      "advantage": 1.25,
+      "disadvantage": 0.85,
+      "neutral": 1
+    },
+    "basic_cd": "max(4, round_half_up(base_cd_ticks/(1+(clamp(SPD,100,2500)-120)/1400)/(1+attack_speed_bonus)))",
+    "kind": "普通、大招、追击各按标签命中；真实伤害忽略防御、暴击、格挡、兵种、增减伤、吸血，仍先扣护盾。标明穿盾的伤害直接扣兵力。每段暴击与格挡独立。",
+    "source": "普通攻击与武将专属大招的初始直接伤害、普通 DOT、派生伤害、地图伤害分别标记。反击、反射、灼烧传播、铁索和额外普攻不得再次触发同种派生；不生成普攻回怒、额外攻击或新击杀奖励链。",
+    "lethal": "同帧逐事件结算，先处理该实体已有 S13，再自身单次免死和友军免死，再判死亡与禁复活；有待复活的真身先等复活时点再判一方团灭，但到时限仍按玩法超时。双方同一事件全灭时视为超时判法。",
+    "overheal": "实疗=目标缺失兵力与理论治疗的较小值。吸血按实扣兵力，溢伤/打盾不回血。护盾吸收顺序为到期 tick、施加 tick、来源阵位。净化只移除 dispellable；驱散多项按最早施加与状态ID。",
+    "application": "显式概率负面施加走 [0.10,0.95] 夹取；无概率且写为直接施加的状态跳过概率检定，仍受霸体、禁控、状态免疫拦截。",
+    "parameter": "技能数值比例为小数，除技能说明指定的主目标/单位外，直接伤害默认以施法者攻击为基数，每目标各自结算；多段合计倍率均分，末段承接整数余量，尸体不继续受击。",
+    "stack_policy": "除明示可叠层、永久增益、叠盾外，同一来源同一技能重复施加仅刷新。不同武将同类属性在属性层相加，末端统一封顶。编队级同名锦囊只取最高级，不叠加。"
+  },
+  "battle_runtime": {
+    "wheel_draw": {
+      "mode":"sandtable","preserve":["remaining_hp","rage"],
+      "attacker_position":"previous_standable_node","defender_position":"current_node",
+      "change_owner":false,"reapply_initial_rage_on_next_encounter":false
+    },
+    "max_visual_soldiers_per_squad": 200,
+    "min_visual_soldiers": 20,
+    "visual_soldier_count": "ceil(initial*remain_hp/max_hp)",
+    "effect_visual_cap": 24,
+    "damage_text_window_ticks": 3,
+    "gate": {
+      "x": 950,
+      "lane": 1,
+      "durability_from_avg_party_power": 80,
+      "scope": "交战回放表现血池。沙盘城门以 imperial_rules.final 的门血、攻门行动和军械倍率为权威；同次行动只扣一次地图门血。",
+      "can_move": false,
+      "can_dodge": false,
+      "block": 0,
+      "control_immune": true,
+      "tower_count": 2,
+      "tower_interval_ticks": 20,
+      "tower_attack_ratio_of_avg_party_power": 0.006,
+      "tower_target": "nearest_attacker",
+      "ram_mitigation": 0.35
+    },
+    "map_retreat_grain_refund": 0.5,
+    "map_retreat_refund_basis": "只退未走路段预扣粮草，向下取整；已走路段不退。",
+    "playback": {
+      "speed_x2_clear": "1-3",
+      "speed_x3_account_level": 15,
+      "speed_x3_vip": 2,
+      "skip_ticks_pvp": 30,
+      "skip_immediate_vip": 4,
+      "skip_immediate_account_level": 40
+    }
+  },
+  "trigger_events": {
+    "alive_count_changed": "开战或任一真实方阵死亡、复活后。",
+    "ally_below_50pct": "任一友军实际兵力比例由至少50%降至不足50%，不含初始已低血。",
+    "ambushed_by_forest": "战斗快照带本队受到密林伏击标记。",
+    "any_real_squad_death": "任意非召唤方阵死亡结算完毕，携带者仍存活。",
+    "battle_start": "本场第0帧阵位完成后，先结持续属性再结开场攻击。九州新遭遇重发，但初始怒气仅首次入场计入。",
+    "battle_tick": "本场帧号等于参数at。",
+    "before_ally_death": "分别为友方或自身将要变为0兵力时，先于阵亡事件。",
+    "before_own_death": "分别为友方或自身将要变为0兵力时，先于阵亡事件。",
+    "before_direct_hit": "直接攻击确定目标后，判定命中减免前。",
+    "before_own_hp_crossing": "本次伤害将自身从阈值以上打至阈值以下，先于实际扣兵。",
+    "below_hp": "受伤或治疗导致生命比例改变。below_hp仅在向下越过参数阈值时触发；own_hp_changed在双方变化时重算。",
+    "own_hp_changed": "受伤或治疗导致生命比例改变。below_hp仅在向下越过参数阈值时触发；own_hp_changed在双方变化时重算。",
+    "camp_flooded": "已建造且由该编队驻防的营地面临水淹摧毁时。",
+    "city_defense_begin": "分别指社稷守城战开场、实际成为新驻守军时。",
+    "city_garrison_begin": "分别指社稷守城战开场、实际成为新驻守军时。",
+    "decoy_killed": "分身被有效攻击杀死，替换、自然离场除外。",
+    "enemy_death_or_burn_refresh": "敌军真实方阵死亡或非派生初始事件刷新其灼烧时。",
+    "enemy_ultimate_end": "对方一次大招全部直接命中与回怒处理完毕。",
+    "fire_battle_start": "第0帧读取本地火场、水淹或断粮状态，不在战中途重复结算。",
+    "water_battle_start": "第0帧读取本地火场、水淹或断粮状态，不在战中途重复结算。",
+    "supply_battle_start": "第0帧读取本地火场、水淹或断粮状态，不在战中途重复结算。",
+    "fire_penalty_or_burn": "当携带者要接受火攻惩罚或灼烧伤害时。",
+    "fire_spread_tick": "沙盘火焰蔓延兵损的每次计时扣除之前。",
+    "first_basic_hit": "本场该武将第一记成功命中的原生普攻。",
+    "frozen_by_owner": "由携带者成功施加的S02生效期间。",
+    "instead_of_basic": "原生普攻起手时，替换此次原生普攻。",
+    "map_attack_supply_node": "发起对粮仓、渡口或野怪的地图遭遇时。",
+    "map_bandit_battle": "发起对粮仓、渡口或野怪的地图遭遇时。",
+    "map_bandit_win": "击败匪贼/野怪后结算该次战利品时。",
+    "map_flood_enter": "本队进入水淹路段，计算该段地图行军时间时。",
+    "map_formation_active": "已部署部队在大地图维持有效视野时。",
+    "map_march_begin": "本次下达行军扣粮与预计抵达时间时。",
+    "map_tactic_cast": "本队实际支付计策令或完成断粮条件，生成地图计策实例时。",
+    "night_fog_or_ambush": "从遭遇快照分别读取夜/雾/伏击，或夜/断粮条件；只初始化一次。",
+    "night_or_supply_battle": "从遭遇快照分别读取夜/雾/伏击，或夜/断粮条件；只初始化一次。",
+    "own_attack_hit": "自己原生普攻或大招直接命中；own_basic_hit只包括原生普攻有效命中。",
+    "own_basic_hit": "自己原生普攻或大招直接命中；own_basic_hit只包括原生普攻有效命中。",
+    "own_attack_structure": "携带者对城墙、城防或城门造成直接伤害前。",
+    "own_block": "格挡成功后，后者要求该次格挡时自身释放的嘲讽仍有效。",
+    "own_block_while_own_taunt": "格挡成功后，后者要求该次格挡时自身释放的嘲讽仍有效。",
+    "own_burn_damage": "自身施放的灼烧伤害结算前、对应周期跳伤后、任意自身持续伤害周期结算后。",
+    "own_burn_tick": "自身施放的灼烧伤害结算前、对应周期跳伤后、任意自身持续伤害周期结算后。",
+    "own_dot_tick": "自身施放的灼烧伤害结算前、对应周期跳伤后、任意自身持续伤害周期结算后。",
+    "own_charm_success": "本次技能的全部魅惑检定完成且至少一名敌军成功受控时。",
+    "own_crit": "直接攻击暴击成功、或主动闪避成功时；已闪避伤害不派发受击。",
+    "own_dodge": "直接攻击暴击成功、或主动闪避成功时；已闪避伤害不派发受击。",
+    "own_damaged": "受到非派生直接伤害时；后者在弓兵直接伤害中计算其专门减免。",
+    "own_damaged_by_archer": "受到非派生直接伤害时；后者在弓兵直接伤害中计算其专门减免。",
+    "own_death": "经免死判定后自身被宣告死亡的一刻。亡语可在已死亡状态完成。",
+    "own_heal_overflow": "自身施加的治疗产生溢量、或自身接受治疗产生溢量。二者按来源及受益方分开。",
+    "own_overheal": "自身施加的治疗产生溢量、或自身接受治疗产生溢量。二者按来源及受益方分开。",
+    "own_kill": "单位直接击溃真实方阵；后者需由本次大招直接击杀。",
+    "own_ultimate_kill": "单位直接击溃真实方阵；后者需由本次大招直接击杀。",
+    "own_lockhp_trigger": "自身被动首次激活S13。",
+    "own_ultimate_begin": "分别在消耗怒气前读取本次附加修正、实际出手、最后一段直接结算后。被打断的未出手大招不扣怒。",
+    "ultimate_cast": "分别在消耗怒气前读取本次附加修正、实际出手、最后一段直接结算后。被打断的未出手大招不扣怒。",
+    "own_ultimate_end": "分别在消耗怒气前读取本次附加修正、实际出手、最后一段直接结算后。被打断的未出手大招不扣怒。",
+    "own_ultimate_hit": "本人发动的大招直接命中当前段目标。每次施法每实体的首次命中由cast_id和entity_id判断。",
+    "own_ultimate_shield_active": "本人大招给予的护盾仍有效、或被敌方伤害全部击破的瞬间。",
+    "own_ultimate_shield_broken": "本人大招给予的护盾仍有效、或被敌方伤害全部击破的瞬间。",
+    "periodic": "自开战起按period帧触发，首跳等于period。后者首跳为delay+period。",
+    "periodic_after_delay": "自开战起按period帧触发，首跳等于period。后者首跳为delay+period。",
+    "supply_line_cut_by_army": "本队的有效行动使一段原本通畅的补给路线进入断连。"
+  },
+  "target_selectors": {
+    "self": "自身",
+    "all_allies": "所有存活真实友方方阵，含自身",
+    "all_enemies": "射程无关的全部存活敌军，允许范围技命中隐匿",
+    "ally_highest_atk": "存活友军按当前攻击降序",
+    "ally_lowest_hp": "同侧存活友军或异侧存活敌军按当前兵力/最大兵力升序，two取前二",
+    "ally_lowest_hp_two": "同侧存活友军或异侧存活敌军按当前兵力/最大兵力升序，two取前二",
+    "enemy_lowest_hp": "同侧存活友军或异侧存活敌军按当前兵力/最大兵力升序，two取前二",
+    "enemy_lowest_hp_two": "同侧存活友军或异侧存活敌军按当前兵力/最大兵力升序，two取前二",
+    "enemy_highest_atk": "分别按当前攻击、最大生命、当前怒气降序，three取前三",
+    "enemy_highest_max_hp_three": "分别按当前攻击、最大生命、当前怒气降序，three取前三",
+    "enemy_highest_rage": "分别按当前攻击、最大生命、当前怒气降序，three取前三",
+    "enemy_front": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_front_two": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_rear": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_rear_two": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_front_middle": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_front_middle_three": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_middle_rear": "按敌方自身列号，前为最大列、后为最小列；前中包含列1~3、中后包含列0~2；限定数量时从所指方向截取，无合格目标则选最近合法目标",
+    "enemy_lane": "当前主目标所在战线，穿刺第二人选在主目标后方最近一人",
+    "front_and_next_in_lane": "当前主目标所在战线，穿刺第二人选在主目标后方最近一人",
+    "adjacent_enemy": "从本次命中或事件原目标向外，先按战线差再按横向距离，排除原目标；enemy_and_adjacent同时选择原目标",
+    "adjacent_enemies": "从本次命中或事件原目标向外，先按战线差再按横向距离，排除原目标；enemy_and_adjacent同时选择原目标",
+    "enemy_and_adjacent": "从本次命中或事件原目标向外，先按战线差再按横向距离，排除原目标；enemy_and_adjacent同时选择原目标",
+    "nearest_enemies": "从施法者按二维距离取最近若干；nearby限制效果半径",
+    "enemy_two_nearest": "从施法者按二维距离取最近若干；nearby限制效果半径",
+    "nearby_enemies": "从施法者按二维距离取最近若干；nearby限制效果半径",
+    "self_and_nearest_ally": "自身加一个其他存活友军，按距离或生命比例选择，空缺不补自身",
+    "self_and_weakest_other": "自身加一个其他存活友军，按距离或生命比例选择，空缺不补自身",
+    "current_enemy": "当前合法索敌目标，失效重新按兵种索敌",
+    "burning_or_current": "选总灼烧层数最高的敌人，零层时选当前目标",
+    "enemy_cycle": "按阵位升序循环，跳过已死亡实体",
+    "densest_enemy_three": "以每个敌人为中心统计指定半径内敌方数，最大者为中心，从中择最近三队",
+    "hit_target": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "damage_source": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "decoy_killer": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "dot_target": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "dying_ally": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "frozen_target": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "casting_enemy": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "hit_structure": "链上当前目标、伤害来源、击杀分身者、持续伤害对象、濒死友军、冻结对象、施法敌人或被击中的建筑",
+    "shield_target": "本次被命中的盾兵、仍受本次护盾保护的友军、存活被连环标记的敌军、此次成功魅惑者中攻击最高者",
+    "shielded_allies": "本次被命中的盾兵、仍受本次护盾保护的友军、存活被连环标记的敌军、此次成功魅惑者中攻击最高者",
+    "linked_enemies": "本次被命中的盾兵、仍受本次护盾保护的友军、存活被连环标记的敌军、此次成功魅惑者中攻击最高者",
+    "charmed_highest_atk": "本次被命中的盾兵、仍受本次护盾保护的友军、存活被连环标记的敌军、此次成功魅惑者中攻击最高者",
+    "own_army": "当前生效快照所属整支部队或其实际驻扎营地",
+    "own_camp": "当前生效快照所属整支部队或其实际驻扎营地"
+  }
+}

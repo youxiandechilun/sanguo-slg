@@ -1,0 +1,309 @@
+{
+  "version": "3.4",
+  "score_rule": "充值榜按活动内实付龙璧等值积分计分；消费榜仅计实际净消耗元宝。二者榜单、付费门槛和奖池分开。",
+  "tie_order": ["score_desc", "score_reached_at_asc", "role_id_asc"],
+  "rank_minimum": "先排名后按该名次检查最低充值门槛；未达门槛不发该排名奖励，空出的独占奖励不顺延。仍可领取已达到的个人累充档。",
+  "timezone": "Asia/Shanghai",
+  "end_exclusive": true,
+  "settle_after_minutes": 5,
+  "accept_late_payment_confirmation_hours": 24,
+  "late_receipt": "以渠道支付成功时间作为事件时间。先公示冻结榜，24小时核对窗结束一次性发奖。公告中的临时名次以核账结果为准。",
+  "settlement_key": "event_instance+board+role+tier",
+  "merge": "合服前的活动归原服期号结清；新区期间不重复触发开服活动。合服总榜另起期号。",
+  "boards": [
+    {
+      "event_id": "open_server_recharge_rank",
+      "window": "开服D1 00:00至D8 00:00",
+      "metric": "paid_jade_equivalent",
+      "rewards": [
+        {
+          "rank_min": 1,
+          "rank_max": 1,
+          "min_score": 50000,
+          "grants": [
+            {"item_id": "general_6401", "quantity": 3},
+            {"item_id": "exclusive_weapon_6401", "quantity": 1},
+            {"item_id": "launch_gold_choice", "quantity": 1},
+            {"item_id": "launch_emperor", "quantity": 1}
+          ]
+        },
+        {
+          "rank_min": 2,
+          "rank_max": 2,
+          "min_score": 30000,
+          "grants": [{"item_id": "general_6101", "quantity": 2}, {"item_id": "exclusive_weapon_6101", "quantity": 1}, {"item_id": "launch_warlord", "quantity": 1}]
+        },
+        {
+          "rank_min": 3,
+          "rank_max": 3,
+          "min_score": 15000,
+          "grants": [{"item_id": "general_6202", "quantity": 1}, {"item_id": "exclusive_weapon_6202", "quantity": 1}, {"item_id": "launch_general", "quantity": 1}]
+        },
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 5000,
+          "grants": [
+            {"item_id": "red_general_choice", "quantity": 1},
+            {"item_id": "legend_stratagem_choice", "quantity": 1},
+            {"item_id": "advanced_recruit_token", "quantity": 10},
+            {"item_id": "wash_stone", "quantity": 100}
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "weekly_recharge_rank",
+      "window": "开服D8起每7个自然日，轮换9组",
+      "metric": "paid_jade_equivalent",
+      "rotation": [
+        {"cycle": 1, "featured": [6301, 6201]},
+        {"cycle": 2, "featured": [6102, 6203]},
+        {"cycle": 3, "featured": [6105, 6405]},
+        {"cycle": 4, "featured": [6302, 6204]},
+        {"cycle": 5, "featured": [6103, 6303]},
+        {"cycle": 6, "featured": [6104, 6205]},
+        {"cycle": 7, "featured": [6304, 6404]},
+        {"cycle": 8, "featured": [6106, 6305]},
+        {"cycle": 9, "featured": [6206, 6306]}
+      ],
+      "rewards": [
+        {"rank_min": 1, "rank_max": 1, "min_score": 50000, "grants": [{"item_id": "weapon_soul", "quantity": 150}], "featured_slot": 1, "featured_copies": 3},
+        {"rank_min": 2, "rank_max": 2, "min_score": 30000, "grants": [{"item_id": "weapon_soul", "quantity": 80}], "featured_slot": 2, "featured_copies": 2},
+        {"rank_min": 3, "rank_max": 3, "min_score": 15000, "grants": [{"item_id": "wushuang_stone", "quantity": 40}], "featured_slot": 2, "featured_copies": 1},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 5000,
+          "grants": [{"item_id": "red_shard_choice", "quantity": 20}, {"item_id": "advanced_recruit_token", "quantity": 5}]
+        }
+      ]
+    },
+    {
+      "event_id": "weekly_consumption_rank",
+      "window": "与周累充榜同周期",
+      "metric": "spent_gold_net",
+      "exclude": ["auction_bid_escrow", "auction_transfers", "refunded_spend", "dragon_jade_exchange"],
+      "rewards": [
+        {
+          "rank_min": 1,
+          "rank_max": 1,
+          "min_score": 30000,
+          "grants": [{"item_id": "red_shard_choice", "quantity": 25}, {"item_id": "legend_stratagem_choice", "quantity": 1}]
+        },
+        {"rank_min": 2, "rank_max": 3, "min_score": 15000, "grants": [{"item_id": "red_shard_choice", "quantity": 15}]},
+        {"rank_min": 4, "rank_max": 10, "min_score": 5000, "grants": [{"item_id": "wash_stone", "quantity": 80}]}
+      ]
+    },
+    {
+      "event_id": "merge_server_emperor_rank",
+      "window": "合服恢复开放后至第8自然日00:00",
+      "metric": "paid_jade_equivalent",
+      "scope": "merged_cluster",
+      "featured": [6406, 6402, 6403],
+      "rewards": [
+        {"rank_min": 1, "rank_max": 1, "min_score": 80000, "grants": [{"item_id": "wushuang_stone", "quantity": 120}], "featured_slot": 1, "featured_copies": 3},
+        {"rank_min": 2, "rank_max": 2, "min_score": 50000, "grants": [{"item_id": "wushuang_stone", "quantity": 80}], "featured_slot": 2, "featured_copies": 2},
+        {"rank_min": 3, "rank_max": 3, "min_score": 25000, "grants": [{"item_id": "wushuang_stone", "quantity": 50}], "featured_slot": 3, "featured_copies": 1},
+        {"rank_min": 4, "rank_max": 10, "min_score": 5000, "grants": [{"item_id": "red_shard_choice", "quantity": 25}]}
+      ]
+    }
+  ],
+  "personal_milestones": {
+    "event_id": "limited_paid_events",
+    "source_board": "weekly_recharge_rank",
+    "stack": true,
+    "tiers": [
+      {"min_score": 25000, "featured_slot": 1, "featured_copies": 1},
+      {"min_score": 80000, "featured_slot": 1, "featured_copies": 2, "grants": [{"item_id": "weapon_soul", "quantity": 100}]}
+    ]
+  },
+  "single_order_bonus": {
+    "period": "week",
+    "award_highest_eligible_per_order": true,
+    "claim_limit_each_tier": 1,
+    "tiers": [
+      {"min_fen": 3000, "grants": [{"item_id": "stamina_pill", "quantity": 2}]},
+      {"min_fen": 9800, "grants": [{"item_id": "wash_stone", "quantity": 80}]},
+      {"min_fen": 32800, "grants": [{"item_id": "tiger_tally", "quantity": 60}, {"item_id": "forge_stone", "quantity": 80}]},
+      {"min_fen": 64800, "grants": [{"item_id": "weapon_soul", "quantity": 30}, {"item_id": "wushuang_stone", "quantity": 50}]}
+    ]
+  },
+  "consecutive_recharge": {
+    "period": "week",
+    "consecutive_days": 5,
+    "minimum_fen_each_day": 3000,
+    "claim_limit": 1,
+    "choose_one": ["treasure_yuxi", "mount_chitu"],
+    "on_gap": "连续天数清零，保留本期是否已领奖",
+    "collection_repeats": "已藏的具名信物按坐骑/珍宝领域表的旧道具折返：独立发奖的赤兔返20马草和1相马令，玉玺返15鉴宝玉。相同领奖键不增物品或属性。"
+  },
+  "opening_daily_contests": [
+    {
+      "day": 1,
+      "name": "主公等级",
+      "metric": "account_level",
+      "min_score": 1,
+      "top1": [{"item_id": "general_4402", "quantity": 3}, {"item_id": "advanced_recruit_token", "quantity": 20}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ]
+    },
+    {
+      "day": 2,
+      "name": "兵营与装备",
+      "metric": "barracks_and_equip_level_sum",
+      "min_score": 1,
+      "top1": [{"item_id": "orange_equip_set", "quantity": 1}, {"item_id": "equip_stone", "quantity": 800}, {"item_id": "training_order", "quantity": 100}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ]
+    },
+    {
+      "day": 3,
+      "name": "社稷首霸",
+      "metric": "city_score",
+      "min_score": 1,
+      "top1": [{"item_id": "stratagem_101", "quantity": 1}, {"item_id": "sheji_coins", "quantity": 10000}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ]
+    },
+    {
+      "day": 4,
+      "name": "宝石与精炼",
+      "metric": "equipped_gem_and_refine_level_sum",
+      "min_score": 1,
+      "top1": [{"item_id": "gem_choice_8", "quantity": 2}, {"item_id": "divine_iron", "quantity": 500}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ],
+      "score_spec": {
+        "team": "main_campaign",
+        "hero_unique_key": "hero_instance_id",
+        "positive_terms": ["worn_hero_gem_levels", "worn_hero_equipment_refine_levels"],
+        "include_lord_gems": false,
+        "include_reserve_heroes": false
+      }
+    },
+    {
+      "day": 5,
+      "name": "九州争霸",
+      "metric": "sandtable_score_or_tower_floor",
+      "min_score": 1,
+      "top1": [{"item_id": "advisor_4", "quantity": 1}, {"item_id": "treasure_jade", "quantity": 200}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ],
+      "score_selector": {
+        "scope": "server",
+        "if_event": "sandtable_final",
+        "requires_active_instance": true,
+        "on_weekday_ref": "sandtable_rules.window.end",
+        "when_active": "sandtable_score",
+        "fallback": "tower_highest_floor"
+      }
+    },
+    {
+      "day": 6,
+      "name": "名驹与兵营",
+      "metric": "mount_and_barracks_level_sum",
+      "min_score": 1,
+      "top1": [{"item_id": "mount_chitu", "quantity": 1}, {"item_id": "horse_token", "quantity": 80}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ],
+      "score_modules": [17, 13],
+      "score_spec": {
+        "mount_scope": "lord_regular_mount",
+        "mount_instances": 1,
+        "mount_tier_divisor": 2,
+        "rounding": "floor",
+        "mount_points_max": 10,
+        "barrack_ids": ["spear", "cav", "archer", "shield"],
+        "barrack_weight": 1,
+        "include_special_mount_collection": false
+      }
+    },
+    {
+      "day": 7,
+      "name": "总战力",
+      "metric": "max_formation_power",
+      "min_score": 1,
+      "top1": [{"item_id": "red_shard_choice", "quantity": 35}, {"item_id": "legend_stratagem_choice", "quantity": 1}],
+      "other_ranks": [
+        {"rank_min": 2, "rank_max": 3, "min_score": 1, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}, {"item_id": "wash_stone", "quantity": 50}]},
+        {
+          "rank_min": 4,
+          "rank_max": 10,
+          "min_score": 1,
+          "grants": [{"item_id": "normal_recruit_token", "quantity": 10}, {"item_id": "equip_stone", "quantity": 50}]
+        },
+        {"rank_min": 11, "rank_max": 80, "min_score": 1, "grants": [{"item_id": "copper_chest", "quantity": 2}]}
+      ]
+    }
+  ],
+  "opening_contest_rules": "开服各自然日于次日00:00截止，以最终快照结算。第3日累计当日社稷积分。第4日按结算快照取当前主线编队。每个独立武将实例只取一次，累加该将所有生效将身灵玉等级和、其所穿武将装备的精炼等级和。将身灵玉和装备实体分别去重，主公装备及其晶料、未佩戴和其他编队均计0。第5日若当日有已开放的九州决赛，全服使用该场积分；否则统一按历史最高塔层。赛前公示计分来源。第6日战马项仅取本角色主公共享的常规坐骑阶数一次，折分=min(10,floor(常规阶/2))。总分=该折分+本角色枪、骑、弓、盾四座兵营等级之和。未解锁常规坐骑按0阶，特殊坐骑图鉴、出阵人数和编队数量均不加分。第7日战力与充值分别立榜。",
+  "merge_participation": [
+    {"day": 1, "metric": "login", "target": 1, "grants": [{"item_id": "rename_card", "quantity": 1}, {"item_id": "stamina_pill", "quantity": 2}]},
+    {
+      "day": 3,
+      "metric": "city_income_claims",
+      "target": 2,
+      "grants": [{"item_id": "sheji_coins", "quantity": 300}, {"item_id": "normal_recruit_token", "quantity": 5}]
+    },
+    {
+      "day": 7,
+      "metric": "activity_points",
+      "target": 300,
+      "grants": [{"item_id": "advanced_recruit_token", "quantity": 3}, {"item_id": "wash_stone", "quantity": 40}]
+    }
+  ],
+  "growth_contest_scoring": {
+    "equipped_gem_and_refine_level_sum": "第4日按结算快照取当前主线编队。每个独立武将实例只取一次，累加该将所有生效将身灵玉等级和、其所穿武将装备的精炼等级和。将身灵玉和装备实体分别去重，主公装备及其晶料、未佩戴和其他编队均计0。",
+    "mount_and_barracks_level_sum": "第6日战马项仅取本角色主公共享的常规坐骑阶数一次，折分=min(10,floor(常规阶/2))。总分=该折分+本角色枪、骑、弓、盾四座兵营等级之和。未解锁常规坐骑按0阶，特殊坐骑图鉴、出阵人数和编队数量均不加分。"
+  },
+  "general_award_resolution": "定名或当期顺位所发每份均走items.json.general_reward_rules；当期顺位在活动开始时冻结。开服榜首未持有6401时三份发1星吕布和200同ID碎片，已持有时发300片。"
+}

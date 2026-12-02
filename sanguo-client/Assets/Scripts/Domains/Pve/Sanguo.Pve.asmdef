@@ -1,0 +1,10 @@
+{
+  "name": "Sanguo.Pve",
+  "rootNamespace": "Sanguo.Pve",
+  "references": [
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.Domains.Shared"
+  ],
+  "noEngineReferences": true
+}

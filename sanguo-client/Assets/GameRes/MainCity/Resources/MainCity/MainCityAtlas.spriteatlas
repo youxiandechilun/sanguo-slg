@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MainCityAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 4
+      m_BuildTarget: iOS
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 56de594e7b9c6c046a4dbe03e4dbb392, type: 3}
+    - {fileID: 102900000, guid: ddf55303e8cc80b40a82cfac3dc121f8, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - c32b6e01276e8164ebdb038fbbf8cc44: 21300000
+    - af7d7454c14616149a4eced61925f5af: 21300000
+    - 9749e0b4032826845abab32ae26cb1bf: 21300000
+    - 428db7958f3f9754ab246a93c4ca1549: 21300000
+    - 015c2587e94d34d42b07aa40cb28f035: 21300000
+    - 7ece7c48c3037c044ade2dba1e5f7ee8: 21300000
+    - de5be63996e3baf4c90ecc92e282d6ed: 21300000
+    - 99cd4839f200c7245aa722a79776e9f7: 21300000
+    - 0301858a45e3efc4f83fddc3d5d74190: 21300000
+    - ee627d8aa4bb9cd47a08ac3f0c5cc334: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: c32b6e01276e8164ebdb038fbbf8cc44, type: 3}
+  - {fileID: 21300000, guid: af7d7454c14616149a4eced61925f5af, type: 3}
+  - {fileID: 21300000, guid: 9749e0b4032826845abab32ae26cb1bf, type: 3}
+  - {fileID: 21300000, guid: 428db7958f3f9754ab246a93c4ca1549, type: 3}
+  - {fileID: 21300000, guid: 015c2587e94d34d42b07aa40cb28f035, type: 3}
+  - {fileID: 21300000, guid: 7ece7c48c3037c044ade2dba1e5f7ee8, type: 3}
+  - {fileID: 21300000, guid: de5be63996e3baf4c90ecc92e282d6ed, type: 3}
+  - {fileID: 21300000, guid: 99cd4839f200c7245aa722a79776e9f7, type: 3}
+  - {fileID: 21300000, guid: 0301858a45e3efc4f83fddc3d5d74190, type: 3}
+  - {fileID: 21300000, guid: ee627d8aa4bb9cd47a08ac3f0c5cc334, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - building_recruit
+  - building_gate
+  - building_training
+  - building_observation
+  - building_sheji
+  - building_legion
+  - main_city_red_dot
+  - building_academy
+  - main_city_plaque_bg
+  - building_generals
+  m_RenderDataMap: {}
+  m_Tag: MainCityAtlas
+  m_IsVariant: 0

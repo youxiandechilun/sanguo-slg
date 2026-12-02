@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WorldCastlesAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 4
+      m_BuildTarget: iOS
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: fb99a0ee2be7831438549e9811822a16, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - a209a903da8f9c745ac254ed0caddd7a: 21300000
+    - 3f2abf03d191bde45b69b28787a44580: 21300000
+    - fc69e273e24eddd4e94cd79a4af7cfb6: 21300000
+    - beb6c2d301fdf24458d8d403162dc982: 21300000
+    - 826a41f44f35c094f8afebcc7dc57746: 21300000
+    - 0fd9fa959e63ffc4badec847596dd263: 21300000
+    - f5a0ceb5f3c812e418d1b21dcd19b616: 21300000
+    - 0eab25d50f31b8749855a6ed7ed1467b: 21300000
+    - f939d4e5c7420c94789fa823af916ca2: 21300000
+    - 7b8a2fb6b3def1c43bd650f762187c7b: 21300000
+    - 9a3e66e759d1c854aaaccc71d94748b5: 21300000
+    - 53819c28a35127f4eb9c142b5f7d0518: 21300000
+    - 63b5fcfda1f4190458c6bd1cae346146: 21300000
+    - 7520edaeb4217a043981015b4ed4c80b: 21300000
+    - 53c5f02f925992c4a8f34ec7e2a02807: 21300000
+    - 99e913cf0c4a6ba40b328070890d8ffc: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: a209a903da8f9c745ac254ed0caddd7a, type: 3}
+  - {fileID: 21300000, guid: 3f2abf03d191bde45b69b28787a44580, type: 3}
+  - {fileID: 21300000, guid: fc69e273e24eddd4e94cd79a4af7cfb6, type: 3}
+  - {fileID: 21300000, guid: beb6c2d301fdf24458d8d403162dc982, type: 3}
+  - {fileID: 21300000, guid: 826a41f44f35c094f8afebcc7dc57746, type: 3}
+  - {fileID: 21300000, guid: 0fd9fa959e63ffc4badec847596dd263, type: 3}
+  - {fileID: 21300000, guid: f5a0ceb5f3c812e418d1b21dcd19b616, type: 3}
+  - {fileID: 21300000, guid: 0eab25d50f31b8749855a6ed7ed1467b, type: 3}
+  - {fileID: 21300000, guid: f939d4e5c7420c94789fa823af916ca2, type: 3}
+  - {fileID: 21300000, guid: 7b8a2fb6b3def1c43bd650f762187c7b, type: 3}
+  - {fileID: 21300000, guid: 9a3e66e759d1c854aaaccc71d94748b5, type: 3}
+  - {fileID: 21300000, guid: 53819c28a35127f4eb9c142b5f7d0518, type: 3}
+  - {fileID: 21300000, guid: 63b5fcfda1f4190458c6bd1cae346146, type: 3}
+  - {fileID: 21300000, guid: 7520edaeb4217a043981015b4ed4c80b, type: 3}
+  - {fileID: 21300000, guid: 53c5f02f925992c4a8f34ec7e2a02807, type: 3}
+  - {fileID: 21300000, guid: 99e913cf0c4a6ba40b328070890d8ffc, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - castle_night_camp
+  - castle_depot
+  - castle_pass
+  - castle_desert
+  - castle_stone
+  - castle_imperial
+  - castle_camp
+  - castle_tribal
+  - castle_war_palace
+  - castle_bridge_fort
+  - castle_port
+  - castle_jiangnan
+  - castle_outpost
+  - castle_shu
+  - castle_watchtower
+  - castle_snow
+  m_RenderDataMap: {}
+  m_Tag: WorldCastlesAtlas
+  m_IsVariant: 0

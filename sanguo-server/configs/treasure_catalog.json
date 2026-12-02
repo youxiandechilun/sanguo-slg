@@ -1,0 +1,4025 @@
+{
+  "version": "3.3",
+  "owner": "account",
+  "regular": [
+    {
+      "rank": 1,
+      "id": "relic_001",
+      "name": "竹简",
+      "family": "行旅拾遗",
+      "exp_from_previous": 0,
+      "total_exp": 0,
+      "team_effect_bp": {
+        "ATK": 3,
+        "HP": 4,
+        "DEF": 2
+      }
+    },
+    {
+      "rank": 2,
+      "id": "relic_002",
+      "name": "悬瓠",
+      "family": "行旅拾遗",
+      "exp_from_previous": 6,
+      "total_exp": 6,
+      "team_effect_bp": {
+        "ATK": 6,
+        "HP": 8,
+        "DEF": 4
+      }
+    },
+    {
+      "rank": 3,
+      "id": "relic_003",
+      "name": "蓑笠",
+      "family": "行旅拾遗",
+      "exp_from_previous": 6,
+      "total_exp": 12,
+      "team_effect_bp": {
+        "ATK": 9,
+        "HP": 12,
+        "DEF": 6
+      }
+    },
+    {
+      "rank": 4,
+      "id": "relic_004",
+      "name": "油灯",
+      "family": "行旅拾遗",
+      "exp_from_previous": 6,
+      "total_exp": 18,
+      "team_effect_bp": {
+        "ATK": 12,
+        "HP": 16,
+        "DEF": 8
+      }
+    },
+    {
+      "rank": 5,
+      "id": "relic_005",
+      "name": "行囊",
+      "family": "行旅拾遗",
+      "exp_from_previous": 6,
+      "total_exp": 24,
+      "team_effect_bp": {
+        "ATK": 15,
+        "HP": 20,
+        "DEF": 10
+      }
+    },
+    {
+      "rank": 6,
+      "id": "relic_006",
+      "name": "木牍",
+      "family": "行旅拾遗",
+      "exp_from_previous": 7,
+      "total_exp": 31,
+      "team_effect_bp": {
+        "ATK": 18,
+        "HP": 24,
+        "DEF": 12
+      }
+    },
+    {
+      "rank": 7,
+      "id": "relic_007",
+      "name": "药臼",
+      "family": "行旅拾遗",
+      "exp_from_previous": 7,
+      "total_exp": 38,
+      "team_effect_bp": {
+        "ATK": 21,
+        "HP": 28,
+        "DEF": 14
+      }
+    },
+    {
+      "rank": 8,
+      "id": "relic_008",
+      "name": "陶埙",
+      "family": "行旅拾遗",
+      "exp_from_previous": 7,
+      "total_exp": 45,
+      "team_effect_bp": {
+        "ATK": 24,
+        "HP": 32,
+        "DEF": 16
+      }
+    },
+    {
+      "rank": 9,
+      "id": "relic_009",
+      "name": "蒲扇",
+      "family": "行旅拾遗",
+      "exp_from_previous": 7,
+      "total_exp": 52,
+      "team_effect_bp": {
+        "ATK": 27,
+        "HP": 36,
+        "DEF": 18
+      }
+    },
+    {
+      "rank": 10,
+      "id": "relic_010",
+      "name": "草编舆图",
+      "family": "行旅拾遗",
+      "exp_from_previous": 8,
+      "total_exp": 60,
+      "team_effect_bp": {
+        "ATK": 30,
+        "HP": 40,
+        "DEF": 20
+      }
+    },
+    {
+      "rank": 11,
+      "id": "relic_011",
+      "name": "陶豆",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 8,
+      "total_exp": 68,
+      "team_effect_bp": {
+        "ATK": 33,
+        "HP": 44,
+        "DEF": 22
+      }
+    },
+    {
+      "rank": 12,
+      "id": "relic_012",
+      "name": "石砚",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 8,
+      "total_exp": 76,
+      "team_effect_bp": {
+        "ATK": 36,
+        "HP": 48,
+        "DEF": 24
+      }
+    },
+    {
+      "rank": 13,
+      "id": "relic_013",
+      "name": "木匣",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 8,
+      "total_exp": 84,
+      "team_effect_bp": {
+        "ATK": 39,
+        "HP": 52,
+        "DEF": 26
+      }
+    },
+    {
+      "rank": 14,
+      "id": "relic_014",
+      "name": "鱼纹瓦",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 9,
+      "total_exp": 93,
+      "team_effect_bp": {
+        "ATK": 42,
+        "HP": 56,
+        "DEF": 28
+      }
+    },
+    {
+      "rank": 15,
+      "id": "relic_015",
+      "name": "青麻布卷",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 9,
+      "total_exp": 102,
+      "team_effect_bp": {
+        "ATK": 45,
+        "HP": 60,
+        "DEF": 30
+      }
+    },
+    {
+      "rank": 16,
+      "id": "relic_016",
+      "name": "桑木弧",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 9,
+      "total_exp": 111,
+      "team_effect_bp": {
+        "ATK": 48,
+        "HP": 64,
+        "DEF": 32
+      }
+    },
+    {
+      "rank": 17,
+      "id": "relic_017",
+      "name": "里社铜铃",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 9,
+      "total_exp": 120,
+      "team_effect_bp": {
+        "ATK": 51,
+        "HP": 68,
+        "DEF": 34
+      }
+    },
+    {
+      "rank": 18,
+      "id": "relic_018",
+      "name": "亭邮竹签",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 10,
+      "total_exp": 130,
+      "team_effect_bp": {
+        "ATK": 54,
+        "HP": 72,
+        "DEF": 36
+      }
+    },
+    {
+      "rank": 19,
+      "id": "relic_019",
+      "name": "乡饮漆卮",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 10,
+      "total_exp": 140,
+      "team_effect_bp": {
+        "ATK": 57,
+        "HP": 76,
+        "DEF": 38
+      }
+    },
+    {
+      "rank": 20,
+      "id": "relic_020",
+      "name": "嘉禾纹砖",
+      "family": "乡亭旧藏",
+      "exp_from_previous": 10,
+      "total_exp": 150,
+      "team_effect_bp": {
+        "ATK": 60,
+        "HP": 80,
+        "DEF": 40
+      }
+    },
+    {
+      "rank": 21,
+      "id": "relic_021",
+      "name": "点兵筹",
+      "family": "军营遗物",
+      "exp_from_previous": 10,
+      "total_exp": 160,
+      "team_effect_bp": {
+        "ATK": 63,
+        "HP": 84,
+        "DEF": 42
+      }
+    },
+    {
+      "rank": 22,
+      "id": "relic_022",
+      "name": "烽燧石",
+      "family": "军营遗物",
+      "exp_from_previous": 11,
+      "total_exp": 171,
+      "team_effect_bp": {
+        "ATK": 66,
+        "HP": 88,
+        "DEF": 44
+      }
+    },
+    {
+      "rank": 23,
+      "id": "relic_023",
+      "name": "随营釜",
+      "family": "军营遗物",
+      "exp_from_previous": 11,
+      "total_exp": 182,
+      "team_effect_bp": {
+        "ATK": 69,
+        "HP": 92,
+        "DEF": 46
+      }
+    },
+    {
+      "rank": 24,
+      "id": "relic_024",
+      "name": "牛皮鼓",
+      "family": "军营遗物",
+      "exp_from_previous": 11,
+      "total_exp": 193,
+      "team_effect_bp": {
+        "ATK": 72,
+        "HP": 96,
+        "DEF": 48
+      }
+    },
+    {
+      "rank": 25,
+      "id": "relic_025",
+      "name": "吹角",
+      "family": "军营遗物",
+      "exp_from_previous": 11,
+      "total_exp": 204,
+      "team_effect_bp": {
+        "ATK": 75,
+        "HP": 100,
+        "DEF": 50
+      }
+    },
+    {
+      "rank": 26,
+      "id": "relic_026",
+      "name": "巡营木柝",
+      "family": "军营遗物",
+      "exp_from_previous": 12,
+      "total_exp": 216,
+      "team_effect_bp": {
+        "ATK": 78,
+        "HP": 104,
+        "DEF": 52
+      }
+    },
+    {
+      "rank": 27,
+      "id": "relic_027",
+      "name": "三更沙漏",
+      "family": "军营遗物",
+      "exp_from_previous": 12,
+      "total_exp": 228,
+      "team_effect_bp": {
+        "ATK": 81,
+        "HP": 108,
+        "DEF": 54
+      }
+    },
+    {
+      "rank": 28,
+      "id": "relic_028",
+      "name": "五色令旗",
+      "family": "军营遗物",
+      "exp_from_previous": 12,
+      "total_exp": 240,
+      "team_effect_bp": {
+        "ATK": 84,
+        "HP": 112,
+        "DEF": 56
+      }
+    },
+    {
+      "rank": 29,
+      "id": "relic_029",
+      "name": "军候铜符",
+      "family": "军营遗物",
+      "exp_from_previous": 12,
+      "total_exp": 252,
+      "team_effect_bp": {
+        "ATK": 87,
+        "HP": 116,
+        "DEF": 58
+      }
+    },
+    {
+      "rank": 30,
+      "id": "relic_030",
+      "name": "中军令箭",
+      "family": "军营遗物",
+      "exp_from_previous": 13,
+      "total_exp": 265,
+      "team_effect_bp": {
+        "ATK": 90,
+        "HP": 120,
+        "DEF": 60
+      }
+    },
+    {
+      "rank": 31,
+      "id": "relic_031",
+      "name": "芦苇笛",
+      "family": "水泽行记",
+      "exp_from_previous": 13,
+      "total_exp": 278,
+      "team_effect_bp": {
+        "ATK": 93,
+        "HP": 124,
+        "DEF": 62
+      }
+    },
+    {
+      "rank": 32,
+      "id": "relic_032",
+      "name": "渡口券",
+      "family": "水泽行记",
+      "exp_from_previous": 13,
+      "total_exp": 291,
+      "team_effect_bp": {
+        "ATK": 96,
+        "HP": 128,
+        "DEF": 64
+      }
+    },
+    {
+      "rank": 33,
+      "id": "relic_033",
+      "name": "莲瓣盏",
+      "family": "水泽行记",
+      "exp_from_previous": 13,
+      "total_exp": 304,
+      "team_effect_bp": {
+        "ATK": 99,
+        "HP": 132,
+        "DEF": 66
+      }
+    },
+    {
+      "rank": 34,
+      "id": "relic_034",
+      "name": "水纹砚",
+      "family": "水泽行记",
+      "exp_from_previous": 14,
+      "total_exp": 318,
+      "team_effect_bp": {
+        "ATK": 102,
+        "HP": 136,
+        "DEF": 68
+      }
+    },
+    {
+      "rank": 35,
+      "id": "relic_035",
+      "name": "鱼皮图",
+      "family": "水泽行记",
+      "exp_from_previous": 14,
+      "total_exp": 332,
+      "team_effect_bp": {
+        "ATK": 105,
+        "HP": 140,
+        "DEF": 70
+      }
+    },
+    {
+      "rank": 36,
+      "id": "relic_036",
+      "name": "桐木船模",
+      "family": "水泽行记",
+      "exp_from_previous": 14,
+      "total_exp": 346,
+      "team_effect_bp": {
+        "ATK": 108,
+        "HP": 144,
+        "DEF": 72
+      }
+    },
+    {
+      "rank": 37,
+      "id": "relic_037",
+      "name": "铜锚坠",
+      "family": "水泽行记",
+      "exp_from_previous": 14,
+      "total_exp": 360,
+      "team_effect_bp": {
+        "ATK": 111,
+        "HP": 148,
+        "DEF": 74
+      }
+    },
+    {
+      "rank": 38,
+      "id": "relic_038",
+      "name": "探深绳筹",
+      "family": "水泽行记",
+      "exp_from_previous": 15,
+      "total_exp": 375,
+      "team_effect_bp": {
+        "ATK": 114,
+        "HP": 152,
+        "DEF": 76
+      }
+    },
+    {
+      "rank": 39,
+      "id": "relic_039",
+      "name": "江心石磬",
+      "family": "水泽行记",
+      "exp_from_previous": 15,
+      "total_exp": 390,
+      "team_effect_bp": {
+        "ATK": 117,
+        "HP": 156,
+        "DEF": 78
+      }
+    },
+    {
+      "rank": 40,
+      "id": "relic_040",
+      "name": "潮候刻尺",
+      "family": "水泽行记",
+      "exp_from_previous": 15,
+      "total_exp": 405,
+      "team_effect_bp": {
+        "ATK": 120,
+        "HP": 160,
+        "DEF": 80
+      }
+    },
+    {
+      "rank": 41,
+      "id": "relic_041",
+      "name": "曲尺",
+      "family": "市井百工",
+      "exp_from_previous": 15,
+      "total_exp": 420,
+      "team_effect_bp": {
+        "ATK": 123,
+        "HP": 164,
+        "DEF": 82
+      }
+    },
+    {
+      "rank": 42,
+      "id": "relic_042",
+      "name": "墨斗",
+      "family": "市井百工",
+      "exp_from_previous": 16,
+      "total_exp": 436,
+      "team_effect_bp": {
+        "ATK": 126,
+        "HP": 168,
+        "DEF": 84
+      }
+    },
+    {
+      "rank": 43,
+      "id": "relic_043",
+      "name": "算筹",
+      "family": "市井百工",
+      "exp_from_previous": 16,
+      "total_exp": 452,
+      "team_effect_bp": {
+        "ATK": 129,
+        "HP": 172,
+        "DEF": 86
+      }
+    },
+    {
+      "rank": 44,
+      "id": "relic_044",
+      "name": "竹编秤盘",
+      "family": "市井百工",
+      "exp_from_previous": 16,
+      "total_exp": 468,
+      "team_effect_bp": {
+        "ATK": 132,
+        "HP": 176,
+        "DEF": 88
+      }
+    },
+    {
+      "rank": 45,
+      "id": "relic_045",
+      "name": "双鱼铜镜",
+      "family": "市井百工",
+      "exp_from_previous": 16,
+      "total_exp": 484,
+      "team_effect_bp": {
+        "ATK": 135,
+        "HP": 180,
+        "DEF": 90
+      }
+    },
+    {
+      "rank": 46,
+      "id": "relic_046",
+      "name": "铁花印模",
+      "family": "市井百工",
+      "exp_from_previous": 17,
+      "total_exp": 501,
+      "team_effect_bp": {
+        "ATK": 138,
+        "HP": 184,
+        "DEF": 92
+      }
+    },
+    {
+      "rank": 47,
+      "id": "relic_047",
+      "name": "蚕纹织梭",
+      "family": "市井百工",
+      "exp_from_previous": 17,
+      "total_exp": 518,
+      "team_effect_bp": {
+        "ATK": 141,
+        "HP": 188,
+        "DEF": 94
+      }
+    },
+    {
+      "rank": 48,
+      "id": "relic_048",
+      "name": "窑火陶范",
+      "family": "市井百工",
+      "exp_from_previous": 17,
+      "total_exp": 535,
+      "team_effect_bp": {
+        "ATK": 144,
+        "HP": 192,
+        "DEF": 96
+      }
+    },
+    {
+      "rank": 49,
+      "id": "relic_049",
+      "name": "漆工作谱",
+      "family": "市井百工",
+      "exp_from_previous": 17,
+      "total_exp": 552,
+      "team_effect_bp": {
+        "ATK": 147,
+        "HP": 196,
+        "DEF": 98
+      }
+    },
+    {
+      "rank": 50,
+      "id": "relic_050",
+      "name": "百戏俑盘",
+      "family": "市井百工",
+      "exp_from_previous": 18,
+      "total_exp": 570,
+      "team_effect_bp": {
+        "ATK": 150,
+        "HP": 200,
+        "DEF": 100
+      }
+    },
+    {
+      "rank": 51,
+      "id": "relic_051",
+      "name": "兔毫笔",
+      "family": "书斋雅事",
+      "exp_from_previous": 18,
+      "total_exp": 588,
+      "team_effect_bp": {
+        "ATK": 153,
+        "HP": 204,
+        "DEF": 102
+      }
+    },
+    {
+      "rank": 52,
+      "id": "relic_052",
+      "name": "松烟墨",
+      "family": "书斋雅事",
+      "exp_from_previous": 18,
+      "total_exp": 606,
+      "team_effect_bp": {
+        "ATK": 156,
+        "HP": 208,
+        "DEF": 104
+      }
+    },
+    {
+      "rank": 53,
+      "id": "relic_053",
+      "name": "云纹镇纸",
+      "family": "书斋雅事",
+      "exp_from_previous": 18,
+      "total_exp": 624,
+      "team_effect_bp": {
+        "ATK": 159,
+        "HP": 212,
+        "DEF": 106
+      }
+    },
+    {
+      "rank": 54,
+      "id": "relic_054",
+      "name": "芸香书囊",
+      "family": "书斋雅事",
+      "exp_from_previous": 19,
+      "total_exp": 643,
+      "team_effect_bp": {
+        "ATK": 162,
+        "HP": 216,
+        "DEF": 108
+      }
+    },
+    {
+      "rank": 55,
+      "id": "relic_055",
+      "name": "半月砚",
+      "family": "书斋雅事",
+      "exp_from_previous": 19,
+      "total_exp": 662,
+      "team_effect_bp": {
+        "ATK": 165,
+        "HP": 220,
+        "DEF": 110
+      }
+    },
+    {
+      "rank": 56,
+      "id": "relic_056",
+      "name": "兰亭琴轸",
+      "family": "书斋雅事",
+      "exp_from_previous": 19,
+      "total_exp": 681,
+      "team_effect_bp": {
+        "ATK": 168,
+        "HP": 224,
+        "DEF": 112
+      }
+    },
+    {
+      "rank": 57,
+      "id": "relic_057",
+      "name": "七弦琴谱",
+      "family": "书斋雅事",
+      "exp_from_previous": 19,
+      "total_exp": 700,
+      "team_effect_bp": {
+        "ATK": 171,
+        "HP": 228,
+        "DEF": 114
+      }
+    },
+    {
+      "rank": 58,
+      "id": "relic_058",
+      "name": "博山砚滴",
+      "family": "书斋雅事",
+      "exp_from_previous": 20,
+      "total_exp": 720,
+      "team_effect_bp": {
+        "ATK": 174,
+        "HP": 232,
+        "DEF": 116
+      }
+    },
+    {
+      "rank": 59,
+      "id": "relic_059",
+      "name": "黄庭书匣",
+      "family": "书斋雅事",
+      "exp_from_previous": 20,
+      "total_exp": 740,
+      "team_effect_bp": {
+        "ATK": 177,
+        "HP": 236,
+        "DEF": 118
+      }
+    },
+    {
+      "rank": 60,
+      "id": "relic_060",
+      "name": "白玉笔床",
+      "family": "书斋雅事",
+      "exp_from_previous": 20,
+      "total_exp": 760,
+      "team_effect_bp": {
+        "ATK": 180,
+        "HP": 240,
+        "DEF": 120
+      }
+    },
+    {
+      "rank": 61,
+      "id": "relic_061",
+      "name": "鱼书",
+      "family": "郡府简牍",
+      "exp_from_previous": 20,
+      "total_exp": 780,
+      "team_effect_bp": {
+        "ATK": 183,
+        "HP": 244,
+        "DEF": 122
+      }
+    },
+    {
+      "rank": 62,
+      "id": "relic_062",
+      "name": "木契",
+      "family": "郡府简牍",
+      "exp_from_previous": 21,
+      "total_exp": 801,
+      "team_effect_bp": {
+        "ATK": 186,
+        "HP": 248,
+        "DEF": 124
+      }
+    },
+    {
+      "rank": 63,
+      "id": "relic_063",
+      "name": "驿传符",
+      "family": "郡府简牍",
+      "exp_from_previous": 21,
+      "total_exp": 822,
+      "team_effect_bp": {
+        "ATK": 189,
+        "HP": 252,
+        "DEF": 126
+      }
+    },
+    {
+      "rank": 64,
+      "id": "relic_064",
+      "name": "仓府锁钥",
+      "family": "郡府简牍",
+      "exp_from_previous": 21,
+      "total_exp": 843,
+      "team_effect_bp": {
+        "ATK": 192,
+        "HP": 256,
+        "DEF": 128
+      }
+    },
+    {
+      "rank": 65,
+      "id": "relic_065",
+      "name": "市籍簿",
+      "family": "郡府简牍",
+      "exp_from_previous": 21,
+      "total_exp": 864,
+      "team_effect_bp": {
+        "ATK": 195,
+        "HP": 260,
+        "DEF": 130
+      }
+    },
+    {
+      "rank": 66,
+      "id": "relic_066",
+      "name": "河渠舆图",
+      "family": "郡府简牍",
+      "exp_from_previous": 22,
+      "total_exp": 886,
+      "team_effect_bp": {
+        "ATK": 198,
+        "HP": 264,
+        "DEF": 132
+      }
+    },
+    {
+      "rank": 67,
+      "id": "relic_067",
+      "name": "劝农簿",
+      "family": "郡府简牍",
+      "exp_from_previous": 22,
+      "total_exp": 908,
+      "team_effect_bp": {
+        "ATK": 201,
+        "HP": 268,
+        "DEF": 134
+      }
+    },
+    {
+      "rank": 68,
+      "id": "relic_068",
+      "name": "户调简",
+      "family": "郡府简牍",
+      "exp_from_previous": 22,
+      "total_exp": 930,
+      "team_effect_bp": {
+        "ATK": 204,
+        "HP": 272,
+        "DEF": 136
+      }
+    },
+    {
+      "rank": 69,
+      "id": "relic_069",
+      "name": "郡国图册",
+      "family": "郡府简牍",
+      "exp_from_previous": 22,
+      "total_exp": 952,
+      "team_effect_bp": {
+        "ATK": 207,
+        "HP": 276,
+        "DEF": 138
+      }
+    },
+    {
+      "rank": 70,
+      "id": "relic_070",
+      "name": "循吏奏牍",
+      "family": "郡府简牍",
+      "exp_from_previous": 23,
+      "total_exp": 975,
+      "team_effect_bp": {
+        "ATK": 210,
+        "HP": 280,
+        "DEF": 140
+      }
+    },
+    {
+      "rank": 71,
+      "id": "relic_071",
+      "name": "胡笳",
+      "family": "边关见闻",
+      "exp_from_previous": 23,
+      "total_exp": 998,
+      "team_effect_bp": {
+        "ATK": 213,
+        "HP": 284,
+        "DEF": 142
+      }
+    },
+    {
+      "rank": 72,
+      "id": "relic_072",
+      "name": "羌笛",
+      "family": "边关见闻",
+      "exp_from_previous": 23,
+      "total_exp": 1021,
+      "team_effect_bp": {
+        "ATK": 216,
+        "HP": 288,
+        "DEF": 144
+      }
+    },
+    {
+      "rank": 73,
+      "id": "relic_073",
+      "name": "羊脂佩",
+      "family": "边关见闻",
+      "exp_from_previous": 23,
+      "total_exp": 1044,
+      "team_effect_bp": {
+        "ATK": 219,
+        "HP": 292,
+        "DEF": 146
+      }
+    },
+    {
+      "rank": 74,
+      "id": "relic_074",
+      "name": "关塞沙盘",
+      "family": "边关见闻",
+      "exp_from_previous": 24,
+      "total_exp": 1068,
+      "team_effect_bp": {
+        "ATK": 222,
+        "HP": 296,
+        "DEF": 148
+      }
+    },
+    {
+      "rank": 75,
+      "id": "relic_075",
+      "name": "燕然石拓",
+      "family": "边关见闻",
+      "exp_from_previous": 24,
+      "total_exp": 1092,
+      "team_effect_bp": {
+        "ATK": 225,
+        "HP": 300,
+        "DEF": 150
+      }
+    },
+    {
+      "rank": 76,
+      "id": "relic_076",
+      "name": "飞蓬马铃",
+      "family": "边关见闻",
+      "exp_from_previous": 24,
+      "total_exp": 1116,
+      "team_effect_bp": {
+        "ATK": 228,
+        "HP": 304,
+        "DEF": 152
+      }
+    },
+    {
+      "rank": 77,
+      "id": "relic_077",
+      "name": "塞门铜钥",
+      "family": "边关见闻",
+      "exp_from_previous": 24,
+      "total_exp": 1140,
+      "team_effect_bp": {
+        "ATK": 231,
+        "HP": 308,
+        "DEF": 154
+      }
+    },
+    {
+      "rank": 78,
+      "id": "relic_078",
+      "name": "大漠星图",
+      "family": "边关见闻",
+      "exp_from_previous": 25,
+      "total_exp": 1165,
+      "team_effect_bp": {
+        "ATK": 234,
+        "HP": 312,
+        "DEF": 156
+      }
+    },
+    {
+      "rank": 79,
+      "id": "relic_079",
+      "name": "烽传羽檄",
+      "family": "边关见闻",
+      "exp_from_previous": 25,
+      "total_exp": 1190,
+      "team_effect_bp": {
+        "ATK": 237,
+        "HP": 316,
+        "DEF": 158
+      }
+    },
+    {
+      "rank": 80,
+      "id": "relic_080",
+      "name": "护塞盟书",
+      "family": "边关见闻",
+      "exp_from_previous": 25,
+      "total_exp": 1215,
+      "team_effect_bp": {
+        "ATK": 240,
+        "HP": 320,
+        "DEF": 160
+      }
+    },
+    {
+      "rank": 81,
+      "id": "relic_081",
+      "name": "青铜耒",
+      "family": "农桑器谱",
+      "exp_from_previous": 25,
+      "total_exp": 1240,
+      "team_effect_bp": {
+        "ATK": 243,
+        "HP": 324,
+        "DEF": 162
+      }
+    },
+    {
+      "rank": 82,
+      "id": "relic_082",
+      "name": "稻穗簪",
+      "family": "农桑器谱",
+      "exp_from_previous": 26,
+      "total_exp": 1266,
+      "team_effect_bp": {
+        "ATK": 246,
+        "HP": 328,
+        "DEF": 164
+      }
+    },
+    {
+      "rank": 83,
+      "id": "relic_083",
+      "name": "水碓图",
+      "family": "农桑器谱",
+      "exp_from_previous": 26,
+      "total_exp": 1292,
+      "team_effect_bp": {
+        "ATK": 249,
+        "HP": 332,
+        "DEF": 166
+      }
+    },
+    {
+      "rank": 84,
+      "id": "relic_084",
+      "name": "桑蚕茧匣",
+      "family": "农桑器谱",
+      "exp_from_previous": 26,
+      "total_exp": 1318,
+      "team_effect_bp": {
+        "ATK": 252,
+        "HP": 336,
+        "DEF": 168
+      }
+    },
+    {
+      "rank": 85,
+      "id": "relic_085",
+      "name": "节气木尺",
+      "family": "农桑器谱",
+      "exp_from_previous": 26,
+      "total_exp": 1344,
+      "team_effect_bp": {
+        "ATK": 255,
+        "HP": 340,
+        "DEF": 170
+      }
+    },
+    {
+      "rank": 86,
+      "id": "relic_086",
+      "name": "曲辕木范",
+      "family": "农桑器谱",
+      "exp_from_previous": 27,
+      "total_exp": 1371,
+      "team_effect_bp": {
+        "ATK": 258,
+        "HP": 344,
+        "DEF": 172
+      }
+    },
+    {
+      "rank": 87,
+      "id": "relic_087",
+      "name": "龙骨水车图",
+      "family": "农桑器谱",
+      "exp_from_previous": 27,
+      "total_exp": 1398,
+      "team_effect_bp": {
+        "ATK": 261,
+        "HP": 348,
+        "DEF": 174
+      }
+    },
+    {
+      "rank": 88,
+      "id": "relic_088",
+      "name": "平籴粮斗",
+      "family": "农桑器谱",
+      "exp_from_previous": 27,
+      "total_exp": 1425,
+      "team_effect_bp": {
+        "ATK": 264,
+        "HP": 352,
+        "DEF": 176
+      }
+    },
+    {
+      "rank": 89,
+      "id": "relic_089",
+      "name": "稻田契",
+      "family": "农桑器谱",
+      "exp_from_previous": 27,
+      "total_exp": 1452,
+      "team_effect_bp": {
+        "ATK": 267,
+        "HP": 356,
+        "DEF": 178
+      }
+    },
+    {
+      "rank": 90,
+      "id": "relic_090",
+      "name": "石渠图志",
+      "family": "农桑器谱",
+      "exp_from_previous": 28,
+      "total_exp": 1480,
+      "team_effect_bp": {
+        "ATK": 270,
+        "HP": 360,
+        "DEF": 180
+      }
+    },
+    {
+      "rank": 91,
+      "id": "relic_091",
+      "name": "陶排箫",
+      "family": "乐府遗音",
+      "exp_from_previous": 28,
+      "total_exp": 1508,
+      "team_effect_bp": {
+        "ATK": 273,
+        "HP": 364,
+        "DEF": 182
+      }
+    },
+    {
+      "rank": 92,
+      "id": "relic_092",
+      "name": "五音石",
+      "family": "乐府遗音",
+      "exp_from_previous": 28,
+      "total_exp": 1536,
+      "team_effect_bp": {
+        "ATK": 276,
+        "HP": 368,
+        "DEF": 184
+      }
+    },
+    {
+      "rank": 93,
+      "id": "relic_093",
+      "name": "编钟槌",
+      "family": "乐府遗音",
+      "exp_from_previous": 28,
+      "total_exp": 1564,
+      "team_effect_bp": {
+        "ATK": 279,
+        "HP": 372,
+        "DEF": 186
+      }
+    },
+    {
+      "rank": 94,
+      "id": "relic_094",
+      "name": "凤首箜篌",
+      "family": "乐府遗音",
+      "exp_from_previous": 29,
+      "total_exp": 1593,
+      "team_effect_bp": {
+        "ATK": 282,
+        "HP": 376,
+        "DEF": 188
+      }
+    },
+    {
+      "rank": 95,
+      "id": "relic_095",
+      "name": "鹿鸣笙",
+      "family": "乐府遗音",
+      "exp_from_previous": 29,
+      "total_exp": 1622,
+      "team_effect_bp": {
+        "ATK": 285,
+        "HP": 380,
+        "DEF": 190
+      }
+    },
+    {
+      "rank": 96,
+      "id": "relic_096",
+      "name": "铜铙",
+      "family": "乐府遗音",
+      "exp_from_previous": 29,
+      "total_exp": 1651,
+      "team_effect_bp": {
+        "ATK": 288,
+        "HP": 384,
+        "DEF": 192
+      }
+    },
+    {
+      "rank": 97,
+      "id": "relic_097",
+      "name": "合律管",
+      "family": "乐府遗音",
+      "exp_from_previous": 29,
+      "total_exp": 1680,
+      "team_effect_bp": {
+        "ATK": 291,
+        "HP": 388,
+        "DEF": 194
+      }
+    },
+    {
+      "rank": 98,
+      "id": "relic_098",
+      "name": "宫商简",
+      "family": "乐府遗音",
+      "exp_from_previous": 30,
+      "total_exp": 1710,
+      "team_effect_bp": {
+        "ATK": 294,
+        "HP": 392,
+        "DEF": 196
+      }
+    },
+    {
+      "rank": 99,
+      "id": "relic_099",
+      "name": "焦尾琴徽",
+      "family": "乐府遗音",
+      "exp_from_previous": 30,
+      "total_exp": 1740,
+      "team_effect_bp": {
+        "ATK": 297,
+        "HP": 396,
+        "DEF": 198
+      }
+    },
+    {
+      "rank": 100,
+      "id": "relic_100",
+      "name": "清商乐谱",
+      "family": "乐府遗音",
+      "exp_from_previous": 30,
+      "total_exp": 1770,
+      "team_effect_bp": {
+        "ATK": 300,
+        "HP": 400,
+        "DEF": 200
+      }
+    },
+    {
+      "rank": 101,
+      "id": "relic_101",
+      "name": "药秤",
+      "family": "医家藏方",
+      "exp_from_previous": 30,
+      "total_exp": 1800,
+      "team_effect_bp": {
+        "ATK": 303,
+        "HP": 404,
+        "DEF": 202
+      }
+    },
+    {
+      "rank": 102,
+      "id": "relic_102",
+      "name": "砭石盒",
+      "family": "医家藏方",
+      "exp_from_previous": 31,
+      "total_exp": 1831,
+      "team_effect_bp": {
+        "ATK": 306,
+        "HP": 408,
+        "DEF": 204
+      }
+    },
+    {
+      "rank": 103,
+      "id": "relic_103",
+      "name": "艾绒囊",
+      "family": "医家藏方",
+      "exp_from_previous": 31,
+      "total_exp": 1862,
+      "team_effect_bp": {
+        "ATK": 309,
+        "HP": 412,
+        "DEF": 206
+      }
+    },
+    {
+      "rank": 104,
+      "id": "relic_104",
+      "name": "青囊针匣",
+      "family": "医家藏方",
+      "exp_from_previous": 31,
+      "total_exp": 1893,
+      "team_effect_bp": {
+        "ATK": 312,
+        "HP": 416,
+        "DEF": 208
+      }
+    },
+    {
+      "rank": 105,
+      "id": "relic_105",
+      "name": "杏林方笺",
+      "family": "医家藏方",
+      "exp_from_previous": 31,
+      "total_exp": 1924,
+      "team_effect_bp": {
+        "ATK": 315,
+        "HP": 420,
+        "DEF": 210
+      }
+    },
+    {
+      "rank": 106,
+      "id": "relic_106",
+      "name": "五禽图",
+      "family": "医家藏方",
+      "exp_from_previous": 32,
+      "total_exp": 1956,
+      "team_effect_bp": {
+        "ATK": 318,
+        "HP": 424,
+        "DEF": 212
+      }
+    },
+    {
+      "rank": 107,
+      "id": "relic_107",
+      "name": "漆脉枕",
+      "family": "医家藏方",
+      "exp_from_previous": 32,
+      "total_exp": 1988,
+      "team_effect_bp": {
+        "ATK": 321,
+        "HP": 428,
+        "DEF": 214
+      }
+    },
+    {
+      "rank": 108,
+      "id": "relic_108",
+      "name": "铜人腧图",
+      "family": "医家藏方",
+      "exp_from_previous": 32,
+      "total_exp": 2020,
+      "team_effect_bp": {
+        "ATK": 324,
+        "HP": 432,
+        "DEF": 216
+      }
+    },
+    {
+      "rank": 109,
+      "id": "relic_109",
+      "name": "伤寒讲义",
+      "family": "医家藏方",
+      "exp_from_previous": 32,
+      "total_exp": 2052,
+      "team_effect_bp": {
+        "ATK": 327,
+        "HP": 436,
+        "DEF": 218
+      }
+    },
+    {
+      "rank": 110,
+      "id": "relic_110",
+      "name": "本草药函",
+      "family": "医家藏方",
+      "exp_from_previous": 33,
+      "total_exp": 2085,
+      "team_effect_bp": {
+        "ATK": 330,
+        "HP": 440,
+        "DEF": 220
+      }
+    },
+    {
+      "rank": 111,
+      "id": "relic_111",
+      "name": "白羽麾",
+      "family": "三军信物",
+      "exp_from_previous": 33,
+      "total_exp": 2118,
+      "team_effect_bp": {
+        "ATK": 333,
+        "HP": 444,
+        "DEF": 222
+      }
+    },
+    {
+      "rank": 112,
+      "id": "relic_112",
+      "name": "青绶印",
+      "family": "三军信物",
+      "exp_from_previous": 33,
+      "total_exp": 2151,
+      "team_effect_bp": {
+        "ATK": 336,
+        "HP": 448,
+        "DEF": 224
+      }
+    },
+    {
+      "rank": 113,
+      "id": "relic_113",
+      "name": "悬军符",
+      "family": "三军信物",
+      "exp_from_previous": 33,
+      "total_exp": 2184,
+      "team_effect_bp": {
+        "ATK": 339,
+        "HP": 452,
+        "DEF": 226
+      }
+    },
+    {
+      "rank": 114,
+      "id": "relic_114",
+      "name": "斥候路册",
+      "family": "三军信物",
+      "exp_from_previous": 34,
+      "total_exp": 2218,
+      "team_effect_bp": {
+        "ATK": 342,
+        "HP": 456,
+        "DEF": 228
+      }
+    },
+    {
+      "rank": 115,
+      "id": "relic_115",
+      "name": "牙门印",
+      "family": "三军信物",
+      "exp_from_previous": 34,
+      "total_exp": 2252,
+      "team_effect_bp": {
+        "ATK": 345,
+        "HP": 460,
+        "DEF": 230
+      }
+    },
+    {
+      "rank": 116,
+      "id": "relic_116",
+      "name": "水陆营图",
+      "family": "三军信物",
+      "exp_from_previous": 34,
+      "total_exp": 2286,
+      "team_effect_bp": {
+        "ATK": 348,
+        "HP": 464,
+        "DEF": 232
+      }
+    },
+    {
+      "rank": 117,
+      "id": "relic_117",
+      "name": "虎贲旗节",
+      "family": "三军信物",
+      "exp_from_previous": 34,
+      "total_exp": 2320,
+      "team_effect_bp": {
+        "ATK": 351,
+        "HP": 468,
+        "DEF": 234
+      }
+    },
+    {
+      "rank": 118,
+      "id": "relic_118",
+      "name": "军正律简",
+      "family": "三军信物",
+      "exp_from_previous": 35,
+      "total_exp": 2355,
+      "team_effect_bp": {
+        "ATK": 354,
+        "HP": 472,
+        "DEF": 236
+      }
+    },
+    {
+      "rank": 119,
+      "id": "relic_119",
+      "name": "楼船金鼓",
+      "family": "三军信物",
+      "exp_from_previous": 35,
+      "total_exp": 2390,
+      "team_effect_bp": {
+        "ATK": 357,
+        "HP": 476,
+        "DEF": 238
+      }
+    },
+    {
+      "rank": 120,
+      "id": "relic_120",
+      "name": "大司马军簿",
+      "family": "三军信物",
+      "exp_from_previous": 35,
+      "total_exp": 2425,
+      "team_effect_bp": {
+        "ATK": 360,
+        "HP": 480,
+        "DEF": 240
+      }
+    },
+    {
+      "rank": 121,
+      "id": "relic_121",
+      "name": "饕餮瓦当",
+      "family": "金石铭刻",
+      "exp_from_previous": 35,
+      "total_exp": 2460,
+      "team_effect_bp": {
+        "ATK": 363,
+        "HP": 484,
+        "DEF": 242
+      }
+    },
+    {
+      "rank": 122,
+      "id": "relic_122",
+      "name": "兽面铜环",
+      "family": "金石铭刻",
+      "exp_from_previous": 36,
+      "total_exp": 2496,
+      "team_effect_bp": {
+        "ATK": 366,
+        "HP": 488,
+        "DEF": 244
+      }
+    },
+    {
+      "rank": 123,
+      "id": "relic_123",
+      "name": "素面石璧",
+      "family": "金石铭刻",
+      "exp_from_previous": 36,
+      "total_exp": 2532,
+      "team_effect_bp": {
+        "ATK": 369,
+        "HP": 492,
+        "DEF": 246
+      }
+    },
+    {
+      "rank": 124,
+      "id": "relic_124",
+      "name": "蝉纹玉琀",
+      "family": "金石铭刻",
+      "exp_from_previous": 36,
+      "total_exp": 2568,
+      "team_effect_bp": {
+        "ATK": 372,
+        "HP": 496,
+        "DEF": 248
+      }
+    },
+    {
+      "rank": 125,
+      "id": "relic_125",
+      "name": "夔龙角觚",
+      "family": "金石铭刻",
+      "exp_from_previous": 36,
+      "total_exp": 2604,
+      "team_effect_bp": {
+        "ATK": 375,
+        "HP": 500,
+        "DEF": 250
+      }
+    },
+    {
+      "rank": 126,
+      "id": "relic_126",
+      "name": "云雷纹尊",
+      "family": "金石铭刻",
+      "exp_from_previous": 37,
+      "total_exp": 2641,
+      "team_effect_bp": {
+        "ATK": 378,
+        "HP": 504,
+        "DEF": 252
+      }
+    },
+    {
+      "rank": 127,
+      "id": "relic_127",
+      "name": "乌金错简",
+      "family": "金石铭刻",
+      "exp_from_previous": 37,
+      "total_exp": 2678,
+      "team_effect_bp": {
+        "ATK": 381,
+        "HP": 508,
+        "DEF": 254
+      }
+    },
+    {
+      "rank": 128,
+      "id": "relic_128",
+      "name": "白虎铭鉴",
+      "family": "金石铭刻",
+      "exp_from_previous": 37,
+      "total_exp": 2715,
+      "team_effect_bp": {
+        "ATK": 384,
+        "HP": 512,
+        "DEF": 256
+      }
+    },
+    {
+      "rank": 129,
+      "id": "relic_129",
+      "name": "鎏金编磬",
+      "family": "金石铭刻",
+      "exp_from_previous": 37,
+      "total_exp": 2752,
+      "team_effect_bp": {
+        "ATK": 387,
+        "HP": 516,
+        "DEF": 258
+      }
+    },
+    {
+      "rank": 130,
+      "id": "relic_130",
+      "name": "封禅石拓",
+      "family": "金石铭刻",
+      "exp_from_previous": 38,
+      "total_exp": 2790,
+      "team_effect_bp": {
+        "ATK": 390,
+        "HP": 520,
+        "DEF": 260
+      }
+    },
+    {
+      "rank": 131,
+      "id": "relic_131",
+      "name": "司南勺",
+      "family": "方舆星历",
+      "exp_from_previous": 38,
+      "total_exp": 2828,
+      "team_effect_bp": {
+        "ATK": 393,
+        "HP": 524,
+        "DEF": 262
+      }
+    },
+    {
+      "rank": 132,
+      "id": "relic_132",
+      "name": "圭表",
+      "family": "方舆星历",
+      "exp_from_previous": 38,
+      "total_exp": 2866,
+      "team_effect_bp": {
+        "ATK": 396,
+        "HP": 528,
+        "DEF": 264
+      }
+    },
+    {
+      "rank": 133,
+      "id": "relic_133",
+      "name": "星度尺",
+      "family": "方舆星历",
+      "exp_from_previous": 38,
+      "total_exp": 2904,
+      "team_effect_bp": {
+        "ATK": 399,
+        "HP": 532,
+        "DEF": 266
+      }
+    },
+    {
+      "rank": 134,
+      "id": "relic_134",
+      "name": "浑天仪图",
+      "family": "方舆星历",
+      "exp_from_previous": 39,
+      "total_exp": 2943,
+      "team_effect_bp": {
+        "ATK": 402,
+        "HP": 536,
+        "DEF": 268
+      }
+    },
+    {
+      "rank": 135,
+      "id": "relic_135",
+      "name": "北斗盘",
+      "family": "方舆星历",
+      "exp_from_previous": 39,
+      "total_exp": 2982,
+      "team_effect_bp": {
+        "ATK": 405,
+        "HP": 540,
+        "DEF": 270
+      }
+    },
+    {
+      "rank": 136,
+      "id": "relic_136",
+      "name": "漏刻铜壶",
+      "family": "方舆星历",
+      "exp_from_previous": 39,
+      "total_exp": 3021,
+      "team_effect_bp": {
+        "ATK": 408,
+        "HP": 544,
+        "DEF": 272
+      }
+    },
+    {
+      "rank": 137,
+      "id": "relic_137",
+      "name": "河汉帛图",
+      "family": "方舆星历",
+      "exp_from_previous": 39,
+      "total_exp": 3060,
+      "team_effect_bp": {
+        "ATK": 411,
+        "HP": 548,
+        "DEF": 274
+      }
+    },
+    {
+      "rank": 138,
+      "id": "relic_138",
+      "name": "二十八宿筹",
+      "family": "方舆星历",
+      "exp_from_previous": 40,
+      "total_exp": 3100,
+      "team_effect_bp": {
+        "ATK": 414,
+        "HP": 552,
+        "DEF": 276
+      }
+    },
+    {
+      "rank": 139,
+      "id": "relic_139",
+      "name": "四时历简",
+      "family": "方舆星历",
+      "exp_from_previous": 40,
+      "total_exp": 3140,
+      "team_effect_bp": {
+        "ATK": 417,
+        "HP": 556,
+        "DEF": 278
+      }
+    },
+    {
+      "rank": 140,
+      "id": "relic_140",
+      "name": "周天星卷",
+      "family": "方舆星历",
+      "exp_from_previous": 40,
+      "total_exp": 3180,
+      "team_effect_bp": {
+        "ATK": 420,
+        "HP": 560,
+        "DEF": 280
+      }
+    },
+    {
+      "rank": 141,
+      "id": "relic_141",
+      "name": "苍松石胆",
+      "family": "山林秘藏",
+      "exp_from_previous": 40,
+      "total_exp": 3220,
+      "team_effect_bp": {
+        "ATK": 423,
+        "HP": 564,
+        "DEF": 282
+      }
+    },
+    {
+      "rank": 142,
+      "id": "relic_142",
+      "name": "紫芝玉片",
+      "family": "山林秘藏",
+      "exp_from_previous": 41,
+      "total_exp": 3261,
+      "team_effect_bp": {
+        "ATK": 426,
+        "HP": 568,
+        "DEF": 284
+      }
+    },
+    {
+      "rank": 143,
+      "id": "relic_143",
+      "name": "鹿角如意",
+      "family": "山林秘藏",
+      "exp_from_previous": 41,
+      "total_exp": 3302,
+      "team_effect_bp": {
+        "ATK": 429,
+        "HP": 572,
+        "DEF": 286
+      }
+    },
+    {
+      "rank": 144,
+      "id": "relic_144",
+      "name": "翠竹令牌",
+      "family": "山林秘藏",
+      "exp_from_previous": 41,
+      "total_exp": 3343,
+      "team_effect_bp": {
+        "ATK": 432,
+        "HP": 576,
+        "DEF": 288
+      }
+    },
+    {
+      "rank": 145,
+      "id": "relic_145",
+      "name": "鹤纹盂",
+      "family": "山林秘藏",
+      "exp_from_previous": 41,
+      "total_exp": 3384,
+      "team_effect_bp": {
+        "ATK": 435,
+        "HP": 580,
+        "DEF": 290
+      }
+    },
+    {
+      "rank": 146,
+      "id": "relic_146",
+      "name": "灵泉石盏",
+      "family": "山林秘藏",
+      "exp_from_previous": 42,
+      "total_exp": 3426,
+      "team_effect_bp": {
+        "ATK": 438,
+        "HP": 584,
+        "DEF": 292
+      }
+    },
+    {
+      "rank": 147,
+      "id": "relic_147",
+      "name": "幽谷香炉",
+      "family": "山林秘藏",
+      "exp_from_previous": 42,
+      "total_exp": 3468,
+      "team_effect_bp": {
+        "ATK": 441,
+        "HP": 588,
+        "DEF": 294
+      }
+    },
+    {
+      "rank": 148,
+      "id": "relic_148",
+      "name": "青崖玉髓",
+      "family": "山林秘藏",
+      "exp_from_previous": 42,
+      "total_exp": 3510,
+      "team_effect_bp": {
+        "ATK": 444,
+        "HP": 592,
+        "DEF": 296
+      }
+    },
+    {
+      "rank": 149,
+      "id": "relic_149",
+      "name": "云峰石印",
+      "family": "山林秘藏",
+      "exp_from_previous": 42,
+      "total_exp": 3552,
+      "team_effect_bp": {
+        "ATK": 447,
+        "HP": 596,
+        "DEF": 298
+      }
+    },
+    {
+      "rank": 150,
+      "id": "relic_150",
+      "name": "五岳真形图",
+      "family": "山林秘藏",
+      "exp_from_previous": 43,
+      "total_exp": 3595,
+      "team_effect_bp": {
+        "ATK": 450,
+        "HP": 600,
+        "DEF": 300
+      }
+    },
+    {
+      "rank": 151,
+      "id": "relic_151",
+      "name": "朱绂",
+      "family": "礼仪华章",
+      "exp_from_previous": 43,
+      "total_exp": 3638,
+      "team_effect_bp": {
+        "ATK": 453,
+        "HP": 604,
+        "DEF": 302
+      }
+    },
+    {
+      "rank": 152,
+      "id": "relic_152",
+      "name": "玉笏",
+      "family": "礼仪华章",
+      "exp_from_previous": 43,
+      "total_exp": 3681,
+      "team_effect_bp": {
+        "ATK": 456,
+        "HP": 608,
+        "DEF": 304
+      }
+    },
+    {
+      "rank": 153,
+      "id": "relic_153",
+      "name": "玄端纹样",
+      "family": "礼仪华章",
+      "exp_from_previous": 43,
+      "total_exp": 3724,
+      "team_effect_bp": {
+        "ATK": 459,
+        "HP": 612,
+        "DEF": 306
+      }
+    },
+    {
+      "rank": 154,
+      "id": "relic_154",
+      "name": "佩璜",
+      "family": "礼仪华章",
+      "exp_from_previous": 44,
+      "total_exp": 3768,
+      "team_effect_bp": {
+        "ATK": 462,
+        "HP": 616,
+        "DEF": 308
+      }
+    },
+    {
+      "rank": 155,
+      "id": "relic_155",
+      "name": "金缕绶带",
+      "family": "礼仪华章",
+      "exp_from_previous": 44,
+      "total_exp": 3812,
+      "team_effect_bp": {
+        "ATK": 465,
+        "HP": 620,
+        "DEF": 310
+      }
+    },
+    {
+      "rank": 156,
+      "id": "relic_156",
+      "name": "礼乐牍",
+      "family": "礼仪华章",
+      "exp_from_previous": 44,
+      "total_exp": 3856,
+      "team_effect_bp": {
+        "ATK": 468,
+        "HP": 624,
+        "DEF": 312
+      }
+    },
+    {
+      "rank": 157,
+      "id": "relic_157",
+      "name": "玄鸟玉佩",
+      "family": "礼仪华章",
+      "exp_from_previous": 44,
+      "total_exp": 3900,
+      "team_effect_bp": {
+        "ATK": 471,
+        "HP": 628,
+        "DEF": 314
+      }
+    },
+    {
+      "rank": 158,
+      "id": "relic_158",
+      "name": "圭璋图册",
+      "family": "礼仪华章",
+      "exp_from_previous": 45,
+      "total_exp": 3945,
+      "team_effect_bp": {
+        "ATK": 474,
+        "HP": 632,
+        "DEF": 316
+      }
+    },
+    {
+      "rank": 159,
+      "id": "relic_159",
+      "name": "旌节宝函",
+      "family": "礼仪华章",
+      "exp_from_previous": 45,
+      "total_exp": 3990,
+      "team_effect_bp": {
+        "ATK": 477,
+        "HP": 636,
+        "DEF": 318
+      }
+    },
+    {
+      "rank": 160,
+      "id": "relic_160",
+      "name": "明堂礼器图",
+      "family": "礼仪华章",
+      "exp_from_previous": 45,
+      "total_exp": 4035,
+      "team_effect_bp": {
+        "ATK": 480,
+        "HP": 640,
+        "DEF": 320
+      }
+    },
+    {
+      "rank": 161,
+      "id": "relic_161",
+      "name": "未央瓦",
+      "family": "古都遗珍",
+      "exp_from_previous": 45,
+      "total_exp": 4080,
+      "team_effect_bp": {
+        "ATK": 483,
+        "HP": 644,
+        "DEF": 322
+      }
+    },
+    {
+      "rank": 162,
+      "id": "relic_162",
+      "name": "长乐宫灯",
+      "family": "古都遗珍",
+      "exp_from_previous": 46,
+      "total_exp": 4126,
+      "team_effect_bp": {
+        "ATK": 486,
+        "HP": 648,
+        "DEF": 324
+      }
+    },
+    {
+      "rank": 163,
+      "id": "relic_163",
+      "name": "铜雀雀饰",
+      "family": "古都遗珍",
+      "exp_from_previous": 46,
+      "total_exp": 4172,
+      "team_effect_bp": {
+        "ATK": 489,
+        "HP": 652,
+        "DEF": 326
+      }
+    },
+    {
+      "rank": 164,
+      "id": "relic_164",
+      "name": "建业朱漆盒",
+      "family": "古都遗珍",
+      "exp_from_previous": 46,
+      "total_exp": 4218,
+      "team_effect_bp": {
+        "ATK": 492,
+        "HP": 656,
+        "DEF": 328
+      }
+    },
+    {
+      "rank": 165,
+      "id": "relic_165",
+      "name": "成都锦卷",
+      "family": "古都遗珍",
+      "exp_from_previous": 46,
+      "total_exp": 4264,
+      "team_effect_bp": {
+        "ATK": 495,
+        "HP": 660,
+        "DEF": 330
+      }
+    },
+    {
+      "rank": 166,
+      "id": "relic_166",
+      "name": "许都铜尺",
+      "family": "古都遗珍",
+      "exp_from_previous": 47,
+      "total_exp": 4311,
+      "team_effect_bp": {
+        "ATK": 498,
+        "HP": 664,
+        "DEF": 332
+      }
+    },
+    {
+      "rank": 167,
+      "id": "relic_167",
+      "name": "洛水玉杯",
+      "family": "古都遗珍",
+      "exp_from_previous": 47,
+      "total_exp": 4358,
+      "team_effect_bp": {
+        "ATK": 501,
+        "HP": 668,
+        "DEF": 334
+      }
+    },
+    {
+      "rank": 168,
+      "id": "relic_168",
+      "name": "金墉石书",
+      "family": "古都遗珍",
+      "exp_from_previous": 47,
+      "total_exp": 4405,
+      "team_effect_bp": {
+        "ATK": 504,
+        "HP": 672,
+        "DEF": 336
+      }
+    },
+    {
+      "rank": 169,
+      "id": "relic_169",
+      "name": "邺宫云磬",
+      "family": "古都遗珍",
+      "exp_from_previous": 47,
+      "total_exp": 4452,
+      "team_effect_bp": {
+        "ATK": 507,
+        "HP": 676,
+        "DEF": 338
+      }
+    },
+    {
+      "rank": 170,
+      "id": "relic_170",
+      "name": "旧都九城图",
+      "family": "古都遗珍",
+      "exp_from_previous": 48,
+      "total_exp": 4500,
+      "team_effect_bp": {
+        "ATK": 510,
+        "HP": 680,
+        "DEF": 340
+      }
+    },
+    {
+      "rank": 171,
+      "id": "relic_171",
+      "name": "荆山美玉",
+      "family": "九牧贡物",
+      "exp_from_previous": 48,
+      "total_exp": 4548,
+      "team_effect_bp": {
+        "ATK": 513,
+        "HP": 684,
+        "DEF": 342
+      }
+    },
+    {
+      "rank": 172,
+      "id": "relic_172",
+      "name": "巴山丹漆",
+      "family": "九牧贡物",
+      "exp_from_previous": 48,
+      "total_exp": 4596,
+      "team_effect_bp": {
+        "ATK": 516,
+        "HP": 688,
+        "DEF": 344
+      }
+    },
+    {
+      "rank": 173,
+      "id": "relic_173",
+      "name": "合浦明珠",
+      "family": "九牧贡物",
+      "exp_from_previous": 48,
+      "total_exp": 4644,
+      "team_effect_bp": {
+        "ATK": 519,
+        "HP": 692,
+        "DEF": 346
+      }
+    },
+    {
+      "rank": 174,
+      "id": "relic_174",
+      "name": "辽东玄铁",
+      "family": "九牧贡物",
+      "exp_from_previous": 49,
+      "total_exp": 4693,
+      "team_effect_bp": {
+        "ATK": 522,
+        "HP": 696,
+        "DEF": 348
+      }
+    },
+    {
+      "rank": 175,
+      "id": "relic_175",
+      "name": "蜀锦鸾纹",
+      "family": "九牧贡物",
+      "exp_from_previous": 49,
+      "total_exp": 4742,
+      "team_effect_bp": {
+        "ATK": 525,
+        "HP": 700,
+        "DEF": 350
+      }
+    },
+    {
+      "rank": 176,
+      "id": "relic_176",
+      "name": "南海玳瑁",
+      "family": "九牧贡物",
+      "exp_from_previous": 49,
+      "total_exp": 4791,
+      "team_effect_bp": {
+        "ATK": 528,
+        "HP": 704,
+        "DEF": 352
+      }
+    },
+    {
+      "rank": 177,
+      "id": "relic_177",
+      "name": "岷江水晶",
+      "family": "九牧贡物",
+      "exp_from_previous": 49,
+      "total_exp": 4840,
+      "team_effect_bp": {
+        "ATK": 531,
+        "HP": 708,
+        "DEF": 354
+      }
+    },
+    {
+      "rank": 178,
+      "id": "relic_178",
+      "name": "陇右金砂",
+      "family": "九牧贡物",
+      "exp_from_previous": 50,
+      "total_exp": 4890,
+      "team_effect_bp": {
+        "ATK": 534,
+        "HP": 712,
+        "DEF": 356
+      }
+    },
+    {
+      "rank": 179,
+      "id": "relic_179",
+      "name": "云梦彩石",
+      "family": "九牧贡物",
+      "exp_from_previous": 50,
+      "total_exp": 4940,
+      "team_effect_bp": {
+        "ATK": 537,
+        "HP": 716,
+        "DEF": 358
+      }
+    },
+    {
+      "rank": 180,
+      "id": "relic_180",
+      "name": "九州贡图",
+      "family": "九牧贡物",
+      "exp_from_previous": 50,
+      "total_exp": 4990,
+      "team_effect_bp": {
+        "ATK": 540,
+        "HP": 720,
+        "DEF": 360
+      }
+    },
+    {
+      "rank": 181,
+      "id": "relic_181",
+      "name": "河防策",
+      "family": "经世鸿篇",
+      "exp_from_previous": 50,
+      "total_exp": 5040,
+      "team_effect_bp": {
+        "ATK": 543,
+        "HP": 724,
+        "DEF": 362
+      }
+    },
+    {
+      "rank": 182,
+      "id": "relic_182",
+      "name": "盐铁论笺",
+      "family": "经世鸿篇",
+      "exp_from_previous": 51,
+      "total_exp": 5091,
+      "team_effect_bp": {
+        "ATK": 546,
+        "HP": 728,
+        "DEF": 364
+      }
+    },
+    {
+      "rank": 183,
+      "id": "relic_183",
+      "name": "均田草案",
+      "family": "经世鸿篇",
+      "exp_from_previous": 51,
+      "total_exp": 5142,
+      "team_effect_bp": {
+        "ATK": 549,
+        "HP": 732,
+        "DEF": 366
+      }
+    },
+    {
+      "rank": 184,
+      "id": "relic_184",
+      "name": "农政图记",
+      "family": "经世鸿篇",
+      "exp_from_previous": 51,
+      "total_exp": 5193,
+      "team_effect_bp": {
+        "ATK": 552,
+        "HP": 736,
+        "DEF": 368
+      }
+    },
+    {
+      "rank": 185,
+      "id": "relic_185",
+      "name": "驿路全书",
+      "family": "经世鸿篇",
+      "exp_from_previous": 51,
+      "total_exp": 5244,
+      "team_effect_bp": {
+        "ATK": 555,
+        "HP": 740,
+        "DEF": 370
+      }
+    },
+    {
+      "rank": 186,
+      "id": "relic_186",
+      "name": "军粮会要",
+      "family": "经世鸿篇",
+      "exp_from_previous": 52,
+      "total_exp": 5296,
+      "team_effect_bp": {
+        "ATK": 558,
+        "HP": 744,
+        "DEF": 372
+      }
+    },
+    {
+      "rank": 187,
+      "id": "relic_187",
+      "name": "选官要义",
+      "family": "经世鸿篇",
+      "exp_from_previous": 52,
+      "total_exp": 5348,
+      "team_effect_bp": {
+        "ATK": 561,
+        "HP": 748,
+        "DEF": 374
+      }
+    },
+    {
+      "rank": 188,
+      "id": "relic_188",
+      "name": "州郡职掌",
+      "family": "经世鸿篇",
+      "exp_from_previous": 52,
+      "total_exp": 5400,
+      "team_effect_bp": {
+        "ATK": 564,
+        "HP": 752,
+        "DEF": 376
+      }
+    },
+    {
+      "rank": 189,
+      "id": "relic_189",
+      "name": "平准纪策",
+      "family": "经世鸿篇",
+      "exp_from_previous": 52,
+      "total_exp": 5452,
+      "team_effect_bp": {
+        "ATK": 567,
+        "HP": 756,
+        "DEF": 378
+      }
+    },
+    {
+      "rank": 190,
+      "id": "relic_190",
+      "name": "治世金匮",
+      "family": "经世鸿篇",
+      "exp_from_previous": 53,
+      "total_exp": 5505,
+      "team_effect_bp": {
+        "ATK": 570,
+        "HP": 760,
+        "DEF": 380
+      }
+    },
+    {
+      "rank": 191,
+      "id": "relic_191",
+      "name": "白玉朝笏",
+      "family": "天府重器",
+      "exp_from_previous": 53,
+      "total_exp": 5558,
+      "team_effect_bp": {
+        "ATK": 573,
+        "HP": 764,
+        "DEF": 382
+      }
+    },
+    {
+      "rank": 192,
+      "id": "relic_192",
+      "name": "苍龙礼璧",
+      "family": "天府重器",
+      "exp_from_previous": 53,
+      "total_exp": 5611,
+      "team_effect_bp": {
+        "ATK": 576,
+        "HP": 768,
+        "DEF": 384
+      }
+    },
+    {
+      "rank": 193,
+      "id": "relic_193",
+      "name": "朱雀金尊",
+      "family": "天府重器",
+      "exp_from_previous": 53,
+      "total_exp": 5664,
+      "team_effect_bp": {
+        "ATK": 579,
+        "HP": 772,
+        "DEF": 386
+      }
+    },
+    {
+      "rank": 194,
+      "id": "relic_194",
+      "name": "玄武铜鉴",
+      "family": "天府重器",
+      "exp_from_previous": 54,
+      "total_exp": 5718,
+      "team_effect_bp": {
+        "ATK": 582,
+        "HP": 776,
+        "DEF": 388
+      }
+    },
+    {
+      "rank": 195,
+      "id": "relic_195",
+      "name": "太常玉磬",
+      "family": "天府重器",
+      "exp_from_previous": 54,
+      "total_exp": 5772,
+      "team_effect_bp": {
+        "ATK": 585,
+        "HP": 780,
+        "DEF": 390
+      }
+    },
+    {
+      "rank": 196,
+      "id": "relic_196",
+      "name": "山河鎏金鼎",
+      "family": "天府重器",
+      "exp_from_previous": 54,
+      "total_exp": 5826,
+      "team_effect_bp": {
+        "ATK": 588,
+        "HP": 784,
+        "DEF": 392
+      }
+    },
+    {
+      "rank": 197,
+      "id": "relic_197",
+      "name": "社稷五色坛",
+      "family": "天府重器",
+      "exp_from_previous": 54,
+      "total_exp": 5880,
+      "team_effect_bp": {
+        "ATK": 591,
+        "HP": 788,
+        "DEF": 394
+      }
+    },
+    {
+      "rank": 198,
+      "id": "relic_198",
+      "name": "九域金匮",
+      "family": "天府重器",
+      "exp_from_previous": 55,
+      "total_exp": 5935,
+      "team_effect_bp": {
+        "ATK": 594,
+        "HP": 792,
+        "DEF": 396
+      }
+    },
+    {
+      "rank": 199,
+      "id": "relic_199",
+      "name": "天府宝鉴",
+      "family": "天府重器",
+      "exp_from_previous": 55,
+      "total_exp": 5990,
+      "team_effect_bp": {
+        "ATK": 597,
+        "HP": 796,
+        "DEF": 398
+      }
+    },
+    {
+      "rank": 200,
+      "id": "relic_200",
+      "name": "九州山河卷",
+      "family": "天府重器",
+      "exp_from_previous": 55,
+      "total_exp": 6045,
+      "team_effect_bp": {
+        "ATK": 600,
+        "HP": 800,
+        "DEF": 400
+      }
+    }
+  ],
+  "special": [
+    {
+      "id": "antique_001",
+      "name": "传国玉玺",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 40
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_FinalDmgUp": 0.15,
+        "team_FinalDmgDown": 0.15
+      },
+      "also_granted_by_item": "treasure_yuxi"
+    },
+    {
+      "id": "antique_002",
+      "name": "孙子兵法",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 80
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_SkillDmgUp": 0.28
+      },
+      "also_granted_by_item": "treasure_2"
+    },
+    {
+      "id": "antique_003",
+      "name": "青囊书",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 120
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_HealBonus": 0.3
+      },
+      "also_granted_by_item": "treasure_3"
+    },
+    {
+      "id": "antique_004",
+      "name": "太平要术",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 160
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_EffectHit": 0.25,
+        "TacticPower": 0.3
+      },
+      "also_granted_by_item": "treasure_4"
+    },
+    {
+      "id": "antique_005",
+      "name": "孟德新书",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_ATK": 0.22
+      },
+      "also_granted_by_item": "treasure_5"
+    },
+    {
+      "id": "antique_006",
+      "name": "春秋左传",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 240
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_HP": 0.25
+      },
+      "also_granted_by_item": "treasure_6"
+    },
+    {
+      "id": "antique_007",
+      "name": "遁甲天书",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 280
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "team_DodgeRate": 0.12
+      },
+      "also_granted_by_item": "treasure_7"
+    },
+    {
+      "id": "antique_008",
+      "name": "墨子机关录",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 320
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      },
+      "legacy_equipped_effect_at_full": {
+        "gate_damage": 0.4
+      },
+      "also_granted_by_item": "treasure_8"
+    },
+    {
+      "id": "antique_009",
+      "name": "河图",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 360
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_010",
+      "name": "洛书",
+      "family": "传世原藏",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_011",
+      "name": "随侯珠",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 4
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_012",
+      "name": "和氏璧",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 8
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_013",
+      "name": "昆山璞",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 12
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_014",
+      "name": "赤城丹髓",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 16
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_015",
+      "name": "丹阳赤铜",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 20
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_016",
+      "name": "玄圃玉英",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 24
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_017",
+      "name": "洛浦明珰",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_018",
+      "name": "蓬莱珊瑚",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 32
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_019",
+      "name": "桂岭夜光",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 36
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_020",
+      "name": "南溟龙珠",
+      "family": "九州奇珍",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 40
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_021",
+      "name": "紫微星盘",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 50
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_022",
+      "name": "北辰玉衡",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 100
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_023",
+      "name": "太一浑仪",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 150
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_024",
+      "name": "九曜天枢",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_025",
+      "name": "太阴宝镜",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 250
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_026",
+      "name": "日月合璧",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 300
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_027",
+      "name": "白虹贯日图",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 350
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_028",
+      "name": "天狼星晷",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_029",
+      "name": "荧惑火轮",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 450
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_030",
+      "name": "瑶光仪",
+      "family": "天文秘器",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 500
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_031",
+      "name": "武侯心书",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 50
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_032",
+      "name": "太公六韬",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 100
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_033",
+      "name": "黄石三略",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 150
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_034",
+      "name": "鬼谷遗篇",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_035",
+      "name": "商君竹策",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 250
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_036",
+      "name": "韩非遗墨",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 300
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_037",
+      "name": "淮南鸿烈",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 350
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_038",
+      "name": "山海古经",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_039",
+      "name": "楚辞玉册",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 450
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_040",
+      "name": "文心残璧",
+      "family": "典籍孤本",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 500
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_041",
+      "name": "云梦泽图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 1440
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_042",
+      "name": "赤壁风候图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 2880
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_043",
+      "name": "华容泽道图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 4320
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_044",
+      "name": "秦岭栈道图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 5760
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_045",
+      "name": "蜀中百川图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 7200
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_046",
+      "name": "江左水师图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 8640
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_047",
+      "name": "昆仑云图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 10080
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_048",
+      "name": "华岳玉简",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 11520
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_049",
+      "name": "洛水神图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 12960
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_050",
+      "name": "九州分野图",
+      "family": "山川灵图",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 14400
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_051",
+      "name": "铜雀金羽",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_052",
+      "name": "永安宫玺",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_053",
+      "name": "长乐金灯",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_054",
+      "name": "未央天禄",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_055",
+      "name": "晋阳玄璧",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_056",
+      "name": "延熹铜鉴",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_057",
+      "name": "建安宝匣",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_058",
+      "name": "景初金匮",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_059",
+      "name": "章武玉符",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_060",
+      "name": "黄武金册",
+      "family": "宫阙重宝",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_061",
+      "name": "木牛机关心",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_062",
+      "name": "流马行枢",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_063",
+      "name": "候风地动仪",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_064",
+      "name": "指南金车",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_065",
+      "name": "百炼水排",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_066",
+      "name": "云梯木范",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_067",
+      "name": "玉衡连弩图",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_068",
+      "name": "龙骨机轮",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_069",
+      "name": "六壬金盘",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_070",
+      "name": "神鸢翼轴",
+      "family": "机关秘藏",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_071",
+      "name": "焦尾遗琴",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_072",
+      "name": "绿绮玉琴",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_073",
+      "name": "号钟金徽",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_074",
+      "name": "绕梁瑶琴",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_075",
+      "name": "东皇编钟",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_076",
+      "name": "凤鸣九管",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_077",
+      "name": "云门石磬",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_078",
+      "name": "韶乐玉谱",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_079",
+      "name": "蓬山清籁",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_080",
+      "name": "赤乌铜铙",
+      "family": "古乐清音",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_081",
+      "name": "盟津金书",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_082",
+      "name": "白马盟璧",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_083",
+      "name": "明堂九锡",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_084",
+      "name": "石渠金简",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_085",
+      "name": "天禄校书印",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_086",
+      "name": "东观史牍",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_087",
+      "name": "昆阳盟符",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_088",
+      "name": "汉室玉节",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_089",
+      "name": "河西封泥",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_090",
+      "name": "大汉国书",
+      "family": "社稷信物",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_091",
+      "name": "麒麟蹄印",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_092",
+      "name": "凤凰遗翎",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_093",
+      "name": "白泽宝图",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_094",
+      "name": "应龙鳞玦",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_095",
+      "name": "玄龟负书",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_096",
+      "name": "朱鸟瑞玉",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_097",
+      "name": "青鸾云佩",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    },
+    {
+      "id": "antique_098",
+      "name": "苍麟夜璧",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "ATK": 10
+      }
+    },
+    {
+      "id": "antique_099",
+      "name": "腾蛇星石",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "HP": 10
+      }
+    },
+    {
+      "id": "antique_100",
+      "name": "五德玉鼎",
+      "family": "瑞物祥征",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "DEF": 10
+      }
+    }
+  ],
+  "progression": {
+    "initial_rank": 1,
+    "first_unlock_day": 18,
+    "xp_item": {
+      "item_id": "treasure_jade",
+      "xp_each": 1
+    },
+    "threshold": "投入鉴宝玉计入累计经验，取 total_exp 不超过当前经验的最高阶。当次可跨多阶；按实际需要消耗整单位，满阶余料留背包。",
+    "regular_attribute": "只取当前阶 team_effect_bp 的绝对值；历史形态可展示。10000基点=100%。"
+  },
+  "collection": {
+    "scope": "account",
+    "apply": "100种特殊珍宝各自首次解锁立即增加常驻账号属性。已满足的历史条件在系统开放时补判，具名奖励可提前登记。标识为账号+特殊珍宝ID，重复领取不再加属性。",
+    "stat_group": "全军基础百分比同组相加，按万分之一记。",
+    "acquisition": "以下门槛为永久可达的独立领取条件，活动直授通过同一解锁接口。"
+  },
+  "metric_definitions": [
+    {
+      "id": "main_stage_highest",
+      "basis": "主线最高连续首通关号",
+      "counter": "historical_max",
+      "event": "main_stage_clear",
+      "value_field": "stage_id",
+      "match": {}
+    },
+    {
+      "id": "elite_distinct_first_wins",
+      "basis": "不同精英关首通数",
+      "counter": "distinct_count",
+      "event": "elite_stage_clear",
+      "value_field": "elite_id",
+      "match": {
+        "first_clear": true
+      }
+    },
+    {
+      "id": "tower_highest",
+      "basis": "过关斩将最高层",
+      "counter": "historical_max",
+      "event": "tower_floor_clear",
+      "value_field": "floor",
+      "match": {}
+    },
+    {
+      "id": "daily_dungeon_victories",
+      "basis": "任意日常副本胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success"
+      }
+    },
+    {
+      "id": "sheji_held_minutes",
+      "basis": "累计结算的社稷占领分钟",
+      "counter": "floor_total_seconds_divided_by_60",
+      "event": "sheji_income_settled",
+      "value_field": "newly_settled_seconds",
+      "match": {}
+    },
+    {
+      "id": "training_victories",
+      "basis": "演武练兵胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "training"
+      }
+    },
+    {
+      "id": "library_victories",
+      "basis": "卧龙藏书胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "library"
+      }
+    },
+    {
+      "id": "treasury_victories",
+      "basis": "铜雀敛财胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "treasury"
+      }
+    },
+    {
+      "id": "excavation_victories",
+      "basis": "摸金校尉胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "excavation"
+      }
+    },
+    {
+      "id": "pasture_victories",
+      "basis": "塞外牧马胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "pasture"
+      }
+    }
+  ],
+  "legacy": {
+    "names": [
+      "传国玉玺",
+      "孙子兵法",
+      "青囊书",
+      "太平要术",
+      "孟德新书",
+      "春秋左传",
+      "遁甲天书",
+      "墨子机关录"
+    ],
+    "map_by_name": {
+      "传国玉玺": "antique_001",
+      "孙子兵法": "antique_002",
+      "青囊书": "antique_003",
+      "太平要术": "antique_004",
+      "孟德新书": "antique_005",
+      "春秋左传": "antique_006",
+      "遁甲天书": "antique_007",
+      "墨子机关录": "antique_008"
+    },
+    "item_alias": {
+      "treasure_yuxi": "antique_001",
+      "treasure_2": "antique_002",
+      "treasure_3": "antique_003",
+      "treasure_4": "antique_004",
+      "treasure_5": "antique_005",
+      "treasure_6": "antique_006",
+      "treasure_7": "antique_007",
+      "treasure_8": "antique_008"
+    },
+    "conversion": "按账号迁移一次：旧珍宝保留收藏和历史星数，旧已投入鉴宝玉按账本（无账本则15×各已升星级平方逐级求和）转入账号普通经验；满阶余量返玉。读取已装备的旧珍宝为单队佩饰。",
+    "equipped": "旧八件的专项能力继续由每队一个佩饰位承载。实际倍率取 max(旧星数/10，普通阶/200)，不超过1；数值与普通线/特殊收藏分项。新直授可立刻获永久属性。",
+    "regrant": "同一迁移号与领取事件仅入账一次。",
+    "duplicate_named_item": {
+      "scope": "已持有藏品后新业务号实际发放的旧具名道具，每份触发一次；首次奖励仅激活一次。历史任务补领、迁移和同一业务重试均不触发折返。",
+      "grant": {
+        "item_id": "treasure_jade",
+        "quantity": 15
+      },
+      "key": [
+        "account_id",
+        "reward_event_id",
+        "reward_line_index"
+      ]
+    },
+    "named_item_award": "按 item_alias 解析已结算的旧道具。首次获得即开图鉴，并将旧八件专属佩饰能力至少设为旧1星；新业务的重复具名道具取 duplicate_named_item。"
+  },
+  "full_special_collection_bonus_bp": {
+    "ATK": 300,
+    "HP": 400,
+    "DEF": 300
+  },
+  "settlement": {
+    "unlock_key": [
+      "account_id",
+      "special_id"
+    ],
+    "progress_key": [
+      "account_id",
+      "event_id"
+    ],
+    "batch": "扫荡按有效胜利次数，历史最高与首通以持久记录补录。离线持城以结算的净秒累计，不逐段取整。",
+    "grant": "特殊资格、拥有记录、属性版本同事务入账；遇到已拥有条目返回已领取。重复投放无额外属性。",
+    "snapshots": "占领中与战斗中的阵容读取既有快照；下一次部署或开战才取新值。"
+  }
+}

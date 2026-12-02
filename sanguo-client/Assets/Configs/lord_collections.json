@@ -1,0 +1,3198 @@
+{
+  "version": "3.4",
+  "owner": "lord",
+  "scope": "全账号所有上阵武将，包括五套编队。按已拥有藏品汇总一次，同一武将在不同编队中的展示不重复计层。",
+  "rules": {
+    "unlock_shards": 40,
+    "unlock_level": 1,
+    "max_level": 60,
+    "shards_after_unlock": "多余碎片保留背包，打开自选箱前显示拥有与缺口；同名碎片不替代通用升级材料。",
+    "effect_unit": "百万分比整数 ppm，10,000 ppm=1%。面板报值为当前等级总值，不将各等级相加。",
+    "benefit": "base_ppm + (level-1) × per_level_ppm；未解锁按零，只有本类通用材料用于升级。",
+    "grant": "账户、类别、藏品ID唯一；解锁扣40片与发所有权同时记账，升级和扣材料使用同一操作回执。武将重生不读写这里。",
+    "drops": "常驻商店的自选箱每份给一片对应藏品碎片，首通及常驻副本产出见 PVE 配表。",
+    "ownership_key": [
+      "account_id",
+      "collection_kind",
+      "collection_id"
+    ],
+    "quality_policy": {
+      "fixed_by": "id",
+      "usage": [
+        "catalog_badge",
+        "filter",
+        "sort",
+        "choice_preview"
+      ],
+      "effect_multiplier": false,
+      "budget_reference_level": 60,
+      "family_quota": {
+        "legend": 1,
+        "epic": 4,
+        "rare": 5
+      },
+      "scoring": "发布编目时只在同类同器族内比较。每项属性分别除以本器族该属性的60级最大值，再按本族权重加总；同分按名称Unicode顺序、ID。前五件进入本族高品质候选，由器形、职能或工艺特点选定一件代表为传说，余四件为史诗。其余五件为精良。各族固化候选ID、代表ID及题材理由，运行时直接读条目quality。",
+      "stability": "条目quality是已发布的固定品质。这里的满级预算用于说明本版编目依据。升级、穿戴、拥有状态、存量归属和既有自选箱均按原规则。展示筛选不向伤害、养成费或掉率额外传入品质倍率。"
+    }
+  },
+  "collections": {
+    "lord_artifact": {
+      "name": "主公神器",
+      "module_id": 31,
+      "unlock_server_day": 11,
+      "item_id": "lord_artifact_essence",
+      "level_costs": [
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        10,
+        11,
+        11,
+        12,
+        12,
+        12,
+        14,
+        14,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        19,
+        19,
+        20,
+        21,
+        22,
+        22,
+        23,
+        24,
+        24,
+        26,
+        26,
+        27,
+        28,
+        29,
+        29,
+        31,
+        31,
+        32,
+        33,
+        34,
+        34,
+        36,
+        37,
+        37,
+        39,
+        39,
+        40,
+        42,
+        42,
+        43,
+        45,
+        46,
+        46,
+        48
+      ],
+      "cost_index": "目标等级减2",
+      "shard_choice_item_id": "lord_artifact_shard_choice",
+      "entries": [
+        {
+          "id": "lord_artifact_001",
+          "name": "山河敕印",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_001",
+          "effects": {
+            "ATK": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "CritRate": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_002",
+          "name": "玄鸟命玺",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_002",
+          "effects": {
+            "ATK": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "CritRate": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_003",
+          "name": "白泽灵章",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_003",
+          "effects": {
+            "ATK": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "CritRate": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_004",
+          "name": "紫绶镇印",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_004",
+          "effects": {
+            "ATK": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "CritRate": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_005",
+          "name": "丹霄云印",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_005",
+          "effects": {
+            "ATK": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "CritRate": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_006",
+          "name": "承露玉钤",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_006",
+          "effects": {
+            "ATK": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "CritRate": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_007",
+          "name": "青麟国玺",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_007",
+          "effects": {
+            "ATK": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "CritRate": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_008",
+          "name": "北辰御印",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_008",
+          "effects": {
+            "ATK": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "CritRate": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_009",
+          "name": "太常法印",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_009",
+          "effects": {
+            "ATK": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "CritRate": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_010",
+          "name": "九牧皇章",
+          "family": "印玺",
+          "unlock_item_id": "lord_artifact_shard_010",
+          "effects": {
+            "ATK": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "CritRate": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_011",
+          "name": "十二旒冕",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_011",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "EffectRes": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_012",
+          "name": "青羽华盖",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_012",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "EffectRes": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_013",
+          "name": "白旄黄钺",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_013",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "EffectRes": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_014",
+          "name": "玄纁朝珩",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_014",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "EffectRes": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_015",
+          "name": "金节天旌",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_015",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "EffectRes": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_016",
+          "name": "碧霞云幢",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_016",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "EffectRes": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_017",
+          "name": "岚纹卤簿",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_017",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "EffectRes": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_018",
+          "name": "赤霄仪刀",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_018",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "EffectRes": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_019",
+          "name": "紫玉麾节",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_019",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "EffectRes": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_020",
+          "name": "八方镇圭",
+          "family": "仪仗",
+          "unlock_item_id": "lord_artifact_shard_020",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "EffectRes": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_021",
+          "name": "列宿灵镜",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_021",
+          "effects": {
+            "DEF": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "SkillDmgDown": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_022",
+          "name": "司夜铜鉴",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_022",
+          "effects": {
+            "DEF": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "SkillDmgDown": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_023",
+          "name": "凝霜宝鉴",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_023",
+          "effects": {
+            "DEF": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "SkillDmgDown": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_024",
+          "name": "烛幽琉璃镜",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_024",
+          "effects": {
+            "DEF": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "SkillDmgDown": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_025",
+          "name": "青冥霞镜",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_025",
+          "effects": {
+            "DEF": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "SkillDmgDown": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_026",
+          "name": "昆仑日轮",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_026",
+          "effects": {
+            "DEF": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "SkillDmgDown": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_027",
+          "name": "镜海珠盘",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_027",
+          "effects": {
+            "DEF": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "SkillDmgDown": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_028",
+          "name": "流萤明镜",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_028",
+          "effects": {
+            "DEF": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "SkillDmgDown": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_029",
+          "name": "天市玉鉴",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_029",
+          "effects": {
+            "DEF": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "SkillDmgDown": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_030",
+          "name": "两仪照影镜",
+          "family": "灵鉴",
+          "unlock_item_id": "lord_artifact_shard_030",
+          "effects": {
+            "DEF": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "SkillDmgDown": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_031",
+          "name": "定阵兵盘",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_031",
+          "effects": {
+            "ATK": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "ArmorPen": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_032",
+          "name": "龙韬铁券",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_032",
+          "effects": {
+            "ATK": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "ArmorPen": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_033",
+          "name": "武侯令简",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_033",
+          "effects": {
+            "ATK": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "ArmorPen": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_034",
+          "name": "鸣金神铙",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_034",
+          "effects": {
+            "ATK": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "ArmorPen": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_035",
+          "name": "破晓雷鼓",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_035",
+          "effects": {
+            "ATK": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "ArmorPen": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_036",
+          "name": "北牙军节",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_036",
+          "effects": {
+            "ATK": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "ArmorPen": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_037",
+          "name": "白虹督令",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_037",
+          "effects": {
+            "ATK": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "ArmorPen": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_038",
+          "name": "长风战角",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_038",
+          "effects": {
+            "ATK": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "ArmorPen": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_039",
+          "name": "虎帐星枢",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_039",
+          "effects": {
+            "ATK": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "ArmorPen": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_040",
+          "name": "百胜牙璋",
+          "family": "镇军",
+          "unlock_item_id": "lord_artifact_shard_040",
+          "effects": {
+            "ATK": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "ArmorPen": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_041",
+          "name": "云中玉觞",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_041",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "HealBonus": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_042",
+          "name": "河伯祭璧",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_042",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "HealBonus": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_043",
+          "name": "山君镇璋",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_043",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "HealBonus": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_044",
+          "name": "望舒月盏",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_044",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "HealBonus": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_045",
+          "name": "太社灵壤",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_045",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "HealBonus": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_046",
+          "name": "青帝春圭",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_046",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "HealBonus": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_047",
+          "name": "赤帝炎琮",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_047",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "HealBonus": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_048",
+          "name": "白帝霜钺",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_048",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "HealBonus": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_049",
+          "name": "玄帝冬璜",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_049",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "HealBonus": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_050",
+          "name": "中岳镇圭",
+          "family": "御祀",
+          "unlock_item_id": "lord_artifact_shard_050",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "HealBonus": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_051",
+          "name": "璇玑仪盖",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_051",
+          "effects": {
+            "DEF": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "EffectHit": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_052",
+          "name": "九衡星尺",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_052",
+          "effects": {
+            "DEF": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "EffectHit": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_053",
+          "name": "云台测景柱",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_053",
+          "effects": {
+            "DEF": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "EffectHit": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_054",
+          "name": "白露象盘",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_054",
+          "effects": {
+            "DEF": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "EffectHit": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_055",
+          "name": "青龙宿图",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_055",
+          "effects": {
+            "DEF": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "EffectHit": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_056",
+          "name": "望日朱衡",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_056",
+          "effects": {
+            "DEF": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "EffectHit": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_057",
+          "name": "太微观仪",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_057",
+          "effects": {
+            "DEF": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "EffectHit": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_058",
+          "name": "天门斗钥",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_058",
+          "effects": {
+            "DEF": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "EffectHit": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_059",
+          "name": "平朔玉轮",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_059",
+          "effects": {
+            "DEF": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "EffectHit": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_060",
+          "name": "羲和日轨",
+          "family": "观象",
+          "unlock_item_id": "lord_artifact_shard_060",
+          "effects": {
+            "DEF": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "EffectHit": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_061",
+          "name": "玉振金钟",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_061",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "SkillDmgUp": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_062",
+          "name": "丹凤宫箫",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_062",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "SkillDmgUp": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_063",
+          "name": "秋声缶",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_063",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "SkillDmgUp": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_064",
+          "name": "白石云磬",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_064",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "SkillDmgUp": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_065",
+          "name": "碧海潮琴",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_065",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "SkillDmgUp": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_066",
+          "name": "铜龙大鼓",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_066",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "SkillDmgUp": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_067",
+          "name": "长鸣雅瑟",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_067",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "SkillDmgUp": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_068",
+          "name": "回天玉笙",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_068",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "SkillDmgUp": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_069",
+          "name": "朱弦凤筑",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_069",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "SkillDmgUp": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_070",
+          "name": "五音和鼎",
+          "family": "宫乐",
+          "unlock_item_id": "lord_artifact_shard_070",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "SkillDmgUp": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_071",
+          "name": "十驿神符",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_071",
+          "effects": {
+            "ATK": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "TroopBonus": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_072",
+          "name": "河图羽檄",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_072",
+          "effects": {
+            "ATK": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "TroopBonus": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_073",
+          "name": "玉门急符",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_073",
+          "effects": {
+            "ATK": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "TroopBonus": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_074",
+          "name": "天狼飞签",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_074",
+          "effects": {
+            "ATK": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "TroopBonus": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_075",
+          "name": "浮云凤邮",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_075",
+          "effects": {
+            "ATK": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "TroopBonus": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_076",
+          "name": "玄关金钥",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_076",
+          "effects": {
+            "ATK": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "TroopBonus": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_077",
+          "name": "千城帛诏",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_077",
+          "effects": {
+            "ATK": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "TroopBonus": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_artifact_078",
+          "name": "雁门云契",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_078",
+          "effects": {
+            "ATK": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "TroopBonus": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_artifact_079",
+          "name": "通海瑞节",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_079",
+          "effects": {
+            "ATK": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "TroopBonus": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_artifact_080",
+          "name": "六合使旌",
+          "family": "传令",
+          "unlock_item_id": "lord_artifact_shard_080",
+          "effects": {
+            "ATK": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "TroopBonus": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        }
+      ],
+      "full_collection_at_level_60_ppm": {
+        "ATK": 43245,
+        "CritRate": 5401,
+        "HP": 43245,
+        "EffectRes": 5401,
+        "DEF": 28830,
+        "SkillDmgDown": 5401,
+        "ArmorPen": 5401,
+        "HealBonus": 5401,
+        "EffectHit": 5401,
+        "SkillDmgUp": 5401,
+        "TroopBonus": 5401
+      },
+      "quality_families": {
+        "印玺": {
+          "weights": {
+            "ATK": 2,
+            "CritRate": 1
+          },
+          "basis": "主公印信以全军基础攻击为主，暴击作为其次。",
+          "shortlist_ids": [
+            "lord_artifact_003",
+            "lord_artifact_005",
+            "lord_artifact_008",
+            "lord_artifact_009",
+            "lord_artifact_010"
+          ],
+          "representative_id": "lord_artifact_010",
+          "representative_reason": "九牧合为一章，能清楚表达这组印玺所代表的统辖权。"
+        },
+        "仪仗": {
+          "weights": {
+            "HP": 2,
+            "EffectRes": 1
+          },
+          "basis": "仪仗偏向阵容兵力，兼顾效果抵抗。",
+          "shortlist_ids": [
+            "lord_artifact_013",
+            "lord_artifact_015",
+            "lord_artifact_018",
+            "lord_artifact_019",
+            "lord_artifact_020"
+          ],
+          "representative_id": "lord_artifact_013",
+          "representative_reason": "旄与钺并列，比一件饰物更能说明授予统军权的仪节。"
+        },
+        "灵鉴": {
+          "weights": {
+            "DEF": 1,
+            "SkillDmgDown": 2
+          },
+          "basis": "灵鉴系列特征为抵御技能，专门比较其技能减伤。",
+          "shortlist_ids": [
+            "lord_artifact_023",
+            "lord_artifact_025",
+            "lord_artifact_026",
+            "lord_artifact_028",
+            "lord_artifact_029"
+          ],
+          "representative_id": "lord_artifact_026",
+          "representative_reason": "用日轮的镜面意象统摄同组的照鉴题材。"
+        },
+        "镇军": {
+          "weights": {
+            "ATK": 1,
+            "ArmorPen": 2
+          },
+          "basis": "镇军系列重视对高防目标的破甲表现。",
+          "shortlist_ids": [
+            "lord_artifact_033",
+            "lord_artifact_035",
+            "lord_artifact_036",
+            "lord_artifact_038",
+            "lord_artifact_039"
+          ],
+          "representative_id": "lord_artifact_033",
+          "representative_reason": "以部署军令的简牍作为镇军器代表，对应发令调阵。"
+        },
+        "御祀": {
+          "weights": {
+            "HP": 1,
+            "HealBonus": 2
+          },
+          "basis": "御祀以医疗增幅作系列特征。",
+          "shortlist_ids": [
+            "lord_artifact_043",
+            "lord_artifact_045",
+            "lord_artifact_046",
+            "lord_artifact_048",
+            "lord_artifact_049"
+          ],
+          "representative_id": "lord_artifact_045",
+          "representative_reason": "社土直指祭祀土地的礼制主题。"
+        },
+        "观象": {
+          "weights": {
+            "DEF": 1,
+            "EffectHit": 2
+          },
+          "basis": "观象以效果命中为特色，防御补充其定位。",
+          "shortlist_ids": [
+            "lord_artifact_053",
+            "lord_artifact_055",
+            "lord_artifact_056",
+            "lord_artifact_058",
+            "lord_artifact_059"
+          ],
+          "representative_id": "lord_artifact_053",
+          "representative_reason": "借影长校时，是这组器物中具体可辨的观测用途。"
+        },
+        "宫乐": {
+          "weights": {
+            "HP": 1,
+            "SkillDmgUp": 1
+          },
+          "basis": "宫乐兼顾持续作战与技能伤害，按两者等权编目。",
+          "shortlist_ids": [
+            "lord_artifact_063",
+            "lord_artifact_065",
+            "lord_artifact_066",
+            "lord_artifact_068",
+            "lord_artifact_069"
+          ],
+          "representative_id": "lord_artifact_069",
+          "representative_reason": "弦与筑明确点出乐器形制，可与宫乐组的琴、笙、鼓区别。"
+        },
+        "传令": {
+          "weights": {
+            "ATK": 1,
+            "TroopBonus": 1
+          },
+          "basis": "传令覆盖基础攻势和兵种协同，等权衡量。",
+          "shortlist_ids": [
+            "lord_artifact_073",
+            "lord_artifact_075",
+            "lord_artifact_076",
+            "lord_artifact_078",
+            "lord_artifact_079"
+          ],
+          "representative_id": "lord_artifact_078",
+          "representative_reason": "以边关和符契相合呈现传令验信的用途。"
+        }
+      },
+      "fixed_quality_counts": {
+        "rare": 40,
+        "epic": 32,
+        "legend": 8
+      }
+    },
+    "antique": {
+      "name": "古物",
+      "module_id": 32,
+      "unlock_server_day": 14,
+      "item_id": "antique_polish",
+      "level_costs": [
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        10,
+        10,
+        11,
+        11,
+        11,
+        13,
+        13,
+        13,
+        14,
+        15,
+        15,
+        16,
+        16,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        21,
+        22,
+        23,
+        23,
+        25,
+        25,
+        26,
+        27,
+        28,
+        28,
+        30,
+        30,
+        31,
+        32,
+        33,
+        33,
+        35,
+        36,
+        36,
+        38,
+        38,
+        39,
+        41,
+        41,
+        42,
+        44,
+        45,
+        45,
+        47
+      ],
+      "cost_index": "目标等级减2",
+      "shard_choice_item_id": "antique_shard_choice",
+      "entries": [
+        {
+          "id": "lord_antique_001",
+          "name": "长信松瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_001",
+          "effects": {
+            "DEF": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "ArmorPenRes": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_002",
+          "name": "邺城云瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_002",
+          "effects": {
+            "DEF": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "ArmorPenRes": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_003",
+          "name": "襄阳燕瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_003",
+          "effects": {
+            "DEF": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "ArmorPenRes": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_004",
+          "name": "江陵水兽瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_004",
+          "effects": {
+            "DEF": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "ArmorPenRes": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_005",
+          "name": "武陵稻穗瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_005",
+          "effects": {
+            "DEF": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "ArmorPenRes": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_006",
+          "name": "合肥虎面瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_006",
+          "effects": {
+            "DEF": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "ArmorPenRes": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_007",
+          "name": "许都连珠瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_007",
+          "effects": {
+            "DEF": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "ArmorPenRes": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_008",
+          "name": "广陵回纹瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_008",
+          "effects": {
+            "DEF": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "ArmorPenRes": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_009",
+          "name": "陈仓鱼鳞瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_009",
+          "effects": {
+            "DEF": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "ArmorPenRes": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_010",
+          "name": "永安重檐瓦",
+          "family": "瓦当",
+          "unlock_item_id": "antique_shard_010",
+          "effects": {
+            "DEF": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "ArmorPenRes": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_011",
+          "name": "江津过所",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_011",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "EffectHit": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_012",
+          "name": "肩水传檄",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_012",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "EffectHit": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_013",
+          "name": "居延候簿",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_013",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "EffectHit": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_014",
+          "name": "零陵医简",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_014",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "EffectHit": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_015",
+          "name": "蜀郡算书",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_015",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "EffectHit": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_016",
+          "name": "吴兴田籍",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_016",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "EffectHit": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_017",
+          "name": "南郡谷券",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_017",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "EffectHit": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_018",
+          "name": "武都盐牍",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_018",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "EffectHit": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_019",
+          "name": "陈留诗笺",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_019",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "EffectHit": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_020",
+          "name": "洛阳乐籍",
+          "family": "简牍",
+          "unlock_item_id": "antique_shard_020",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "EffectHit": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_021",
+          "name": "对鹿锦囊",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_021",
+          "effects": {
+            "ATK": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "CritRes": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_022",
+          "name": "龙凤绮带",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_022",
+          "effects": {
+            "ATK": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "CritRes": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_023",
+          "name": "碧草纹绫",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_023",
+          "effects": {
+            "ATK": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "CritRes": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_024",
+          "name": "云鹤披帛",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_024",
+          "effects": {
+            "ATK": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "CritRes": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_025",
+          "name": "回文绣片",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_025",
+          "effects": {
+            "ATK": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "CritRes": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_026",
+          "name": "青鸟丝履",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_026",
+          "effects": {
+            "ATK": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "CritRes": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_027",
+          "name": "经幡织片",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_027",
+          "effects": {
+            "ATK": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "CritRes": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_028",
+          "name": "葡萄纹锦",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_028",
+          "effects": {
+            "ATK": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "CritRes": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_029",
+          "name": "四合如意绣",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_029",
+          "effects": {
+            "ATK": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "CritRes": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_030",
+          "name": "雁阵织金带",
+          "family": "织绣",
+          "unlock_item_id": "antique_shard_030",
+          "effects": {
+            "ATK": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "CritRes": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_031",
+          "name": "三鱼耳杯",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_031",
+          "effects": {
+            "DEF": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "BlockRate": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_032",
+          "name": "缠枝漆盘",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_032",
+          "effects": {
+            "DEF": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "BlockRate": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_033",
+          "name": "云蝠漆奁",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_033",
+          "effects": {
+            "DEF": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "BlockRate": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_034",
+          "name": "朱墨双层匣",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_034",
+          "effects": {
+            "DEF": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "BlockRate": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_035",
+          "name": "羽人漆壶",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_035",
+          "effects": {
+            "DEF": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "BlockRate": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_036",
+          "name": "楚舞漆屏",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_036",
+          "effects": {
+            "DEF": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "BlockRate": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_037",
+          "name": "虎纹卮",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_037",
+          "effects": {
+            "DEF": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "BlockRate": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_038",
+          "name": "漆绘鸠杖",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_038",
+          "effects": {
+            "DEF": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "BlockRate": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_039",
+          "name": "云豹漆案",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_039",
+          "effects": {
+            "DEF": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "BlockRate": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_040",
+          "name": "连弧食盒",
+          "family": "漆器",
+          "unlock_item_id": "antique_shard_040",
+          "effects": {
+            "DEF": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "BlockRate": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_041",
+          "name": "半两陶范",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_041",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "HealBonus": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_042",
+          "name": "五铢母钱",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_042",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "HealBonus": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_043",
+          "name": "谷纹环钱",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_043",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "HealBonus": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_044",
+          "name": "蜀市直百范",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_044",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "HealBonus": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_045",
+          "name": "江南布泉样",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_045",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "HealBonus": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_046",
+          "name": "长安市券",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_046",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "HealBonus": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_047",
+          "name": "金饼封检",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_047",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "HealBonus": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_048",
+          "name": "银铤戳记",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_048",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "HealBonus": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_049",
+          "name": "秦刀币模",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_049",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "HealBonus": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_050",
+          "name": "丝路驼铃钱",
+          "family": "泉货",
+          "unlock_item_id": "antique_shard_050",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "HealBonus": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_051",
+          "name": "西狭栈道拓",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_051",
+          "effects": {
+            "DEF": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "EffectRes": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_052",
+          "name": "鲁相祠刻",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_052",
+          "effects": {
+            "DEF": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "EffectRes": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_053",
+          "name": "石门车辙铭",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_053",
+          "effects": {
+            "DEF": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "EffectRes": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_054",
+          "name": "河堤界桩",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_054",
+          "effects": {
+            "DEF": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "EffectRes": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_055",
+          "name": "铜山工官记",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_055",
+          "effects": {
+            "DEF": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "EffectRes": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_056",
+          "name": "山阴祈雨碣",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_056",
+          "effects": {
+            "DEF": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "EffectRes": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_057",
+          "name": "江亭题柱",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_057",
+          "effects": {
+            "DEF": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "EffectRes": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_058",
+          "name": "汉津渡铭",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_058",
+          "effects": {
+            "DEF": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "EffectRes": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_059",
+          "name": "南阳乐舞刻",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_059",
+          "effects": {
+            "DEF": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "EffectRes": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_060",
+          "name": "平陵德政碑",
+          "family": "碑铭",
+          "unlock_item_id": "antique_shard_060",
+          "effects": {
+            "DEF": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "EffectRes": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_061",
+          "name": "鼓吹列骑俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_061",
+          "effects": {
+            "ATK": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "TroopBonus": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_062",
+          "name": "灶房庖丁俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_062",
+          "effects": {
+            "ATK": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "TroopBonus": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_063",
+          "name": "高髻乐舞俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_063",
+          "effects": {
+            "ATK": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "TroopBonus": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_064",
+          "name": "抚琴坐俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_064",
+          "effects": {
+            "ATK": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "TroopBonus": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_065",
+          "name": "羽林持戟俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_065",
+          "effects": {
+            "ATK": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "TroopBonus": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_066",
+          "name": "朱彩驭马俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_066",
+          "effects": {
+            "ATK": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "TroopBonus": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_067",
+          "name": "曲水行舟俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_067",
+          "effects": {
+            "ATK": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "TroopBonus": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_068",
+          "name": "庄田耕作俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_068",
+          "effects": {
+            "ATK": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "TroopBonus": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_069",
+          "name": "百工木作俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_069",
+          "effects": {
+            "ATK": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "TroopBonus": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_070",
+          "name": "望楼守卒俑",
+          "family": "陶俑",
+          "unlock_item_id": "antique_shard_070",
+          "effects": {
+            "ATK": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "TroopBonus": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_071",
+          "name": "螭纹砚匣",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_071",
+          "effects": {
+            "HP": {
+              "base_ppm": 180,
+              "per_level_ppm": 19
+            },
+            "SkillDmgDown": {
+              "base_ppm": 65,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_072",
+          "name": "透雕水丞",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_072",
+          "effects": {
+            "HP": {
+              "base_ppm": 185,
+              "per_level_ppm": 20
+            },
+            "SkillDmgDown": {
+              "base_ppm": 67,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_073",
+          "name": "黄石书镇",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_073",
+          "effects": {
+            "HP": {
+              "base_ppm": 190,
+              "per_level_ppm": 21
+            },
+            "SkillDmgDown": {
+              "base_ppm": 69,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_074",
+          "name": "白陶笔插",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_074",
+          "effects": {
+            "HP": {
+              "base_ppm": 195,
+              "per_level_ppm": 22
+            },
+            "SkillDmgDown": {
+              "base_ppm": 71,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_075",
+          "name": "柏木简架",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_075",
+          "effects": {
+            "HP": {
+              "base_ppm": 200,
+              "per_level_ppm": 23
+            },
+            "SkillDmgDown": {
+              "base_ppm": 73,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_076",
+          "name": "绿釉滴水盂",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_076",
+          "effects": {
+            "HP": {
+              "base_ppm": 205,
+              "per_level_ppm": 19
+            },
+            "SkillDmgDown": {
+              "base_ppm": 75,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_077",
+          "name": "鱼腹墨丸",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_077",
+          "effects": {
+            "HP": {
+              "base_ppm": 210,
+              "per_level_ppm": 20
+            },
+            "SkillDmgDown": {
+              "base_ppm": 77,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        },
+        {
+          "id": "lord_antique_078",
+          "name": "嵌贝笔匣",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_078",
+          "effects": {
+            "HP": {
+              "base_ppm": 215,
+              "per_level_ppm": 21
+            },
+            "SkillDmgDown": {
+              "base_ppm": 79,
+              "per_level_ppm": 8
+            }
+          },
+          "quality": "legend"
+        },
+        {
+          "id": "lord_antique_079",
+          "name": "虎足砚台",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_079",
+          "effects": {
+            "HP": {
+              "base_ppm": 220,
+              "per_level_ppm": 22
+            },
+            "SkillDmgDown": {
+              "base_ppm": 81,
+              "per_level_ppm": 9
+            }
+          },
+          "quality": "epic"
+        },
+        {
+          "id": "lord_antique_080",
+          "name": "鹤首刀笔",
+          "family": "文房",
+          "unlock_item_id": "antique_shard_080",
+          "effects": {
+            "HP": {
+              "base_ppm": 225,
+              "per_level_ppm": 23
+            },
+            "SkillDmgDown": {
+              "base_ppm": 83,
+              "per_level_ppm": 7
+            }
+          },
+          "quality": "rare"
+        }
+      ],
+      "full_collection_at_level_60_ppm": {
+        "DEF": 43245,
+        "ArmorPenRes": 5401,
+        "HP": 43245,
+        "EffectHit": 5401,
+        "ATK": 28830,
+        "CritRes": 5401,
+        "BlockRate": 5401,
+        "HealBonus": 5401,
+        "EffectRes": 5401,
+        "TroopBonus": 5401,
+        "SkillDmgDown": 5401
+      },
+      "quality_families": {
+        "瓦当": {
+          "weights": {
+            "DEF": 2,
+            "ArmorPenRes": 1
+          },
+          "basis": "营造类藏品重常驻防护，再看韧甲。",
+          "shortlist_ids": [
+            "lord_antique_003",
+            "lord_antique_005",
+            "lord_antique_008",
+            "lord_antique_009",
+            "lord_antique_010"
+          ],
+          "representative_id": "lord_antique_009",
+          "representative_reason": "以地域和可辨的鳞纹作为瓦当编目代表。"
+        },
+        "简牍": {
+          "weights": {
+            "HP": 1,
+            "EffectHit": 2
+          },
+          "basis": "简牍重号令执行的效果命中。",
+          "shortlist_ids": [
+            "lord_antique_013",
+            "lord_antique_015",
+            "lord_antique_016",
+            "lord_antique_018",
+            "lord_antique_019"
+          ],
+          "representative_id": "lord_antique_013",
+          "representative_reason": "以边候记录呈现简牍在日常军政中的用途。"
+        },
+        "织绣": {
+          "weights": {
+            "ATK": 1,
+            "CritRes": 1
+          },
+          "basis": "织绣并看出击与抗暴，两项等权。",
+          "shortlist_ids": [
+            "lord_antique_023",
+            "lord_antique_025",
+            "lord_antique_026",
+            "lord_antique_028",
+            "lord_antique_029"
+          ],
+          "representative_id": "lord_antique_028",
+          "representative_reason": "连续纹样和锦的织造类别均可辨，适合作为织绣组代表。"
+        },
+        "漆器": {
+          "weights": {
+            "DEF": 1,
+            "BlockRate": 2
+          },
+          "basis": "漆器以格挡为本系列有别于瓦当的特征。",
+          "shortlist_ids": [
+            "lord_antique_033",
+            "lord_antique_035",
+            "lord_antique_036",
+            "lord_antique_038",
+            "lord_antique_039"
+          ],
+          "representative_id": "lord_antique_036",
+          "representative_reason": "屏面承担成组人物画面，能展示漆器的绘饰用途。"
+        },
+        "泉货": {
+          "weights": {
+            "HP": 2,
+            "HealBonus": 1
+          },
+          "basis": "泉货先看军需带来的兵力保障，再看治疗增幅。",
+          "shortlist_ids": [
+            "lord_antique_043",
+            "lord_antique_045",
+            "lord_antique_048",
+            "lord_antique_049",
+            "lord_antique_050"
+          ],
+          "representative_id": "lord_antique_049",
+          "representative_reason": "用铸模说明货币制造环节，区别于同组的成钱。"
+        },
+        "碑铭": {
+          "weights": {
+            "DEF": 1,
+            "EffectRes": 2
+          },
+          "basis": "碑铭着重效果抵抗，防御为辅。",
+          "shortlist_ids": [
+            "lord_antique_053",
+            "lord_antique_055",
+            "lord_antique_056",
+            "lord_antique_058",
+            "lord_antique_059"
+          ],
+          "representative_id": "lord_antique_055",
+          "representative_reason": "以工官记录表现刻铭记事和生产管理的用途。"
+        },
+        "陶俑": {
+          "weights": {
+            "ATK": 1,
+            "TroopBonus": 2
+          },
+          "basis": "陶俑重兵种统率的系列特征。",
+          "shortlist_ids": [
+            "lord_antique_063",
+            "lord_antique_065",
+            "lord_antique_066",
+            "lord_antique_068",
+            "lord_antique_069"
+          ],
+          "representative_id": "lord_antique_069",
+          "representative_reason": "题名保留职业与工种，能说明陶俑记录劳作场景的取材。"
+        },
+        "文房": {
+          "weights": {
+            "HP": 1,
+            "SkillDmgDown": 1
+          },
+          "basis": "文房兼顾兵力与技能减伤。",
+          "shortlist_ids": [
+            "lord_antique_073",
+            "lord_antique_075",
+            "lord_antique_076",
+            "lord_antique_078",
+            "lord_antique_079"
+          ],
+          "representative_id": "lord_antique_078",
+          "representative_reason": "兼示收纳书写工具的用途与嵌贝装饰工艺。"
+        }
+      },
+      "fixed_quality_counts": {
+        "rare": 40,
+        "epic": 32,
+        "legend": 8
+      }
+    }
+  }
+}

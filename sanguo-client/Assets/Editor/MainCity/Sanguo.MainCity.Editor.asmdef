@@ -1,0 +1,11 @@
+{
+  "name": "Sanguo.MainCity.Editor",
+  "rootNamespace": "Sanguo.Editor.MainCity",
+  "references": [
+    "Sanguo.Config",
+    "Sanguo.MainCity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

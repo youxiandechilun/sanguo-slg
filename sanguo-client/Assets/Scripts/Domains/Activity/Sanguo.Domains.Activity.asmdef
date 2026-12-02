@@ -1,0 +1,11 @@
+{
+  "name": "Sanguo.Domains.Activity",
+  "rootNamespace": "Sanguo.Domains.Activity",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.Network",
+    "Sanguo.Domains.Shared"
+  ],
+  "noEngineReferences": true
+}

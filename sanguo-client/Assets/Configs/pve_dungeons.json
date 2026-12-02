@@ -1,0 +1,2738 @@
+{
+  "version": "3.5",
+  "stamina": {
+    "base_cap": 120,
+    "max_cap": 200,
+    "regen_minutes_per_point": 6,
+    "daily_meal_bonus": [
+      60,
+      60,
+      60
+    ],
+    "buy_amount": 120,
+    "buy_gold_tiers": [
+      50,
+      50,
+      80,
+      80,
+      120,
+      120,
+      120,
+      180,
+      180,
+      180,
+      250
+    ],
+    "cap_growth": {
+      "levels_per_step": 5,
+      "points_per_step": 2
+    },
+    "meal_times": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "18:00",
+        "20:00"
+      ],
+      [
+        "21:00",
+        "23:00"
+      ]
+    ],
+    "purchase_tail": "repeat_last",
+    "overcap": "领取及购买可超上限，超上限暂停自然恢复",
+    "cap_stat": "基础体力上限=min(200,120+2×floor(主公等级/5))；科技为额外上限，界面显示两者和。"
+  },
+  "main_campaign": {
+    "chapters": 40,
+    "stages_per_chapter": 10,
+    "total_stages": 400,
+    "stamina_per_stage": 6,
+    "afk_max_hours": 24,
+    "afk_copper_base": 2500,
+    "afk_copper_growth": 1.032,
+    "afk_expbook_base": 300,
+    "afk_expbook_growth": 1.028,
+    "first_clear_stamina": 0,
+    "failed_attempt_stamina": 0,
+    "sweep_stars": 3,
+    "stars": {
+      "one": "win",
+      "two": "win_and_casualties_le_2",
+      "three": "win_and_zero_casualties_and_time_le_40s"
+    },
+    "quick_afk_hours": 2,
+    "quick_afk_gold": [
+      0,
+      50,
+      80,
+      100,
+      150
+    ],
+    "quick_afk_tail": "repeat_last",
+    "afk_account_exp_per_hour": {
+      "base": 20,
+      "per_cleared_stage": 4
+    },
+    "afk_round": "挂机按每段实际秒数累计，出账向下取整，余数结转。通关先结旧档再升档，首次通关前不产出。",
+    "first_clear_source": "campaign.json",
+    "tutorial_loan": {
+      "stage_id": 8,
+      "mechanic_id": "fire",
+      "stratagem_id": 101,
+      "level": 1,
+      "eligible": "stage_not_yet_cleared",
+      "key": [
+        "origin_role_id",
+        "stage_id",
+        "encounter_id"
+      ],
+      "storage": "encounter_snapshot_only",
+      "equip": "只在该场教学快照的主将锦囊槽使用，原预设及背包不动。若原主将已装同名锦囊，沿用该实物等级并只执行一份效果。正式槽尚未开放时也允许该场教学。",
+      "action_options": [
+        "ignite_upwind_once",
+        "fight_without_ignition"
+      ],
+      "terminal_results": [
+        "win",
+        "loss",
+        "timeout",
+        "abandon"
+      ],
+      "on_terminal": "discard_tutorial_overlay_once",
+      "on_disconnect": "resume_same_unsettled_encounter_and_cast_state",
+      "on_retry_before_first_clear": "start_new_encounter_snapshot",
+      "after_first_clear": "no_tutorial_loan",
+      "inventory_writes": false
+    },
+    "repeat_exp_per_stamina": 10,
+    "quick_afk_rule": "每天第一笔免费且计入 VIP quick_afk 总次数。付费阶梯从第2笔算，越界重复末档，按当前关卡2小时，不改变离线计时。"
+  },
+  "elite_campaign": {
+    "chapters": 40,
+    "bosses_per_chapter": 1,
+    "stamina_per_challenge": 12,
+    "daily_free_attempts_per_boss": 3,
+    "blue_shard_drop_range": [
+      1,
+      2
+    ],
+    "shard_chances": [
+      0.5,
+      0.5
+    ],
+    "extra_independent_drops": [
+      {
+        "item_id": "forge_stone",
+        "chance": 0.16,
+        "quantity": 1
+      },
+      {
+        "item_id": "break_pill",
+        "chance": 0.3,
+        "quantity": 4
+      },
+      {
+        "item_id": "stratagem_shard_201",
+        "chance": 0.1,
+        "quantity": 1
+      },
+      {
+        "item_id": "stratagem_shard_105",
+        "chance": 0.05,
+        "quantity": 1
+      }
+    ],
+    "reset_gold": [
+      50,
+      100
+    ],
+    "attempts_per_reset": 3,
+    "max_resets_per_boss_daily": 2,
+    "attempt_consumed": "victory",
+    "sweep_requires": "three_stars",
+    "exp_per_stamina": 10,
+    "stars_ref": "main_campaign.stars",
+    "vip_free_reset": "享有 elite_free_reset 的 VIP 每日全精英本共用免费重置次数，优先使用。另有每关2次付费重置，次数按自然日恢复。"
+  },
+  "tower": {
+    "max_floors": 500,
+    "base_power": 80000,
+    "growth_per_floor": 1.036,
+    "boss_interval": 10,
+    "boss_first_clear_gold": 100,
+    "floor_copper": {
+      "base": 1500,
+      "per_floor": 300
+    },
+    "per_floor": [
+      {
+        "item_id": "talent_stone",
+        "quantity": 10
+      }
+    ],
+    "boss_extra": [
+      {
+        "item_id": "gold",
+        "quantity": 100
+      },
+      {
+        "item_id": "formation_scroll",
+        "quantity": 20
+      },
+      {
+        "item_id": "normal_recruit_token",
+        "quantity": 2
+      }
+    ],
+    "sweep_daily": 1,
+    "sweep_floor_offset": 5,
+    "sweep": "每日领取一次第1层至 max(0,历史最高层-5) 的逐层常规奖励；Boss 额外奖励及首通事件均只发一次。",
+    "formation_cycle": [
+      "vanguard",
+      "flank",
+      "hold",
+      "ranged",
+      "raid",
+      "command"
+    ],
+    "boss_encounter_id": "command",
+    "encounter_scale": "守军预算按本层公式代替 rec_power，普通层循环编队，整十层用 command；具体面板分配同 campaign.power_scaling。"
+  },
+  "daily_dungeons_free_attempts": 2,
+  "daily_dungeon_tiers": [
+    {
+      "tier": 1,
+      "unlock_acc_lv": 15,
+      "rec_power": 150000,
+      "copper": 120000,
+      "expbook": 20000,
+      "equip_stone": 25,
+      "stratagem_exp": 20,
+      "horse_grass": 20,
+      "jade_powder": 15,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 120000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 20000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 5
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 25
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 4
+          },
+          {
+            "item_id": "gem_choice_1",
+            "quantity": 3
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 20
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 10
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 5
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 20
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 1
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 5
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 15
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 3
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 6
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 3
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 8
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 4
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 10
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 12
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 4
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 4
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 20
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "tier": 2,
+      "unlock_acc_lv": 30,
+      "rec_power": 800000,
+      "copper": 350000,
+      "expbook": 60000,
+      "equip_stone": 55,
+      "stratagem_exp": 45,
+      "horse_grass": 45,
+      "jade_powder": 30,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 350000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 60000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 10
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 55
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 8
+          },
+          {
+            "item_id": "gem_choice_2",
+            "quantity": 2
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 45
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 22
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 10
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 45
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 1
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 10
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 30
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 5
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 10
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 5
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 12
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 7
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 16
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 18
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 7
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 7
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 35
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 4
+          }
+        ]
+      }
+    },
+    {
+      "tier": 3,
+      "unlock_acc_lv": 45,
+      "rec_power": 4500000,
+      "copper": 1100000,
+      "expbook": 180000,
+      "equip_stone": 110,
+      "stratagem_exp": 90,
+      "horse_grass": 90,
+      "jade_powder": 55,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 1100000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 180000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 18
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 110
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 15
+          },
+          {
+            "item_id": "gem_choice_2",
+            "quantity": 4
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 90
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 45
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 18
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 90
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 2
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 18
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 55
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 7
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 15
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 8
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 18
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 11
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 24
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 26
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 12
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 12
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 55
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 7
+          }
+        ]
+      }
+    },
+    {
+      "tier": 4,
+      "unlock_acc_lv": 60,
+      "rec_power": 20000000,
+      "copper": 3600000,
+      "expbook": 550000,
+      "equip_stone": 210,
+      "stratagem_exp": 170,
+      "horse_grass": 160,
+      "jade_powder": 90,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 3600000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 550000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 28
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 210
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 26
+          },
+          {
+            "item_id": "gem_choice_3",
+            "quantity": 2
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 170
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 85
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 30
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 160
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 2
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 30
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 90
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 10
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 22
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 12
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 26
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 16
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 34
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 36
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 18
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 18
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 85
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 11
+          }
+        ]
+      }
+    },
+    {
+      "tier": 5,
+      "unlock_acc_lv": 75,
+      "rec_power": 85000000,
+      "copper": 12000000,
+      "expbook": 1600000,
+      "equip_stone": 380,
+      "stratagem_exp": 310,
+      "horse_grass": 280,
+      "jade_powder": 140,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 12000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 1600000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 42
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 380
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 42
+          },
+          {
+            "item_id": "gem_choice_3",
+            "quantity": 4
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 310
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 150
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 48
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 280
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 3
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 48
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 140
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 14
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 30
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 16
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 36
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 23
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 48
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 50
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 26
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 26
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 125
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 16
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "tier": 6,
+      "unlock_acc_lv": 90,
+      "rec_power": 350000000,
+      "copper": 40000000,
+      "expbook": 4800000,
+      "equip_stone": 680,
+      "stratagem_exp": 550,
+      "horse_grass": 480,
+      "jade_powder": 220,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 40000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 4800000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 60
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 680
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 65
+          },
+          {
+            "item_id": "gem_choice_4",
+            "quantity": 2
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 550
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 260
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 72
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 480
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 4
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 75
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 220
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 18
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 42
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 22
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 48
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 32
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 66
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 68
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 38
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 38
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 180
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 24
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 3
+          }
+        ]
+      }
+    },
+    {
+      "tier": 7,
+      "unlock_acc_lv": 105,
+      "rec_power": 1500000000,
+      "copper": 130000000,
+      "expbook": 14000000,
+      "equip_stone": 1150,
+      "stratagem_exp": 920,
+      "horse_grass": 800,
+      "jade_powder": 340,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 130000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 14000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 85
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 1150
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 98
+          },
+          {
+            "item_id": "gem_choice_4",
+            "quantity": 4
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 920
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 430
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 105
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 800
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 5
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 115
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 340
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 24
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 56
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 30
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 64
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 44
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 88
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 92
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 54
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 52
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 250
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 34
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 5
+          }
+        ]
+      }
+    },
+    {
+      "tier": 8,
+      "unlock_acc_lv": 120,
+      "rec_power": 6500000000,
+      "copper": 420000000,
+      "expbook": 40000000,
+      "equip_stone": 1900,
+      "stratagem_exp": 1500,
+      "horse_grass": 1300,
+      "jade_powder": 500,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 420000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 40000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 115
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 1900
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 145
+          },
+          {
+            "item_id": "gem_choice_5",
+            "quantity": 2
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 1500
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 700
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 150
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 1300
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 6
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 170
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 500
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 30
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 74
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 40
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 84
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 60
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 116
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 122
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 74
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 70
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 340
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 48
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 7
+          }
+        ]
+      }
+    },
+    {
+      "tier": 9,
+      "unlock_acc_lv": 135,
+      "rec_power": 28000000000,
+      "copper": 1400000000,
+      "expbook": 110000000,
+      "equip_stone": 3100,
+      "stratagem_exp": 2400,
+      "horse_grass": 2100,
+      "jade_powder": 740,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 1400000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 110000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 155
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 3100
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 210
+          },
+          {
+            "item_id": "gem_choice_5",
+            "quantity": 4
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 2400
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 1100
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 210
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 2100
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 8
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 250
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 740
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 38
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 96
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 52
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 108
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 80
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 152
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 160
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 100
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 95
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 460
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 66
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 10
+          }
+        ]
+      }
+    },
+    {
+      "tier": 10,
+      "unlock_acc_lv": 150,
+      "rec_power": 120000000000,
+      "copper": 4500000000,
+      "expbook": 320000000,
+      "equip_stone": 5000,
+      "stratagem_exp": 3800,
+      "horse_grass": 3400,
+      "jade_powder": 1080,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 4500000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 320000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 210
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 5000
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 300
+          },
+          {
+            "item_id": "gem_choice_6",
+            "quantity": 2
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 3800
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 1700
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 290
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 3400
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 10
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 360
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 1080
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 48
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 124
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 68
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 140
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 105
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 196
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 208
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 135
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 126
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 620
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 90
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 14
+          }
+        ]
+      }
+    },
+    {
+      "tier": 11,
+      "unlock_acc_lv": 170,
+      "rec_power": 500000000000,
+      "copper": 15000000000,
+      "expbook": 950000000,
+      "equip_stone": 8000,
+      "stratagem_exp": 6000,
+      "horse_grass": 5500,
+      "jade_powder": 1550,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 15000000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 950000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 280
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 8000
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 420
+          },
+          {
+            "item_id": "gem_choice_6",
+            "quantity": 4
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 6000
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 2600
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 400
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 5500
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 13
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 520
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 1550
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 60
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 160
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 88
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 180
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 138
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 252
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 268
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 180
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 168
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 840
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 122
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 19
+          }
+        ]
+      }
+    },
+    {
+      "tier": 12,
+      "unlock_acc_lv": 190,
+      "rec_power": 1500000000000,
+      "copper": 50000000000,
+      "expbook": 2800000000,
+      "equip_stone": 12500,
+      "stratagem_exp": 9500,
+      "horse_grass": 8800,
+      "jade_powder": 2200,
+      "drops_by_dungeon": {
+        "treasury": [
+          {
+            "item_id": "copper",
+            "quantity": 50000000000
+          }
+        ],
+        "training": [
+          {
+            "item_id": "expbook",
+            "quantity": 2800000000
+          },
+          {
+            "item_id": "training_order",
+            "quantity": 380
+          }
+        ],
+        "forge": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 12500
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 600
+          },
+          {
+            "item_id": "gem_choice_7",
+            "quantity": 3
+          }
+        ],
+        "library": [
+          {
+            "item_id": "stratagem_exp",
+            "quantity": 9500
+          },
+          {
+            "item_id": "skill_book",
+            "quantity": 4000
+          },
+          {
+            "item_id": "formation_scroll",
+            "quantity": 550
+          }
+        ],
+        "pasture": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 8800
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 18
+          }
+        ],
+        "excavation": [
+          {
+            "item_id": "treasure_jade",
+            "quantity": 750
+          },
+          {
+            "item_id": "jade_powder",
+            "quantity": 2200
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 75
+          }
+        ],
+        "soul_foundry": [
+          {
+            "item_id": "inscription_ink",
+            "quantity": 205
+          },
+          {
+            "item_id": "lord_gem",
+            "quantity": 112
+          },
+          {
+            "item_id": "flag_thread",
+            "quantity": 230
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 180
+          }
+        ],
+        "relic_vault": [
+          {
+            "item_id": "lord_artifact_essence",
+            "quantity": 320
+          },
+          {
+            "item_id": "antique_polish",
+            "quantity": 340
+          },
+          {
+            "item_id": "treasure_jade",
+            "quantity": 240
+          }
+        ],
+        "weapon_tomb": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 220
+          },
+          {
+            "item_id": "break_pill",
+            "quantity": 1120
+          },
+          {
+            "item_id": "divine_iron",
+            "quantity": 165
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 25
+          }
+        ]
+      }
+    }
+  ],
+  "account_exp_to_next": [
+    145,
+    248,
+    398,
+    588,
+    817,
+    1081,
+    1379,
+    1709,
+    2070,
+    2462,
+    2882,
+    3332,
+    3808,
+    4313,
+    4843,
+    5400,
+    5983,
+    6591,
+    7223,
+    7880,
+    8561,
+    9266,
+    9994,
+    10746,
+    11520,
+    12317,
+    13136,
+    13978,
+    14841,
+    15726,
+    16633,
+    17561,
+    18510,
+    19480,
+    20471,
+    21482,
+    22514,
+    23566,
+    24638,
+    25730,
+    26842,
+    27974,
+    29125,
+    30296,
+    31486,
+    32695,
+    33924,
+    35171,
+    36437,
+    37722,
+    39025,
+    40347,
+    41688,
+    43047,
+    44424,
+    45819,
+    47232,
+    48663,
+    50112,
+    51579,
+    53064,
+    54566,
+    56086,
+    57623,
+    59178,
+    60750,
+    62339,
+    63945,
+    65569,
+    67209,
+    68866,
+    70541,
+    72232,
+    73940,
+    75665,
+    77406,
+    79164,
+    80938,
+    82729,
+    84536,
+    86359,
+    88199,
+    90055,
+    91928,
+    93816,
+    95720,
+    97641,
+    99577,
+    101529,
+    103497,
+    105481,
+    107481,
+    109496,
+    111528,
+    113574,
+    115636,
+    117714,
+    119808,
+    121916,
+    124040,
+    126180,
+    128334,
+    130504,
+    132690,
+    134890,
+    137106,
+    139336,
+    141582,
+    143843,
+    146119,
+    148409,
+    150715,
+    153035,
+    155370,
+    157721,
+    160085,
+    162465,
+    164859,
+    167268,
+    169692,
+    172130,
+    174582,
+    177049,
+    179531,
+    182027,
+    184538,
+    187063,
+    189602,
+    192156,
+    194723,
+    197306,
+    199902,
+    202513,
+    205137,
+    207776,
+    210429,
+    213096,
+    215777,
+    218473,
+    221182,
+    223905,
+    226642,
+    229393,
+    232158,
+    234936,
+    237729,
+    240535,
+    243355,
+    246189,
+    249037,
+    251898,
+    254773,
+    257662,
+    260564,
+    263480,
+    266410,
+    269353,
+    272309,
+    275279,
+    278263,
+    281260,
+    284270,
+    287294,
+    290331,
+    293382,
+    296446,
+    299523,
+    302613,
+    305717,
+    308834,
+    311964,
+    315108,
+    318265,
+    321434,
+    324617,
+    327813,
+    331023,
+    334245,
+    337480,
+    340729,
+    343990,
+    347264,
+    350552,
+    353852,
+    357165,
+    360492,
+    363831,
+    367183,
+    370548,
+    373925,
+    377316,
+    380719,
+    384135,
+    387564,
+    391006,
+    394460,
+    397927,
+    401407,
+    404899
+  ],
+  "daily_dungeons": [
+    {
+      "id": "treasury",
+      "name": "铜雀敛财",
+      "brief": "拦截运金队",
+      "encounter_id": "raid",
+      "unlock_acc_lv": 15,
+      "unlock_day": 1
+    },
+    {
+      "id": "training",
+      "name": "演武练兵",
+      "brief": "击溃教武阵",
+      "encounter_id": "vanguard",
+      "unlock_acc_lv": 15,
+      "unlock_day": 1
+    },
+    {
+      "id": "forge",
+      "name": "冶铁神炉",
+      "brief": "压制持盾炉卫",
+      "encounter_id": "hold",
+      "unlock_acc_lv": 15,
+      "unlock_day": 1
+    },
+    {
+      "id": "library",
+      "name": "卧龙藏书",
+      "brief": "守住军旗",
+      "encounter_id": "ranged",
+      "unlock_acc_lv": 20,
+      "unlock_day": 3
+    },
+    {
+      "id": "pasture",
+      "name": "塞外牧马",
+      "brief": "追击盗马贼",
+      "encounter_id": "flank",
+      "unlock_acc_lv": 25,
+      "unlock_day": 6
+    },
+    {
+      "id": "excavation",
+      "name": "摸金校尉",
+      "brief": "夺回珍宝",
+      "encounter_id": "command",
+      "unlock_acc_lv": 30,
+      "unlock_day": 12
+    },
+    {
+      "id": "soul_foundry",
+      "name": "铸魂军营",
+      "brief": "攻破玄甲铸魂阵，主产主公装备/军旗/炼魂与灵玉研磨材料",
+      "encounter_id": "hold",
+      "unlock_acc_lv": 40,
+      "unlock_day": 3,
+      "feeds_modules": [
+        10,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "id": "relic_vault",
+      "name": "九鼎古窟",
+      "brief": "夺取九鼎上古密藏，主产主公神器、古物与传世珍宝材料",
+      "encounter_id": "command",
+      "unlock_acc_lv": 50,
+      "unlock_day": 5,
+      "feeds_modules": [
+        18,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "weapon_tomb",
+      "name": "神兵古冢",
+      "brief": "试炼历代名将兵魂，主产神兵锻造石、突破丹、精炼神铁与高难无双石",
+      "encounter_id": "vanguard",
+      "unlock_acc_lv": 35,
+      "unlock_day": 3,
+      "feeds_modules": [
+        2,
+        3,
+        11,
+        25
+      ]
+    }
+  ],
+  "daily_rules": {
+    "attempt_per": "每副本独立，胜利扣次数，已首通档位可扫荡",
+    "sweep_rewards": "等同胜利",
+    "buy_gold": [
+      50,
+      80,
+      120,
+      180
+    ],
+    "buy_tail": "repeat_last",
+    "daily_purchase_cap_ref": "vip_commercial.vip_levels.dungeon_buys",
+    "stamina": 0,
+    "bonus_schedule": [
+      {
+        "dungeon_id": "pasture",
+        "from_tier": 1,
+        "item_id": "silk",
+        "base_quantity": 6,
+        "per_tier_above_min": 3,
+        "reason": "府邸红颜前期辅产（主产已归魔将讨伐）"
+      },
+      {
+        "dungeon_id": "library",
+        "from_tier": 2,
+        "item_id": "advisor_book",
+        "base_quantity": 4,
+        "per_tier_above_min": 2,
+        "reason": "军师研习辅产（主产已归魔将讨伐）"
+      },
+      {
+        "dungeon_id": "training",
+        "from_tier": 3,
+        "item_id": "tiger_tally",
+        "base_quantity": 3,
+        "per_tier_above_min": 2,
+        "reason": "特种兵升阶辅产（主产归八卦奇门与社稷/皇城）"
+      },
+      {
+        "dungeon_id": "treasury",
+        "from_tier": 2,
+        "item_id": "wash_stone",
+        "base_quantity": 3,
+        "per_tier_above_min": 1,
+        "reason": "洗练体验辅产（80%大头锁社稷神话城/魔将排行/VIP）"
+      }
+    ]
+  },
+  "demon_boss": {
+    "id": "demon_boss",
+    "name": "魔将讨伐",
+    "unlock_acc_lv": 30,
+    "unlock_day": 2,
+    "stamina": 0,
+    "daily_free_attempts": 3,
+    "daily_buy_limit": 2,
+    "buy_gold": [
+      100,
+      200
+    ],
+    "battle_seconds": 60,
+    "infinite_hp": true,
+    "rank_metric": "daily_best_single_damage",
+    "milestone_metric": "daily_total_damage",
+    "rank_settle_time": "22:00",
+    "tie_order": [
+      "damage_desc",
+      "first_reached_at_asc",
+      "player_id_asc"
+    ],
+    "weekly_rotation": [
+      {
+        "boss_id": "boss_dongzhuo",
+        "name": "血狱修罗·魔董卓",
+        "weekdays": [
+          1,
+          4
+        ],
+        "troop": "shield",
+        "encounter_id": "hold",
+        "trait": "超高护甲与反伤，每15秒吞噬全队150怒气；推荐弓兵+破阵摧坚"
+      },
+      {
+        "boss_id": "boss_zhouyu",
+        "name": "赤壁炎龙·魔周瑜",
+        "weekdays": [
+          2,
+          5
+        ],
+        "troop": "archer",
+        "encounter_id": "ranged",
+        "trait": "每12秒全屏叠加永续业火灼烧；推荐骑兵+避火金甲扛满60秒"
+      },
+      {
+        "boss_id": "boss_lvbu",
+        "name": "虎牢魔神·魔吕布",
+        "weekdays": [
+          3,
+          6,
+          7
+        ],
+        "troop": "cav",
+        "encounter_id": "raid",
+        "trait": "每15秒狂暴横扫，最后15秒攻击翻倍；推荐枪兵+陷阵死士/不动如山"
+      }
+    ],
+    "damage_milestones": [
+      {
+        "tier": 1,
+        "min_damage": 500000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 10
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 6
+          },
+          {
+            "item_id": "copper",
+            "quantity": 100000
+          }
+        ]
+      },
+      {
+        "tier": 2,
+        "min_damage": 3000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 14
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 8
+          },
+          {
+            "item_id": "copper",
+            "quantity": 250000
+          }
+        ]
+      },
+      {
+        "tier": 3,
+        "min_damage": 20000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 18
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 10
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "tier": 4,
+        "min_damage": 100000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 24
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 14
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "tier": 5,
+        "min_damage": 500000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 30
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 18
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "tier": 6,
+        "min_damage": 2500000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 38
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 24
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "tier": 7,
+        "min_damage": 15000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 48
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 30
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "tier": 8,
+        "min_damage": 80000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 60
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 38
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "tier": 9,
+        "min_damage": 400000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 75
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 48
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "tier": 10,
+        "min_damage": 1500000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 95
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 60
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "tier": 11,
+        "min_damage": 6000000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 120
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 75
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 35
+          }
+        ]
+      },
+      {
+        "tier": 12,
+        "min_damage": 20000000000000,
+        "grants": [
+          {
+            "item_id": "silk",
+            "quantity": 150
+          },
+          {
+            "item_id": "advisor_book",
+            "quantity": 95
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 45
+          }
+        ]
+      }
+    ],
+    "daily_rank_rewards": [
+      {
+        "min": 1,
+        "max": 1,
+        "grants": [
+          {
+            "item_id": "weapon_soul",
+            "quantity": 5
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 25
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 30
+          },
+          {
+            "item_id": "gold",
+            "quantity": 150
+          }
+        ]
+      },
+      {
+        "min": 2,
+        "max": 3,
+        "grants": [
+          {
+            "item_id": "weapon_soul",
+            "quantity": 3
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 18
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 22
+          },
+          {
+            "item_id": "gold",
+            "quantity": 100
+          }
+        ]
+      },
+      {
+        "min": 4,
+        "max": 10,
+        "grants": [
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 12
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 15
+          },
+          {
+            "item_id": "gold",
+            "quantity": 60
+          }
+        ]
+      },
+      {
+        "min": 11,
+        "max": 30,
+        "grants": [
+          {
+            "item_id": "weapon_soul",
+            "quantity": 1
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 6
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 10
+          },
+          {
+            "item_id": "gold",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "min": 31,
+        "max": null,
+        "grants": [
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 3
+          },
+          {
+            "item_id": "wash_stone",
+            "quantity": 6
+          },
+          {
+            "item_id": "gold",
+            "quantity": 15
+          }
+        ]
+      }
+    ]
+  },
+  "bagua_maze": {
+    "id": "bagua_maze",
+    "name": "八卦奇门",
+    "unlock_acc_lv": 40,
+    "unlock_day": 4,
+    "reset_schedule": "MON 00:00",
+    "stamina": 0,
+    "total_floors": 15,
+    "choices_per_floor": 3,
+    "hp_persist_across_floors": true,
+    "full_roster_substitution": true,
+    "weekly_free_revive_fountain": 1,
+    "extra_revive_limit": 1,
+    "extra_revive_gold": 100,
+    "power_snapshot_base": "monday_reset_main_team_power",
+    "floor_power_factor": {
+      "base": 0.6,
+      "per_floor_step": 0.06,
+      "elite_bonus": 0.2
+    },
+    "node_types": [
+      {
+        "id": "guard",
+        "name": "八阵守卫",
+        "weight": 45,
+        "reward_mul": 1.0,
+        "relic_quality": "epic"
+      },
+      {
+        "id": "elite",
+        "name": "精英奇兵",
+        "weight": 25,
+        "reward_mul": 1.5,
+        "relic_quality": "legend"
+      },
+      {
+        "id": "fountain",
+        "name": "回春灵泉",
+        "weight": 15,
+        "heal_pct": 0.5,
+        "revive_count": 1
+      },
+      {
+        "id": "merchant",
+        "name": "奇门游商",
+        "weight": 15,
+        "discount_pct": 0.5
+      }
+    ],
+    "relic_buffs": [
+      {
+        "id": "maze_fire",
+        "name": "火攻奇门",
+        "quality": "legend",
+        "effect": "全队攻击+35%，普攻附带灼烧"
+      },
+      {
+        "id": "maze_shield",
+        "name": "玄武护阵",
+        "quality": "legend",
+        "effect": "开战全队获30%最大血量护盾"
+      },
+      {
+        "id": "maze_rage",
+        "name": "先发制人",
+        "quality": "legend",
+        "effect": "开战全员额外+400初始怒气"
+      },
+      {
+        "id": "maze_heal",
+        "name": "青囊回春",
+        "quality": "epic",
+        "effect": "每次获胜全队回复25%已损血量"
+      },
+      {
+        "id": "maze_pen",
+        "name": "破甲神锋",
+        "quality": "legend",
+        "effect": "全队破甲+35%，最终增伤+15%"
+      },
+      {
+        "id": "maze_thunder",
+        "name": "连环雷劫",
+        "quality": "legend",
+        "effect": "全队大招技能伤害+45%"
+      },
+      {
+        "id": "maze_crit",
+        "name": "七杀破军",
+        "quality": "epic",
+        "effect": "全队暴击率+25%，暴伤+40%"
+      },
+      {
+        "id": "maze_guard",
+        "name": "不动金刚",
+        "quality": "epic",
+        "effect": "全队格挡+25%，抗暴+25%"
+      },
+      {
+        "id": "maze_vamp",
+        "name": "修罗饮血",
+        "quality": "epic",
+        "effect": "全队吸血+22%"
+      },
+      {
+        "id": "maze_speed",
+        "name": "疾风骤雨",
+        "quality": "epic",
+        "effect": "全队攻速+260，闪避+15%"
+      },
+      {
+        "id": "maze_counter",
+        "name": "克敌机先",
+        "quality": "rare",
+        "effect": "兵种克制伤害加成提升至+45%"
+      },
+      {
+        "id": "maze_anti_cc",
+        "name": "八卦明心",
+        "quality": "rare",
+        "effect": "全队控制抵抗+40%，前5秒免疫硬控"
+      }
+    ],
+    "normal_floor_rewards": {
+      "floors_1_4": [
+        {
+          "item_id": "seal_shard",
+          "quantity": 6
+        },
+        {
+          "item_id": "jade_powder",
+          "quantity": 25
+        },
+        {
+          "item_id": "gem_choice_3",
+          "quantity": 1
+        }
+      ],
+      "floors_6_9": [
+        {
+          "item_id": "seal_shard",
+          "quantity": 8
+        },
+        {
+          "item_id": "jade_powder",
+          "quantity": 35
+        },
+        {
+          "item_id": "gem_choice_4",
+          "quantity": 1
+        }
+      ],
+      "floors_11_14": [
+        {
+          "item_id": "seal_shard",
+          "quantity": 10
+        },
+        {
+          "item_id": "jade_powder",
+          "quantity": 50
+        },
+        {
+          "item_id": "gem_choice_5",
+          "quantity": 1
+        }
+      ]
+    },
+    "boss_floors": [
+      {
+        "floor": 5,
+        "gate_name": "生门·破军赵云",
+        "encounter_id": "vanguard",
+        "grants": [
+          {
+            "item_id": "tiger_tally",
+            "quantity": 8
+          },
+          {
+            "item_id": "epic_stratagem_shard_choice",
+            "quantity": 10
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 25
+          },
+          {
+            "item_id": "gem_choice_4",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "floor": 10,
+        "gate_name": "景门·业火周瑜",
+        "encounter_id": "ranged",
+        "grants": [
+          {
+            "item_id": "tiger_tally",
+            "quantity": 14
+          },
+          {
+            "item_id": "legend_stratagem_shard_choice",
+            "quantity": 8
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 45
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 10
+          },
+          {
+            "item_id": "gem_choice_5",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "floor": 15,
+        "gate_name": "死门·魔神吕布",
+        "encounter_id": "command",
+        "grants": [
+          {
+            "item_id": "tiger_tally",
+            "quantity": 22
+          },
+          {
+            "item_id": "legend_stratagem_shard_choice",
+            "quantity": 15
+          },
+          {
+            "item_id": "gem_polish_dust",
+            "quantity": 75
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 20
+          },
+          {
+            "item_id": "gem_choice_6",
+            "quantity": 2
+          },
+          {
+            "item_id": "seal_shard",
+            "quantity": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# Go 产物与本地环境
+*.exe
+*.out
+*.test
+bin/
+dist/
+deploy/.env
+
+# Vue3 管理端
+admin-web/node_modules/
+admin-web/dist/
+admin-web/.env.local
+
+# Python 缓存
+__pycache__/
+*.pyc
+.venv/
+
+# IDE & 系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "name": "Sanguo.Domains.Inventory",
+  "rootNamespace": "Sanguo.Domains.Inventory",
+  "references": [
+    "Sanguo.Domains.Shared",
+    "Sanguo.Network"
+  ],
+  "noEngineReferences": true
+}

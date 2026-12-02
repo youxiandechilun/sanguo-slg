@@ -1,0 +1,12 @@
+{
+  "name": "Sanguo.App.Tests",
+  "includePlatforms": ["Editor"],
+  "references": [
+    "Sanguo.App", "Sanguo.Core", "Sanguo.Config", "Sanguo.Network", "Sanguo.BattlePlayer", "Sanguo.Arena",
+    "Sanguo.Domains.Account", "Sanguo.Domains.Activity", "Sanguo.LiveOps.Tasks", "Sanguo.LiveOps.Chat",
+    "Sanguo.Domains.Shared", "UnityEngine.TestRunner", "UnityEditor.TestRunner"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "autoReferenced": false
+}

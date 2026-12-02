@@ -1,0 +1,141 @@
+{
+  "activities": [
+    {
+      "id": "battle_commission",
+      "name": "复合悬赏活动",
+      "template": "task_ladder",
+      "cycle": {"type": "weekly"},
+      "activity_gate": {"rule": {"operator": "state", "metric": "account_level", "target": 10}},
+      "options": {
+        "tasks": [
+          {
+            "id": "campaign_commission",
+            "condition": {
+              "all": [
+                {"rule": {"operator": "sum", "metric": "battle_win", "subject": "pve_main", "target": 3}},
+                {"rule": {"operator": "sum", "metric": "enemies_killed", "target": 8}},
+                {
+                  "any": [
+                    {"rule": {"operator": "sum", "metric": "recharge_fen", "target": 600}},
+                    {"rule": {"operator": "state", "metric": "main_clears", "target": 8}}
+                  ]
+                }
+              ]
+            },
+            "rewards": [{"item_id": "expbook", "quantity": 300}, {"item_id": "copper", "quantity": 3000}]
+          },
+          {
+            "id": "demon_peak",
+            "condition": {"rule": {"operator": "max", "metric": "battle_damage", "subject": "demon_boss", "target": 10000000}},
+            "rewards": [{"item_id": "training_order", "quantity": 5}]
+          },
+          {
+            "id": "demon_repeat",
+            "condition": {"rule": {"operator": "count", "metric": "battle_damage", "subject": "demon_boss", "min_event_amount": 1000000, "target": 2}},
+            "rewards": [{"item_id": "equip_stone", "quantity": 5}]
+          },
+          {
+            "id": "field_supplies",
+            "condition": {"rule": {"operator": "sum", "metric": "asset_spent", "subject": "copper", "target": 10000}},
+            "rewards": [{"item_id": "training_order", "quantity": 3}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "opening_recharge_streak",
+      "name": "开服连充豪礼",
+      "template": "task_ladder",
+      "cycle": {"type": "open_days", "start_day": 1, "end_day": 7},
+      "options": {
+        "sign_in": true,
+        "tasks": [
+          {
+            "id": "recharge_three_days",
+            "condition": {"rule": {"operator": "distinct_days", "metric": "recharge_fen", "daily_min_amount": 600, "consecutive": true, "target": 3}},
+            "rewards": [{"item_id": "expbook_chest", "quantity": 1}]
+          },
+          {
+            "id": "recharge_five_days",
+            "condition": {"rule": {"operator": "distinct_days", "metric": "recharge_fen", "daily_min_amount": 600, "consecutive": true, "target": 5}},
+            "rewards": [{"item_id": "expbook_chest", "quantity": 2}]
+          },
+          {
+            "id": "sign_in_three_days",
+            "condition": {"rule": {"operator": "distinct_days", "metric": "sign_in", "target": 3}},
+            "rewards": [{"item_id": "normal_recruit_token", "quantity": 1}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "daily_online_welfare",
+      "name": "每日在线福利",
+      "template": "online_reward",
+      "cycle": {"type": "daily"},
+      "options": {
+        "max_step_seconds": 60,
+        "tiers": [
+          {"id": "online_5m", "seconds": 300, "rewards": [{"item_id": "copper", "quantity": 1000}]},
+          {"id": "online_15m", "seconds": 900, "rewards": [{"item_id": "expbook", "quantity": 200}]},
+          {"id": "online_30m", "seconds": 1800, "rewards": [{"item_id": "training_order", "quantity": 3}]}
+        ]
+      }
+    },
+    {
+      "id": "lucky_wheel",
+      "name": "鸿运大转盘",
+      "template": "wheel",
+      "cycle": {"type": "weekly"},
+      "options": {
+        "daily_free": 1,
+        "cost": {"item_id": "copper", "quantity": 2500},
+        "unlock_gate": {"rule": {"operator": "state", "metric": "main_clears", "target": 5}},
+        "pool": [
+          {"weight": 70, "rewards": [{"item_id": "expbook", "quantity": 100}]},
+          {"weight": 25, "rewards": [{"item_id": "equip_stone", "quantity": 2}]},
+          {"weight": 5, "rewards": [{"item_id": "training_order", "quantity": 6}]}
+        ],
+        "pity_every": 10,
+        "pity_pool": [
+          {"weight": 3, "rewards": [{"item_id": "equip_stone", "quantity": 10}]},
+          {"weight": 1, "rewards": [{"item_id": "training_order", "quantity": 12}]}
+        ],
+        "milestones": [
+          {"id": "wheel_five", "draws": 5, "rewards": [{"item_id": "copper_chest", "quantity": 1}]},
+          {"id": "wheel_ten", "draws": 10, "rewards": [{"item_id": "expbook_chest", "quantity": 1}]}
+        ]
+      }
+    },
+    {
+      "id": "campaign_merit_exchange",
+      "name": "限时战功兑换",
+      "template": "exchange_shop",
+      "cycle": {"type": "fixed", "start_at": "2026-12-01T00:00:00+08:00", "end_at": "2027-01-01T00:00:00+08:00"},
+      "options": {
+        "offers": [
+          {
+            "id": "merit_training",
+            "costs": [{"item_id": "sandtable_merit", "quantity": 5}],
+            "rewards": [{"item_id": "training_order", "quantity": 5}],
+            "limit": 3,
+            "require": {"rule": {"operator": "sum", "metric": "pvp_battle_win", "subject": "sandtable", "target": 1}}
+          },
+          {
+            "id": "merit_iron",
+            "costs": [{"item_id": "sandtable_merit", "quantity": 12}],
+            "rewards": [{"item_id": "refine_iron", "quantity": 8}],
+            "limit": 2,
+            "require": {
+              "all": [
+                {"rule": {"operator": "max", "metric": "recharge_fen", "target": 600}},
+                {"rule": {"operator": "sum", "metric": "recharge_fen", "target": 600}},
+                {"rule": {"operator": "state", "metric": "item_balance", "subject": "sandtable_merit", "target": 12}}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

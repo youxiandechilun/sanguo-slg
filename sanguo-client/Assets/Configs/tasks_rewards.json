@@ -1,0 +1,969 @@
+{
+  "version": "3.4",
+  "timezone": "Asia/Shanghai",
+  "daily_window": "00:00至次日00:00，角色/BizDate去重",
+  "progress_unit": "任务事件只计成功完成；标为挑战/参与的任务在有效战报产生时计1次，无胜负要求。一个事件标识在同一指标中最多计一次。or指标接受所列任一行为并累计。",
+  "metric_alternatives": {
+    "main_or_sweeps": ["main_clear", "main_sweep"],
+    "guild_signin_or_elite": ["guild_signin", "elite_clear"],
+    "sandtable_imperial_or_tower": ["sandtable_action", "imperial_action", "tower_challenge", "tower_sweep_claim"],
+    "gem_actions_or_campaign_sweeps": ["gem_upgrade", "main_sweep"],
+    "bandit_or_elite_clears": ["bandit_clear", "elite_clear"],
+    "rank_or_barrack_advances": ["official_rank_up", "barrack_upgrade"],
+    "mount_actions_or_general_levels": ["mount_upgrade", "general_level_up"],
+    "imperial_or_arena_actions": ["imperial_contribution", "arena_challenge", "arena_unranked_drill_completed"],
+    "guild_or_dungeon_actions": ["guild_signin", "dungeon_clear"],
+    "collect_or_elite": ["first_obtain_general", "elite_clear"],
+    "equip_or_library": ["first_equip_stratagem_per_general", "library_clear"],
+    "city_or_afk": ["city_income_claim", "afk_claim"],
+    "sheji_or_campaign_credit": ["earn_sheji_coins", "main_sweep"],
+    "equipment_or_forge": ["equipment_upgrade", "forge_dungeon_clear", "main_sweep"],
+    "city_or_training": ["city_income_claim", "city_attack", "training_dungeon_clear"],
+    "arena_challenges": ["arena_challenge", "arena_unranked_drill_completed"]
+  },
+  "daily_tasks": [
+    {"id": "daily_login", "name": "登录", "metric": "login", "target": 1, "points": 5},
+    {"id": "daily_afk_claims", "name": "领取挂机", "metric": "afk_claims", "target": 1, "points": 5},
+    {"id": "daily_normal_draws", "name": "普通招募", "metric": "normal_draws", "target": 1, "points": 10},
+    {"id": "daily_main_or_sweeps", "name": "推图或扫荡", "metric": "main_or_sweeps", "target": 5, "points": 10},
+    {"id": "daily_equipment_upgrades", "name": "强化装备、通关冶铁或扫荡主线", "metric": "equipment_or_forge", "target": 3, "points": 10},
+    {"id": "daily_dungeon_clears", "name": "资源本", "metric": "dungeon_clears", "target": 4, "points": 10},
+    {"id": "daily_arena_challenges", "name": "演武", "metric": "arena_challenges", "target": 3, "points": 10},
+    {"id": "daily_city_claims_or_attacks", "name": "领取社稷收益、攻城或通关演武练兵", "metric": "city_or_training", "target": 1, "points": 10},
+    {"id": "daily_guild_signin_or_elite", "name": "军团签到或精英挑战", "metric": "guild_signin_or_elite", "target": 1, "points": 10},
+    {"id": "daily_sandtable_imperial_or_tower", "name": "沙盘、皇城或爬塔", "metric": "sandtable_imperial_or_tower", "target": 1, "points": 20}
+  ],
+  "daily_chests": [
+    {
+      "points": 20,
+      "grants": [{"item_id": "copper_chest", "quantity": 2}, {"item_id": "normal_recruit_token", "quantity": 2}, {"item_id": "gold", "quantity": 50}]
+    },
+    {"points": 40, "grants": [{"item_id": "expbook_chest", "quantity": 2}, {"item_id": "break_pill", "quantity": 50}, {"item_id": "gold", "quantity": 80}]},
+    {"points": 60, "grants": [{"item_id": "equip_stone", "quantity": 60}, {"item_id": "stratagem_exp", "quantity": 30}, {"item_id": "gold", "quantity": 100}]},
+    {"points": 80, "grants": [{"item_id": "wash_stone", "quantity": 15}, {"item_id": "sheji_coins", "quantity": 200}, {"item_id": "gold", "quantity": 120}]},
+    {
+      "points": 100,
+      "grants": [{"item_id": "normal_recruit_token", "quantity": 5}, {"item_id": "stamina_pill", "quantity": 1}, {"item_id": "gold", "quantity": 150}]
+    }
+  ],
+  "opening_window": {
+    "start": "创角后的第1自然日",
+    "unlock_days": 7,
+    "end_exclusive_day": 15,
+    "progress_since": "role_created",
+    "late_claim": "已满足的里程碑在窗口结束时补发一次；过期的未完成目标不再开放。",
+    "event_count": 100,
+    "goal_reward": "每个唯一任务领取一次，均增加一项狂欢完成数。",
+    "no_purchase_required": true,
+    "late_registration": "同服较晚创角仍从个人第1日开放目标；系统按实际服务器天数开放，个人任务窗口独立。"
+  },
+  "opening_tasks": [
+    {
+      "id": "opening_1_1_1",
+      "opens_day": 1,
+      "label": "主线通关",
+      "metric": "main_stages",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 1000}, {"item_id": "expbook", "quantity": 150}]
+    },
+    {
+      "id": "opening_1_1_2",
+      "opens_day": 1,
+      "label": "主线通关",
+      "metric": "main_stages",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_1_1_3",
+      "opens_day": 1,
+      "label": "主线通关",
+      "metric": "main_stages",
+      "target": 20,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_1_2_1",
+      "opens_day": 1,
+      "label": "升级武将",
+      "metric": "general_level_ups",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 1000}, {"item_id": "expbook", "quantity": 150}]
+    },
+    {
+      "id": "opening_1_2_2",
+      "opens_day": 1,
+      "label": "升级武将",
+      "metric": "general_level_ups",
+      "target": 8,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_1_2_3",
+      "opens_day": 1,
+      "label": "升级武将",
+      "metric": "general_level_ups",
+      "target": 16,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_1_3_1",
+      "opens_day": 1,
+      "label": "普通招募",
+      "metric": "normal_draws",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 1000}, {"item_id": "expbook", "quantity": 150}]
+    },
+    {
+      "id": "opening_1_3_2",
+      "opens_day": 1,
+      "label": "普通招募",
+      "metric": "normal_draws",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_1_3_3",
+      "opens_day": 1,
+      "label": "普通招募",
+      "metric": "normal_draws",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_1_4_1",
+      "opens_day": 1,
+      "label": "布阵出战",
+      "metric": "formation_battles",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 1000}, {"item_id": "expbook", "quantity": 150}]
+    },
+    {
+      "id": "opening_1_4_2",
+      "opens_day": 1,
+      "label": "布阵出战",
+      "metric": "formation_battles",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_1_4_3",
+      "opens_day": 1,
+      "label": "布阵出战",
+      "metric": "formation_battles",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_1_5_1",
+      "opens_day": 1,
+      "label": "领取挂机",
+      "metric": "afk_claims",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 1000}, {"item_id": "expbook", "quantity": 150}]
+    },
+    {
+      "id": "opening_1_5_2",
+      "opens_day": 1,
+      "label": "领取挂机",
+      "metric": "afk_claims",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_1_1",
+      "opens_day": 2,
+      "label": "强化装备",
+      "metric": "equipment_upgrades",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_1_2",
+      "opens_day": 2,
+      "label": "强化装备",
+      "metric": "equipment_upgrades",
+      "target": 8,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_2_1_3",
+      "opens_day": 2,
+      "label": "强化装备",
+      "metric": "equipment_upgrades",
+      "target": 16,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_2_2_1",
+      "opens_day": 2,
+      "label": "训练兵营",
+      "metric": "barrack_upgrades",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_2_2",
+      "opens_day": 2,
+      "label": "训练兵营",
+      "metric": "barrack_upgrades",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_2_2_3",
+      "opens_day": 2,
+      "label": "训练兵营",
+      "metric": "barrack_upgrades",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_2_3_1",
+      "opens_day": 2,
+      "label": "穿戴装备",
+      "metric": "equipped_slots",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_3_2",
+      "opens_day": 2,
+      "label": "穿戴装备",
+      "metric": "equipped_slots",
+      "target": 4,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_2_3_3",
+      "opens_day": 2,
+      "label": "穿戴装备",
+      "metric": "equipped_slots",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_2_4_1",
+      "opens_day": 2,
+      "label": "完成资源本",
+      "metric": "dungeon_clears",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_4_2",
+      "opens_day": 2,
+      "label": "完成资源本",
+      "metric": "dungeon_clears",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_2_4_3",
+      "opens_day": 2,
+      "label": "完成资源本",
+      "metric": "dungeon_clears",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_2_5_1",
+      "opens_day": 2,
+      "label": "收集武将或挑战精英",
+      "metric": "collect_or_elite",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 2000}, {"item_id": "expbook", "quantity": 300}]
+    },
+    {
+      "id": "opening_2_5_2",
+      "opens_day": 2,
+      "label": "收集武将或挑战精英",
+      "metric": "collect_or_elite",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_3_1_1",
+      "opens_day": 3,
+      "label": "领取城池收益或领取挂机",
+      "metric": "city_or_afk",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_3_1_2",
+      "opens_day": 3,
+      "label": "领取城池收益或领取挂机",
+      "metric": "city_or_afk",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_3_1_3",
+      "opens_day": 3,
+      "label": "领取城池收益或领取挂机",
+      "metric": "city_or_afk",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 9000}, {"item_id": "expbook", "quantity": 1350}]
+    },
+    {
+      "id": "opening_3_2_1",
+      "opens_day": 3,
+      "label": "首次配置锦囊或完成藏书副本",
+      "metric": "equip_or_library",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_3_2_2",
+      "opens_day": 3,
+      "label": "首次配置锦囊或完成藏书副本",
+      "metric": "equip_or_library",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_3_2_3",
+      "opens_day": 3,
+      "label": "首次配置锦囊或完成藏书副本",
+      "metric": "equip_or_library",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 9000}, {"item_id": "expbook", "quantity": 1350}]
+    },
+    {
+      "id": "opening_3_3_1",
+      "opens_day": 3,
+      "label": "精英挑战",
+      "metric": "elite_clears",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_3_3_2",
+      "opens_day": 3,
+      "label": "精英挑战",
+      "metric": "elite_clears",
+      "target": 4,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_3_3_3",
+      "opens_day": 3,
+      "label": "精英挑战",
+      "metric": "elite_clears",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 9000}, {"item_id": "expbook", "quantity": 1350}]
+    },
+    {
+      "id": "opening_3_4_1",
+      "opens_day": 3,
+      "label": "参加演武",
+      "metric": "arena_challenges",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_3_4_2",
+      "opens_day": 3,
+      "label": "参加演武",
+      "metric": "arena_challenges",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_3_4_3",
+      "opens_day": 3,
+      "label": "参加演武",
+      "metric": "arena_challenges",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 9000}, {"item_id": "expbook", "quantity": 1350}]
+    },
+    {
+      "id": "opening_3_5_1",
+      "opens_day": 3,
+      "label": "同一武将技能等级",
+      "metric": "highest_skill_level",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 3000}, {"item_id": "expbook", "quantity": 450}]
+    },
+    {
+      "id": "opening_3_5_2",
+      "opens_day": 3,
+      "label": "同一武将技能等级",
+      "metric": "highest_skill_level",
+      "target": 4,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_4_1_1",
+      "opens_day": 4,
+      "label": "挑战爬塔",
+      "metric": "tower_highest_floor",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_4_1_2",
+      "opens_day": 4,
+      "label": "挑战爬塔",
+      "metric": "tower_highest_floor",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 8000}, {"item_id": "expbook", "quantity": 1200}]
+    },
+    {
+      "id": "opening_4_1_3",
+      "opens_day": 4,
+      "label": "挑战爬塔",
+      "metric": "tower_highest_floor",
+      "target": 20,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_4_2_1",
+      "opens_day": 4,
+      "label": "宝石养成或推图",
+      "metric": "gem_actions_or_campaign_sweeps",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_4_2_2",
+      "opens_day": 4,
+      "label": "宝石养成或推图",
+      "metric": "gem_actions_or_campaign_sweeps",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 8000}, {"item_id": "expbook", "quantity": 1200}]
+    },
+    {
+      "id": "opening_4_2_3",
+      "opens_day": 4,
+      "label": "宝石养成或推图",
+      "metric": "gem_actions_or_campaign_sweeps",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_4_3_1",
+      "opens_day": 4,
+      "label": "打通主线章节",
+      "metric": "chapters_cleared",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_4_3_2",
+      "opens_day": 4,
+      "label": "打通主线章节",
+      "metric": "chapters_cleared",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 8000}, {"item_id": "expbook", "quantity": 1200}]
+    },
+    {
+      "id": "opening_4_3_3",
+      "opens_day": 4,
+      "label": "打通主线章节",
+      "metric": "chapters_cleared",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_4_4_1",
+      "opens_day": 4,
+      "label": "领取体力餐",
+      "metric": "meal_claims",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_4_4_2",
+      "opens_day": 4,
+      "label": "领取体力餐",
+      "metric": "meal_claims",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 8000}, {"item_id": "expbook", "quantity": 1200}]
+    },
+    {
+      "id": "opening_4_4_3",
+      "opens_day": 4,
+      "label": "领取体力餐",
+      "metric": "meal_claims",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_4_5_1",
+      "opens_day": 4,
+      "label": "武将最高等级",
+      "metric": "highest_general_level",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 4000}, {"item_id": "expbook", "quantity": 600}]
+    },
+    {
+      "id": "opening_4_5_2",
+      "opens_day": 4,
+      "label": "武将最高等级",
+      "metric": "highest_general_level",
+      "target": 20,
+      "grants": [{"item_id": "copper", "quantity": 8000}, {"item_id": "expbook", "quantity": 1200}]
+    },
+    {
+      "id": "opening_5_1_1",
+      "opens_day": 5,
+      "label": "沙盘剿匪或打精英",
+      "metric": "bandit_or_elite_clears",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 5000}, {"item_id": "expbook", "quantity": 750}]
+    },
+    {
+      "id": "opening_5_1_2",
+      "opens_day": 5,
+      "label": "沙盘剿匪或打精英",
+      "metric": "bandit_or_elite_clears",
+      "target": 5,
+      "grants": [{"item_id": "copper", "quantity": 10000}, {"item_id": "expbook", "quantity": 1500}]
+    },
+    {
+      "id": "opening_5_1_3",
+      "opens_day": 5,
+      "label": "沙盘剿匪或打精英",
+      "metric": "bandit_or_elite_clears",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 15000}, {"item_id": "expbook", "quantity": 2250}]
+    },
+    {
+      "id": "opening_5_2_1",
+      "opens_day": 5,
+      "label": "主公成长",
+      "metric": "account_level",
+      "target": 15,
+      "grants": [{"item_id": "copper", "quantity": 5000}, {"item_id": "expbook", "quantity": 750}]
+    },
+    {
+      "id": "opening_5_2_2",
+      "opens_day": 5,
+      "label": "主公成长",
+      "metric": "account_level",
+      "target": 25,
+      "grants": [{"item_id": "copper", "quantity": 10000}, {"item_id": "expbook", "quantity": 1500}]
+    },
+    {
+      "id": "opening_5_2_3",
+      "opens_day": 5,
+      "label": "主公成长",
+      "metric": "account_level",
+      "target": 30,
+      "grants": [{"item_id": "copper", "quantity": 15000}, {"item_id": "expbook", "quantity": 2250}]
+    },
+    {
+      "id": "opening_5_3_1",
+      "opens_day": 5,
+      "label": "累计社稷币或完成主线扫荡折算",
+      "metric": "sheji_or_campaign_credit",
+      "target": 60,
+      "grants": [{"item_id": "copper", "quantity": 5000}, {"item_id": "expbook", "quantity": 750}]
+    },
+    {
+      "id": "opening_5_3_2",
+      "opens_day": 5,
+      "label": "累计社稷币或完成主线扫荡折算",
+      "metric": "sheji_or_campaign_credit",
+      "target": 180,
+      "grants": [{"item_id": "copper", "quantity": 10000}, {"item_id": "expbook", "quantity": 1500}]
+    },
+    {
+      "id": "opening_5_3_3",
+      "opens_day": 5,
+      "label": "累计社稷币或完成主线扫荡折算",
+      "metric": "sheji_or_campaign_credit",
+      "target": 360,
+      "grants": [{"item_id": "copper", "quantity": 15000}, {"item_id": "expbook", "quantity": 2250}]
+    },
+    {
+      "id": "opening_5_4_1",
+      "opens_day": 5,
+      "label": "完成每日活跃",
+      "metric": "lifetime_activity_points",
+      "target": 100,
+      "grants": [{"item_id": "copper", "quantity": 5000}, {"item_id": "expbook", "quantity": 750}]
+    },
+    {
+      "id": "opening_5_4_2",
+      "opens_day": 5,
+      "label": "完成每日活跃",
+      "metric": "lifetime_activity_points",
+      "target": 200,
+      "grants": [{"item_id": "copper", "quantity": 10000}, {"item_id": "expbook", "quantity": 1500}]
+    },
+    {
+      "id": "opening_5_4_3",
+      "opens_day": 5,
+      "label": "完成每日活跃",
+      "metric": "lifetime_activity_points",
+      "target": 300,
+      "grants": [{"item_id": "copper", "quantity": 15000}, {"item_id": "expbook", "quantity": 2250}]
+    },
+    {
+      "id": "opening_5_5_1",
+      "opens_day": 5,
+      "label": "提升官职或军营",
+      "metric": "rank_or_barrack_advances",
+      "target": 1,
+      "grants": [{"item_id": "copper", "quantity": 5000}, {"item_id": "expbook", "quantity": 750}]
+    },
+    {
+      "id": "opening_5_5_2",
+      "opens_day": 5,
+      "label": "提升官职或军营",
+      "metric": "rank_or_barrack_advances",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 10000}, {"item_id": "expbook", "quantity": 1500}]
+    },
+    {
+      "id": "opening_6_1_1",
+      "opens_day": 6,
+      "label": "育马或用经验书",
+      "metric": "mount_actions_or_general_levels",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_6_1_2",
+      "opens_day": 6,
+      "label": "育马或用经验书",
+      "metric": "mount_actions_or_general_levels",
+      "target": 8,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_6_1_3",
+      "opens_day": 6,
+      "label": "育马或用经验书",
+      "metric": "mount_actions_or_general_levels",
+      "target": 15,
+      "grants": [{"item_id": "copper", "quantity": 18000}, {"item_id": "expbook", "quantity": 2700}]
+    },
+    {
+      "id": "opening_6_2_1",
+      "opens_day": 6,
+      "label": "使用已保存编队完成战斗",
+      "metric": "formation_battles",
+      "target": 8,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_6_2_2",
+      "opens_day": 6,
+      "label": "使用已保存编队完成战斗",
+      "metric": "formation_battles",
+      "target": 12,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_6_2_3",
+      "opens_day": 6,
+      "label": "使用已保存编队完成战斗",
+      "metric": "formation_battles",
+      "target": 20,
+      "grants": [{"item_id": "copper", "quantity": 18000}, {"item_id": "expbook", "quantity": 2700}]
+    },
+    {
+      "id": "opening_6_3_1",
+      "opens_day": 6,
+      "label": "收集碎片",
+      "metric": "earned_general_shards",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_6_3_2",
+      "opens_day": 6,
+      "label": "收集碎片",
+      "metric": "earned_general_shards",
+      "target": 25,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_6_3_3",
+      "opens_day": 6,
+      "label": "收集碎片",
+      "metric": "earned_general_shards",
+      "target": 40,
+      "grants": [{"item_id": "copper", "quantity": 18000}, {"item_id": "expbook", "quantity": 2700}]
+    },
+    {
+      "id": "opening_6_4_1",
+      "opens_day": 6,
+      "label": "培养武将",
+      "metric": "distinct_generals_leveled",
+      "target": 2,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_6_4_2",
+      "opens_day": 6,
+      "label": "培养武将",
+      "metric": "distinct_generals_leveled",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_6_4_3",
+      "opens_day": 6,
+      "label": "培养武将",
+      "metric": "distinct_generals_leveled",
+      "target": 4,
+      "grants": [{"item_id": "copper", "quantity": 18000}, {"item_id": "expbook", "quantity": 2700}]
+    },
+    {
+      "id": "opening_6_5_1",
+      "opens_day": 6,
+      "label": "升级兵营",
+      "metric": "barrack_upgrades",
+      "target": 8,
+      "grants": [{"item_id": "copper", "quantity": 6000}, {"item_id": "expbook", "quantity": 900}]
+    },
+    {
+      "id": "opening_6_5_2",
+      "opens_day": 6,
+      "label": "升级兵营",
+      "metric": "barrack_upgrades",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 12000}, {"item_id": "expbook", "quantity": 1800}]
+    },
+    {
+      "id": "opening_7_1_1",
+      "opens_day": 7,
+      "label": "皇城助威或演武",
+      "metric": "imperial_or_arena_actions",
+      "target": 3,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_1_2",
+      "opens_day": 7,
+      "label": "皇城助威或演武",
+      "metric": "imperial_or_arena_actions",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    },
+    {
+      "id": "opening_7_1_3",
+      "opens_day": 7,
+      "label": "皇城助威或演武",
+      "metric": "imperial_or_arena_actions",
+      "target": 9,
+      "grants": [{"item_id": "copper", "quantity": 21000}, {"item_id": "expbook", "quantity": 3150}]
+    },
+    {
+      "id": "opening_7_2_1",
+      "opens_day": 7,
+      "label": "参加军团或挑战资源本",
+      "metric": "guild_or_dungeon_actions",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_2_2",
+      "opens_day": 7,
+      "label": "参加军团或挑战资源本",
+      "metric": "guild_or_dungeon_actions",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    },
+    {
+      "id": "opening_7_2_3",
+      "opens_day": 7,
+      "label": "参加军团或挑战资源本",
+      "metric": "guild_or_dungeon_actions",
+      "target": 14,
+      "grants": [{"item_id": "copper", "quantity": 21000}, {"item_id": "expbook", "quantity": 3150}]
+    },
+    {
+      "id": "opening_7_3_1",
+      "opens_day": 7,
+      "label": "领取日活宝箱",
+      "metric": "claimed_activity_chests",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_3_2",
+      "opens_day": 7,
+      "label": "领取日活宝箱",
+      "metric": "claimed_activity_chests",
+      "target": 18,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    },
+    {
+      "id": "opening_7_3_3",
+      "opens_day": 7,
+      "label": "领取日活宝箱",
+      "metric": "claimed_activity_chests",
+      "target": 24,
+      "grants": [{"item_id": "copper", "quantity": 21000}, {"item_id": "expbook", "quantity": 3150}]
+    },
+    {
+      "id": "opening_7_4_1",
+      "opens_day": 7,
+      "label": "扫荡精英",
+      "metric": "elite_clears",
+      "target": 10,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_4_2",
+      "opens_day": 7,
+      "label": "扫荡精英",
+      "metric": "elite_clears",
+      "target": 15,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    },
+    {
+      "id": "opening_7_4_3",
+      "opens_day": 7,
+      "label": "扫荡精英",
+      "metric": "elite_clears",
+      "target": 20,
+      "grants": [{"item_id": "copper", "quantity": 21000}, {"item_id": "expbook", "quantity": 3150}]
+    },
+    {
+      "id": "opening_7_5_1",
+      "opens_day": 7,
+      "label": "日活累计",
+      "metric": "lifetime_activity_points",
+      "target": 400,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_5_2",
+      "opens_day": 7,
+      "label": "日活累计",
+      "metric": "lifetime_activity_points",
+      "target": 500,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    },
+    {
+      "id": "opening_7_6_1",
+      "opens_day": 7,
+      "label": "登录天数",
+      "metric": "login_days",
+      "target": 6,
+      "grants": [{"item_id": "copper", "quantity": 7000}, {"item_id": "expbook", "quantity": 1050}]
+    },
+    {
+      "id": "opening_7_6_2",
+      "opens_day": 7,
+      "label": "登录天数",
+      "metric": "login_days",
+      "target": 7,
+      "grants": [{"item_id": "copper", "quantity": 14000}, {"item_id": "expbook", "quantity": 2100}]
+    }
+  ],
+  "opening_milestones": [
+    {"completed": 15, "grants": [{"item_id": "blue_shard_choice", "quantity": 20}]},
+    {"completed": 35, "grants": [{"item_id": "normal_recruit_token", "quantity": 5}]},
+    {"completed": 60, "grants": [{"item_id": "wash_stone", "quantity": 30}]},
+    {"completed": 80, "grants": [{"item_id": "advanced_recruit_token", "quantity": 2}]},
+    {"completed": 100, "grants": [{"item_id": "general_shard_3401", "quantity": 420}, {"item_id": "stratagem_101", "quantity": 1}]}
+  ],
+  "achievements": [
+    {"id": "ach_campaign_1", "name": "主线名望·1", "metric": "chapters_cleared", "target": 1, "grants": [{"item_id": "normal_recruit_token", "quantity": 2}]},
+    {"id": "ach_campaign_2", "name": "主线名望·2", "metric": "chapters_cleared", "target": 5, "grants": [{"item_id": "normal_recruit_token", "quantity": 4}]},
+    {"id": "ach_campaign_3", "name": "主线名望·3", "metric": "chapters_cleared", "target": 10, "grants": [{"item_id": "normal_recruit_token", "quantity": 6}]},
+    {"id": "ach_campaign_4", "name": "主线名望·4", "metric": "chapters_cleared", "target": 20, "grants": [{"item_id": "normal_recruit_token", "quantity": 8}]},
+    {"id": "ach_campaign_5", "name": "主线名望·5", "metric": "chapters_cleared", "target": 30, "grants": [{"item_id": "normal_recruit_token", "quantity": 10}]},
+    {"id": "ach_campaign_6", "name": "主线名望·6", "metric": "chapters_cleared", "target": 40, "grants": [{"item_id": "normal_recruit_token", "quantity": 12}]},
+    {"id": "ach_elite_1", "name": "讨逆·1", "metric": "elite_clears", "target": 5, "grants": [{"item_id": "blue_shard_choice", "quantity": 4}]},
+    {"id": "ach_elite_2", "name": "讨逆·2", "metric": "elite_clears", "target": 50, "grants": [{"item_id": "blue_shard_choice", "quantity": 8}]},
+    {"id": "ach_elite_3", "name": "讨逆·3", "metric": "elite_clears", "target": 200, "grants": [{"item_id": "blue_shard_choice", "quantity": 12}]},
+    {"id": "ach_elite_4", "name": "讨逆·4", "metric": "elite_clears", "target": 500, "grants": [{"item_id": "blue_shard_choice", "quantity": 16}]},
+    {"id": "ach_elite_5", "name": "讨逆·5", "metric": "elite_clears", "target": 1000, "grants": [{"item_id": "blue_shard_choice", "quantity": 20}]},
+    {"id": "ach_tower_1", "name": "破阵·1", "metric": "tower_highest_floor", "target": 10, "grants": [{"item_id": "talent_stone", "quantity": 10}]},
+    {"id": "ach_tower_2", "name": "破阵·2", "metric": "tower_highest_floor", "target": 50, "grants": [{"item_id": "talent_stone", "quantity": 20}]},
+    {"id": "ach_tower_3", "name": "破阵·3", "metric": "tower_highest_floor", "target": 100, "grants": [{"item_id": "talent_stone", "quantity": 30}]},
+    {"id": "ach_tower_4", "name": "破阵·4", "metric": "tower_highest_floor", "target": 200, "grants": [{"item_id": "talent_stone", "quantity": 40}]},
+    {"id": "ach_tower_5", "name": "破阵·5", "metric": "tower_highest_floor", "target": 350, "grants": [{"item_id": "talent_stone", "quantity": 50}]},
+    {"id": "ach_tower_6", "name": "破阵·6", "metric": "tower_highest_floor", "target": 500, "grants": [{"item_id": "talent_stone", "quantity": 60}]},
+    {"id": "ach_general_1", "name": "点将·1", "metric": "owned_generals", "target": 6, "grants": [{"item_id": "advanced_recruit_token", "quantity": 1}]},
+    {"id": "ach_general_2", "name": "点将·2", "metric": "owned_generals", "target": 12, "grants": [{"item_id": "advanced_recruit_token", "quantity": 2}]},
+    {"id": "ach_general_3", "name": "点将·3", "metric": "owned_generals", "target": 30, "grants": [{"item_id": "advanced_recruit_token", "quantity": 3}]},
+    {"id": "ach_general_4", "name": "点将·4", "metric": "owned_generals", "target": 60, "grants": [{"item_id": "advanced_recruit_token", "quantity": 4}]},
+    {"id": "ach_general_5", "name": "点将·5", "metric": "owned_generals", "target": 120, "grants": [{"item_id": "advanced_recruit_token", "quantity": 5}]},
+    {"id": "ach_general_6", "name": "点将·6", "metric": "owned_generals", "target": 200, "grants": [{"item_id": "advanced_recruit_token", "quantity": 6}]},
+    {"id": "ach_general_7", "name": "点将·7", "metric": "owned_generals", "target": 280, "grants": [{"item_id": "advanced_recruit_token", "quantity": 7}]},
+    {"id": "ach_tactic_1", "name": "筹谋·1", "metric": "owned_stratagems", "target": 1, "grants": [{"item_id": "stratagem_exp", "quantity": 10}]},
+    {"id": "ach_tactic_2", "name": "筹谋·2", "metric": "owned_stratagems", "target": 3, "grants": [{"item_id": "stratagem_exp", "quantity": 20}]},
+    {"id": "ach_tactic_3", "name": "筹谋·3", "metric": "owned_stratagems", "target": 6, "grants": [{"item_id": "stratagem_exp", "quantity": 30}]},
+    {"id": "ach_tactic_4", "name": "筹谋·4", "metric": "owned_stratagems", "target": 12, "grants": [{"item_id": "stratagem_exp", "quantity": 40}]},
+    {"id": "ach_tactic_5", "name": "筹谋·5", "metric": "owned_stratagems", "target": 20, "grants": [{"item_id": "stratagem_exp", "quantity": 50}]},
+    {"id": "ach_city_1", "name": "城主·1", "metric": "city_hold_hours", "target": 4, "grants": [{"item_id": "sheji_coins", "quantity": 60}]},
+    {"id": "ach_city_2", "name": "城主·2", "metric": "city_hold_hours", "target": 24, "grants": [{"item_id": "sheji_coins", "quantity": 120}]},
+    {"id": "ach_city_3", "name": "城主·3", "metric": "city_hold_hours", "target": 72, "grants": [{"item_id": "sheji_coins", "quantity": 180}]},
+    {"id": "ach_city_4", "name": "城主·4", "metric": "city_hold_hours", "target": 168, "grants": [{"item_id": "sheji_coins", "quantity": 240}]},
+    {"id": "ach_city_5", "name": "城主·5", "metric": "city_hold_hours", "target": 720, "grants": [{"item_id": "sheji_coins", "quantity": 300}]},
+    {"id": "ach_sandtable_1", "name": "征野·1", "metric": "sandtable_event_finishes", "target": 1, "grants": [{"item_id": "sandtable_merit", "quantity": 100}]},
+    {"id": "ach_sandtable_2", "name": "征野·2", "metric": "sandtable_event_finishes", "target": 3, "grants": [{"item_id": "sandtable_merit", "quantity": 200}]},
+    {"id": "ach_sandtable_3", "name": "征野·3", "metric": "sandtable_event_finishes", "target": 10, "grants": [{"item_id": "sandtable_merit", "quantity": 300}]},
+    {"id": "ach_sandtable_4", "name": "征野·4", "metric": "sandtable_event_finishes", "target": 20, "grants": [{"item_id": "sandtable_merit", "quantity": 400}]},
+    {"id": "ach_imperial_1", "name": "勤王·1", "metric": "imperial_participations", "target": 1, "grants": [{"item_id": "imperial_seal", "quantity": 50}]},
+    {"id": "ach_imperial_2", "name": "勤王·2", "metric": "imperial_participations", "target": 3, "grants": [{"item_id": "imperial_seal", "quantity": 100}]},
+    {"id": "ach_imperial_3", "name": "勤王·3", "metric": "imperial_participations", "target": 10, "grants": [{"item_id": "imperial_seal", "quantity": 150}]},
+    {"id": "ach_imperial_4", "name": "勤王·4", "metric": "imperial_participations", "target": 20, "grants": [{"item_id": "imperial_seal", "quantity": 200}]},
+    {"id": "ach_level_1", "name": "主公历练·1", "metric": "account_level", "target": 10, "grants": [{"item_id": "stamina_pill", "quantity": 1}]},
+    {"id": "ach_level_2", "name": "主公历练·2", "metric": "account_level", "target": 30, "grants": [{"item_id": "stamina_pill", "quantity": 2}]},
+    {"id": "ach_level_3", "name": "主公历练·3", "metric": "account_level", "target": 60, "grants": [{"item_id": "stamina_pill", "quantity": 3}]},
+    {"id": "ach_level_4", "name": "主公历练·4", "metric": "account_level", "target": 100, "grants": [{"item_id": "stamina_pill", "quantity": 4}]},
+    {"id": "ach_level_5", "name": "主公历练·5", "metric": "account_level", "target": 150, "grants": [{"item_id": "stamina_pill", "quantity": 5}]},
+    {"id": "ach_level_6", "name": "主公历练·6", "metric": "account_level", "target": 200, "grants": [{"item_id": "stamina_pill", "quantity": 6}]},
+    {"id": "ach_daily_1", "name": "勤政·1", "metric": "lifetime_activity_points", "target": 100, "grants": [{"item_id": "copper_chest", "quantity": 1}]},
+    {"id": "ach_daily_2", "name": "勤政·2", "metric": "lifetime_activity_points", "target": 500, "grants": [{"item_id": "copper_chest", "quantity": 2}]},
+    {"id": "ach_daily_3", "name": "勤政·3", "metric": "lifetime_activity_points", "target": 3000, "grants": [{"item_id": "copper_chest", "quantity": 3}]},
+    {"id": "ach_daily_4", "name": "勤政·4", "metric": "lifetime_activity_points", "target": 9000, "grants": [{"item_id": "copper_chest", "quantity": 4}]},
+    {"id": "ach_daily_5", "name": "勤政·5", "metric": "lifetime_activity_points", "target": 18000, "grants": [{"item_id": "copper_chest", "quantity": 5}]}
+  ],
+  "achievement_scope": "角色终身，每档目标分别计奖；升档时补发已满足的前序未领档。合服保留完成与领取标记。",
+  "weighted_metric_units": {"sheji_or_campaign_credit": {"earn_sheji_coins": "credited_quantity", "main_sweep": 20}},
+  "opening_metric_permanent_route": {
+    "main_stages": "campaign",
+    "general_level_ups": "hero_level",
+    "normal_draws": "recruit",
+    "formation_battles": "campaign",
+    "afk_claims": "afk",
+    "equipment_upgrades": "equip",
+    "barrack_upgrades": "barracks",
+    "equipped_slots": "equip",
+    "dungeon_clears": "dungeons",
+    "collect_or_elite": "elite",
+    "city_or_afk": "afk",
+    "equip_or_library": "dungeons",
+    "elite_clears": "elite",
+    "arena_challenges": "arena",
+    "highest_skill_level": "skill",
+    "tower_highest_floor": "tower",
+    "gem_actions_or_campaign_sweeps": "campaign",
+    "chapters_cleared": "campaign",
+    "meal_claims": "meals",
+    "highest_general_level": "hero_level",
+    "bandit_or_elite_clears": "elite",
+    "account_level": "campaign",
+    "sheji_or_campaign_credit": "campaign",
+    "lifetime_activity_points": "activity",
+    "rank_or_barrack_advances": "barracks",
+    "mount_actions_or_general_levels": "hero_level",
+    "earned_general_shards": "elite",
+    "distinct_generals_leveled": "hero_level",
+    "imperial_or_arena_actions": "arena",
+    "guild_or_dungeon_actions": "dungeons",
+    "claimed_activity_chests": "activity",
+    "login_days": "login"
+  },
+  "opening_legacy_entitlements": {
+    "scope": "切换时已经开始的旧期开服狂欢且相应档位达到或仍可达到",
+    "source_before": "3.4",
+    "tiers_ref": "保留该期原始发奖快照，未领旧自选片调用items.general_asset_migration；旧100档使用下列原奖",
+    "legacy_100_grants": [{"item_id": "general_3401", "quantity": 8}, {"item_id": "stratagem_101", "quantity": 1}],
+    "once_key": "role+opening_instance+completed_threshold",
+    "mutually_exclusive": true
+  },
+  "daily_completion_edges": "已到最高塔层的当日一次有效扫荡领奖可完成爬塔参与项。校场无合适对手时，其既有无排名演练的完成战报计入演武参与；一份战报仅计一次，不给排名收益。"
+}

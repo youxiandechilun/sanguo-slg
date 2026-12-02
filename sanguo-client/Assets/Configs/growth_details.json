@@ -1,0 +1,1189 @@
+{
+  "version": "3.4",
+  "talent_branches": [
+    {
+      "branch": "pojun",
+      "name": "破军",
+      "nodes": [
+        "ATK+15%",
+        "CritRate+10%",
+        "ArmorPen+15%",
+        "CritDmg+30%",
+        "FinalDmgUp+12%与低血斩杀+15%"
+      ]
+    },
+    {
+      "branch": "tiebi",
+      "name": "铁壁",
+      "nodes": [
+        "HP+15%",
+        "DEF+20%",
+        "BlockRate+15%",
+        "CritRes+15%/ArmorPenRes+15%",
+        "FinalDmgDown+12%与20%濒死护盾"
+      ]
+    },
+    {
+      "branch": "qimou",
+      "name": "奇谋",
+      "nodes": [
+        "SPD+100",
+        "EffectHit+15%",
+        "EffectRes+15%",
+        "SkillDmgUp+20%/Down+15%",
+        "TacticPower+25%与初始怒气+150"
+      ]
+    }
+  ],
+  "formations": [
+    {
+      "id": 1,
+      "name": "鱼鳞阵",
+      "effect": "前排两列 DEF+25%、BlockRate+15%"
+    },
+    {
+      "id": 2,
+      "name": "锋矢阵",
+      "effect": "中路 ATK+28%、ArmorPen+18%"
+    },
+    {
+      "id": 3,
+      "name": "八卦阵",
+      "effect": "全军 EffectRes+22%、SkillDmgDown+18%、TacticRes+20%"
+    },
+    {
+      "id": 4,
+      "name": "鹤翼阵",
+      "effect": "上下两翼 SPD+260、CritRate+18%"
+    }
+  ],
+  "elite_troops": [
+    {
+      "base": "cav",
+      "name": "虎豹骑",
+      "trait": "ArmorPen+25%、冲锋首击+40%",
+      "max_effect_values": {
+        "ArmorPen": 0.25,
+        "first_charge": 0.4
+      }
+    },
+    {
+      "base": "cav",
+      "name": "西凉铁骑",
+      "trait": "CritRate+20%、攻速+18%",
+      "max_effect_values": {
+        "CritRate": 0.2,
+        "attack_speed": 0.18
+      }
+    },
+    {
+      "base": "shield",
+      "name": "陷阵营",
+      "trait": "格挡减伤提升至50%、反伤+15%",
+      "max_effect_values": {
+        "block_reduction_override": 0.5,
+        "reflect_damage": 0.15
+      }
+    },
+    {
+      "base": "shield",
+      "name": "藤甲重盾",
+      "trait": "物理免伤+25%、受火攻伤+30%",
+      "max_effect_values": {
+        "physical_damage_down": 0.25,
+        "fire_damage_received": 0.3
+      }
+    },
+    {
+      "base": "archer",
+      "name": "白马义从",
+      "trait": "射程+120、CritDmg+35%",
+      "max_effect_values": {
+        "range_flat": 120,
+        "CritDmg": 0.35
+      }
+    },
+    {
+      "base": "archer",
+      "name": "元戎连弩",
+      "trait": "普攻35%概率连射2箭",
+      "max_effect_values": {
+        "double_shot_chance": 0.35
+      }
+    },
+    {
+      "base": "spear",
+      "name": "白毦精兵",
+      "trait": "对骑兵克制提升至+45%、EffectRes+20%",
+      "max_effect_values": {
+        "versus_cav_bonus_total": 0.45,
+        "EffectRes": 0.2
+      }
+    },
+    {
+      "base": "spear",
+      "name": "青州长枪",
+      "trait": "LifeSteal+18%、免疫击退",
+      "max_effect_values": {
+        "LifeSteal": 0.18,
+        "knockback_immune": true
+      }
+    },
+    {
+      "base": "cav",
+      "name": "并州游骑",
+      "trait": "轻骑行军，追击伤害增加",
+      "max_effect_values": {
+        "march_speed": 0.15,
+        "damage_vs_retreating": 0.18
+      }
+    },
+    {
+      "base": "cav",
+      "name": "乌桓突骑",
+      "trait": "首次冲锋增伤，大雾中获得闪避",
+      "max_effect_values": {
+        "first_charge": 0.25,
+        "fog_DodgeRate": 0.1
+      }
+    },
+    {
+      "base": "shield",
+      "name": "丹阳锐士",
+      "trait": "护旗重盾，生命与格挡提高",
+      "max_effect_values": {
+        "HP": 0.15,
+        "BlockRate": 0.08
+      }
+    },
+    {
+      "base": "shield",
+      "name": "横江水卫",
+      "trait": "驻守水域时减轻技能伤害",
+      "max_effect_values": {
+        "flood_SkillDmgDown": 0.16,
+        "EffectRes": 0.12
+      }
+    },
+    {
+      "base": "archer",
+      "name": "先登强弩",
+      "trait": "对盾兵提高破甲，军团攻门加伤",
+      "max_effect_values": {
+        "vs_shield_ArmorPen": 0.16,
+        "gate_damage": 0.14
+      }
+    },
+    {
+      "base": "archer",
+      "name": "巴郡山射",
+      "trait": "森林中远射增伤，受伏击首击减伤",
+      "max_effect_values": {
+        "forest_ranged_damage": 0.16,
+        "ambush_first_hit_reduction": 0.12
+      }
+    },
+    {
+      "base": "spear",
+      "name": "无当长槊",
+      "trait": "推进速度提高，处在前排时提高防御",
+      "max_effect_values": {
+        "move_speed": 0.12,
+        "front_DEF": 0.16
+      }
+    },
+    {
+      "base": "spear",
+      "name": "荆襄水矛",
+      "trait": "水域作战减轻攻速惩罚，对骑兵增伤",
+      "max_effect_values": {
+        "flood_attack_speed_penalty_reduction": 0.25,
+        "vs_cav_damage": 0.1
+      }
+    }
+  ],
+  "advisors": [
+    {
+      "id": 1,
+      "name": "水镜先生",
+      "quality": "mythic",
+      "specialty": "all",
+      "max_effect": "计策威力+45%、计策抗性+35%、计策CD-20%",
+      "max_effect_values": {
+        "TacticPower": 0.45,
+        "TacticRes": 0.35,
+        "tactic_cooldown_ratio": -0.2
+      }
+    },
+    {
+      "id": 2,
+      "name": "荀彧",
+      "quality": "mythic",
+      "specialty": "supply",
+      "max_effect": "断粮惩罚再降25%、打敌粮仓伤+60%",
+      "max_effect_values": {
+        "supply_penalty_ratio": -0.25,
+        "depot_damage": 0.6
+      }
+    },
+    {
+      "id": 3,
+      "name": "贾诩",
+      "quality": "mythic",
+      "specialty": "ambush",
+      "max_effect": "伏击开战沉默敌方2.5s并偷200怒",
+      "max_effect_values": {
+        "ambush_silence_ticks": 25,
+        "ambush_rage_steal": 200
+      }
+    },
+    {
+      "id": 4,
+      "name": "鲁肃",
+      "quality": "legend",
+      "specialty": "fire",
+      "max_effect": "火攻顺风额外多蔓延+1格、灼烧+35%",
+      "max_effect_values": {
+        "fire_spread_nodes": 1,
+        "fire_dot_ratio": 0.35
+      }
+    },
+    {
+      "id": 5,
+      "name": "法正",
+      "quality": "legend",
+      "specialty": "flood",
+      "max_effect": "堤坝蓄水缩至15分钟、水淹减速-80%",
+      "max_effect_values": {
+        "water_charge_minutes": -15,
+        "flood_slow_total": 0.8
+      }
+    },
+    {
+      "id": 6,
+      "name": "陈宫",
+      "quality": "epic",
+      "specialty": "break",
+      "max_effect": "攻击破防窗口敌军破甲额外+20%",
+      "max_effect_values": {
+        "window_armor_pen": 0.2
+      }
+    },
+    {
+      "id": 7,
+      "name": "徐庶",
+      "quality": "epic",
+      "specialty": "vision",
+      "max_effect": "沙盘视野+1格、被伏击全军获20%护盾",
+      "max_effect_values": {
+        "map_sight_nodes": 1,
+        "when_ambushed_shield_hp": 0.2
+      }
+    },
+    {
+      "id": 8,
+      "name": "田丰",
+      "quality": "rare",
+      "specialty": "bandit",
+      "max_effect": "沙盘剿匪掉计策令概率+25%",
+      "max_effect_values": {
+        "bandit_order_chance": 0.25
+      }
+    }
+  ],
+  "beauties": [
+    {
+      "id": 1,
+      "name": "甄宓",
+      "bonus": "全军ATK+18%、挂机铜钱+25%",
+      "max_effect_values": {
+        "ATK": 0.18,
+        "afk_copper": 0.25
+      }
+    },
+    {
+      "id": 2,
+      "name": "大乔",
+      "bonus": "全军HP+20%、挂机经验+25%",
+      "max_effect_values": {
+        "HP": 0.2,
+        "afk_expbook": 0.25
+      }
+    },
+    {
+      "id": 3,
+      "name": "小乔",
+      "bonus": "全军CritDmg+28%、社稷积分+10%",
+      "max_effect_values": {
+        "CritDmg": 0.28,
+        "city_score": 0.1
+      }
+    },
+    {
+      "id": 4,
+      "name": "蔡文姬",
+      "bonus": "全军FinalDmgDown+10%、扫荡额外掉材料",
+      "max_effect_values": {
+        "FinalDmgDown": 0.1,
+        "sweep_extra_material_chance": 0.1
+      }
+    },
+    {
+      "id": 5,
+      "name": "孙尚香",
+      "bonus": "全军ArmorPen+16%",
+      "max_effect_values": {
+        "ArmorPen": 0.16
+      }
+    },
+    {
+      "id": 6,
+      "name": "黄月英",
+      "bonus": "攻城军械伤害+35%",
+      "max_effect_values": {
+        "siege_engine_damage": 0.35
+      }
+    },
+    {
+      "id": 7,
+      "name": "步练师",
+      "bonus": "全军CritRes+18%",
+      "max_effect_values": {
+        "CritRes": 0.18
+      }
+    },
+    {
+      "id": 8,
+      "name": "邹氏",
+      "bonus": "全军LifeSteal+10%",
+      "max_effect_values": {
+        "LifeSteal": 0.1
+      }
+    }
+  ],
+  "mounts": [
+    "赤兔",
+    "的卢",
+    "绝影",
+    "爪黄飞电",
+    "照夜玉狮子",
+    "乌骓",
+    "燎原火",
+    "惊帆"
+  ],
+  "treasures": [
+    "传国玉玺",
+    "孙子兵法",
+    "青囊书",
+    "太平要术",
+    "孟德新书",
+    "春秋左传",
+    "遁甲天书",
+    "墨子机关录"
+  ],
+  "official_ranks": {
+    "total_tiers": 18,
+    "min_rank": "亭长",
+    "max_rank": "汉丞相",
+    "suppress_per_tier": 0.015,
+    "suppress_cap": 0.12,
+    "names": [
+      "亭长",
+      "县令",
+      "都尉",
+      "校尉",
+      "太守",
+      "刺史",
+      "偏将军",
+      "荡寇将军",
+      "征东将军",
+      "镇西将军",
+      "卫将军",
+      "车骑将军",
+      "骠骑将军",
+      "大将军",
+      "大司马",
+      "州牧王",
+      "三国王",
+      "汉丞相"
+    ]
+  },
+  "academy_tech_count": {
+    "economy": 8,
+    "military": 8,
+    "stratagem": 8
+  },
+  "equipment": {
+    "slots": {
+      "weapon": {
+        "ATK": 22
+      },
+      "helm": {
+        "HP": 130
+      },
+      "armor": {
+        "DEF": 12,
+        "HP": 55
+      },
+      "boots": {
+        "SPD": 1,
+        "DEF": 7
+      }
+    },
+    "qualities": [
+      "white",
+      "green",
+      "blue",
+      "purple",
+      "orange",
+      "red",
+      "mythic"
+    ],
+    "base_factors": [
+      1,
+      1.3,
+      1.7,
+      2.3,
+      3.2,
+      4.5,
+      6.2
+    ],
+    "set_hp_2pc": [
+      0,
+      0,
+      0.08,
+      0.15,
+      0.24,
+      0.36,
+      0.52
+    ],
+    "set_atk_4pc": [
+      0,
+      0,
+      0.1,
+      0.18,
+      0.28,
+      0.42,
+      0.6
+    ],
+    "mythic_4pc": {
+      "FinalDmgUp": 0.08,
+      "FinalDmgDown": 0.08
+    },
+    "set_rule": "按至少该品质的同套4种不同部位累计，取各门槛最高档；2件与4件可共存。",
+    "forge": {
+      "item_id": "equip_stone",
+      "white_cost": 10,
+      "upgrade": "同部位同品质三合一，消耗另外两件未穿戴且未强化副件；主件强化精炼保留，神话封顶。"
+    },
+    "salvage": "按 items.equipment_salvage 发基础回收及已投入材料。未列出的装备品级没有额外基础回收。",
+    "refine_milestones": [
+      [
+        5,
+        0.15
+      ],
+      [
+        10,
+        0.3
+      ],
+      [
+        15,
+        0.45
+      ],
+      [
+        20,
+        0.6
+      ],
+      [
+        30,
+        0.9
+      ],
+      [
+        40,
+        1.2
+      ]
+    ],
+    "refine_applies_to": "仅装备基值及强化产出；不放大词条、套装、宝石",
+    "refinement_promotion": "锻高一品要求主件精炼级≥当前品级序号×5（白0至红5）。"
+  },
+  "affix_roll": {
+    "slots": 4,
+    "keep_max": 3,
+    "extra_wash_stones_per_kept_slot": 5,
+    "rarity_weights": [
+      4000,
+      3200,
+      1800,
+      850,
+      150
+    ],
+    "strength_factor": [
+      0.15,
+      0.3,
+      0.5,
+      0.75,
+      1
+    ],
+    "weights_scale": 10000,
+    "range_step": 0.001,
+    "draw": "每未保留槽独立，各属性等权，区间内均匀整数步采样。保底强制首个未保留槽为最高品。",
+    "max_tier_ranges": {
+      "FinalDmgUp": [
+        0.04,
+        0.06
+      ],
+      "FinalDmgDown": [
+        0.04,
+        0.06
+      ],
+      "ArmorPen": [
+        0.05,
+        0.08
+      ],
+      "ArmorPenRes": [
+        0.05,
+        0.08
+      ],
+      "CritDmg": [
+        0.12,
+        0.18
+      ],
+      "CritRes": [
+        0.05,
+        0.08
+      ],
+      "SkillDmgUp": [
+        0.06,
+        0.09
+      ],
+      "SkillDmgDown": [
+        0.06,
+        0.09
+      ],
+      "TacticRes": [
+        0.08,
+        0.12
+      ],
+      "ATK": [
+        0.1,
+        0.15
+      ],
+      "HP": [
+        0.1,
+        0.15
+      ],
+      "DEF": [
+        0.1,
+        0.15
+      ]
+    }
+  },
+  "gem_rules": {
+    "source": "gem_catalog.json",
+    "owner": "hero_instance",
+    "initial_slots": 8,
+    "max_slots": 18,
+    "color_count": 12,
+    "max_level": 30,
+    "display_name": "武将灵玉"
+  },
+  "techs": [
+    {
+      "id": "economy_1",
+      "page": "economy",
+      "name": "屯田",
+      "effect": "afk_copper",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": null
+    },
+    {
+      "id": "economy_2",
+      "page": "economy",
+      "name": "讲武",
+      "effect": "afk_expbook",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "economy_1"
+    },
+    {
+      "id": "economy_3",
+      "page": "economy",
+      "name": "仓储",
+      "effect": "city_grain",
+      "per_level": 0.02,
+      "unit": "ratio",
+      "prerequisite": "economy_2"
+    },
+    {
+      "id": "economy_4",
+      "page": "economy",
+      "name": "林政",
+      "effect": "city_wood",
+      "per_level": 0.02,
+      "unit": "ratio",
+      "prerequisite": "economy_3"
+    },
+    {
+      "id": "economy_5",
+      "page": "economy",
+      "name": "冶铸",
+      "effect": "city_iron",
+      "per_level": 0.02,
+      "unit": "ratio",
+      "prerequisite": "economy_4"
+    },
+    {
+      "id": "economy_6",
+      "page": "economy",
+      "name": "犒军",
+      "effect": "stamina_cap_flat",
+      "per_level": 1,
+      "unit": "points",
+      "prerequisite": "economy_5"
+    },
+    {
+      "id": "economy_7",
+      "page": "economy",
+      "name": "匠作",
+      "effect": "equipment_copper_discount",
+      "per_level": 0.005,
+      "unit": "ratio",
+      "prerequisite": "economy_6"
+    },
+    {
+      "id": "economy_8",
+      "page": "economy",
+      "name": "巡市",
+      "effect": "city_copper",
+      "per_level": 0.015,
+      "unit": "ratio",
+      "prerequisite": "economy_7"
+    },
+    {
+      "id": "military_1",
+      "page": "military",
+      "name": "枪阵",
+      "effect": "spear_base",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": null
+    },
+    {
+      "id": "military_2",
+      "page": "military",
+      "name": "骑射",
+      "effect": "cav_base",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "military_1"
+    },
+    {
+      "id": "military_3",
+      "page": "military",
+      "name": "盾墙",
+      "effect": "shield_base",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "military_2"
+    },
+    {
+      "id": "military_4",
+      "page": "military",
+      "name": "弓术",
+      "effect": "archer_base",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "military_3"
+    },
+    {
+      "id": "military_5",
+      "page": "military",
+      "name": "致命",
+      "effect": "CritRate",
+      "per_level": 0.004,
+      "unit": "ratio",
+      "prerequisite": "military_4"
+    },
+    {
+      "id": "military_6",
+      "page": "military",
+      "name": "沉着",
+      "effect": "CritRes",
+      "per_level": 0.004,
+      "unit": "ratio",
+      "prerequisite": "military_5"
+    },
+    {
+      "id": "military_7",
+      "page": "military",
+      "name": "破坚",
+      "effect": "ArmorPen",
+      "per_level": 0.004,
+      "unit": "ratio",
+      "prerequisite": "military_6"
+    },
+    {
+      "id": "military_8",
+      "page": "military",
+      "name": "固甲",
+      "effect": "ArmorPenRes",
+      "per_level": 0.004,
+      "unit": "ratio",
+      "prerequisite": "military_7"
+    },
+    {
+      "id": "stratagem_1",
+      "page": "stratagem",
+      "name": "火阵",
+      "effect": "fire_power",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": null
+    },
+    {
+      "id": "stratagem_2",
+      "page": "stratagem",
+      "name": "水军",
+      "effect": "flood_power",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "stratagem_1"
+    },
+    {
+      "id": "stratagem_3",
+      "page": "stratagem",
+      "name": "伏兵",
+      "effect": "ambush_power",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "stratagem_2"
+    },
+    {
+      "id": "stratagem_4",
+      "page": "stratagem",
+      "name": "劫粮",
+      "effect": "supply_power",
+      "per_level": 0.01,
+      "unit": "ratio",
+      "prerequisite": "stratagem_3"
+    },
+    {
+      "id": "stratagem_5",
+      "page": "stratagem",
+      "name": "避火",
+      "effect": "fire_resist",
+      "per_level": 0.008,
+      "unit": "ratio",
+      "prerequisite": "stratagem_4"
+    },
+    {
+      "id": "stratagem_6",
+      "page": "stratagem",
+      "name": "备粮",
+      "effect": "supply_resist",
+      "per_level": 0.008,
+      "unit": "ratio",
+      "prerequisite": "stratagem_5"
+    },
+    {
+      "id": "stratagem_7",
+      "page": "stratagem",
+      "name": "疾行",
+      "effect": "march_speed",
+      "per_level": 0.006,
+      "unit": "ratio",
+      "prerequisite": "stratagem_6"
+    },
+    {
+      "id": "stratagem_8",
+      "page": "stratagem",
+      "name": "攻坚",
+      "effect": "gate_damage",
+      "per_level": 0.012,
+      "unit": "ratio",
+      "prerequisite": "stratagem_7"
+    }
+  ],
+  "seals": [
+    {
+      "id": "vajra",
+      "name": "金刚印",
+      "stat": "EffectRes",
+      "per_tier": [
+        0.08,
+        0.12,
+        0.17,
+        0.22,
+        0.28
+      ],
+      "aura": "CritRes",
+      "aura_per_tier": 0.02
+    },
+    {
+      "id": "tiger",
+      "name": "伏虎符",
+      "stat": "ArmorPenRes",
+      "per_tier": [
+        0.08,
+        0.12,
+        0.17,
+        0.22,
+        0.28
+      ],
+      "aura": "DEF",
+      "aura_per_tier": 0.02
+    },
+    {
+      "id": "jade",
+      "name": "青玉印",
+      "stat": "SkillDmgDown",
+      "per_tier": [
+        0.08,
+        0.12,
+        0.16,
+        0.2,
+        0.25
+      ],
+      "aura": "HP",
+      "aura_per_tier": 0.02
+    }
+  ],
+  "mount_max_effects": [
+    {
+      "SPD_flat": 280,
+      "first_hit": 0.45
+    },
+    {
+      "DodgeRate": 0.18,
+      "lethal_shield_hp": 0.2
+    },
+    {
+      "CritRes": 0.22,
+      "move_speed": 0.3
+    },
+    {
+      "team_ATK": 0.12
+    },
+    {
+      "follow_up_chance": 0.2
+    },
+    {
+      "ArmorPen": 0.22
+    },
+    {
+      "fire_damage": 0.25
+    },
+    {
+      "march_speed": 0.35
+    }
+  ],
+  "mount_tack": {
+    "slots": [
+      "马鞍",
+      "马镫",
+      "缰绳",
+      "马甲"
+    ],
+    "stat": [
+      "HP",
+      "ATK",
+      "SPD_flat",
+      "DEF"
+    ],
+    "per_level": [
+      0.008,
+      0.008,
+      3,
+      0.008
+    ],
+    "max_level": 10,
+    "cost_item_id": "horse_grass",
+    "quantity_per_target_level": 25,
+    "unlock": "名驹1阶后开放，每匹独立，马具随马出阵"
+  },
+  "treasure_max_effects": [
+    {
+      "team_FinalDmgUp": 0.15,
+      "team_FinalDmgDown": 0.15
+    },
+    {
+      "team_SkillDmgUp": 0.28
+    },
+    {
+      "team_HealBonus": 0.3
+    },
+    {
+      "team_EffectHit": 0.25,
+      "TacticPower": 0.3
+    },
+    {
+      "team_ATK": 0.22
+    },
+    {
+      "team_HP": 0.25
+    },
+    {
+      "team_DodgeRate": 0.12
+    },
+    {
+      "gate_damage": 0.4
+    }
+  ],
+  "talent_effects": {
+    "pojun": [
+      {
+        "ATK": 0.15
+      },
+      {
+        "CritRate": 0.1
+      },
+      {
+        "ArmorPen": 0.15
+      },
+      {
+        "CritDmg": 0.3
+      },
+      {
+        "FinalDmgUp": 0.12,
+        "damage_vs_below_30pct_hp": 0.15
+      }
+    ],
+    "tiebi": [
+      {
+        "HP": 0.15
+      },
+      {
+        "DEF": 0.2
+      },
+      {
+        "BlockRate": 0.15
+      },
+      {
+        "CritRes": 0.15,
+        "ArmorPenRes": 0.15
+      },
+      {
+        "FinalDmgDown": 0.12,
+        "once_lethal_shield_hp": 0.2
+      }
+    ],
+    "qimou": [
+      {
+        "SPD_flat": 100
+      },
+      {
+        "EffectHit": 0.15
+      },
+      {
+        "EffectRes": 0.15
+      },
+      {
+        "SkillDmgUp": 0.2,
+        "SkillDmgDown": 0.15
+      },
+      {
+        "TacticPower": 0.25,
+        "RageInit_flat": 150
+      }
+    ]
+  },
+  "bonds": [
+    {
+      "id": "five_tigers",
+      "name": "五虎上将",
+      "one_from_each": [
+        [
+          3202,
+          4204,
+          4216,
+          6203
+        ],
+        [
+          3204,
+          3215,
+          4205,
+          6204
+        ],
+        [
+          3201,
+          4201,
+          5204,
+          6202
+        ],
+        [
+          3205,
+          4206,
+          6205
+        ],
+        [
+          3206,
+          4207,
+          4217,
+          5201
+        ]
+      ],
+      "effects": {
+        "ATK": 0.15,
+        "CritDmg": 0.2
+      }
+    },
+    {
+      "id": "five_elites",
+      "name": "五子良将",
+      "one_from_each": [
+        [
+          3105,
+          4104,
+          4117,
+          6105
+        ],
+        [
+          3102
+        ],
+        [
+          2101
+        ],
+        [
+          3107,
+          4106,
+          5102
+        ],
+        [
+          3106,
+          4105,
+          5103
+        ]
+      ],
+      "effects": {
+        "DEF": 0.18,
+        "BlockRate": 0.12
+      }
+    },
+    {
+      "id": "four_commanders",
+      "name": "江东四都督",
+      "one_from_each": [
+        [
+          3301,
+          4301,
+          5304,
+          6301
+        ],
+        [
+          3312,
+          4312,
+          5306
+        ],
+        [
+          3306,
+          4306,
+          6304
+        ],
+        [
+          3305,
+          4305,
+          6303
+        ]
+      ],
+      "effects": {
+        "SkillDmgUp": 0.2,
+        "fire_damage": 0.25
+      }
+    },
+    {
+      "id": "three_kings",
+      "name": "三国帝王",
+      "one_from_each": [
+        [
+          3101,
+          4101,
+          5104,
+          6101
+        ],
+        [
+          3203,
+          4203,
+          5205
+        ],
+        [
+          3303,
+          4303,
+          6302
+        ]
+      ],
+      "effects": {
+        "FinalDmgUp": 0.08,
+        "FinalDmgDown": 0.08
+      }
+    },
+    {
+      "id": "flying_general",
+      "name": "无双飞将列传",
+      "one_from_each": [
+        [
+          3401
+        ],
+        [
+          4401,
+          4402
+        ],
+        [
+          5404
+        ],
+        [
+          6401
+        ]
+      ],
+      "effects": {
+        "ATK": 0.18,
+        "ArmorPen": 0.15
+      }
+    }
+  ],
+  "catalog_rule": "专题目录按 active_catalogs 解析。坐骑、珍宝与官爵按各自常规线累积经验自动进阶，独立特殊收藏按账号和收藏 ID 去重。军师与红颜按各自招揽表、培养表计算。",
+  "talent_value_rule": "前四层和终层数值按当前等级/5线性增加。濒死护盾每将每战仅触发一次。",
+  "owned_bonus_units": "未标flat的属性增量为小数比例。分类倍率同类相加；不同来源的全军基础百分比归入同一乘区。红颜蔡文姬额外扫荡材料概率满级10%。",
+  "skill_scaling_exceptions": {
+    "threshold_traits": [
+      "fire_spread_nodes",
+      "map_sight_nodes",
+      "knockback_immune"
+    ],
+    "override": "格挡减伤从基础0.35线性至0.50，枪克骑额外伤害从基础0.25至0.45，水淹减速从基础0.65至0.80。百分数以小数记录；时长、怒气和格数取最邻近整数。",
+    "tactic_penalties": "减轻惩罚是乘在原负面效果上；同类相乘后限制在0到1，避免削弱反向产生加成。"
+  },
+  "collection_sources": {
+    "white_equipment": "强化石锻造任一白品部位；其他品阶可逐级合成或由活动直接产出。",
+    "seals": "摸金校尉档2开始发将印碎片，集齐选一枚式样锻造。",
+    "mounts": "马草及相马令投入主公共享的常规坐骑经验条；特殊图鉴仍按账号唯一。",
+    "treasures": "摸金校尉所得鉴宝玉投入账号总鉴藏进度；特殊珍宝按对应常驻成就或具名道具解锁。",
+    "advisors": "军师名册与常驻拜访见 advisors_catalog.json，卧龙藏书产出军师兵书。",
+    "beauties": "主公定向拜访领取指定人物碎片，100片合成对应红颜。绸缎用于解锁后的亲密培养，塞外牧马可获得。",
+    "official_ranks": "PVP 有效结算发功勋，投入后官爵自动晋阶；特殊爵位按名册中的账号历史成就获取。",
+    "tech": "按目标等级持续投入铜钱及粮木铁，费用与科技效果取 academy_rules.json。"
+  },
+  "active_catalogs": {
+    "10": "gem_catalog.json",
+    "17": "mount_catalog.json",
+    "18": "treasure_catalog.json",
+    "19": "advisors_catalog.json",
+    "20": "residence_catalog.json",
+    "23": "nobility_catalog.json",
+    "24": "academy_rules.json",
+    "1": "hero_growth.json",
+    "2": "hero_growth.json",
+    "3": "hero_growth.json",
+    "11": "hero_growth.json",
+    "25": "hero_growth.json",
+    "26": "hero_growth.json",
+    "27": "hero_growth.json",
+    "28": "lord_equipment.json",
+    "29": "lord_equipment.json",
+    "30": "lord_equipment.json",
+    "31": "lord_collections.json",
+    "32": "lord_collections.json"
+  },
+  "legacy_lookup_note": "mounts、mount_max_effects、mount_tack、treasures、treasure_max_effects、advisors、beauties、techs、official_ranks 是 v3.2 迁移与对账所需的旧值。新增、培养、属性结算均从 active_catalogs 指定的现行专题表读取，旧数组不二次加成。",
+  "elite_troop_effects": "每基础兵种的四分支独立培养，每支队伍只生效一个。按己方编队地形与位置判定，对应场景不存在时条件特性不触发。追击含沙盘撤退截击；额外伤害在原兵种克制之后进入场景修正。"
+}

@@ -1,0 +1,813 @@
+{
+  "version": "3.2",
+  "skill_key": "general_id*10 + slot (1=passive, 2=ultimate, 3=weapon)",
+  "levels": {
+    "passive": 15,
+    "ultimate": 15,
+    "weapon": 1
+  },
+  "weapon_trait_rank": {"red":15,"gold":30},
+  "interpolation": "linear; integer units use round_half_up; ratio retains full precision",
+  "units": {
+    "ratio": "比例或倍率，1=100%，按效果所指基数",
+    "ticks": "1 tick = 0.1 秒",
+    "count": "次数、层数或表明的配置 ID",
+    "rage": "怒气点",
+    "distance": "战场距离单位",
+    "hp": "兵力点"
+  },
+  "profiles": {
+    "p.guard": [
+      {"event":"battle_start","target":"self","effect":"buff_def","description":"在场全程提高防御。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.22}}}
+    ],
+    "p.interpose": [
+      {"event":"ally_below_50pct","target":"ally_lowest_hp","effect":"shield","description":"任一友军向下穿过半血时给当前最危急的友军护盾，按自身最大生命计算。","parameters":{"shield":{"unit":"ratio","lv1":0.08,"max":0.18},"duration":{"unit":"ticks","lv1":60,"max":60},"cd":{"unit":"ticks","lv1":100,"max":100}}}
+    ],
+    "p.veteran": [
+      {"event":"own_basic_hit","target":"self","effect":"stack_atk","description":"每三次普攻命中强化攻击，可叠加，战斗结束清除。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"per_stack":{"unit":"ratio","lv1":0.025,"max":0.055},"cap":{"unit":"count","lv1":4,"max":4}}}
+    ],
+    "p.fortify": [
+      {"event":"battle_start","target":"all_allies","effect":"buff_def","description":"各自提高防御，施法者阵亡或计时结束时移除。","parameters":{"bonus":{"unit":"ratio","lv1":0.06,"max":0.16},"duration":{"unit":"ticks","lv1":70,"max":110}}}
+    ],
+    "p.supply": [
+      {"event":"periodic","target":"ally_lowest_hp","effect":"heal","description":"用自身攻击治疗一支友军，首跳与周期间隔相同。","parameters":{"power":{"unit":"ratio","lv1":0.28,"max":0.65},"period":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "p.scout": [
+      {"event":"battle_start","target":"self","effect":"buff_speed","description":"前段突进与移动均提高。","parameters":{"attack_speed":{"unit":"ratio","lv1":0.12,"max":0.28},"move_speed":{"unit":"ratio","lv1":0.15,"max":0.35},"duration":{"unit":"ticks","lv1":70,"max":70}}}
+    ],
+    "p.pursue": [
+      {"event":"own_kill","target":"self","effect":"rage_restore","description":"击溃真实敌队回复怒气，幻影不触发。","parameters":{"amount":{"unit":"rage","lv1":100,"max":300}}}
+    ],
+    "p.fury": [
+      {"event":"below_hp","target":"self","effect":"buff_offense","description":"首次受伤后穿过阈值时获得攻击和吸血。","parameters":{"hp_threshold":{"unit":"ratio","lv1":0.5,"max":0.5},"atk":{"unit":"ratio","lv1":0.1,"max":0.28},"lifesteal":{"unit":"ratio","lv1":0.05,"max":0.15},"duration":{"unit":"ticks","lv1":70,"max":70},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.command": [
+      {"event":"battle_start","target":"all_allies","effect":"buff_atk","description":"开场号令使全军攻击提升。","parameters":{"bonus":{"unit":"ratio","lv1":0.04,"max":0.12},"duration":{"unit":"ticks","lv1":90,"max":90}}}
+    ],
+    "p.marksman": [
+      {"event":"battle_start","target":"self","effect":"buff_ranged","description":"提高命中与暴击率。","parameters":{"hit":{"unit":"ratio","lv1":0.08,"max":0.2},"crit":{"unit":"ratio","lv1":0.04,"max":0.12}}}
+    ],
+    "p.ambush": [
+      {"event":"first_basic_hit","target":"hit_target","effect":"opening_strike","description":"第一记普攻附加自身攻击伤害并削减怒气。","parameters":{"power":{"unit":"ratio","lv1":0.28,"max":0.75},"rage_loss":{"unit":"rage","lv1":60,"max":160}}}
+    ],
+    "p.kindle": [
+      {"event":"own_basic_hit","target":"hit_target","effect":"ordinary_burn","description":"普攻命中时概率附加一层 S08，按自身攻击每秒伤害。","parameters":{"prob":{"unit":"ratio","lv1":0.28,"max":0.5},"power":{"unit":"ratio","lv1":0.12,"max":0.3},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40},"stacks":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.ward": [
+      {"event":"own_block","target":"self","effect":"heal","description":"格挡后回复自身最大生命，独立内置间隔。","parameters":{"hp":{"unit":"ratio","lv1":0.025,"max":0.07},"cd":{"unit":"ticks","lv1":35,"max":35}}}
+    ],
+    "p.schemer": [
+      {"event":"battle_start","target":"self","effect":"initial_rage","description":"开场获得初始怒气。","parameters":{"amount":{"unit":"rage","lv1":90,"max":240}}}
+    ],
+    "p.drain": [
+      {"event":"own_basic_hit","target":"hit_target","effect":"steal_rage","description":"每三次普攻命中，从本次目标窃取现有怒气，实扣多少就回复多少。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"amount":{"unit":"rage","lv1":55,"max":150}}}
+    ],
+    "p.revive": [
+      {"event":"before_own_death","target":"self","effect":"prevent_death","description":"首次致命结算保留 1 点生命，再按自身最大生命回复。","parameters":{"heal":{"unit":"ratio","lv1":0.1,"max":0.28},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.retort": [
+      {"event":"own_damaged","target":"damage_source","effect":"reflect","description":"普攻或大招实扣兵力后，返还其一定比例的真实伤害。","parameters":{"damage":{"unit":"ratio","lv1":0.08,"max":0.22},"cd":{"unit":"ticks","lv1":6,"max":6}}}
+    ],
+    "p.blood": [
+      {"event":"battle_start","target":"self","effect":"buff_lifesteal","description":"全战按直接攻击有效伤害吸血。","parameters":{"bonus":{"unit":"ratio","lv1":0.07,"max":0.2}}}
+    ],
+    "p.chill": [
+      {"event":"own_death","target":"nearest_enemies","effect":"freeze","description":"阵亡时对距离最近的两队分别检定冰冻 S02。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"prob":{"unit":"ratio","lv1":0.6,"max":0.85},"duration":{"unit":"ticks","lv1":12,"max":25},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.water": [
+      {"event":"battle_start","target":"self","effect":"water_training","description":"常驻提高效果抵抗，水淹节点额外提高攻击。","parameters":{"resist":{"unit":"ratio","lv1":0.05,"max":0.14},"water_atk":{"unit":"ratio","lv1":0.12,"max":0.32}}}
+    ],
+    "p.illusion": [
+      {"event":"battle_start","target":"self","effect":"buff_dodge","description":"全战提高闪避。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.22}}}
+    ],
+    "p.shield_on_hit": [
+      {"event":"own_damaged","target":"self","effect":"shield","description":"每累计受到三次直接命中获得护盾，按自身最大生命。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"shield":{"unit":"ratio","lv1":0.07,"max":0.17},"duration":{"unit":"ticks","lv1":50,"max":50},"cd":{"unit":"ticks","lv1":45,"max":45}}}
+    ],
+    "p.volley": [
+      {"event":"own_basic_hit","target":"adjacent_enemy","effect":"splash","description":"普攻命中后向最近的另一敌队溅射；伤害取主目标有效伤害。","parameters":{"damage":{"unit":"ratio","lv1":0.12,"max":0.32},"count":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.healward": [
+      {"event":"battle_start","target":"all_allies","effect":"buff_heal","description":"开场友方全体受到治疗的倍率提高。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.22},"duration":{"unit":"ticks","lv1":120,"max":120}}}
+    ],
+    "p.counterarcher": [
+      {"event":"own_damaged_by_archer","target":"damage_source","effect":"reflect_ranged","description":"减少本次弓兵直接伤害，另按减免前伤害向来源反射；反射的实损同时蓄存在本将，供漫天借箭消耗，蓄存上限取大招 cap_atk。","parameters":{"mitigate":{"unit":"ratio","lv1":0.18,"max":0.38},"reflect":{"unit":"ratio","lv1":0.12,"max":0.3},"cd":{"unit":"ticks","lv1":10,"max":10}}}
+    ],
+    "p.spread": [
+      {"event":"own_burn_tick","target":"adjacent_enemy","effect":"spread_s08","description":"每个冷却周期将一个灼烧目标的一层普通灼烧传给相邻敌军，取自身攻击。","parameters":{"power":{"unit":"ratio","lv1":0.18,"max":0.4},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40},"cd":{"unit":"ticks","lv1":35,"max":35}}}
+    ],
+    "p.fear": [
+      {"event":"battle_start","target":"enemy_front_two","effect":"reduce_def","description":"战吼降低前排防御。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.22},"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "p.execute": [
+      {"event":"own_basic_hit","target":"hit_target","effect":"execute","description":"命中低于阈值的敌队时按已损生命附加真实伤害，上限按自身攻击。","parameters":{"threshold":{"unit":"ratio","lv1":0.35,"max":0.35},"missing_hp":{"unit":"ratio","lv1":0.04,"max":0.09},"cap_atk":{"unit":"ratio","lv1":0.55,"max":1.2},"cd":{"unit":"ticks","lv1":20,"max":20}}}
+    ],
+    "p.chain": [
+      {"event":"first_basic_hit","target":"adjacent_enemy","effect":"link","description":"将首个普攻目标与相邻一队连接；其后主目标受到的直接有效伤害单向传导。","parameters":{"damage":{"unit":"ratio","lv1":0.1,"max":0.26},"duration":{"unit":"ticks","lv1":60,"max":100}}}
+    ],
+    "p.steadfast": [
+      {"event":"battle_start","target":"self","effect":"buff_cc_res","description":"提高效果抵抗。首次硬控在被施加前抵消，不消耗霸体已挡下的控制。","parameters":{"res":{"unit":"ratio","lv1":0.07,"max":0.2},"charges":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.forge": [
+      {"event":"periodic","target":"ally_highest_atk","effect":"buff_atk","description":"间隔支援全队最高攻击友军，提高其攻击。","parameters":{"bonus":{"unit":"ratio","lv1":0.07,"max":0.19},"duration":{"unit":"ticks","lv1":40,"max":40},"period":{"unit":"ticks","lv1":70,"max":70}}}
+    ],
+    "p.gallop": [
+      {"event":"first_basic_hit","target":"hit_target","effect":"stagger","description":"首击推回目标并减速，霸体拦截击退。","parameters":{"distance":{"unit":"distance","lv1":35,"max":70},"slow":{"unit":"ratio","lv1":0.15,"max":0.3},"duration":{"unit":"ticks","lv1":25,"max":25}}}
+    ],
+    "p.mind": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"weaken","description":"大招压制目标攻击，施加一次，计时取长。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.22},"duration":{"unit":"ticks","lv1":45,"max":45}}}
+    ],
+    "p.quickshot": [
+      {"event":"own_basic_hit","target":"hit_target","effect":"extra_shot","description":"普攻概率补射，补射伤害取自身攻击且不触发额外普攻。","parameters":{"chance":{"unit":"ratio","lv1":0.15,"max":0.32},"power":{"unit":"ratio","lv1":0.3,"max":0.65}}}
+    ],
+    "p.desperate": [
+      {"event":"below_hp","target":"self","effect":"self_shield","description":"首次低血获得自身最大生命护盾和防御。","parameters":{"threshold":{"unit":"ratio","lv1":0.35,"max":0.35},"shield":{"unit":"ratio","lv1":0.15,"max":0.32},"def":{"unit":"ratio","lv1":0.12,"max":0.28},"duration":{"unit":"ticks","lv1":60,"max":60},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.patient": [
+      {"event":"periodic","target":"self","effect":"stack_skill_up","description":"每个周期提高技能增伤，留至本场结束。","parameters":{"period":{"unit":"ticks","lv1":40,"max":40},"per_stack":{"unit":"ratio","lv1":0.025,"max":0.07},"cap":{"unit":"count","lv1":5,"max":5}}}
+    ],
+    "p.momentum": [
+      {"event":"own_kill","target":"self","effect":"stack_atk","description":"真实击杀后永久增加本场攻击，允许叠加。","parameters":{"per_stack":{"unit":"ratio","lv1":0.08,"max":0.2},"cap":{"unit":"count","lv1":3,"max":3}}}
+    ],
+    "p.cover": [
+      {"event":"battle_start","target":"ally_lowest_hp","effect":"shield","description":"开场保护最低生命比例友军，按自身最大生命赋盾。","parameters":{"shield":{"unit":"ratio","lv1":0.1,"max":0.25},"duration":{"unit":"ticks","lv1":80,"max":80}}}
+    ],
+    "p.immune": [
+      {"event":"battle_start","target":"self","effect":"control_immunity","description":"开场获得 S12，且普攻增加命中率。","parameters":{"duration":{"unit":"ticks","lv1":30,"max":65},"hit":{"unit":"ratio","lv1":0.06,"max":0.16}}}
+    ],
+    "p.penetrate": [
+      {"event":"battle_start","target":"self","effect":"buff_pen","description":"全战提高破甲，普攻首次接触盾兵时额外回怒。","parameters":{"pen":{"unit":"ratio","lv1":0.08,"max":0.22},"rage":{"unit":"rage","lv1":70,"max":150},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.poison": [
+      {"event":"own_basic_hit","target":"hit_target","effect":"poison","description":"每三次普攻命中挂毒，按攻击定时伤害，可净化，不享受火伤加成。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"power":{"unit":"ratio","lv1":0.1,"max":0.23},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40},"cap":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.sacrifice": [
+      {"event":"own_ultimate_begin","target":"self","effect":"sacrifice","description":"消耗当前生命提升本次施法伤害。自损至少保留 1 点且不触发受击事件。","parameters":{"hp_cost":{"unit":"ratio","lv1":0.1,"max":0.1},"bonus":{"unit":"ratio","lv1":0.18,"max":0.38}}}
+    ],
+    "p.terror": [
+      {"event":"first_basic_hit","target":"hit_target","effect":"fear","description":"首次命中有概率恐惧 S03。","parameters":{"prob":{"unit":"ratio","lv1":0.5,"max":0.8},"duration":{"unit":"ticks","lv1":10,"max":23}}}
+    ],
+    "u.thrust": [
+      {"event":"ultimate_cast","target":"current_enemy","effect":"direct_damage","description":"对当前目标造成武将表大招倍率的伤害。","parameters":{}}
+    ],
+    "u.pierce": [
+      {"event":"ultimate_cast","target":"front_and_next_in_lane","effect":"pierce","description":"主目标使用大招倍率，身后同路一队承受主目标倍率的指定比例。","parameters":{"secondary":{"unit":"ratio","lv1":0.5,"max":0.72}}}
+    ],
+    "u.cleave": [
+      {"event":"ultimate_cast","target":"nearest_enemies","effect":"cleave","description":"对最近两队分别造成武将表大招倍率的伤害。","parameters":{"count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "u.guard": [
+      {"event":"ultimate_cast","target":"self_and_nearest_ally","effect":"shield","description":"按自身攻击 × 大招倍率给自身及距离最近友军各一层护盾，持续期间两队提高防御。","parameters":{"duration":{"unit":"ticks","lv1":55,"max":80},"def":{"unit":"ratio","lv1":0.05,"max":0.16}}}
+    ],
+    "u.bash": [
+      {"event":"ultimate_cast","target":"current_enemy","effect":"bash","description":"造成大招倍率伤害并向敌方边界击退，霸体免推。","parameters":{"distance":{"unit":"distance","lv1":35,"max":75}}}
+    ],
+    "u.rush": [
+      {"event":"ultimate_cast","target":"enemy_rear","effect":"rush","description":"切入最远敌军（按与己方出生边界横距选定，落位在目标前 50 单位）并造成大招倍率伤害。","parameters":{"offset":{"unit":"distance","lv1":50,"max":50}}}
+    ],
+    "u.rain": [
+      {"event":"ultimate_cast","target":"enemy_lane","effect":"area_damage","description":"对目标所在战线最多三队造成大招倍率的箭雨伤害。","parameters":{"count":{"unit":"count","lv1":3,"max":3}}}
+    ],
+    "u.suppress": [
+      {"event":"ultimate_cast","target":"enemy_highest_atk","effect":"weaken","description":"对最高攻击敌队造成大招倍率的伤害并降低其攻击。","parameters":{"atk_down":{"unit":"ratio","lv1":0.07,"max":0.2},"duration":{"unit":"ticks","lv1":50,"max":50}}}
+    ],
+    "u.burn": [
+      {"event":"ultimate_cast","target":"enemy_and_adjacent","effect":"burn_attack","description":"对目标和一支相邻敌队各造成大招倍率伤害，各自附一层普通灼烧 S08。","parameters":{"power":{"unit":"ratio","lv1":0.14,"max":0.35},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40},"count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "u.execute": [
+      {"event":"ultimate_cast","target":"enemy_lowest_hp","effect":"execute","description":"以大招倍率攻击最低生命比例目标，若命中前低于阈值，本击额外增伤。","parameters":{"threshold":{"unit":"ratio","lv1":0.35,"max":0.35},"bonus":{"unit":"ratio","lv1":0.18,"max":0.4}}}
+    ],
+    "u.burst": [
+      {"event":"ultimate_cast","target":"current_enemy","effect":"multihit","description":"对同一目标三连击，总倍率取武将表。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"gap":{"unit":"ticks","lv1":2,"max":2}}}
+    ],
+    "u.break": [
+      {"event":"ultimate_cast","target":"enemy_front","effect":"break_def","description":"以大招倍率攻击最前方敌队，命中后降低防御。","parameters":{"def_down":{"unit":"ratio","lv1":0.12,"max":0.3},"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "u.stun": [
+      {"event":"ultimate_cast","target":"enemy_front_two","effect":"stun","description":"分别以大招倍率攻击最前两队并检定 S01 眩晕。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"prob":{"unit":"ratio","lv1":0.3,"max":0.65},"duration":{"unit":"ticks","lv1":12,"max":22}}}
+    ],
+    "u.heal": [
+      {"event":"ultimate_cast","target":"ally_lowest_hp_two","effect":"heal","description":"按自身攻击 × 大招倍率分别治疗最低生命比例的两队。","parameters":{"count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "u.barrier": [
+      {"event":"ultimate_cast","target":"all_allies","effect":"shield","description":"以自身攻击 × 大招倍率赋予全军护盾，重复施放取剩余量较高者。","parameters":{"duration":{"unit":"ticks","lv1":55,"max":85}}}
+    ],
+    "u.frost": [
+      {"event":"ultimate_cast","target":"enemy_rear_two","effect":"freeze","description":"以大招倍率攻击后排两队，分别检定 S02 冰冻。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"prob":{"unit":"ratio","lv1":0.35,"max":0.7},"duration":{"unit":"ticks","lv1":15,"max":25}}}
+    ],
+    "u.thunder": [
+      {"event":"ultimate_cast","target":"enemy_highest_rage","effect":"paralyze","description":"以大招倍率打击怒气最高敌人并检定 S06 麻痹。","parameters":{"prob":{"unit":"ratio","lv1":0.4,"max":0.75},"duration":{"unit":"ticks","lv1":20,"max":35},"crit_taken":{"unit":"ratio","lv1":0.2,"max":0.2}}}
+    ],
+    "u.poison": [
+      {"event":"ultimate_cast","target":"enemy_two_nearest","effect":"poison","description":"对两队各造成大招倍率伤害，并按自身攻击每秒中毒，可净化，重复刷新。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"power":{"unit":"ratio","lv1":0.15,"max":0.32},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":50,"max":50}}}
+    ],
+    "u.chaos": [
+      {"event":"ultimate_cast","target":"enemy_highest_atk","effect":"charm","description":"对敌方最高攻击者造成大招倍率伤害，并尝试 S04 魅惑。","parameters":{"prob":{"unit":"ratio","lv1":0.35,"max":0.65},"duration":{"unit":"ticks","lv1":15,"max":30}}}
+    ],
+    "u.blind": [
+      {"event":"ultimate_cast","target":"enemy_lane","effect":"blind","description":"对目标所在战线各造成大招倍率伤害并施加 S07 致盲。","parameters":{"prob":{"unit":"ratio","lv1":0.5,"max":0.78},"hit_loss":{"unit":"ratio","lv1":0.15,"max":0.32},"duration":{"unit":"ticks","lv1":40,"max":40}}}
+    ],
+    "u.taunt": [
+      {"event":"ultimate_cast","target":"enemy_front_two","effect":"taunt","description":"以大招倍率攻击敌方前两队并附 S11 嘲讽。","parameters":{"prob":{"unit":"ratio","lv1":0.5,"max":0.8},"duration":{"unit":"ticks","lv1":15,"max":30}}}
+    ],
+    "u.haste": [
+      {"event":"ultimate_cast","target":"all_allies","effect":"haste","description":"以自身攻击 × 大招倍率治疗当前最低生命的一队，并使己方全员攻速提高。","parameters":{"bonus":{"unit":"ratio","lv1":0.08,"max":0.2},"duration":{"unit":"ticks","lv1":50,"max":50}}}
+    ],
+    "u.reflect": [
+      {"event":"ultimate_cast","target":"self","effect":"reflect_guard","description":"以自身攻击 × 大招倍率获得护盾，期间反射直接受到的有效伤害。","parameters":{"duration":{"unit":"ticks","lv1":60,"max":60},"reflect":{"unit":"ratio","lv1":0.1,"max":0.3}}}
+    ],
+    "u.duel": [
+      {"event":"ultimate_cast","target":"enemy_highest_atk","effect":"duel","description":"以大招倍率单点击破敌方最高攻击主将；施法当击临时增加穿透。","parameters":{"pen":{"unit":"ratio","lv1":0.12,"max":0.35}}}
+    ],
+    "u.firechain": [
+      {"event":"ultimate_cast","target":"burning_or_current","effect":"spread_fire","description":"优先选择普通灼烧层数最多目标及其两支邻队，各受大招倍率伤害并各叠一层 S08。","parameters":{"count":{"unit":"count","lv1":3,"max":3},"power":{"unit":"ratio","lv1":0.15,"max":0.32},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40}}}
+    ],
+    "u.detonate": [
+      {"event":"ultimate_cast","target":"burning_or_current","effect":"detonate_s08","description":"以大招倍率攻击整条战线，再引爆其可驱散灼烧。每层引爆额外扣目标最大生命，按自身攻击封顶。","parameters":{"per_stack":{"unit":"ratio","lv1":0.01,"max":0.025},"cap_atk":{"unit":"ratio","lv1":0.6,"max":1.2},"max_stacks":{"unit":"count","lv1":5,"max":5}}}
+    ],
+    "u.life": [
+      {"event":"ultimate_cast","target":"current_enemy","effect":"lifedrain","description":"以大招倍率造成直接伤害，将此次实际伤害的指定比例回复自身。","parameters":{"heal":{"unit":"ratio","lv1":0.2,"max":0.45}}}
+    ],
+    "u.cleanse": [
+      {"event":"ultimate_cast","target":"ally_lowest_hp_two","effect":"cleanse_heal","description":"先各净化一项负面效果，再以自身攻击 × 大招倍率治疗两队。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"dispel":{"unit":"count","lv1":1,"max":2}}}
+    ],
+    "u.volley": [
+      {"event":"ultimate_cast","target":"enemy_rear_two","effect":"double_arrow","description":"向后排两目标各射两箭；各目标承受该武将大招总倍率，分两段。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"hits":{"unit":"count","lv1":2,"max":2},"gap":{"unit":"ticks","lv1":2,"max":2}}}
+    ],
+    "u.silence": [
+      {"event":"ultimate_cast","target":"enemy_highest_rage","effect":"silence","description":"以大招倍率攻击怒气最高敌人并检定 S05 沉默。","parameters":{"prob":{"unit":"ratio","lv1":0.45,"max":0.75},"duration":{"unit":"ticks","lv1":20,"max":35}}}
+    ],
+    "u.fear": [
+      {"event":"ultimate_cast","target":"enemy_front_two","effect":"fear","description":"以大招倍率攻击前排两队，分别检定 S03 恐惧。","parameters":{"prob":{"unit":"ratio","lv1":0.4,"max":0.75},"duration":{"unit":"ticks","lv1":15,"max":25}}}
+    ],
+    "u.restore": [
+      {"event":"ultimate_cast","target":"all_allies","effect":"heal_rage","description":"以自身攻击 × 大招倍率治疗生命比例最低友军一次，额外为全队回怒。","parameters":{"amount":{"unit":"rage","lv1":55,"max":130}}}
+    ],
+    "u.rebound": [
+      {"event":"ultimate_cast","target":"enemy_rear_two","effect":"rebound","description":"以大招倍率射击后排双目标并追加自身储存的远程反射值，储存上限为自身攻击倍率，平均分摊后清零。","parameters":{"cap_atk":{"unit":"ratio","lv1":0.7,"max":1.8},"count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "u.lockhp": [
+      {"event":"ultimate_cast","target":"self","effect":"last_stand","description":"以自身攻击 × 大招倍率获得护盾，在护盾有效期内首次致命伤害保留 1 HP。","parameters":{"duration":{"unit":"ticks","lv1":35,"max":60},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "u.countercut": [
+      {"event":"ultimate_cast","target":"current_enemy","effect":"countercut","description":"造成大招倍率伤害，若自身低于半血则额外造成与本击同倍率基数的追击。","parameters":{"threshold":{"unit":"ratio","lv1":0.5,"max":0.5},"follow_ratio":{"unit":"ratio","lv1":0.25,"max":0.6}}}
+    ],
+    "w.cover": [
+      {"event":"own_ultimate_end","target":"ally_lowest_hp","effect":"shield","description":"给最低生命比例友军增加施法者最大生命护盾。","parameters":{"hp":{"unit":"ratio","lv1":0.18,"max":0.18},"duration":{"unit":"ticks","lv1":55,"max":55}}}
+    ],
+    "w.pierce": [
+      {"event":"own_ultimate_begin","target":"self","effect":"pen_boost","description":"本次大招额外提高穿透，结束后移除。","parameters":{"pen":{"unit":"ratio","lv1":0.18,"max":0.18}}}
+    ],
+    "w.volley": [
+      {"event":"own_ultimate_end","target":"enemy_rear","effect":"extra_arrow","description":"向最靠后的敌队追加一箭，不产生普攻事件。","parameters":{"power":{"unit":"ratio","lv1":0.85,"max":0.85}}}
+    ],
+    "w.banner": [
+      {"event":"own_ultimate_end","target":"all_allies","effect":"inspire","description":"全军增加怒气，施法者取得同等收益。","parameters":{"rage":{"unit":"rage","lv1":85,"max":85}}}
+    ],
+    "w.blood": [
+      {"event":"below_hp","target":"self","effect":"crisis_heal","description":"低于阈值时回复自身最大生命并提高吸血。","parameters":{"threshold":{"unit":"ratio","lv1":0.3,"max":0.3},"heal":{"unit":"ratio","lv1":0.18,"max":0.18},"lifesteal":{"unit":"ratio","lv1":0.12,"max":0.12},"duration":{"unit":"ticks","lv1":55,"max":55},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "w.strategy": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"strip","description":"每次施法各受击目标驱散一项可驱散增益。","parameters":{"count":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "w.poison": [
+      {"event":"own_dot_tick","target":"dot_target","effect":"heal_penalty","description":"自身毒或灼烧引起持续伤害后，降低目标治疗，时长刷新。","parameters":{"reduction":{"unit":"ratio","lv1":0.35,"max":0.35},"duration":{"unit":"ticks","lv1":30,"max":30}}}
+    ],
+    "w.raid": [
+      {"event":"own_ultimate_kill","target":"self","effect":"pursuit","description":"直接大招击杀时返怒且加速。每次施法至多一次。","parameters":{"rage":{"unit":"rage","lv1":220,"max":220},"move_speed":{"unit":"ratio","lv1":0.3,"max":0.3},"duration":{"unit":"ticks","lv1":40,"max":40}}}
+    ],
+    "w.medic": [
+      {"event":"own_ultimate_end","target":"ally_lowest_hp","effect":"cleanse","description":"净化生命比例最低队两项可驱散负面，并按自身攻击治疗。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"power":{"unit":"ratio","lv1":0.65,"max":0.65}}}
+    ],
+    "w.wall": [
+      {"event":"own_block","target":"damage_source","effect":"riposte","description":"格挡后对伤害来源反击，可再次被格挡，不能触发派生反击。","parameters":{"power":{"unit":"ratio","lv1":0.72,"max":0.72},"cd":{"unit":"ticks","lv1":15,"max":15}}}
+    ],
+    "w.flame": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"kindle","description":"本次大招每个目标额外附一层 S08。","parameters":{"stacks":{"unit":"count","lv1":1,"max":1},"power":{"unit":"ratio","lv1":0.38,"max":0.38},"period":{"unit":"ticks","lv1":10,"max":10},"duration":{"unit":"ticks","lv1":40,"max":40}}}
+    ],
+    "w.haze": [
+      {"event":"own_ultimate_begin","target":"self","effect":"focus","description":"本次施法提高精准；施放结束后移除。","parameters":{"effect_hit":{"unit":"ratio","lv1":0.2,"max":0.2}}}
+    ],
+    "p.6101": [
+      {"event":"battle_start","target":"all_enemies","effect":"stat_steal","description":"各目标同时扣当前攻防，将所扣两项总值分别均分至存活友军；离场或到时归还。","parameters":{"fraction":{"unit":"ratio","lv1":0.08,"max":0.22},"duration":{"unit":"ticks","lv1":150,"max":150}}},
+      {"event":"own_damaged","target":"all_allies","effect":"rage_restore","description":"受直接伤害时全军回复怒气，与受击回怒节流一致。","parameters":{"amount":{"unit":"rage","lv1":20,"max":50},"cd":{"unit":"ticks","lv1":5,"max":5}}}
+    ],
+    "u.6101": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"damage","description":"全屏践踏，逐目标结算武将大招倍率。","parameters":{}},
+      {"event":"ultimate_cast","target":"all_allies","effect":"shield_and_siphon","description":"全军护盾按曹操最大生命，期间附吸血。","parameters":{"shield":{"unit":"ratio","lv1":0.22,"max":0.5},"lifesteal":{"unit":"ratio","lv1":0.15,"max":0.32},"duration":{"unit":"ticks","lv1":80,"max":80}}}
+    ],
+    "w.6101": [
+      {"event":"own_ultimate_shield_active","target":"shielded_allies","effect":"shield_aura","description":"受曹操本次护盾保护时增加终伤，每名受盾者免疫首次硬控。","parameters":{"bonus":{"unit":"ratio","lv1":0.28,"max":0.28},"charges":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.6102": [
+      {"event":"periodic","target":"self","effect":"stack_final","description":"每周期永久叠一层本场终增终减。","parameters":{"period":{"unit":"ticks","lv1":30,"max":30},"dmg":{"unit":"ratio","lv1":0.05,"max":0.12},"res":{"unit":"ratio","lv1":0.02,"max":0.06},"cap":{"unit":"count","lv1":12,"max":12}}},
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"bypass_shield","description":"本大招伤害按比例绕过护盾直接扣兵力。","parameters":{"fraction":{"unit":"ratio","lv1":0.25,"max":0.55}}}
+    ],
+    "u.6102": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"drain_dot","description":"造成武将大招倍率伤害，再扣怒并每秒按自身攻击施加无视防御噬魂伤害，可净化。","parameters":{"rage_loss":{"unit":"rage","lv1":200,"max":400},"duration":{"unit":"ticks","lv1":60,"max":60},"period":{"unit":"ticks","lv1":10,"max":10},"power":{"unit":"ratio","lv1":0.18,"max":0.36}}}
+    ],
+    "w.6102": [
+      {"event":"own_ultimate_begin","target":"all_enemies","effect":"stack_crit_silence","description":"达到指定层数后本大招必暴，命中附 S05。","parameters":{"threshold":{"unit":"count","lv1":8,"max":8},"duration":{"unit":"ticks","lv1":25,"max":25}}}
+    ],
+    "p.6103": [
+      {"event":"battle_start","target":"self","effect":"initial_rage","description":"开局额外获得怒气。","parameters":{"amount":{"unit":"rage","lv1":250,"max":600}}},
+      {"event":"own_death","target":"all_enemies","effect":"death_freeze","description":"阵亡使所有敌队冰冻 S02，并使当前最高攻击存活友军满怒。","parameters":{"duration":{"unit":"ticks","lv1":25,"max":45},"fill":{"unit":"rage","lv1":1000,"max":1000},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "u.6103": [
+      {"event":"ultimate_cast","target":"enemy_middle_rear","effect":"ice_storm","description":"中后排各承受大招倍率，独立检定 S02 冰冻，攻速下降。","parameters":{"prob":{"unit":"ratio","lv1":0.5,"max":0.85},"freeze":{"unit":"ticks","lv1":25,"max":25},"slow":{"unit":"ratio","lv1":0.35,"max":0.35},"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "w.6103": [
+      {"event":"frozen_by_owner","target":"frozen_target","effect":"frost_vulnerability","description":"目标受冻结期间承受终伤提高，水淹地形大招基础冰冻概率翻倍后仍走命中上限。","parameters":{"bonus":{"unit":"ratio","lv1":0.35,"max":0.35},"water_prob_multiplier":{"unit":"ratio","lv1":2,"max":2}}}
+    ],
+    "p.6104": [
+      {"event":"own_damaged","target":"damage_source","effect":"reflect","description":"按来源结算至护盾/兵力的原直接伤害反震，无视格挡。","parameters":{"fraction":{"unit":"ratio","lv1":0.2,"max":0.48}}},
+      {"event":"own_hp_changed","target":"self","effect":"loss_tiers","description":"每损失整段生命比例提升防御与格挡，回血后重算。","parameters":{"step":{"unit":"ratio","lv1":0.1,"max":0.1},"def":{"unit":"ratio","lv1":0.035,"max":0.08},"block":{"unit":"ratio","lv1":0.035,"max":0.08},"cap":{"unit":"count","lv1":9,"max":9}}}
+    ],
+    "u.6104": [
+      {"event":"ultimate_cast","target":"enemy_front_middle","effect":"smash_taunt","description":"按武将大招倍率造成伤害并施加 S11；期间自身一次致命伤保留 1 点，再回复最大生命。","parameters":{"duration":{"unit":"ticks","lv1":30,"max":55},"heal":{"unit":"ratio","lv1":0.25,"max":0.45},"charges":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "w.6104": [
+      {"event":"own_block_while_own_taunt","target":"enemy_front_middle","effect":"counterattack","description":"自身大招嘲讽有效期间，每次格挡追加独立范围反击。","parameters":{"power":{"unit":"ratio","lv1":1.4,"max":1.4}}}
+    ],
+    "p.6105": [
+      {"event":"battle_start","target":"self","effect":"opening_haste","description":"开场提高攻速和移动速度。","parameters":{"bonus":{"unit":"ratio","lv1":0.4,"max":0.85},"duration":{"unit":"ticks","lv1":60,"max":60}}},
+      {"event":"night_fog_or_ambush","target":"self","effect":"ambush_charges","description":"首次两次直接攻击必暴，结算时提高破甲。","parameters":{"charges":{"unit":"count","lv1":2,"max":2},"pen":{"unit":"ratio","lv1":0.3,"max":0.6}}}
+    ],
+    "u.6105": [
+      {"event":"ultimate_cast","target":"enemy_highest_atk","effect":"assassinate","description":"越过前排切最高攻击主将，三段合计武将大招倍率；若该技能直接击杀则返怒一次。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"gap":{"unit":"ticks","lv1":2,"max":2},"refund":{"unit":"rage","lv1":550,"max":850}}}
+    ],
+    "w.6105": [
+      {"event":"own_ultimate_begin","target":"self","effect":"assassin_guard","description":"切入后赋予 S12；每个目标每次施法最多一次，低血时追加已损生命伤害。","parameters":{"duration":{"unit":"ticks","lv1":35,"max":35},"threshold":{"unit":"ratio","lv1":0.4,"max":0.4},"missing_hp":{"unit":"ratio","lv1":0.18,"max":0.18}}}
+    ],
+    "p.6106": [
+      {"event":"own_hp_changed","target":"self","effect":"loss_tiers","description":"每损失整段生命提高攻击与最终增伤，回血即时重算。","parameters":{"step":{"unit":"ratio","lv1":0.1,"max":0.1},"atk":{"unit":"ratio","lv1":0.1,"max":0.22},"dmg":{"unit":"ratio","lv1":0.1,"max":0.22},"cap":{"unit":"count","lv1":9,"max":9}}},
+      {"event":"battle_start","target":"self","effect":"fear_knock_immune","description":"全战免疫恐惧与击退。","parameters":{}}
+    ],
+    "u.6106": [
+      {"event":"ultimate_cast","target":"enemy_front","effect":"armor_shatter","description":"对最前队造成武将倍率，附削减防御与 S01 眩晕。","parameters":{"def_loss":{"unit":"ratio","lv1":0.5,"max":0.5},"armor_time":{"unit":"ticks","lv1":60,"max":60},"stun":{"unit":"ticks","lv1":20,"max":20}}}
+    ],
+    "w.6106": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"siegehammer","description":"目标为盾兵或城门时本次倍率翻倍；击破护盾时追加一次自身攻击伤害。","parameters":{"multiplier":{"unit":"ratio","lv1":2,"max":2},"shock":{"unit":"ratio","lv1":1.8,"max":1.8},"limit":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.6201": [
+      {"event":"before_ally_death","target":"dying_ally","effect":"resurrect","description":"本场第一次友方真实方阵阵亡时复活，按目标最大兵力恢复。","parameters":{"hp":{"unit":"ratio","lv1":0.4,"max":0.85},"uses":{"unit":"count","lv1":1,"max":1}}},
+      {"event":"map_tactic_cast","target":"own_army","effect":"tactic_bonus","description":"主将所属编队发动四绝计时放大计策威力。","parameters":{"bonus":{"unit":"ratio","lv1":0.25,"max":0.6}}}
+    ],
+    "u.6201": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"purge_damage","description":"全军各自承受大招倍率，驱散可驱散增益。","parameters":{"remove":{"unit":"count","lv1":1,"max":3}}},
+      {"event":"ultimate_cast","target":"all_allies","effect":"skill_buff_rage","description":"全军提高技能增伤并立即回怒。","parameters":{"bonus":{"unit":"ratio","lv1":0.18,"max":0.4},"duration":{"unit":"ticks","lv1":60,"max":60},"amount":{"unit":"rage","lv1":180,"max":180}}}
+    ],
+    "w.6201": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"weather_bonus","description":"大风叠一层 S09（仅存续本场），每秒按自身攻击伤害；暴雨附 S06 麻痹，其他天气无附效。","parameters":{"burn":{"unit":"ratio","lv1":0.35,"max":0.35},"period":{"unit":"ticks","lv1":10,"max":10},"paralysis":{"unit":"ticks","lv1":20,"max":20},"crit_taken":{"unit":"ratio","lv1":0.2,"max":0.2}}}
+    ],
+    "p.6202": [
+      {"event":"battle_start","target":"self","effect":"stun_frost_immunity","description":"全战免疫 S01 与 S02。","parameters":{}},
+      {"event":"own_dodge","target":"damage_source","effect":"dodge_counter","description":"每闪避一次必中反击，并回复怒气。","parameters":{"power":{"unit":"ratio","lv1":1.2,"max":2.4},"amount":{"unit":"rage","lv1":90,"max":90}}}
+    ],
+    "u.6202": [
+      {"event":"ultimate_cast","target":"enemy_lane","effect":"seven_lances","description":"直线七段，每名路径目标总倍率取武将表；提高自身闪避。","parameters":{"hits":{"unit":"count","lv1":7,"max":7},"gap":{"unit":"ticks","lv1":1,"max":1},"dodge":{"unit":"ratio","lv1":0.25,"max":0.5},"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "w.6202": [
+      {"event":"own_ultimate_hit","target":"self","effect":"stack_pen_crit","description":"每次施法对每个首次命中的不同目标叠一层，本场有效。","parameters":{"pen":{"unit":"ratio","lv1":0.1,"max":0.1},"crit":{"unit":"ratio","lv1":0.07,"max":0.07},"cap":{"unit":"count","lv1":5,"max":5}}}
+    ],
+    "p.6203": [
+      {"event":"own_basic_hit","target":"enemy_lane","effect":"blade_wave","description":"每三次普攻命中，挥出额外刀气。","parameters":{"hits":{"unit":"count","lv1":3,"max":3},"power":{"unit":"ratio","lv1":1.4,"max":2.7}}},
+      {"event":"water_battle_start","target":"self","effect":"water_ignore_slow","description":"免水淹减速，并提高暴伤。","parameters":{"crit_dmg":{"unit":"ratio","lv1":0.4,"max":0.95}}}
+    ],
+    "u.6203": [
+      {"event":"ultimate_cast","target":"enemy_lowest_hp_two","effect":"execute_no_revive","description":"对最低生命比例两队各以武将倍率必中必暴，挂 S10 全禁疗与禁复活。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"duration":{"unit":"ticks","lv1":60,"max":60},"heal_block":{"unit":"ratio","lv1":1,"max":1}}}
+    ],
+    "w.6203": [
+      {"event":"own_ultimate_kill","target":"adjacent_enemy","effect":"repeat_slash","description":"大招击杀时对邻队追加本次基础倍率的一次重斩。追加击不递归。","parameters":{"fraction":{"unit":"ratio","lv1":0.8,"max":0.8},"count":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.6204": [
+      {"event":"battle_tick","target":"all_enemies","effect":"warcry","description":"开战两秒降低全军防御。","parameters":{"at":{"unit":"ticks","lv1":20,"max":20},"def_loss":{"unit":"ratio","lv1":0.18,"max":0.4},"duration":{"unit":"ticks","lv1":80,"max":80}}},
+      {"event":"own_hp_changed","target":"self","effect":"low_hp_atk","description":"低于半血时获得攻击；回至阈值立即移除。","parameters":{"threshold":{"unit":"ratio","lv1":0.5,"max":0.5},"bonus":{"unit":"ratio","lv1":0.3,"max":0.7}}}
+    ],
+    "u.6204": [
+      {"event":"ultimate_cast","target":"enemy_front_middle","effect":"fear_sweep","description":"每队各受大招倍率，独立检定 S03。自身获得按最大生命计的护盾。","parameters":{"prob":{"unit":"ratio","lv1":0.55,"max":0.9},"fear":{"unit":"ticks","lv1":25,"max":25},"shield":{"unit":"ratio","lv1":0.35,"max":0.6},"duration":{"unit":"ticks","lv1":80,"max":80}}}
+    ],
+    "w.6204": [
+      {"event":"own_ultimate_shield_broken","target":"nearby_enemies","effect":"shield_blast","description":"护盾被打破时以该护盾初始值造成范围真实伤害；自然到期不触发。","parameters":{"ratio":{"unit":"ratio","lv1":1.2,"max":1.2},"radius":{"unit":"distance","lv1":220,"max":220}}}
+    ],
+    "p.6205": [
+      {"event":"first_basic_hit","target":"enemy_front","effect":"charge","description":"首击冲锋以本倍率代替本次一倍普攻，并击退。","parameters":{"power":{"unit":"ratio","lv1":2.4,"max":4.6},"knock":{"unit":"distance","lv1":80,"max":80}}},
+      {"event":"own_basic_hit","target":"hit_target","effect":"extra_basic","description":"常规普攻概率额外连击一次，额外命中不再次触发。","parameters":{"prob":{"unit":"ratio","lv1":0.35,"max":0.65},"power":{"unit":"ratio","lv1":1,"max":1}}}
+    ],
+    "u.6205": [
+      {"event":"ultimate_cast","target":"enemy_lane","effect":"lightning_charge","description":"路径上的敌人各受武将倍率；自身进入最快普攻间隔，普攻附目标当前生命额外伤害。","parameters":{"duration":{"unit":"ticks","lv1":60,"max":60},"attack_cd":{"unit":"ticks","lv1":4,"max":4},"current_hp":{"unit":"ratio","lv1":0.06,"max":0.06}}}
+    ],
+    "w.6205": [
+      {"event":"first_basic_hit","target":"shield_target","effect":"disable_block","description":"该次冲锋先封禁盾兵格挡，再计算伤害。","parameters":{"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "p.6206": [
+      {"event":"battle_start","target":"enemy_highest_max_hp_three","effect":"iron_chain","description":"三队相互连接，任一队直接损失的兵力按比例向其他链接队分别传导真实伤害，链接全战。","parameters":{"count":{"unit":"count","lv1":3,"max":3},"fraction":{"unit":"ratio","lv1":0.2,"max":0.45}}}
+    ],
+    "u.6206": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"phoenix_blast","description":"对全军各造成武将表倍率的火雷伤害。","parameters":{}},
+      {"event":"own_death","target":"self","effect":"rebirth_egg","description":"首次阵亡化蛋，蛋不行动不被选中，到时恢复自身最大生命并净化可驱散负面。","parameters":{"delay":{"unit":"ticks","lv1":20,"max":20},"hp":{"unit":"ratio","lv1":0.6,"max":0.6},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "w.6206": [
+      {"event":"battle_start","target":"linked_enemies","effect":"chain_fire","description":"链接传导率加算；火场传导后引爆目标已有灼烧，按自身攻击 × 层数额外伤害并清除 S08。","parameters":{"fraction":{"unit":"ratio","lv1":0.15,"max":0.15},"per_stack":{"unit":"ratio","lv1":0.35,"max":0.35},"cap":{"unit":"count","lv1":5,"max":5},"cd":{"unit":"ticks","lv1":10,"max":10}}}
+    ],
+    "p.6301": [
+      {"event":"own_attack_hit","target":"hit_target","effect":"eternal_fire","description":"直接普攻或大招命中挂一层不可净化 S09，每秒按自身攻击结算每层。","parameters":{"power":{"unit":"ratio","lv1":0.35,"max":0.85},"period":{"unit":"ticks","lv1":10,"max":10},"cap":{"unit":"count","lv1":5,"max":5}}},
+      {"event":"fire_battle_start","target":"all_allies","effect":"burn_bonus","description":"火攻地形提高全军灼烧伤害。","parameters":{"bonus":{"unit":"ratio","lv1":0.45,"max":1}}}
+    ],
+    "u.6301": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"fireburst","description":"各目标承受大招倍率并追加 S09；首次从不足五层到五层，再按自身攻击爆发。大招此处层数替代被动的一层。","parameters":{"stacks":{"unit":"count","lv1":2,"max":3},"threshold":{"unit":"count","lv1":5,"max":5},"power":{"unit":"ratio","lv1":2.4,"max":2.4}}}
+    ],
+    "w.6301": [
+      {"event":"own_burn_damage","target":"hit_target","effect":"pierce_fire_defense","description":"仅忽略避火金甲所给灼烧抵抗的一半。","parameters":{"fraction":{"unit":"ratio","lv1":0.5,"max":0.5},"stratagem":{"unit":"count","lv1":102,"max":102}}}
+    ],
+    "p.6302": [
+      {"event":"alive_count_changed","target":"self","effect":"living_defense","description":"己方每存活一个真实方阵叠加一层最终减伤，含自己。","parameters":{"per_alive":{"unit":"ratio","lv1":0.05,"max":0.12},"cap":{"unit":"count","lv1":6,"max":6}}},
+      {"event":"periodic","target":"ally_lowest_hp_two","effect":"purify_all","description":"每隔一个周期净化生命比例最低两队的全部可驱散负面。","parameters":{"period":{"unit":"ticks","lv1":60,"max":60},"count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "u.6302": [
+      {"event":"ultimate_cast","target":"all_allies","effect":"royal_edict","description":"按各自最大生命回复，全军提高最终增伤，获得 S12 及免疫软控。回血按本条百分比，旧表攻击倍率仅用于展示兼容。","parameters":{"heal":{"unit":"ratio","lv1":0.2,"max":0.45},"dmg":{"unit":"ratio","lv1":0.22,"max":0.5},"duration":{"unit":"ticks","lv1":50,"max":50}}}
+    ],
+    "w.6302": [
+      {"event":"periodic_after_delay","target":"all_allies","effect":"stack_army_stats","description":"自第 10 秒后每 5 秒叠攻防，首次结算在第 15 秒，本战有效。","parameters":{"delay":{"unit":"ticks","lv1":100,"max":100},"period":{"unit":"ticks","lv1":50,"max":50},"per_stack":{"unit":"ratio","lv1":0.07,"max":0.07}}}
+    ],
+    "p.6303": [
+      {"event":"enemy_death_or_burn_refresh","target":"adjacent_enemies","effect":"chain_blast","description":"以事发敌人为中心向最近两邻队散播一层普通灼烧并立刻爆裂。每个初始来源每目标每 tick 最多一次，派生传播不触发二次传播。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"burst":{"unit":"ratio","lv1":1.1,"max":2.3},"burn":{"unit":"ratio","lv1":0.2,"max":0.4},"duration":{"unit":"ticks","lv1":40,"max":40},"period":{"unit":"ticks","lv1":10,"max":10}}}
+    ],
+    "u.6303": [
+      {"event":"ultimate_cast","target":"densest_enemy_three","effect":"burn_detonate","description":"选密集区最多三队，按大招倍率打击，伤害随每个目标自身灼烧层数增加，结算后移除 S08；S09 不可驱散。","parameters":{"count":{"unit":"count","lv1":3,"max":3},"radius":{"unit":"distance","lv1":240,"max":240},"per_stack":{"unit":"ratio","lv1":0.2,"max":0.4},"max_stacks":{"unit":"count","lv1":5,"max":5}}}
+    ],
+    "w.6303": [
+      {"event":"own_ultimate_begin","target":"self","effect":"keep_burn","description":"本次引爆保留目标所有灼烧层数。","parameters":{}}
+    ],
+    "p.6304": [
+      {"event":"battle_start","target":"self","effect":"hide","description":"赋予 S14 隐匿。","parameters":{"duration":{"unit":"ticks","lv1":50,"max":50}}},
+      {"event":"before_direct_hit","target":"hit_target","effect":"low_hp_bonus","description":"目标命中前低于阈值时提升伤害。","parameters":{"threshold":{"unit":"ratio","lv1":0.5,"max":0.5},"bonus":{"unit":"ratio","lv1":0.3,"max":0.75}}},
+      {"event":"map_attack_supply_node","target":"self","effect":"supply_damage","description":"攻击粮仓或渡口时本将造成伤害翻倍。","parameters":{"mul":{"unit":"ratio","lv1":2,"max":2}}}
+    ],
+    "u.6304": [
+      {"event":"ultimate_cast","target":"enemy_lowest_hp","effect":"shadow_slash","description":"瞬移至最低生命比例主将，武将倍率伤害无视护盾与闪避，击杀后再次隐匿。","parameters":{"hide":{"unit":"ticks","lv1":30,"max":30}}}
+    ],
+    "w.6304": [
+      {"event":"night_or_supply_battle","target":"self","effect":"raise_threshold","description":"夜战或目标处于断粮期时，将被动的低血增伤阈值改为该比例。","parameters":{"threshold":{"unit":"ratio","lv1":0.65,"max":0.65}}}
+    ],
+    "p.6305": [
+      {"event":"battle_start","target":"self","effect":"lifesteal","description":"常驻提高吸血。","parameters":{"bonus":{"unit":"ratio","lv1":0.15,"max":0.35}}},
+      {"event":"own_hp_changed","target":"self","effect":"hp_haste","description":"每损失 1% 生命提升攻速；每次直接受伤有概率获得 S12，回血即时回退攻速层数。","parameters":{"step":{"unit":"ratio","lv1":0.01,"max":0.01},"haste":{"unit":"ratio","lv1":0.009,"max":0.009},"prob":{"unit":"ratio","lv1":0.12,"max":0.22},"duration":{"unit":"ticks","lv1":20,"max":20},"cd":{"unit":"ticks","lv1":30,"max":30}}}
+    ],
+    "u.6305": [
+      {"event":"ultimate_cast","target":"enemy_lane","effect":"rush_recover","description":"武将倍率冲撞路径敌人，击飞；将所有实际兵损的指定比例作为总收益，一半给自身护盾、一半回血。","parameters":{"air":{"unit":"ticks","lv1":20,"max":20},"conversion":{"unit":"ratio","lv1":0.4,"max":0.75},"shield_duration":{"unit":"ticks","lv1":80,"max":80}}}
+    ],
+    "w.6305": [
+      {"event":"own_overheal","target":"self","effect":"overheal_shield","description":"全部溢出治疗转为本场永久护盾。","parameters":{"ratio":{"unit":"ratio","lv1":1,"max":1}}}
+    ],
+    "p.6306": [
+      {"event":"battle_start","target":"self","effect":"raid_back","description":"移至敌后排最高攻目标前 50 单位，开场提高暴击率。","parameters":{"offset":{"unit":"distance","lv1":50,"max":50},"crit":{"unit":"ratio","lv1":0.2,"max":0.45},"duration":{"unit":"ticks","lv1":80,"max":80}}},
+      {"event":"own_crit","target":"hit_target","effect":"raid_steal","description":"水淹或夜袭时免地图减速，每次对敌直接暴击窃怒；按实扣怒气回复。","parameters":{"rage":{"unit":"rage","lv1":100,"max":100}}}
+    ],
+    "u.6306": [
+      {"event":"ultimate_cast","target":"enemy_rear","effect":"rapid_slash","description":"对后排一队四连斩，四段必暴、合计大招倍率。命中后 3 秒禁疗禁闪避。","parameters":{"hits":{"unit":"count","lv1":4,"max":4},"gap":{"unit":"ticks","lv1":1,"max":1},"duration":{"unit":"ticks","lv1":30,"max":30}}}
+    ],
+    "w.6306": [
+      {"event":"own_crit","target":"hit_target","effect":"bleed_hp","description":"每次对敌的直接暴击附目标当前生命的穿防伤害。","parameters":{"current_hp":{"unit":"ratio","lv1":0.04,"max":0.04}}}
+    ],
+    "p.6401": [
+      {"event":"before_own_hp_crossing","target":"self","effect":"lockhp_burst","description":"包括被一击击穿在内，首次血量下降跨过阈值时先防止死亡，清除可驱散控制，触发 S13、增加暴伤并把吸血设到上限。","parameters":{"threshold":{"unit":"ratio","lv1":0.15,"max":0.15},"duration":{"unit":"ticks","lv1":35,"max":60},"critdmg":{"unit":"ratio","lv1":0.6,"max":1.4},"lifesteal":{"unit":"ratio","lv1":0.6,"max":0.6},"uses":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "u.6401": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"glaive_wave","description":"使用武将倍率扫全场，先忽略目标部分当前防御，再应用破甲；首选主目标额外受自身攻击倍率伤害。","parameters":{"ignore_def":{"unit":"ratio","lv1":0.4,"max":0.7},"primary_extra":{"unit":"ratio","lv1":1.8,"max":1.8}}}
+    ],
+    "w.6401": [
+      {"event":"own_lockhp_trigger","target":"self","effect":"fill_rage","description":"被动触发时立即补满怒气，本 tick 排入待释放队列。","parameters":{"amount":{"unit":"rage","lv1":1000,"max":1000}}}
+    ],
+    "p.6402": [
+      {"event":"battle_start","target":"enemy_highest_atk","effect":"weakness","description":"压制开场最高攻击的敌将，其造成的所有直接伤害下降。本场选定一次，施法者阵亡即解除。","parameters":{"bonus":{"unit":"ratio","lv1":0.18,"max":0.4}}},
+      {"event":"enemy_ultimate_end","target":"casting_enemy","effect":"steal_rage","description":"敌施法本帧回怒后从其现有怒气窃取并等量返还自身；未实际拥有的怒气无法窃取。","parameters":{"amount":{"unit":"rage","lv1":120,"max":260}}}
+    ],
+    "u.6402": [
+      {"event":"ultimate_cast","target":"enemy_front_middle_three","effect":"mass_charm","description":"从前中排选三队，各承受武将倍率伤害并施 S04。","parameters":{"count":{"unit":"count","lv1":3,"max":3},"duration":{"unit":"ticks","lv1":25,"max":50}}}
+    ],
+    "w.6402": [
+      {"event":"own_charm_success","target":"charmed_highest_atk","effect":"friendly_fire","description":"被魅惑的最高攻击目标立即对另一名队友造成一次必暴普攻，无友军则不攻击。","parameters":{"power":{"unit":"ratio","lv1":1,"max":1},"hits":{"unit":"count","lv1":1,"max":1}}}
+    ],
+    "p.6403": [
+      {"event":"battle_start","target":"all_allies","effect":"dodge_aura","description":"施法者存活期间提高全军闪避率。","parameters":{"bonus":{"unit":"ratio","lv1":0.15,"max":0.3}}},
+      {"event":"own_ultimate_end","target":"self","effect":"spawn_decoy","description":"生成两个分身，可被选中吸引普通索敌，继承自身最大生命指定比例、防御与位置，零输出、无回怒。新一组替换旧分身。","parameters":{"count":{"unit":"count","lv1":2,"max":2},"hp":{"unit":"ratio","lv1":0.4,"max":0.7},"duration":{"unit":"ticks","lv1":80,"max":80}}}
+    ],
+    "u.6403": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"blind_swap","description":"全体各受大招倍率，附 S07 致盲，最靠后两支可移动敌队互换站位。","parameters":{"hit_loss":{"unit":"ratio","lv1":0.3,"max":0.6},"duration":{"unit":"ticks","lv1":50,"max":50},"swap_count":{"unit":"count","lv1":2,"max":2}}}
+    ],
+    "w.6403": [
+      {"event":"decoy_killed","target":"decoy_killer","effect":"decoy_retaliate","description":"分身被击溃时给击杀者 S01 并扣怒；替换和到期不触发。","parameters":{"stun":{"unit":"ticks","lv1":25,"max":25},"amount":{"unit":"rage","lv1":350,"max":350}}}
+    ],
+    "p.6404": [
+      {"event":"own_basic_hit","target":"nearest_enemies","effect":"chain_lightning","description":"普通攻击变三目标；首目标正常命中，两跳依次衰减，副目标不触发普攻派生。","parameters":{"count":{"unit":"count","lv1":3,"max":3},"decay":{"unit":"ratio","lv1":0.75,"max":0.75}}},
+      {"event":"own_ultimate_begin","target":"self","effect":"paralysis_bonus","description":"每名当前处于 S06 的敌人强化本次大招；施放时固定层数。","parameters":{"bonus":{"unit":"ratio","lv1":0.1,"max":0.24},"cap":{"unit":"count","lv1":6,"max":6}}}
+    ],
+    "u.6404": [
+      {"event":"ultimate_cast","target":"enemy_cycle","effect":"thunderbolts","description":"九道天雷轮击存活敌队，武将表倍率为九段总倍率；逐段检定麻痹 S06，阻止回怒且提高受暴率。","parameters":{"hits":{"unit":"count","lv1":9,"max":9},"gap":{"unit":"ticks","lv1":1,"max":1},"prob":{"unit":"ratio","lv1":0.45,"max":0.8},"duration":{"unit":"ticks","lv1":40,"max":40},"crit_taken":{"unit":"ratio","lv1":0.25,"max":0.25}}}
+    ],
+    "w.6404": [
+      {"event":"own_ultimate_begin","target":"self","effect":"stormbolts","description":"雷击数提高到十二，每道保留原九分之一倍率；暴雨或水淹每道额外增伤。","parameters":{"hits":{"unit":"count","lv1":12,"max":12},"original_divisor":{"unit":"count","lv1":9,"max":9},"rain_bonus":{"unit":"ratio","lv1":0.5,"max":0.5}}}
+    ],
+    "p.6405": [
+      {"event":"instead_of_basic","target":"ally_lowest_hp","effect":"healing_basic","description":"以治疗替代普攻，按施法者攻击回复最低生命比例的存活队。成功治疗后按普攻回怒一次。","parameters":{"power":{"unit":"ratio","lv1":1.1,"max":2.1}}},
+      {"event":"before_ally_death","target":"dying_ally","effect":"first_lethal_guard","description":"每名真实友军一场抵挡一次致命伤害并保留 1 点，持续至本次伤害结束。","parameters":{"charges_per_ally":{"unit":"count","lv1":1,"max":1},"hp":{"unit":"hp","lv1":1,"max":1}}}
+    ],
+    "u.6405": [
+      {"event":"ultimate_cast","target":"all_allies","effect":"purify_regen","description":"先以自身攻击 × 武将倍率群疗，再净化可驱散负面，之后逐秒按每名友军最大生命恢复。","parameters":{"duration":{"unit":"ticks","lv1":60,"max":60},"period":{"unit":"ticks","lv1":10,"max":10},"regen":{"unit":"ratio","lv1":0.08,"max":0.14}}}
+    ],
+    "w.6405": [
+      {"event":"own_heal_overflow","target":"all_allies","effect":"overflow_barrier","description":"把本次总溢疗乘系数后按存活友军数平分成护盾；受盾者提高抗暴与韧甲。","parameters":{"conversion":{"unit":"ratio","lv1":0.85,"max":0.85},"crit_res":{"unit":"ratio","lv1":0.3,"max":0.3},"pen_res":{"unit":"ratio","lv1":0.3,"max":0.3},"duration":{"unit":"ticks","lv1":60,"max":60}}}
+    ],
+    "p.6406": [
+      {"event":"any_real_squad_death","target":"self","effect":"consume","description":"任一方真实方阵阵亡时按其本次死亡前战斗最大生命与攻击的比例永久加至自身，增加的最大生命同步补充当前生命；每个实体仅首次阵亡触发。","parameters":{"fraction":{"unit":"ratio","lv1":0.1,"max":0.2}}}
+    ],
+    "u.6406": [
+      {"event":"ultimate_cast","target":"all_enemies","effect":"blood_mist","description":"全体承受武将倍率伤害，随后按目标当前生命抽取，累计实扣兵力治疗自己。","parameters":{"current_hp":{"unit":"ratio","lv1":0.1,"max":0.18}}}
+    ],
+    "w.6406": [
+      {"event":"own_ultimate_hit","target":"hit_target","effect":"blood_lock","description":"血雾封禁目标吸血；自身在场时受到按当前/最大/已损生命计的伤害减半。","parameters":{"duration":{"unit":"ticks","lv1":40,"max":40},"resist":{"unit":"ratio","lv1":0.5,"max":0.5}}}
+    ]
+  },
+  "bindings": [
+    {"general_id":1101,"passive":"p.guard","ultimate":"u.thrust"},
+    {"general_id":1102,"passive":"p.interpose","ultimate":"u.bash"},
+    {"general_id":1103,"passive":"p.veteran","ultimate":"u.pierce"},
+    {"general_id":1104,"passive":"p.cover","ultimate":"u.guard"},
+    {"general_id":1105,"passive":"p.supply","ultimate":"u.barrier"},
+    {"general_id":1106,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":1107,"passive":"p.gallop","ultimate":"u.rush"},
+    {"general_id":1108,"passive":"p.fury","ultimate":"u.cleave"},
+    {"general_id":1109,"passive":"p.command","ultimate":"u.rain"},
+    {"general_id":1201,"passive":"p.scout","ultimate":"u.cleave"},
+    {"general_id":1202,"passive":"p.supply","ultimate":"u.rain"},
+    {"general_id":1203,"passive":"p.mind","ultimate":"u.suppress"},
+    {"general_id":1204,"passive":"p.command","ultimate":"u.rain"},
+    {"general_id":1205,"passive":"p.interpose","ultimate":"u.thrust"},
+    {"general_id":1206,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":1207,"passive":"p.ambush","ultimate":"u.duel"},
+    {"general_id":1208,"passive":"p.fury","ultimate":"u.thrust"},
+    {"general_id":1209,"passive":"p.veteran","ultimate":"u.execute"},
+    {"general_id":1301,"passive":"p.ambush","ultimate":"u.rush"},
+    {"general_id":1302,"passive":"p.kindle","ultimate":"u.burn"},
+    {"general_id":1303,"passive":"p.veteran","ultimate":"u.guard"},
+    {"general_id":1304,"passive":"p.guard","ultimate":"u.suppress"},
+    {"general_id":1305,"passive":"p.guard","ultimate":"u.pierce"},
+    {"general_id":1306,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":1307,"passive":"p.illusion","ultimate":"u.barrier"},
+    {"general_id":1308,"passive":"p.fury","ultimate":"u.bash"},
+    {"general_id":1309,"passive":"p.blood","ultimate":"u.cleave"},
+    {"general_id":1401,"passive":"p.terror","ultimate":"u.cleave"},
+    {"general_id":1402,"passive":"p.fury","ultimate":"u.bash"},
+    {"general_id":1403,"passive":"p.guard","ultimate":"u.guard"},
+    {"general_id":1404,"passive":"p.command","ultimate":"u.rain"},
+    {"general_id":1405,"passive":"p.fortify","ultimate":"u.guard"},
+    {"general_id":1406,"passive":"p.healward","ultimate":"u.barrier"},
+    {"general_id":1407,"passive":"p.schemer","ultimate":"u.burst"},
+    {"general_id":1408,"passive":"p.patient","ultimate":"u.thunder"},
+    {"general_id":1409,"passive":"p.pursue","ultimate":"u.rush"},
+    {"general_id":2101,"passive":"p.fortify","ultimate":"u.barrier"},
+    {"general_id":2102,"passive":"p.guard","ultimate":"u.rain"},
+    {"general_id":2103,"passive":"p.cover","ultimate":"u.bash"},
+    {"general_id":2104,"passive":"p.penetrate","ultimate":"u.break"},
+    {"general_id":2105,"passive":"p.gallop","ultimate":"u.rush"},
+    {"general_id":2106,"passive":"p.scout","ultimate":"u.execute"},
+    {"general_id":2107,"passive":"p.guard","ultimate":"u.burn"},
+    {"general_id":2108,"passive":"p.ambush","ultimate":"u.volley"},
+    {"general_id":2109,"passive":"p.fury","ultimate":"u.stun"},
+    {"general_id":2110,"passive":"p.water","ultimate":"u.rain"},
+    {"general_id":2111,"passive":"p.water","ultimate":"u.guard"},
+    {"general_id":2201,"passive":"p.veteran","ultimate":"u.burst"},
+    {"general_id":2202,"passive":"p.interpose","ultimate":"u.cleave"},
+    {"general_id":2203,"passive":"p.steadfast","ultimate":"u.guard"},
+    {"general_id":2204,"passive":"p.ambush","ultimate":"u.execute"},
+    {"general_id":2205,"passive":"p.fortify","ultimate":"u.barrier"},
+    {"general_id":2206,"passive":"p.veteran","ultimate":"u.pierce"},
+    {"general_id":2207,"passive":"p.penetrate","ultimate":"u.burst"},
+    {"general_id":2208,"passive":"p.guard","ultimate":"u.guard"},
+    {"general_id":2209,"passive":"p.gallop","ultimate":"u.bash"},
+    {"general_id":2210,"passive":"p.schemer","ultimate":"u.restore"},
+    {"general_id":2211,"passive":"p.command","ultimate":"u.cleanse"},
+    {"general_id":2301,"passive":"p.water","ultimate":"u.rain"},
+    {"general_id":2302,"passive":"p.ambush","ultimate":"u.rush"},
+    {"general_id":2303,"passive":"p.marksman","ultimate":"u.duel"},
+    {"general_id":2304,"passive":"p.pursue","ultimate":"u.execute"},
+    {"general_id":2305,"passive":"p.blood","ultimate":"u.guard"},
+    {"general_id":2306,"passive":"p.interpose","ultimate":"u.rush"},
+    {"general_id":2307,"passive":"p.guard","ultimate":"u.suppress"},
+    {"general_id":2308,"passive":"p.schemer","ultimate":"u.rain"},
+    {"general_id":2309,"passive":"p.supply","ultimate":"u.haste"},
+    {"general_id":2310,"passive":"p.command","ultimate":"u.guard"},
+    {"general_id":2311,"passive":"p.mind","ultimate":"u.silence"},
+    {"general_id":2401,"passive":"p.veteran","ultimate":"u.cleave"},
+    {"general_id":2402,"passive":"p.fortify","ultimate":"u.bash"},
+    {"general_id":2403,"passive":"p.quickshot","ultimate":"u.burst"},
+    {"general_id":2404,"passive":"p.fury","ultimate":"u.cleave"},
+    {"general_id":2405,"passive":"p.gallop","ultimate":"u.stun"},
+    {"general_id":2406,"passive":"p.healward","ultimate":"u.heal"},
+    {"general_id":2407,"passive":"p.guard","ultimate":"u.guard"},
+    {"general_id":2408,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":2409,"passive":"p.ward","ultimate":"u.rain"},
+    {"general_id":2410,"passive":"p.mind","ultimate":"u.break"},
+    {"general_id":2411,"passive":"p.patient","ultimate":"u.volley"},
+    {"general_id":3101,"passive":"p.command","ultimate":"u.bash"},
+    {"general_id":3102,"passive":"p.scout","ultimate":"u.thrust"},
+    {"general_id":3103,"passive":"p.retort","ultimate":"u.countercut"},
+    {"general_id":3104,"passive":"p.quickshot","ultimate":"u.volley"},
+    {"general_id":3105,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":3106,"passive":"p.penetrate","ultimate":"u.break"},
+    {"general_id":3107,"passive":"p.veteran","ultimate":"u.pierce"},
+    {"general_id":3108,"passive":"p.ward","ultimate":"u.stun"},
+    {"general_id":3109,"passive":"p.interpose","ultimate":"u.cleave"},
+    {"general_id":3110,"passive":"p.guard","ultimate":"u.barrier"},
+    {"general_id":3111,"passive":"p.chill","ultimate":"u.frost"},
+    {"general_id":3112,"passive":"p.patient","ultimate":"u.thunder"},
+    {"general_id":3113,"passive":"p.forge","ultimate":"u.suppress"},
+    {"general_id":3114,"passive":"p.poison","ultimate":"u.poison"},
+    {"general_id":3115,"passive":"p.terror","ultimate":"u.stun"},
+    {"general_id":3201,"passive":"p.scout","ultimate":"u.rush"},
+    {"general_id":3202,"passive":"p.command","ultimate":"u.execute"},
+    {"general_id":3203,"passive":"p.healward","ultimate":"u.guard"},
+    {"general_id":3204,"passive":"p.terror","ultimate":"u.fear"},
+    {"general_id":3205,"passive":"p.gallop","ultimate":"u.rush"},
+    {"general_id":3206,"passive":"p.marksman","ultimate":"u.duel"},
+    {"general_id":3207,"passive":"p.schemer","ultimate":"u.rain"},
+    {"general_id":3208,"passive":"p.chain","ultimate":"u.burn"},
+    {"general_id":3209,"passive":"p.blood","ultimate":"u.life"},
+    {"general_id":3210,"passive":"p.veteran","ultimate":"u.burst"},
+    {"general_id":3211,"passive":"p.mind","ultimate":"u.break"},
+    {"general_id":3212,"passive":"p.forge","ultimate":"u.rain"},
+    {"general_id":3213,"passive":"p.quickshot","ultimate":"u.burst"},
+    {"general_id":3214,"passive":"p.fury","ultimate":"u.cleave"},
+    {"general_id":3215,"passive":"p.fear","ultimate":"u.stun"},
+    {"general_id":3301,"passive":"p.kindle","ultimate":"u.burn"},
+    {"general_id":3302,"passive":"p.interpose","ultimate":"u.rush"},
+    {"general_id":3303,"passive":"p.command","ultimate":"u.barrier"},
+    {"general_id":3304,"passive":"p.fury","ultimate":"u.bash"},
+    {"general_id":3305,"passive":"p.spread","ultimate":"u.firechain"},
+    {"general_id":3306,"passive":"p.patient","ultimate":"u.thrust"},
+    {"general_id":3307,"passive":"p.ambush","ultimate":"u.rush"},
+    {"general_id":3308,"passive":"p.quickshot","ultimate":"u.volley"},
+    {"general_id":3309,"passive":"p.sacrifice","ultimate":"u.burn"},
+    {"general_id":3310,"passive":"p.desperate","ultimate":"u.lockhp"},
+    {"general_id":3311,"passive":"p.kindle","ultimate":"u.guard"},
+    {"general_id":3312,"passive":"p.supply","ultimate":"u.restore"},
+    {"general_id":3313,"passive":"p.marksman","ultimate":"u.volley"},
+    {"general_id":3314,"passive":"p.healward","ultimate":"u.cleanse"},
+    {"general_id":3315,"passive":"p.momentum","ultimate":"u.cleave"},
+    {"general_id":3401,"passive":"p.gallop","ultimate":"u.rush"},
+    {"general_id":3402,"passive":"p.execute","ultimate":"u.break"},
+    {"general_id":3403,"passive":"p.illusion","ultimate":"u.chaos"},
+    {"general_id":3404,"passive":"p.fury","ultimate":"u.taunt"},
+    {"general_id":3405,"passive":"p.schemer","ultimate":"u.thunder"},
+    {"general_id":3406,"passive":"p.supply","ultimate":"u.heal"},
+    {"general_id":3407,"passive":"p.illusion","ultimate":"u.blind"},
+    {"general_id":3408,"passive":"p.command","ultimate":"u.rain"},
+    {"general_id":3409,"passive":"p.pursue","ultimate":"u.execute"},
+    {"general_id":3410,"passive":"p.veteran","ultimate":"u.pierce"},
+    {"general_id":3411,"passive":"p.scout","ultimate":"u.volley"},
+    {"general_id":3412,"passive":"p.chain","ultimate":"u.firechain"},
+    {"general_id":3413,"passive":"p.guard","ultimate":"u.bash"},
+    {"general_id":3414,"passive":"p.command","ultimate":"u.suppress"},
+    {"general_id":3415,"passive":"p.momentum","ultimate":"u.cleave"},
+    {"general_id":4101,"passive":"p.command","ultimate":"u.barrier"},
+    {"general_id":4102,"passive":"p.retort","ultimate":"u.reflect"},
+    {"general_id":4103,"passive":"p.scout","ultimate":"u.volley"},
+    {"general_id":4104,"passive":"p.ambush","ultimate":"u.rush"},
+    {"general_id":4105,"passive":"p.penetrate","ultimate":"u.break"},
+    {"general_id":4106,"passive":"p.veteran","ultimate":"u.burst"},
+    {"general_id":4107,"passive":"p.fury","ultimate":"u.stun"},
+    {"general_id":4108,"passive":"p.blood","ultimate":"u.cleave"},
+    {"general_id":4109,"passive":"p.fortify","ultimate":"u.barrier"},
+    {"general_id":4110,"passive":"p.chill","ultimate":"u.frost"},
+    {"general_id":4111,"passive":"p.patient","ultimate":"u.thunder"},
+    {"general_id":4112,"passive":"p.healward","ultimate":"u.restore"},
+    {"general_id":4113,"passive":"p.poison","ultimate":"u.poison"},
+    {"general_id":4114,"passive":"p.schemer","ultimate":"u.break"},
+    {"general_id":4115,"passive":"p.ambush","ultimate":"u.rain"},
+    {"general_id":4116,"passive":"p.illusion","ultimate":"u.heal"},
+    {"general_id":4117,"passive":"p.drain","ultimate":"u.rush"},
+    {"general_id":4201,"passive":"p.shield_on_hit","ultimate":"u.countercut"},
+    {"general_id":4202,"passive":"p.counterarcher","ultimate":"u.rebound"},
+    {"general_id":4203,"passive":"p.healward","ultimate":"u.barrier"},
+    {"general_id":4204,"passive":"p.fear","ultimate":"u.execute"},
+    {"general_id":4205,"passive":"p.terror","ultimate":"u.fear"},
+    {"general_id":4206,"passive":"p.gallop","ultimate":"u.pierce"},
+    {"general_id":4207,"passive":"p.marksman","ultimate":"u.duel"},
+    {"general_id":4208,"passive":"p.chain","ultimate":"u.burn"},
+    {"general_id":4209,"passive":"p.blood","ultimate":"u.life"},
+    {"general_id":4210,"passive":"p.steadfast","ultimate":"u.taunt"},
+    {"general_id":4211,"passive":"p.mind","ultimate":"u.thunder"},
+    {"general_id":4212,"passive":"p.penetrate","ultimate":"u.break"},
+    {"general_id":4213,"passive":"p.quickshot","ultimate":"u.rain"},
+    {"general_id":4214,"passive":"p.scout","ultimate":"u.burst"},
+    {"general_id":4215,"passive":"p.sacrifice","ultimate":"u.cleave"},
+    {"general_id":4216,"passive":"p.momentum","ultimate":"u.execute"},
+    {"general_id":4217,"passive":"p.veteran","ultimate":"u.duel"},
+    {"general_id":4301,"passive":"p.spread","ultimate":"u.firechain"},
+    {"general_id":4302,"passive":"p.healward","ultimate":"u.cleanse"},
+    {"general_id":4303,"passive":"p.command","ultimate":"u.barrier"},
+    {"general_id":4304,"passive":"p.fury","ultimate":"u.bash"},
+    {"general_id":4305,"passive":"p.kindle","ultimate":"u.burn"},
+    {"general_id":4306,"passive":"p.patient","ultimate":"u.execute"},
+    {"general_id":4307,"passive":"p.ambush","ultimate":"u.burst"},
+    {"general_id":4308,"passive":"p.quickshot","ultimate":"u.volley"},
+    {"general_id":4309,"passive":"p.sacrifice","ultimate":"u.burn"},
+    {"general_id":4310,"passive":"p.desperate","ultimate":"u.lockhp"},
+    {"general_id":4311,"passive":"p.ward","ultimate":"u.taunt"},
+    {"general_id":4312,"passive":"p.forge","ultimate":"u.burst"},
+    {"general_id":4313,"passive":"p.momentum","ultimate":"u.cleave"},
+    {"general_id":4314,"passive":"p.marksman","ultimate":"u.rain"},
+    {"general_id":4315,"passive":"p.retort","ultimate":"u.burn"},
+    {"general_id":4316,"passive":"p.supply","ultimate":"u.cleanse"},
+    {"general_id":4317,"passive":"p.sacrifice","ultimate":"u.firechain"},
+    {"general_id":4401,"passive":"p.ambush","ultimate":"u.rush"},
+    {"general_id":4402,"passive":"p.pursue","ultimate":"u.cleave"},
+    {"general_id":4403,"passive":"p.illusion","ultimate":"u.chaos"},
+    {"general_id":4404,"passive":"p.blood","ultimate":"u.taunt"},
+    {"general_id":4405,"passive":"p.schemer","ultimate":"u.thunder"},
+    {"general_id":4406,"passive":"p.supply","ultimate":"u.heal"},
+    {"general_id":4407,"passive":"p.illusion","ultimate":"u.blind"},
+    {"general_id":4408,"passive":"p.volley","ultimate":"u.rain"},
+    {"general_id":4409,"passive":"p.execute","ultimate":"u.execute"},
+    {"general_id":4410,"passive":"p.fury","ultimate":"u.cleave"},
+    {"general_id":4411,"passive":"p.scout","ultimate":"u.burst"},
+    {"general_id":4412,"passive":"p.mind","ultimate":"u.silence"},
+    {"general_id":4413,"passive":"p.guard","ultimate":"u.guard"},
+    {"general_id":4414,"passive":"p.momentum","ultimate":"u.break"},
+    {"general_id":4415,"passive":"p.command","ultimate":"u.suppress"},
+    {"general_id":4416,"passive":"p.kindle","ultimate":"u.burn"},
+    {"general_id":4417,"passive":"p.revive","ultimate":"u.stun"},
+    {"general_id":5101,"passive":"p.fortify","ultimate":"u.barrier","weapon":"w.cover"},
+    {"general_id":5102,"passive":"p.veteran","ultimate":"u.burst","weapon":"w.pierce"},
+    {"general_id":5103,"passive":"p.penetrate","ultimate":"u.cleave","weapon":"w.pierce"},
+    {"general_id":5104,"passive":"p.command","ultimate":"u.restore","weapon":"w.banner"},
+    {"general_id":5105,"passive":"p.marksman","ultimate":"u.duel","weapon":"w.volley"},
+    {"general_id":5106,"passive":"p.retort","ultimate":"u.countercut","weapon":"w.blood"},
+    {"general_id":5107,"passive":"p.forge","ultimate":"u.suppress","weapon":"w.banner"},
+    {"general_id":5108,"passive":"p.schemer","ultimate":"u.silence","weapon":"w.strategy"},
+    {"general_id":5109,"passive":"p.poison","ultimate":"u.poison","weapon":"w.poison"},
+    {"general_id":5110,"passive":"p.ambush","ultimate":"u.rush","weapon":"w.raid"},
+    {"general_id":5111,"passive":"p.chain","ultimate":"u.pierce","weapon":"w.strategy"},
+    {"general_id":5112,"passive":"p.pursue","ultimate":"u.taunt","weapon":"w.wall"},
+    {"general_id":5201,"passive":"p.marksman","ultimate":"u.duel","weapon":"w.volley"},
+    {"general_id":5202,"passive":"p.blood","ultimate":"u.life","weapon":"w.blood"},
+    {"general_id":5203,"passive":"p.veteran","ultimate":"u.burst","weapon":"w.pierce"},
+    {"general_id":5204,"passive":"p.immune","ultimate":"u.pierce","weapon":"w.pierce"},
+    {"general_id":5205,"passive":"p.healward","ultimate":"u.barrier","weapon":"w.medic"},
+    {"general_id":5206,"passive":"p.mind","ultimate":"u.break","weapon":"w.strategy"},
+    {"general_id":5207,"passive":"p.penetrate","ultimate":"u.pierce","weapon":"w.pierce"},
+    {"general_id":5208,"passive":"p.quickshot","ultimate":"u.rain","weapon":"w.volley"},
+    {"general_id":5209,"passive":"p.patient","ultimate":"u.suppress","weapon":"w.strategy"},
+    {"general_id":5210,"passive":"p.veteran","ultimate":"u.burst","weapon":"w.pierce"},
+    {"general_id":5211,"passive":"p.interpose","ultimate":"u.guard","weapon":"w.cover"},
+    {"general_id":5212,"passive":"p.guard","ultimate":"u.bash","weapon":"w.cover"},
+    {"general_id":5301,"passive":"p.quickshot","ultimate":"u.volley","weapon":"w.volley"},
+    {"general_id":5302,"passive":"p.veteran","ultimate":"u.reflect","weapon":"w.wall"},
+    {"general_id":5303,"passive":"p.sacrifice","ultimate":"u.burn","weapon":"w.flame"},
+    {"general_id":5304,"passive":"p.spread","ultimate":"u.detonate","weapon":"w.flame"},
+    {"general_id":5305,"passive":"p.desperate","ultimate":"u.lockhp","weapon":"w.blood"},
+    {"general_id":5306,"passive":"p.forge","ultimate":"u.restore","weapon":"w.banner"},
+    {"general_id":5307,"passive":"p.fury","ultimate":"u.cleave","weapon":"w.raid"},
+    {"general_id":5308,"passive":"p.marksman","ultimate":"u.volley","weapon":"w.volley"},
+    {"general_id":5309,"passive":"p.healward","ultimate":"u.cleanse","weapon":"w.medic"},
+    {"general_id":5310,"passive":"p.retort","ultimate":"u.burn","weapon":"w.flame"},
+    {"general_id":5311,"passive":"p.scout","ultimate":"u.burst","weapon":"w.raid"},
+    {"general_id":5312,"passive":"p.fortify","ultimate":"u.barrier","weapon":"w.wall"},
+    {"general_id":5401,"passive":"p.command","ultimate":"u.rain","weapon":"w.banner"},
+    {"general_id":5402,"passive":"p.gallop","ultimate":"u.execute","weapon":"w.raid"},
+    {"general_id":5403,"passive":"p.fury","ultimate":"u.cleave","weapon":"w.pierce"},
+    {"general_id":5404,"passive":"p.penetrate","ultimate":"u.duel","weapon":"w.pierce"},
+    {"general_id":5405,"passive":"p.scout","ultimate":"u.rush","weapon":"w.raid"},
+    {"general_id":5406,"passive":"p.guard","ultimate":"u.bash","weapon":"w.wall"},
+    {"general_id":5407,"passive":"p.schemer","ultimate":"u.silence","weapon":"w.strategy"},
+    {"general_id":5408,"passive":"p.momentum","ultimate":"u.break","weapon":"w.pierce"},
+    {"general_id":5409,"passive":"p.command","ultimate":"u.suppress","weapon":"w.banner"},
+    {"general_id":5410,"passive":"p.revive","ultimate":"u.stun","weapon":"w.blood"},
+    {"general_id":5411,"passive":"p.kindle","ultimate":"u.burn","weapon":"w.flame"},
+    {"general_id":5412,"passive":"p.illusion","ultimate":"u.chaos","weapon":"w.haze"},
+    {"general_id":6101,"passive":"p.6101","ultimate":"u.6101","weapon":"w.6101"},
+    {"general_id":6102,"passive":"p.6102","ultimate":"u.6102","weapon":"w.6102"},
+    {"general_id":6103,"passive":"p.6103","ultimate":"u.6103","weapon":"w.6103"},
+    {"general_id":6104,"passive":"p.6104","ultimate":"u.6104","weapon":"w.6104"},
+    {"general_id":6105,"passive":"p.6105","ultimate":"u.6105","weapon":"w.6105"},
+    {"general_id":6106,"passive":"p.6106","ultimate":"u.6106","weapon":"w.6106"},
+    {"general_id":6201,"passive":"p.6201","ultimate":"u.6201","weapon":"w.6201"},
+    {"general_id":6202,"passive":"p.6202","ultimate":"u.6202","weapon":"w.6202"},
+    {"general_id":6203,"passive":"p.6203","ultimate":"u.6203","weapon":"w.6203"},
+    {"general_id":6204,"passive":"p.6204","ultimate":"u.6204","weapon":"w.6204"},
+    {"general_id":6205,"passive":"p.6205","ultimate":"u.6205","weapon":"w.6205"},
+    {"general_id":6206,"passive":"p.6206","ultimate":"u.6206","weapon":"w.6206"},
+    {"general_id":6301,"passive":"p.6301","ultimate":"u.6301","weapon":"w.6301"},
+    {"general_id":6302,"passive":"p.6302","ultimate":"u.6302","weapon":"w.6302"},
+    {"general_id":6303,"passive":"p.6303","ultimate":"u.6303","weapon":"w.6303"},
+    {"general_id":6304,"passive":"p.6304","ultimate":"u.6304","weapon":"w.6304"},
+    {"general_id":6305,"passive":"p.6305","ultimate":"u.6305","weapon":"w.6305"},
+    {"general_id":6306,"passive":"p.6306","ultimate":"u.6306","weapon":"w.6306"},
+    {"general_id":6401,"passive":"p.6401","ultimate":"u.6401","weapon":"w.6401"},
+    {"general_id":6402,"passive":"p.6402","ultimate":"u.6402","weapon":"w.6402"},
+    {"general_id":6403,"passive":"p.6403","ultimate":"u.6403","weapon":"w.6403"},
+    {"general_id":6404,"passive":"p.6404","ultimate":"u.6404","weapon":"w.6404"},
+    {"general_id":6405,"passive":"p.6405","ultimate":"u.6405","weapon":"w.6405"},
+    {"general_id":6406,"passive":"p.6406","ultimate":"u.6406","weapon":"w.6406"}
+  ]
+}

@@ -1,0 +1,999 @@
+{
+  "version": "3.5",
+  "ownership": {
+    "catalog": "residence",
+    "key": "id",
+    "owner": "lord_account",
+    "ownership_key": [
+      "original_account_id",
+      "residence_id"
+    ],
+    "growth_module_id": 20,
+    "unlock_server_day": 14,
+    "material_item_id": "silk",
+    "affinity_range": [
+      0,
+      100
+    ],
+    "affinity_cost_ref": "growth_upgrades.json.modules[module_id=20]",
+    "legacy": {
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "early_silk_unlock_enabled": false,
+      "preserved": [
+        "owned_residence_ids",
+        "affinity_by_id",
+        "commission_instances",
+        "commission_claim_receipts",
+        "commission_reward_remainders",
+        "daily_visits_used",
+        "daily_bonus_claim"
+      ],
+      "migration": "沿用旧账号200人中已拥有的角色、亲密度及委派，不重新扣片、发片或重置当天次数。旧8人的满级加成原样沿用。绸缎只在已结识后培养亲密度，旧版3绸缎直接结识入口关闭。"
+    },
+    "origin_labels": {
+      "史载人物": "有对应历史人物，姓氏、称号或通行名来自可能不同的记载；身份依据逐人列出。",
+      "演义人物": "本名或独立身份取自《三国演义》的处理。",
+      "后世文艺": "形象来自戏曲、地方传说或近现代三国文艺。",
+      "原创人物": "为本作创作，与史书同姓、近名不据此建立亲属关系。"
+    },
+    "role_note": "office、deed 和委派均为游戏职业与府邸事务设计。身份依据只指人物原型，不将这里的委派事迹列作史实。"
+  },
+  "acquisition": {
+    "route": "targeted_visit_shards",
+    "release_batches": [
+      {
+        "id": 1,
+        "name": "邺下初访",
+        "server_day": 14,
+        "clear_stage_id": 10,
+        "member_count": 20
+      },
+      {
+        "id": 2,
+        "name": "京口来客",
+        "server_day": 21,
+        "clear_stage_id": 20,
+        "member_count": 20
+      },
+      {
+        "id": 3,
+        "name": "许都尺牍",
+        "server_day": 28,
+        "clear_stage_id": 30,
+        "member_count": 20
+      },
+      {
+        "id": 4,
+        "name": "荆襄往事",
+        "server_day": 35,
+        "clear_stage_id": 40,
+        "member_count": 20
+      },
+      {
+        "id": 5,
+        "name": "河内访贤",
+        "server_day": 42,
+        "clear_stage_id": 50,
+        "member_count": 20
+      },
+      {
+        "id": 6,
+        "name": "蜀道行记",
+        "server_day": 49,
+        "clear_stage_id": 60,
+        "member_count": 20
+      },
+      {
+        "id": 7,
+        "name": "吴越传闻",
+        "server_day": 56,
+        "clear_stage_id": 70,
+        "member_count": 20
+      },
+      {
+        "id": 8,
+        "name": "关中聚会",
+        "server_day": 63,
+        "clear_stage_id": 80,
+        "member_count": 20
+      },
+      {
+        "id": 9,
+        "name": "江汉访友",
+        "server_day": 70,
+        "clear_stage_id": 90,
+        "member_count": 20
+      },
+      {
+        "id": 10,
+        "name": "洛阳重逢",
+        "server_day": 77,
+        "clear_stage_id": 100,
+        "member_count": 20
+      }
+    ],
+    "reset_local_time": "00:00",
+    "timezone": "Asia/Shanghai",
+    "daily_free_visits": 3,
+    "bonus_visits_per_day": 1,
+    "bonus_event": "当日完成任一府邸委派，可领取额外拜访1次，已用次数在所有角色间共享。",
+    "shards_per_visit": 25,
+    "visit": "批次开服日期及主线条件同时达成后，目标永久可拜访。一次成功的目标拜访扣1次并入账25枚该角色碎片，转访不会丢失物品。达到100片时显示可合成；拜访自身不解锁。已拥有或持有足够100片的目标停止拜访，不消耗次数。扣次、入账和拜访回执原子提交。",
+    "synthesis": {
+      "action": "confirm_synthesis",
+      "required_shards": 100,
+      "matching": "exact_residence_id",
+      "initial_affinity": 0,
+      "automatic_unlock": false,
+      "operational_gate": "批次门槛只控制拜访。其他合法来源的碎片可在府邸模块开放后合成，相同账号的未开放期碎片保留。",
+      "transaction": "确认时读取原账号、目标ID、对应物品余额和拥有状态。在同一事务里仅扣本ID的100片、写入唯一拥有行及当前亲密0、保存回执。余额不足、目标已拥有或载荷变化均不扣片；两个并发确认最多成功一次。仅有其它角色碎片不能替代。同ID超额碎片保留在原物品余额。"
+    },
+    "named_tokens": {
+      "token_ids": [
+        "companion_1",
+        "companion_2",
+        "companion_3",
+        "companion_4",
+        "companion_5",
+        "companion_6",
+        "companion_7",
+        "companion_8"
+      ],
+      "selector": "companion_choice",
+      "unowned_grant_shards": 100,
+      "unowned_bonus_affinity": 0,
+      "owned_duplicate_reward": {
+        "item_id": "silk",
+        "quantity": 3
+      },
+      "application": "新具名信物实际到账/使用时，未拥有则记入同名100片并提示确认合成；已拥有则给3绸缎。同源发奖与使用共用一份权益回执，不能既在入账时发片又在背包使用时再次发片。已打开的自选记录使用原确认角色；未打开的自选始终先让玩家选择，再按角色结算。"
+    },
+    "receipt": {
+      "key": [
+        "original_account_id",
+        "original_source_type",
+        "source_business_id",
+        "reward_line_index"
+      ],
+      "action_key": [
+        "original_account_id",
+        "operation_id"
+      ],
+      "same_action": "reuse_receipt",
+      "payload_mismatch": "reject_without_mutation",
+      "conflict_policy": "事务锁定同账号同角色拥有行与该碎片余额。迁移、领信物、开自选、取邮件引用同一历史奖励的原始来源类型与行号，不能用当前入口替换原始类型。拜访和合成另按操作号返回回执，合服沿用原账号键。"
+    },
+    "clock": "开服自然日按亚洲上海零点，拜访与委派额外次数均为全账号共享。当日已经使用的次数及已领取额外名额在切版后继续计算。"
+  },
+  "migration": {
+    "from": "切换至碎片规则之前已发生或已承诺的来源",
+    "source_rules_cutover": "3.5",
+    "progress": {
+      "precision": "floor",
+      "grant_numerator": 100,
+      "denominator_field": "legacy_visits_required",
+      "key": [
+        "original_account_id",
+        "residence_id",
+        "legacy_visit_epoch"
+      ],
+      "incomplete_only": true,
+      "unused_partial_only": true,
+      "examples": [
+        {
+          "done": 0,
+          "required": 2,
+          "shards": 0
+        },
+        {
+          "done": 1,
+          "required": 2,
+          "shards": 50
+        },
+        {
+          "done": 1,
+          "required": 3,
+          "shards": 33
+        },
+        {
+          "done": 2,
+          "required": 3,
+          "shards": 66
+        },
+        {
+          "done": 3,
+          "required": 4,
+          "shards": 75
+        }
+      ]
+    },
+    "progress_rule": "仅对未拥有且确有旧未完成进度（0≤完成次数<当时门槛）的目标计算 floor(100×完成次数/当时门槛)。优先取旧进度记录冻结的门槛，无独立快照时读取本角色 legacy_visits_required。一次性发同名片并注销旧进度。旧已完成进度若对应同一份领取/待领奖权益，仅按权益分支处理，不能再折片。历史已经结识或发放的进度不重发。数据超过旧门槛或来源互相矛盾时进入对账。",
+    "promised_first": {
+      "grant_shards": 100,
+      "on_confirm_affinity_floor": 1,
+      "one_pending_per_residence": true,
+      "no_new_shards_if_already_synthesized": true,
+      "late_makeup_duplicate_silk": 0
+    },
+    "promised_duplicate_reward": {
+      "item_id": "silk",
+      "quantity": 3
+    },
+    "cases": [
+      {
+        "state": "already_owned_or_delivered",
+        "preserve_ownership": true,
+        "issue_unlock_shards": 0,
+        "issue_affinity": 0
+      },
+      {
+        "state": "incomplete_legacy_visit",
+        "grant": "floor_proportional_shards_once",
+        "automatic_unlock": false
+      },
+      {
+        "state": "old_completed_visit_pending",
+        "grant_shards": 100,
+        "affinity_floor": 0,
+        "automatic_unlock": false
+      },
+      {
+        "state": "old_named_first_pending",
+        "grant_shards": 100,
+        "affinity_floor": 1,
+        "automatic_unlock": false
+      },
+      {
+        "state": "old_named_distinct_duplicate",
+        "grant": "duplicate_silk",
+        "quantity": 3
+      },
+      {
+        "state": "same_source_retry",
+        "grant": "reuse_receipt",
+        "additional_quantity": 0
+      }
+    ],
+    "entitlements": "认定旧承诺须有切版前订单、奖励、有效邮件、旧自选权益或已入包未处理信物的原始凭据。按原始归属和授予顺序认定首次与真正重复，原已拥有者的不同次重复仍为3绸缎、原亲密不动。对原应首次给1级的待领信物，未拥有时发100同名片并登记一次专属亲密1级补差标记；玩家确认扣100片后在同一事务升到至少1且消费标记。新信物不会带此标记。旧已完成但未结算的普通拜访只补100片，原承诺亲密0。",
+    "late_claim": "旧权益已发片、补差标记尚在时，合成扣片后才补1级。若旧首次权益尚未领，但玩家已用独立来源100片确认合成，则以已有合成扣片回执履行原一级承诺，亲密取 max(现值,1)。这条首份权益只补差，不另给100片或重复绸缎；真正另一份具名权益重复时才给3绸缎。旧首次标记与回执只履行一次。已领过的旧发放、历史拜访以及未开自选箱的同条奖励不能作为另一来源再次记账。",
+    "atomic": "按角色串行处理持有记录、旧进度、原始发奖回执、目标碎片与补差标记；多份旧具名信物若同指未拥有角色，仅首份登记首次权益，其余独立业务号各折3绸缎。相同业务号重放只读原回执。旧委派实例包含已冻结的时长、收益和余数，继续按原回执结算。"
+  },
+  "passive": {
+    "owned_only": true,
+    "aggregation": "对每个属性分别累加 已拥有角色的满值比例×亲密度/100，所有角色相加后按该属性combined_cap_bp/10000封顶；内部至少保留百万分之一。旧8人读取原有 max_effect_values。经济加成只计生效后有效时段，阵容共享，库存、已行动项目和历史战报不追溯。",
+    "bounds": {
+      "ATK": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1800,
+        "expansion_max_bp": 800,
+        "combined_cap_bp": 2600
+      },
+      "HP": {
+        "unit": "basis_points",
+        "legacy_max_bp": 2000,
+        "expansion_max_bp": 1000,
+        "combined_cap_bp": 3000
+      },
+      "DEF": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 800,
+        "combined_cap_bp": 800
+      },
+      "SkillDmgUp": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 400,
+        "combined_cap_bp": 400
+      },
+      "FinalDmgDown": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1000,
+        "expansion_max_bp": 250,
+        "combined_cap_bp": 1250
+      },
+      "CritDmg": {
+        "unit": "basis_points",
+        "legacy_max_bp": 2800,
+        "expansion_max_bp": 600,
+        "combined_cap_bp": 3400
+      },
+      "ArmorPen": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1600,
+        "expansion_max_bp": 400,
+        "combined_cap_bp": 2000
+      },
+      "CritRate": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 350,
+        "combined_cap_bp": 350
+      },
+      "CritRes": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1800,
+        "expansion_max_bp": 450,
+        "combined_cap_bp": 2250
+      },
+      "HitRate": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 400,
+        "combined_cap_bp": 400
+      },
+      "DodgeRate": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 200,
+        "combined_cap_bp": 200
+      },
+      "BlockRate": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 350,
+        "combined_cap_bp": 350
+      },
+      "LifeSteal": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1000,
+        "expansion_max_bp": 250,
+        "combined_cap_bp": 1250
+      },
+      "HealBonus": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 550,
+        "combined_cap_bp": 550
+      },
+      "EffectRes": {
+        "unit": "basis_points",
+        "legacy_max_bp": 0,
+        "expansion_max_bp": 400,
+        "combined_cap_bp": 400
+      },
+      "afk_copper": {
+        "unit": "basis_points",
+        "legacy_max_bp": 2500,
+        "expansion_max_bp": 800,
+        "combined_cap_bp": 3300
+      },
+      "afk_expbook": {
+        "unit": "basis_points",
+        "legacy_max_bp": 2500,
+        "expansion_max_bp": 800,
+        "combined_cap_bp": 3300
+      },
+      "city_score": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1000,
+        "expansion_max_bp": 300,
+        "combined_cap_bp": 1300
+      },
+      "siege_engine_damage": {
+        "unit": "basis_points",
+        "legacy_max_bp": 3500,
+        "expansion_max_bp": 600,
+        "combined_cap_bp": 4100
+      },
+      "sweep_extra_material_chance": {
+        "unit": "basis_points",
+        "legacy_max_bp": 1000,
+        "expansion_max_bp": 200,
+        "combined_cap_bp": 1200
+      }
+    },
+    "definitions": {
+      "ATK": "在全队基础攻击乘区加算。",
+      "HP": "在全队基础最大兵力乘区加算。",
+      "DEF": "在全队基础防御乘区加算。",
+      "SkillDmgUp": "按比例点加到全队 SkillDmgUp，进入战斗总属性后再受对应属性硬上限。",
+      "FinalDmgDown": "按比例点加到全队 FinalDmgDown，进入战斗总属性后再受对应属性硬上限。",
+      "CritDmg": "按比例点加到全队 CritDmg，进入战斗总属性后再受对应属性硬上限。",
+      "ArmorPen": "按比例点加到全队 ArmorPen，进入战斗总属性后再受对应属性硬上限。",
+      "CritRate": "按比例点加到全队 CritRate，进入战斗总属性后再受对应属性硬上限。",
+      "CritRes": "按比例点加到全队 CritRes，进入战斗总属性后再受对应属性硬上限。",
+      "HitRate": "按比例点加到全队 HitRate，进入战斗总属性后再受对应属性硬上限。",
+      "DodgeRate": "按比例点加到全队 DodgeRate，进入战斗总属性后再受对应属性硬上限。",
+      "BlockRate": "按比例点加到全队 BlockRate，进入战斗总属性后再受对应属性硬上限。",
+      "LifeSteal": "按比例点加到全队 LifeSteal，进入战斗总属性后再受对应属性硬上限。",
+      "HealBonus": "按比例点加到全队 HealBonus，进入战斗总属性后再受对应属性硬上限。",
+      "EffectRes": "按比例点加到全队 EffectRes，进入战斗总属性后再受对应属性硬上限。",
+      "afk_copper": "离线挂机基础铜钱按实际有效分钟分段结算。",
+      "afk_expbook": "离线挂机基础经验书按实际有效分钟分段结算。",
+      "city_score": "社稷自然持城的基础积分增量，小数余量随本次占城保留，排行和同步授予的社稷币按实际分数。",
+      "siege_engine_damage": "皇城己方机械有效攻门在基础值与军械倍率结算后计入，不再二次修改战报门血。",
+      "sweep_extra_material_chance": "仅在提供基础材料的PVE扫荡时掷一次，触发时多给一份基础主材料，每个已扣扫荡次数最多一份。"
+    }
+  },
+  "commissions": {
+    "slots": 2,
+    "account_daily_starts": 2,
+    "daily_reset": "00:00",
+    "start_affinity": 1,
+    "office_requirement": "只能选择与项目同部门的已拥有角色。每名角色同时仅承担一个委派；个人专长项目享受该角色的门槛与效率，其他同部门事务按基础时长与奖励。多个角色不能叠在一个委派。",
+    "duration_formula": "ceil(base_minutes*(1-time_reduction_bp/10000))；已达到unlock_affinity且角色与specialty_project一致才应用。开始时一次性固定角色、项目、时长、奖励、亲密度和规则版本。",
+    "reward_formula": "匹配专长且达到extra_reward_unlock_affinity时，用基础数量×(10000+specialty_quantity_bonus_bp)加同角色同项目的分子余数，除以10000向下取整发奖、余数存到[0,9999]。其他情况只发基础数量。",
+    "settle": "开始时扣当天次数，开始后不支持撤销；未到时间不能领，到时离线可领。一个项目实例只发一次。领取时释放席位，未领取的旧项目继续占席但不另扣当日次数。奖励及状态与余数在同一事务。",
+    "offices": {
+      "书府": {
+        "projects": [
+          "commission_011",
+          "commission_012",
+          "commission_013"
+        ]
+      },
+      "内务": {
+        "projects": [
+          "commission_021",
+          "commission_022",
+          "commission_023"
+        ]
+      },
+      "军乐": {
+        "projects": [
+          "commission_031",
+          "commission_032",
+          "commission_033"
+        ]
+      },
+      "武备": {
+        "projects": [
+          "commission_041",
+          "commission_042",
+          "commission_043"
+        ]
+      },
+      "机巧": {
+        "projects": [
+          "commission_051",
+          "commission_052",
+          "commission_053"
+        ]
+      },
+      "礼宾": {
+        "projects": [
+          "commission_061",
+          "commission_062",
+          "commission_063"
+        ]
+      },
+      "驿传": {
+        "projects": [
+          "commission_071",
+          "commission_072",
+          "commission_073"
+        ]
+      },
+      "医护": {
+        "projects": [
+          "commission_081",
+          "commission_082",
+          "commission_083"
+        ]
+      },
+      "巡防": {
+        "projects": [
+          "commission_091",
+          "commission_092",
+          "commission_093"
+        ]
+      },
+      "织造": {
+        "projects": [
+          "commission_101",
+          "commission_102",
+          "commission_103"
+        ]
+      }
+    },
+    "projects": {
+      "commission_011": {
+        "name": "重校战册",
+        "office": "书府",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "skill_book",
+          "quantity": 3
+        }
+      },
+      "commission_012": {
+        "name": "翻刻地志",
+        "office": "书府",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "formation_scroll",
+          "quantity": 2
+        }
+      },
+      "commission_013": {
+        "name": "编次兵书",
+        "office": "书府",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "advisor_book",
+          "quantity": 2
+        }
+      },
+      "commission_021": {
+        "name": "盘点谷廪",
+        "office": "内务",
+        "duration_minutes": 75,
+        "reward": {
+          "item_id": "grain",
+          "quantity": 15
+        }
+      },
+      "commission_022": {
+        "name": "核发军饷",
+        "office": "内务",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "copper",
+          "quantity": 2000
+        }
+      },
+      "commission_023": {
+        "name": "计量户仓",
+        "office": "内务",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "expbook",
+          "quantity": 60
+        }
+      },
+      "commission_031": {
+        "name": "传习军号",
+        "office": "军乐",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "training_order",
+          "quantity": 3
+        }
+      },
+      "commission_032": {
+        "name": "校订乐律",
+        "office": "军乐",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "stratagem_exp",
+          "quantity": 3
+        }
+      },
+      "commission_033": {
+        "name": "演练旗鼓",
+        "office": "军乐",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "formation_scroll",
+          "quantity": 2
+        }
+      },
+      "commission_041": {
+        "name": "校场试弓",
+        "office": "武备",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "equip_stone",
+          "quantity": 4
+        }
+      },
+      "commission_042": {
+        "name": "检视甲具",
+        "office": "武备",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "refine_iron",
+          "quantity": 2
+        }
+      },
+      "commission_043": {
+        "name": "驯习军马",
+        "office": "武备",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "horse_grass",
+          "quantity": 6
+        }
+      },
+      "commission_051": {
+        "name": "造具校样",
+        "office": "机巧",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "wood",
+          "quantity": 24
+        }
+      },
+      "commission_052": {
+        "name": "工坊调机",
+        "office": "机巧",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "iron",
+          "quantity": 18
+        }
+      },
+      "commission_053": {
+        "name": "修护攻具",
+        "office": "机巧",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "forge_stone",
+          "quantity": 2
+        }
+      },
+      "commission_061": {
+        "name": "校合印信",
+        "office": "礼宾",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "seal_shard",
+          "quantity": 1
+        }
+      },
+      "commission_062": {
+        "name": "备迎宾帛",
+        "office": "礼宾",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "silk",
+          "quantity": 3
+        }
+      },
+      "commission_063": {
+        "name": "整录使牒",
+        "office": "礼宾",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "skill_book",
+          "quantity": 3
+        }
+      },
+      "commission_071": {
+        "name": "测绘驿道",
+        "office": "驿传",
+        "duration_minutes": 75,
+        "reward": {
+          "item_id": "horse_grass",
+          "quantity": 6
+        }
+      },
+      "commission_072": {
+        "name": "护送邮袋",
+        "office": "驿传",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "training_order",
+          "quantity": 3
+        }
+      },
+      "commission_073": {
+        "name": "清点舟车",
+        "office": "驿传",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "wood",
+          "quantity": 24
+        }
+      },
+      "commission_081": {
+        "name": "施济伤兵",
+        "office": "医护",
+        "duration_minutes": 75,
+        "reward": {
+          "item_id": "grain",
+          "quantity": 15
+        }
+      },
+      "commission_082": {
+        "name": "整备药囊",
+        "office": "医护",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "silk",
+          "quantity": 3
+        }
+      },
+      "commission_083": {
+        "name": "校验医书",
+        "office": "医护",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "advisor_book",
+          "quantity": 2
+        }
+      },
+      "commission_091": {
+        "name": "察岗访哨",
+        "office": "巡防",
+        "duration_minutes": 90,
+        "reward": {
+          "item_id": "training_order",
+          "quantity": 3
+        }
+      },
+      "commission_092": {
+        "name": "核验边牒",
+        "office": "巡防",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "stratagem_exp",
+          "quantity": 3
+        }
+      },
+      "commission_093": {
+        "name": "检校望楼",
+        "office": "巡防",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "iron",
+          "quantity": 18
+        }
+      },
+      "commission_101": {
+        "name": "清理经纬",
+        "office": "织造",
+        "duration_minutes": 75,
+        "reward": {
+          "item_id": "silk",
+          "quantity": 3
+        }
+      },
+      "commission_102": {
+        "name": "编制甲绦",
+        "office": "织造",
+        "duration_minutes": 120,
+        "reward": {
+          "item_id": "equip_stone",
+          "quantity": 4
+        }
+      },
+      "commission_103": {
+        "name": "缝制营帐",
+        "office": "织造",
+        "duration_minutes": 150,
+        "reward": {
+          "item_id": "wood",
+          "quantity": 24
+        }
+      }
+    }
+  },
+  "quality_policy": {
+    "fixed_by": "id",
+    "counts": {
+      "rare": 110,
+      "epic": 70,
+      "legend": 20
+    },
+    "usage": [
+      "catalog_badge",
+      "filter",
+      "sort",
+      "choice_preview"
+    ],
+    "selection_scope": "沿用各自选箱本来的对象清单；品质筛选只整理候选，拜访批次、目标和碎片需求继续由 acquisition 决定。",
+    "effect_multiplier": false,
+    "basis": {
+      "legacy_dual": "首批人物同时提供两种已配置的永久效果，作为原有双效果代表收录。",
+      "legacy_signature": "首批人物拥有单项明确的常驻专长，保留代表席位。",
+      "office_exemplar": "具有20%委派节时、25%额外产出系数的专长，并以跨部门或决定整项任务结果的事务入选。逐人附选取依据。",
+      "senior_commission": "现有专长提供20%委派节时、25%额外产出系数。",
+      "cross_office": "具备16%委派节时、20%额外产出系数，个人事务还需要两类专长协作。",
+      "office_regular": "其余单项府邸事务，按常规专长收录。"
+    },
+    "stability": "角色ID首次定档后以条目 quality 为准；批次、史载/演义/原创分类、亲密度和正在进行的委派都不改变品质。原有存档无需兑换或重新解锁。"
+  },
+  "characters": [
+    {"id":1,"name":"甄宓","provenance_type":"史载人物","identity_basis":"《三国志·魏书·后妃传》文昭甄皇后，名“宓”为沿用称呼","office":"书府","deed":"邺城校籍","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.18,"afk_copper":0.25},"bonus":"全军ATK+18%、挂机铜钱+25%","shard_item_id":"residence_shard_001","quality":"legend","quality_basis":"legacy_dual"},
+    {"id":2,"name":"大乔","provenance_type":"史载人物","identity_basis":"《三国志·吴书·周瑜传》桥公长女，随孙策；游戏沿用“大乔”","office":"内务","deed":"江东抚民","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HP":0.2,"afk_expbook":0.25},"bonus":"全军HP+20%、挂机经验+25%","shard_item_id":"residence_shard_002","quality":"legend","quality_basis":"legacy_dual"},
+    {"id":3,"name":"小乔","provenance_type":"史载人物","identity_basis":"《三国志·吴书·周瑜传》桥公次女，适周瑜；游戏沿用“小乔”","office":"军乐","deed":"赤壁习音","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.28,"city_score":0.1},"bonus":"全军CritDmg+28%、社稷积分+10%","shard_item_id":"residence_shard_003","quality":"legend","quality_basis":"legacy_dual"},
+    {"id":4,"name":"蔡文姬","provenance_type":"史载人物","identity_basis":"《后汉书·列女传》董祀妻蔡琰，字文姬","office":"书府","deed":"默录散篇","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"FinalDmgDown":0.1,"sweep_extra_material_chance":0.1},"bonus":"全军FinalDmgDown+10%、扫荡额外掉材料","shard_item_id":"residence_shard_004","quality":"legend","quality_basis":"legacy_dual"},
+    {"id":5,"name":"孙尚香","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·法正传》记孙夫人；“尚香”为后世通行称呼","office":"武备","deed":"江陵阅武","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.16},"bonus":"全军ArmorPen+16%","shard_item_id":"residence_shard_005","quality":"epic","quality_basis":"legacy_signature"},
+    {"id":6,"name":"黄月英","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·诸葛亮传》裴注引《襄阳记》记黄承彦女，名用后世称呼","office":"机巧","deed":"襄阳试弩","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.35},"bonus":"攻城军械伤害+35%","shard_item_id":"residence_shard_006","quality":"epic","quality_basis":"legacy_signature"},
+    {"id":7,"name":"步练师","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》吴大帝步夫人","office":"礼宾","deed":"建业朝仪","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.18},"bonus":"全军CritRes+18%","shard_item_id":"residence_shard_007","quality":"epic","quality_basis":"legacy_signature"},
+    {"id":8,"name":"邹氏","provenance_type":"演义人物","identity_basis":"《三国演义》第十六回宛城故事称张济遗孀为邹氏；姓氏按小说使用","office":"巡防","deed":"宛城避乱","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_091","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"LifeSteal":0.1},"bonus":"全军LifeSteal+10%","shard_item_id":"residence_shard_008","quality":"epic","quality_basis":"legacy_signature"},
+    {"id":9,"name":"貂蝉","provenance_type":"演义人物","identity_basis":"《三国演义》第八回王允府歌伎，按小说人物收录","office":"军乐","deed":"长安辨曲","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_009","quality":"rare","quality_basis":"office_regular"},
+    {"id":10,"name":"祝融夫人","provenance_type":"演义人物","identity_basis":"《三国演义》第九十回南中夫人，按小说人物收录","office":"武备","deed":"南中投矛","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_010","quality":"rare","quality_basis":"office_regular"},
+    {"id":11,"name":"吴国太","provenance_type":"演义人物","identity_basis":"《三国演义》第五十四回所写吴国太，独立于史载孙坚吴夫人","office":"礼宾","deed":"甘露寺设宴","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_011","quality":"rare","quality_basis":"office_regular"},
+    {"id":12,"name":"鲍三娘","provenance_type":"后世文艺","identity_basis":"《花关索传》所见鲍家女子，属于后世关索故事","office":"驿传","deed":"江上护渡","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0058},"shard_item_id":"residence_shard_012","quality":"rare","quality_basis":"office_regular"},
+    {"id":13,"name":"关银屏","provenance_type":"后世文艺","identity_basis":"关三小姐等后世传说形象，史书只记关羽之女而未记此名","office":"巡防","deed":"关隘点烽","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_092","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DodgeRate":0.01},"shard_item_id":"residence_shard_013","quality_note":"烽号兼用于关隘巡防与驿路传警。","quality":"epic","quality_basis":"cross_office"},
+    {"id":14,"name":"马云禄","provenance_type":"后世文艺","identity_basis":"周大荒《反三国演义》中的女将","office":"武备","deed":"西凉试骑","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_014","quality":"epic","quality_basis":"senior_commission"},
+    {"id":15,"name":"樊夫人","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·赵云传》裴注引《云别传》记赵范寡嫂樊氏","office":"内务","deed":"桂阳清仓","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_015","quality":"rare","quality_basis":"office_regular"},
+    {"id":16,"name":"甘夫人","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·二主妃子传》先主甘皇后","office":"医护","deed":"公安安置","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_016","quality":"rare","quality_basis":"office_regular"},
+    {"id":17,"name":"吴穆皇后","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·二主妃子传》先主吴皇后、吴懿妹","office":"礼宾","deed":"益州迎客","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0048},"shard_item_id":"residence_shard_017","quality":"epic","quality_basis":"senior_commission"},
+    {"id":18,"name":"敬哀张皇后","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·二主妃子传》敬哀皇后，张飞长女","office":"内务","deed":"成都度支","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0054},"shard_item_id":"residence_shard_018","quality":"epic","quality_basis":"senior_commission"},
+    {"id":19,"name":"蜀汉张皇后","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·二主妃子传》后主张皇后，敬哀皇后之妹","office":"书府","deed":"蜀宫缮册","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0045},"shard_item_id":"residence_shard_019","quality":"epic","quality_basis":"senior_commission"},
+    {"id":20,"name":"夏侯令女","provenance_type":"史载人物","identity_basis":"《三国志·魏书·曹爽传》裴注引《列女传》，曹文叔之妻","office":"医护","deed":"谯郡赈伤","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0032},"shard_item_id":"residence_shard_020","quality_note":"赈伤同时安排救治和营中物资。","quality":"epic","quality_basis":"cross_office"},
+    {"id":21,"name":"徐母","provenance_type":"史载人物","identity_basis":"《三国志·蜀书·诸葛亮传》记徐庶之母，无本名传世","office":"书府","deed":"颍川识牍","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0054},"shard_item_id":"residence_shard_021","quality":"rare","quality_basis":"office_regular"},
+    {"id":22,"name":"王经母","provenance_type":"史载人物","identity_basis":"《三国志·魏书·三少帝纪》高贵乡公遇弑事裴注记王经母。","office":"内务","deed":"清河授业","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_022","quality":"rare","quality_basis":"office_regular"},
+    {"id":23,"name":"吴夫人","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》孙坚吴夫人、孙策及孙权之母","office":"礼宾","deed":"吴郡理家","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_023","quality":"rare","quality_basis":"office_regular"},
+    {"id":24,"name":"潘皇后","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》大帝潘夫人，孙亮之母","office":"织造","deed":"会稽整机","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_101","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_024","quality":"rare","quality_basis":"office_regular"},
+    {"id":25,"name":"吴徐夫人","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》大帝徐夫人，曾抚养孙登","office":"内务","deed":"吴宫成簿","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_025","quality":"rare","quality_basis":"office_regular"},
+    {"id":26,"name":"吴谢夫人","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》大帝谢夫人","office":"礼宾","deed":"山阴备礼","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_026","quality":"rare","quality_basis":"office_regular"},
+    {"id":27,"name":"袁术女","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》记孙权袁夫人为袁术之女","office":"书府","deed":"寿春抄简","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0054},"shard_item_id":"residence_shard_027","quality":"rare","quality_basis":"office_regular"},
+    {"id":28,"name":"全皇后","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》孙亮全夫人","office":"内务","deed":"建业核籍","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0054},"shard_item_id":"residence_shard_028","quality":"epic","quality_basis":"senior_commission"},
+    {"id":29,"name":"朱皇后","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》孙休朱夫人、朱据之女","office":"医护","deed":"江都恤民","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_029","quality":"epic","quality_basis":"senior_commission"},
+    {"id":30,"name":"何太后","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》孙和何姬、孙皓生母","office":"礼宾","deed":"丹阳传诏","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_030","quality":"epic","quality_basis":"senior_commission"},
+    {"id":31,"name":"滕皇后","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》孙皓滕夫人","office":"书府","deed":"吴末录史","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0045},"shard_item_id":"residence_shard_031","quality":"epic","quality_basis":"senior_commission"},
+    {"id":32,"name":"孙和张妃","provenance_type":"史载人物","identity_basis":"《三国志·吴书·孙和传》孙和妃张氏，张承之女","office":"织造","deed":"东宫制绶","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_102","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_032","quality_note":"东宫制绶兼顾织造技艺与礼仪规格。","quality":"epic","quality_basis":"cross_office"},
+    {"id":33,"name":"孙鲁班","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》步夫人长女鲁班","office":"驿传","deed":"江东传简","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0054},"shard_item_id":"residence_shard_033","quality":"rare","quality_basis":"office_regular"},
+    {"id":34,"name":"孙鲁育","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》步夫人少女鲁育","office":"礼宾","deed":"建业分席","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_034","quality":"rare","quality_basis":"office_regular"},
+    {"id":35,"name":"琅邪王夫人","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》大懿王皇后，孙和之母","office":"内务","deed":"琅邪校谷","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_035","quality":"rare","quality_basis":"office_regular"},
+    {"id":36,"name":"南阳王夫人","provenance_type":"史载人物","identity_basis":"《三国志·吴书·妃嫔传》敬怀王皇后，孙休之母","office":"医护","deed":"南阳施药","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_036","quality":"rare","quality_basis":"office_regular"},
+    {"id":37,"name":"卞太后","provenance_type":"史载人物","identity_basis":"《三国志·魏书·后妃传》武宣卞皇后","office":"军乐","deed":"谯地整乐","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0038},"shard_item_id":"residence_shard_037","quality":"epic","quality_basis":"senior_commission"},
+    {"id":38,"name":"郭女王","provenance_type":"史载人物","identity_basis":"《三国志·魏书·后妃传》文德郭皇后，字女王","office":"内务","deed":"魏宫理事","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_038","quality":"rare","quality_basis":"office_regular"},
+    {"id":39,"name":"明悼毛皇后","provenance_type":"史载人物","identity_basis":"《三国志·魏书·后妃传》明悼毛皇后","office":"织造","deed":"河内定幅","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_103","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"sweep_extra_material_chance":0.02},"shard_item_id":"residence_shard_039","quality_note":"河内定幅要统一布幅，供织造验收与军需制衣共同使用。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":40,"name":"明元郭皇后","provenance_type":"史载人物","identity_basis":"《三国志·魏书·后妃传》明元郭皇后，西平人","office":"巡防","deed":"西平校烽","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_093","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_040","quality_note":"边烽校验关系西平各岗能否传递同一告警。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":41,"name":"曹节","provenance_type":"史载人物","identity_basis":"《后汉书·皇后纪》献穆曹皇后曹节","office":"礼宾","deed":"许都掌节","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_041","quality_note":"掌节须核验使节凭证并办理礼仪交接。","quality":"epic","quality_basis":"cross_office"},
+    {"id":42,"name":"伏寿","provenance_type":"史载人物","identity_basis":"《后汉书·皇后纪》孝献伏皇后伏寿","office":"书府","deed":"宫府藏信","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0054},"shard_item_id":"residence_shard_042","quality":"rare","quality_basis":"office_regular"},
+    {"id":43,"name":"唐姬","provenance_type":"史载人物","identity_basis":"《后汉书·皇后纪》弘农王妃唐姬","office":"军乐","deed":"弘农哀歌","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0086},"shard_item_id":"residence_shard_043","quality":"rare","quality_basis":"office_regular"},
+    {"id":44,"name":"羊祜母蔡氏","provenance_type":"史载人物","identity_basis":"《晋书·羊祜传》记其母为蔡邕女；本名不详","office":"医护","deed":"泰山教养","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0032},"shard_item_id":"residence_shard_044","quality":"rare","quality_basis":"office_regular"},
+    {"id":45,"name":"辛宪英","provenance_type":"史载人物","identity_basis":"《晋书·列女传》羊耽妻辛氏，字宪英","office":"书府","deed":"颍川论事","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0054},"shard_item_id":"residence_shard_045","quality":"rare","quality_basis":"office_regular"},
+    {"id":46,"name":"羊徽瑜","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》景献羊皇后，讳徽瑜","office":"礼宾","deed":"洛阳定礼","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_046","quality":"epic","quality_basis":"senior_commission"},
+    {"id":47,"name":"张春华","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》宣穆张皇后，讳春华","office":"巡防","deed":"河内巡宅","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_091","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"city_score":0.0038},"shard_item_id":"residence_shard_047","quality":"rare","quality_basis":"office_regular"},
+    {"id":48,"name":"王元姬","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》文明王皇后，讳元姬","office":"书府","deed":"洛阳验简","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0045},"shard_item_id":"residence_shard_048","quality_note":"洛阳验简须辨别文书来源，决定典籍是否收入书府。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":49,"name":"夏侯徽","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》景怀夏侯皇后，讳徽","office":"礼宾","deed":"谯郡清议","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_049","quality":"rare","quality_basis":"office_regular"},
+    {"id":50,"name":"杨艳","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》武元杨皇后，讳艳","office":"内务","deed":"弘农总务","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0054},"shard_item_id":"residence_shard_050","quality":"epic","quality_basis":"senior_commission"},
+    {"id":51,"name":"杨芷","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》武悼杨皇后，讳芷","office":"织造","deed":"台阁定样","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_101","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_051","quality":"rare","quality_basis":"office_regular"},
+    {"id":52,"name":"左棻","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》武帝左贵嫔，讳棻","office":"书府","deed":"洛阳辞赋","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0054},"shard_item_id":"residence_shard_052","quality":"rare","quality_basis":"office_regular"},
+    {"id":53,"name":"贾南风","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》惠贾皇后，讳南风","office":"驿传","deed":"晋宫传簿","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0054},"shard_item_id":"residence_shard_053","quality":"epic","quality_basis":"senior_commission"},
+    {"id":54,"name":"羊献容","provenance_type":"史载人物","identity_basis":"《晋书·后妃传》惠羊皇后，讳献容","office":"医护","deed":"晋末收容","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_054","quality_note":"晋末收容统筹医护与安置，按府邸救护事务列为部门代表。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":55,"name":"裴元彦","provenance_type":"原创人物","identity_basis":"本作虚构的河东帛行织师","office":"织造","deed":"河东检帛","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_102","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_055","quality":"rare","quality_basis":"office_regular"},
+    {"id":56,"name":"孙夫人徐氏","provenance_type":"史载人物","identity_basis":"《三国志·吴书·孙翊传》裴注记孙翊妻徐氏。","office":"巡防","deed":"丹阳缉盗","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_092","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DodgeRate":0.01},"shard_item_id":"residence_shard_056","quality_note":"缉盗需巡防调查与城门查验相配合。","quality":"epic","quality_basis":"cross_office"},
+    {"id":57,"name":"陆郁生","provenance_type":"史载人物","identity_basis":"《三国志·吴书·陆绩传》裴注记陆绩女郁生。","office":"驿传","deed":"郁林寄简","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_057","quality":"rare","quality_basis":"office_regular"},
+    {"id":58,"name":"孙寒华","provenance_type":"后世文艺","identity_basis":"地方道教传说中的孙寒华，按后世仙传收录","office":"医护","deed":"江左采药","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_058","quality":"rare","quality_basis":"office_regular"},
+    {"id":59,"name":"王异","provenance_type":"史载人物","identity_basis":"《三国志·魏书·杨阜传》裴注引《列女传》记王异守冀城","office":"武备","deed":"冀城备守","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0058},"shard_item_id":"residence_shard_059","quality":"rare","quality_basis":"office_regular"},
+    {"id":60,"name":"孟弦秋","provenance_type":"原创人物","identity_basis":"本作虚构的定军营女弓匠","office":"机巧","deed":"定军调弦","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0054},"shard_item_id":"residence_shard_060","quality_note":"调弦需把工坊量具用于弓弩校验。","quality":"epic","quality_basis":"cross_office"},
+    {"id":61,"name":"赵娥亲","provenance_type":"史载人物","identity_basis":"《三国志·魏书·庞淯传》裴注引皇甫谧《列女传》记赵娥亲","office":"武备","deed":"酒泉护行","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_061","quality":"rare","quality_basis":"office_regular"},
+    {"id":62,"name":"吕玲绮","provenance_type":"后世文艺","identity_basis":"后世三国改编对吕布女的命名，史书未记“玲绮”","office":"武备","deed":"下邳习戟","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_062","quality":"epic","quality_basis":"senior_commission"},
+    {"id":63,"name":"卢遥素","provenance_type":"原创人物","identity_basis":"本作虚构的涿郡账师","office":"内务","deed":"涿郡合账","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_063","quality":"rare","quality_basis":"office_regular"},
+    {"id":64,"name":"房泠歌","provenance_type":"原创人物","identity_basis":"本作虚构的长安乐工","office":"军乐","deed":"扶风调钟","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_064","quality":"rare","quality_basis":"office_regular"},
+    {"id":65,"name":"沈之衡","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"查残牍","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0054},"shard_item_id":"residence_shard_065","quality_note":"查核残牍须重整断片并核对官文。","quality":"epic","quality_basis":"cross_office"},
+    {"id":66,"name":"卢观澜","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"拓石刻","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0045},"shard_item_id":"residence_shard_066","quality":"epic","quality_basis":"senior_commission"},
+    {"id":67,"name":"宋怀瑾","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"修郡志","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0054},"shard_item_id":"residence_shard_067","quality":"rare","quality_basis":"office_regular"},
+    {"id":68,"name":"陈素问","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"编药目","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0054},"shard_item_id":"residence_shard_068","quality_note":"编药目兼具典籍整理和药材识别。","quality":"epic","quality_basis":"cross_office"},
+    {"id":69,"name":"方清辞","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"校典章","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0044},"shard_item_id":"residence_shard_069","quality":"epic","quality_basis":"senior_commission"},
+    {"id":70,"name":"江夜白","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"绘星图","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_070","quality":"rare","quality_basis":"office_regular"},
+    {"id":71,"name":"杜闻莺","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"录民谣","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_071","quality":"rare","quality_basis":"office_regular"},
+    {"id":72,"name":"郑晚晴","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"辨伪券","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0044},"shard_item_id":"residence_shard_072","quality_note":"券书真伪直接影响书府和仓库能否据券交割。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":73,"name":"谢砚心","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"补残纸","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_073","quality":"rare","quality_basis":"office_regular"},
+    {"id":74,"name":"姜沅芷","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"缀佚札","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_074","quality":"rare","quality_basis":"office_regular"},
+    {"id":75,"name":"许闻笛","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"辑军歌","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0044},"shard_item_id":"residence_shard_075","quality":"epic","quality_basis":"senior_commission"},
+    {"id":76,"name":"顾青简","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"对官牍","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_076","quality":"rare","quality_basis":"office_regular"},
+    {"id":77,"name":"崔墨言","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"拟书仪","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_077","quality":"rare","quality_basis":"office_regular"},
+    {"id":78,"name":"唐疏影","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"刻木版","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0044},"shard_item_id":"residence_shard_078","quality":"epic","quality_basis":"senior_commission"},
+    {"id":79,"name":"严书禾","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"识篆文","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_011","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_079","quality":"rare","quality_basis":"office_regular"},
+    {"id":80,"name":"徐竹溪","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"选教本","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_012","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_080","quality":"rare","quality_basis":"office_regular"},
+    {"id":81,"name":"王敬微","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的典籍整理人","office":"书府","deed":"译边书","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_013","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"SkillDmgUp":0.0044},"shard_item_id":"residence_shard_081","quality":"epic","quality_basis":"senior_commission"},
+    {"id":82,"name":"袁芷宁","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"点官仓","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_082","quality":"rare","quality_basis":"office_regular"},
+    {"id":83,"name":"梁初禾","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"核谷斗","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0054},"shard_item_id":"residence_shard_083","quality":"epic","quality_basis":"senior_commission"},
+    {"id":84,"name":"程秀麦","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"修粮廪","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_084","quality":"rare","quality_basis":"office_regular"},
+    {"id":85,"name":"钱谷兰","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"记盐价","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_085","quality":"rare","quality_basis":"office_regular"},
+    {"id":86,"name":"柳春酿","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"调醋粮","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_086","quality":"epic","quality_basis":"senior_commission"},
+    {"id":87,"name":"吴守真","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"验铜衡","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_087","quality":"rare","quality_basis":"office_regular"},
+    {"id":88,"name":"张紫菀","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"计户数","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0056},"shard_item_id":"residence_shard_088","quality":"rare","quality_basis":"office_regular"},
+    {"id":89,"name":"石澄香","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"分井田","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_089","quality_note":"分井田同时涉及田界、户册与用水，以内务跨项事务收录。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":90,"name":"华佩瑜","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"修市契","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_090","quality":"rare","quality_basis":"office_regular"},
+    {"id":91,"name":"陈多福","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"核军饷","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_091","quality_note":"核军饷同时校验名籍、数量与实拨。","quality":"epic","quality_basis":"cross_office"},
+    {"id":92,"name":"侯静川","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"管水车","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_092","quality":"epic","quality_basis":"senior_commission"},
+    {"id":93,"name":"韩青稻","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"平米价","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_093","quality":"rare","quality_basis":"office_regular"},
+    {"id":94,"name":"蔡云锦","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"记役期","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_094","quality":"rare","quality_basis":"office_regular"},
+    {"id":95,"name":"徐怀橘","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"清渔税","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_095","quality":"epic","quality_basis":"senior_commission"},
+    {"id":96,"name":"殷知秋","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"合仓券","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_021","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_096","quality":"rare","quality_basis":"office_regular"},
+    {"id":97,"name":"毛颂平","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"订粮船","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_022","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_097","quality_note":"订粮船要校对粮仓出数与水路运力。","quality":"epic","quality_basis":"cross_office"},
+    {"id":98,"name":"段知微","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的地方粮政经办人","office":"内务","deed":"编民册","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_023","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_098","quality_note":"民册是徭役、配粮与救济的共同底册。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":99,"name":"傅听雪","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"合笙部","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0038},"shard_item_id":"residence_shard_099","quality":"epic","quality_basis":"senior_commission"},
+    {"id":100,"name":"韦星弦","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"定宫音","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0086},"shard_item_id":"residence_shard_100","quality":"rare","quality_basis":"office_regular"},
+    {"id":101,"name":"董飞琼","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"练战鼓","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_101","quality":"rare","quality_basis":"office_regular"},
+    {"id":102,"name":"卢夜筝","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"修琴轸","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0038},"shard_item_id":"residence_shard_102","quality":"epic","quality_basis":"senior_commission"},
+    {"id":103,"name":"卫泠然","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"编迎乐","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0086},"shard_item_id":"residence_shard_103","quality":"rare","quality_basis":"office_regular"},
+    {"id":104,"name":"潘舒调","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"识铜音","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_104","quality_note":"识铜音连接制乐器与调军乐。","quality":"epic","quality_basis":"cross_office"},
+    {"id":105,"name":"楼晓角","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"传晨号","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0037},"shard_item_id":"residence_shard_105","quality":"epic","quality_basis":"senior_commission"},
+    {"id":106,"name":"倪听雨","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"采山歌","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0086},"shard_item_id":"residence_shard_106","quality":"rare","quality_basis":"office_regular"},
+    {"id":107,"name":"谢朝云","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"教童谣","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_107","quality":"rare","quality_basis":"office_regular"},
+    {"id":108,"name":"凌叠翠","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"合水鼓","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0037},"shard_item_id":"residence_shard_108","quality_note":"水鼓需在船阵中统一船手和军乐的信号。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":109,"name":"康绮声","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"征旧谱","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0086},"shard_item_id":"residence_shard_109","quality":"rare","quality_basis":"office_regular"},
+    {"id":110,"name":"桑瑶瑟","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"调瑟柱","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_110","quality":"rare","quality_basis":"office_regular"},
+    {"id":111,"name":"魏清商","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"校商调","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0037},"shard_item_id":"residence_shard_111","quality":"epic","quality_basis":"senior_commission"},
+    {"id":112,"name":"荀抚琴","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"补琴腹","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0085},"shard_item_id":"residence_shard_112","quality":"rare","quality_basis":"office_regular"},
+    {"id":113,"name":"周青笛","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"听行阵","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_032","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_113","quality_note":"听行阵须区别乐部音色与行军号令。","quality":"epic","quality_basis":"cross_office"},
+    {"id":114,"name":"贺翠羽","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"编采舞","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_033","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"city_score":0.0037},"shard_item_id":"residence_shard_114","quality":"epic","quality_basis":"senior_commission"},
+    {"id":115,"name":"边鸣玉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的军中乐工","office":"军乐","deed":"整节铎","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_031","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritDmg":0.0085},"shard_item_id":"residence_shard_115","quality":"rare","quality_basis":"office_regular"},
+    {"id":116,"name":"夏侯棠","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"驯灰马","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_116","quality":"rare","quality_basis":"office_regular"},
+    {"id":117,"name":"任雪矛","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"校枪杆","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_117","quality":"rare","quality_basis":"office_regular"},
+    {"id":118,"name":"何映戈","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"查甲札","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_118","quality":"epic","quality_basis":"senior_commission"},
+    {"id":119,"name":"胡锦缰","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"跑传骑","source":{"batch":1,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_119","quality":"rare","quality_basis":"office_regular"},
+    {"id":120,"name":"段舒弓","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"辨角弓","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_120","quality":"rare","quality_basis":"office_regular"},
+    {"id":121,"name":"邢素刃","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"磨环刀","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_121","quality":"epic","quality_basis":"senior_commission"},
+    {"id":122,"name":"蓝黛青","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"缝皮护","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_122","quality":"rare","quality_basis":"office_regular"},
+    {"id":123,"name":"孔秋桂","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"记马龄","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_123","quality":"rare","quality_basis":"office_regular"},
+    {"id":124,"name":"金羽林","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"看旌位","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_124","quality":"epic","quality_basis":"senior_commission"},
+    {"id":125,"name":"张铁兰","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"打钉掌","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_125","quality":"rare","quality_basis":"office_regular"},
+    {"id":126,"name":"曹惠声","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"练鼓骑","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0044},"shard_item_id":"residence_shard_126","quality":"rare","quality_basis":"office_regular"},
+    {"id":127,"name":"阎玦","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"看关印","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_127","quality":"epic","quality_basis":"senior_commission"},
+    {"id":128,"name":"石飞翎","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"试雉羽","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_128","quality":"rare","quality_basis":"office_regular"},
+    {"id":129,"name":"冯平川","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"探沙渡","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0043},"shard_item_id":"residence_shard_129","quality_note":"探沙渡需合并骑兵侦察与渡口水情。","quality":"epic","quality_basis":"cross_office"},
+    {"id":130,"name":"乐明月","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"护重车","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_043","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"HP":0.0055},"shard_item_id":"residence_shard_130","quality_note":"护重车要同时安排护骑、车辆与补给行程。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":131,"name":"严寒枝","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"查夜岗","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_041","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"ArmorPen":0.0057},"shard_item_id":"residence_shard_131","quality":"rare","quality_basis":"office_regular"},
+    {"id":132,"name":"秦弦月","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的营中教习","office":"武备","deed":"比验弩","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_042","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"CritRate":0.0043},"shard_item_id":"residence_shard_132","quality":"rare","quality_basis":"office_regular"},
+    {"id":133,"name":"黄问机","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"制木楔","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0059},"shard_item_id":"residence_shard_133","quality":"epic","quality_basis":"senior_commission"},
+    {"id":134,"name":"薛灵枢","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"调绞盘","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_134","quality":"rare","quality_basis":"office_regular"},
+    {"id":135,"name":"姚悬星","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"校准绳","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_135","quality":"rare","quality_basis":"office_regular"},
+    {"id":136,"name":"温水衡","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"验船吃水","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0059},"shard_item_id":"residence_shard_136","quality_note":"验船吃水决定不同水段可安全装载的物资。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":137,"name":"孔砚青","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"磨刨刃","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_137","quality":"rare","quality_basis":"office_regular"},
+    {"id":138,"name":"梁迎秋","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"补梁架","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_138","quality":"rare","quality_basis":"office_regular"},
+    {"id":139,"name":"马照月","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"量尺差","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0058},"shard_item_id":"residence_shard_139","quality":"epic","quality_basis":"senior_commission"},
+    {"id":140,"name":"盛荷心","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"通水槽","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_140","quality":"rare","quality_basis":"office_regular"},
+    {"id":141,"name":"邵素轴","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"修辘轳","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_141","quality":"rare","quality_basis":"office_regular"},
+    {"id":142,"name":"甘小舟","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"封舟缝","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0058},"shard_item_id":"residence_shard_142","quality":"epic","quality_basis":"senior_commission"},
+    {"id":143,"name":"阮识木","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"判榫头","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_143","quality":"rare","quality_basis":"office_regular"},
+    {"id":144,"name":"墨云筝","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"试投臂","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_144","quality_note":"测试投臂须校验机件与军器射程。","quality":"epic","quality_basis":"cross_office"},
+    {"id":145,"name":"袁疏桐","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"测桥拱","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0058},"shard_item_id":"residence_shard_145","quality_note":"测桥拱用于复核通车荷载，衔接工坊与驿运。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":146,"name":"郭石榴","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"陶烈火","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_146","quality":"rare","quality_basis":"office_regular"},
+    {"id":147,"name":"庞琢玉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"调箭簇","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_052","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"DEF":0.0053},"shard_item_id":"residence_shard_147","quality":"rare","quality_basis":"office_regular"},
+    {"id":148,"name":"燕菱角","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"绕弦轮","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_053","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"BlockRate":0.0058},"shard_item_id":"residence_shard_148","quality":"epic","quality_basis":"senior_commission"},
+    {"id":149,"name":"于照影","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的工坊匠师","office":"机巧","deed":"刻时漏","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_051","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"siege_engine_damage":0.01},"shard_item_id":"residence_shard_149","quality":"rare","quality_basis":"office_regular"},
+    {"id":150,"name":"刘采薇","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"整席次","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_150","quality":"rare","quality_basis":"office_regular"},
+    {"id":151,"name":"顾兰因","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"读使牒","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_151","quality":"epic","quality_basis":"senior_commission"},
+    {"id":152,"name":"柴璎珞","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"释楚语","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_152","quality":"rare","quality_basis":"office_regular"},
+    {"id":153,"name":"邓合欢","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"备驿宴","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_153","quality":"rare","quality_basis":"office_regular"},
+    {"id":154,"name":"郑佩兰","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"引外使","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_154","quality_note":"引外使衔接译讯、迎礼与使馆接待。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":155,"name":"庾初霁","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"安置客舍","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_155","quality":"rare","quality_basis":"office_regular"},
+    {"id":156,"name":"朱素衣","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"制盟帛","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_156","quality":"rare","quality_basis":"office_regular"},
+    {"id":157,"name":"蒯双燕","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"唱觞礼","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_157","quality":"epic","quality_basis":"senior_commission"},
+    {"id":158,"name":"羊明珠","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"验符信","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_158","quality":"rare","quality_basis":"office_regular"},
+    {"id":159,"name":"谢衣桐","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"接家书","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_159","quality":"rare","quality_basis":"office_regular"},
+    {"id":160,"name":"薄绯云","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"定冠服","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_160","quality":"epic","quality_basis":"senior_commission"},
+    {"id":161,"name":"诸葛苒","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"缮名刺","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_161","quality":"rare","quality_basis":"office_regular"},
+    {"id":162,"name":"雷玉堂","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"记盟约","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_162","quality_note":"记盟约兼管使馆议程与文书留档。","quality":"epic","quality_basis":"cross_office"},
+    {"id":163,"name":"韦持盈","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"察乡例","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_163","quality":"epic","quality_basis":"senior_commission"},
+    {"id":164,"name":"韩清婉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"录宾言","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_061","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"CritRes":0.0045},"shard_item_id":"residence_shard_164","quality":"rare","quality_basis":"office_regular"},
+    {"id":165,"name":"周淑眉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"排江宴","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_062","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"EffectRes":0.0025},"shard_item_id":"residence_shard_165","quality":"rare","quality_basis":"office_regular"},
+    {"id":166,"name":"曹循礼","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的使馆执事","office":"礼宾","deed":"备时祭","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_063","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_copper":0.0047},"shard_item_id":"residence_shard_166","quality_note":"备时祭需要同时调用礼器、服章与乐工。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":167,"name":"刘踏雪","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"换疲马","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_167","quality":"rare","quality_basis":"office_regular"},
+    {"id":168,"name":"公孙绮","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"辨蹄印","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_168","quality":"epic","quality_basis":"senior_commission"},
+    {"id":169,"name":"李雁回","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"递羽书","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_169","quality":"rare","quality_basis":"office_regular"},
+    {"id":170,"name":"罗岸青","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"引沙船","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_170","quality":"rare","quality_basis":"office_regular"},
+    {"id":171,"name":"庄解缆","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"整系绳","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_171","quality":"epic","quality_basis":"senior_commission"},
+    {"id":172,"name":"陶烟浦","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"记水浅","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_172","quality":"rare","quality_basis":"office_regular"},
+    {"id":173,"name":"文知津","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"守津亭","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_173","quality":"rare","quality_basis":"office_regular"},
+    {"id":174,"name":"蒋鸥语","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"辨潮讯","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_174","quality_note":"辨潮讯决定同一批船何时起渡及如何避险。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":175,"name":"贾原草","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"测草料","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_175","quality":"rare","quality_basis":"office_regular"},
+    {"id":176,"name":"廖春笺","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"掌封泥","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_176","quality":"rare","quality_basis":"office_regular"},
+    {"id":177,"name":"蔡风荷","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"查渡券","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_177","quality":"epic","quality_basis":"senior_commission"},
+    {"id":178,"name":"曹流萤","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"递夜信","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_178","quality":"rare","quality_basis":"office_regular"},
+    {"id":179,"name":"郝鹊声","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"走山驿","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_179","quality":"rare","quality_basis":"office_regular"},
+    {"id":180,"name":"严孤帆","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"备救舟","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_180","quality_note":"备救舟需要统合渡口、船具与救护人手。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":181,"name":"费停云","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"录驿程","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_071","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HitRate":0.0057},"shard_item_id":"residence_shard_181","quality":"rare","quality_basis":"office_regular"},
+    {"id":182,"name":"邹识途","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"绘水程","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_072","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"ATK":0.0053},"shard_item_id":"residence_shard_182","quality_note":"绘水程同时记录驿距、水深和航路。","quality":"epic","quality_basis":"cross_office"},
+    {"id":183,"name":"吕白露","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的驿站与渡口执事","office":"驿传","deed":"管马厩","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_073","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"afk_expbook":0.0053},"shard_item_id":"residence_shard_183","quality":"epic","quality_basis":"senior_commission"},
+    {"id":184,"name":"华静秋","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"炮制草药","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_184","quality_note":"炮制草药关联药材识别与伤营给药。","quality":"epic","quality_basis":"cross_office"},
+    {"id":185,"name":"刘照葵","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"缝药囊","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_185","quality":"epic","quality_basis":"senior_commission"},
+    {"id":186,"name":"尹苏叶","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"验水源","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_186","quality":"rare","quality_basis":"office_regular"},
+    {"id":187,"name":"侯忍冬","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"辨寒热","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_187","quality":"rare","quality_basis":"office_regular"},
+    {"id":188,"name":"杜辛夷","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"分伤帐","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_188","quality_note":"分伤帐同时关系分类救护、转运与物资分配。","quality":"legend","quality_basis":"office_exemplar"},
+    {"id":189,"name":"楼茵陈","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"采河草","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_189","quality":"rare","quality_basis":"office_regular"},
+    {"id":190,"name":"苗青黛","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"调伤膏","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_190","quality":"rare","quality_basis":"office_regular"},
+    {"id":191,"name":"祝芳苓","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"安置病者","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_191","quality":"epic","quality_basis":"senior_commission"},
+    {"id":192,"name":"潘白薇","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"看疫食","source":{"batch":2,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0069},"shard_item_id":"residence_shard_192","quality":"rare","quality_basis":"office_regular"},
+    {"id":193,"name":"沈芸香","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"教净手","source":{"batch":3,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_193","quality_note":"教授净手将单次医护操作转为营中常设训练。","quality":"epic","quality_basis":"cross_office"},
+    {"id":194,"name":"阮茯苓","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"记脉案","source":{"batch":4,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0028},"shard_item_id":"residence_shard_194","quality":"epic","quality_basis":"senior_commission"},
+    {"id":195,"name":"魏含章","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"练抬担","source":{"batch":5,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0068},"shard_item_id":"residence_shard_195","quality":"rare","quality_basis":"office_regular"},
+    {"id":196,"name":"董木棉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"拣净帛","source":{"batch":6,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_196","quality":"rare","quality_basis":"office_regular"},
+    {"id":197,"name":"马清泉","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"修药井","source":{"batch":7,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0027},"shard_item_id":"residence_shard_197","quality":"epic","quality_basis":"senior_commission"},
+    {"id":198,"name":"苏紫苑","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"录方剂","source":{"batch":8,"route":"targeted_visit_shards","legacy_visits_required":2},"specialty_project":"commission_081","dispatch_trait":{"unlock_affinity":15,"time_reduction_bp":1200,"extra_reward_unlock_affinity":55,"specialty_quantity_bonus_bp":1500},"max_effect_values":{"HealBonus":0.0068},"shard_item_id":"residence_shard_198","quality":"rare","quality_basis":"office_regular"},
+    {"id":199,"name":"丁寒英","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"煮营粥","source":{"batch":9,"route":"targeted_visit_shards","legacy_visits_required":3},"specialty_project":"commission_082","dispatch_trait":{"unlock_affinity":20,"time_reduction_bp":1600,"extra_reward_unlock_affinity":65,"specialty_quantity_bonus_bp":2000},"max_effect_values":{"LifeSteal":0.0031},"shard_item_id":"residence_shard_199","quality":"rare","quality_basis":"office_regular"},
+    {"id":200,"name":"陈木槿","provenance_type":"原创人物","identity_basis":"本作原创，身份为所在地区的行医与救护人员","office":"医护","deed":"验粮霉","source":{"batch":10,"route":"targeted_visit_shards","legacy_visits_required":4},"specialty_project":"commission_083","dispatch_trait":{"unlock_affinity":25,"time_reduction_bp":2000,"extra_reward_unlock_affinity":75,"specialty_quantity_bonus_bp":2500},"max_effect_values":{"FinalDmgDown":0.0027},"shard_item_id":"residence_shard_200","quality":"epic","quality_basis":"senior_commission"}
+  ]
+}

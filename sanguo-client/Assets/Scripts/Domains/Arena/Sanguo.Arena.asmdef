@@ -1,0 +1,11 @@
+{
+  "name": "Sanguo.Arena",
+  "rootNamespace": "Sanguo.Arena",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.Domains.Shared"
+  ],
+  "noEngineReferences": true
+}

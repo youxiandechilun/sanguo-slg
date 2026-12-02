@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="Sanguo.Pve" preserve="all"/>
+</linker>

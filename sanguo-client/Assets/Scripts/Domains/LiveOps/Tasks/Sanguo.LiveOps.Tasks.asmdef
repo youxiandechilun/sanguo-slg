@@ -1,0 +1,1 @@
+{"name":"Sanguo.LiveOps.Tasks","rootNamespace":"Sanguo.Domains.LiveOps.Tasks","references":["Sanguo.Network","Sanguo.Domains.Shared"],"noEngineReferences":true}

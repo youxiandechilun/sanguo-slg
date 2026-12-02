@@ -1,0 +1,12 @@
+{
+  "name": "Sanguo.Imperial",
+  "rootNamespace": "Sanguo.Domains.Imperial",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.SandboxShared"
+  ],
+  "noEngineReferences": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Sanguo.Tests.Batch4.Activity",
+  "rootNamespace": "Sanguo.Tests.Batch4.Activity",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.Network",
+    "Sanguo.Domains.Activity",
+    "Sanguo.Domains.Shared",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ]
+}

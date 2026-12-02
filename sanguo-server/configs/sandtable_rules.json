@@ -1,0 +1,367 @@
+{
+  "version": "3.2",
+  "map_id": "jiuzhou_180",
+  "shop_id": "sandtable",
+  "unlock_level": 25,
+  "window": {
+    "registration": [
+      "MON 00:00",
+      "TUE 09:55"
+    ],
+    "start": "TUE 10:00",
+    "end": "THU 22:00",
+    "duration_hours": 60
+  },
+  "stages": [
+    {
+      "hour": 0,
+      "state": "frontier",
+      "score_multiplier": 1
+    },
+    {
+      "hour": 24,
+      "state": "frontier_odd_abandoned",
+      "score_multiplier": 1
+    },
+    {
+      "hour": 34,
+      "state": "frontier_all_abandoned",
+      "score_multiplier": 1
+    },
+    {
+      "hour": 48,
+      "state": "throne_open_last_life",
+      "score_multiplier": 1
+    },
+    {
+      "hour": 58,
+      "state": "final_rush",
+      "score_multiplier": 2
+    },
+    {
+      "hour": 60,
+      "state": "settled",
+      "score_multiplier": 0
+    }
+  ],
+  "registration": {
+    "min_humans": 10,
+    "max_humans_per_map": 80,
+    "total_seats": 100,
+    "overflow": "balanced_shards_from_ranked_signup",
+    "under_min": "cancel_and_mail_notice",
+    "shuffle": "seeded_fisher_yates",
+    "seed_key": [
+      "origin_server_id",
+      "iso_week",
+      "shard"
+    ]
+  },
+  "ai": {
+    "baseline": "season_start_human_primary_power_median",
+    "allocation": "largest_remainder_cap_transfer_to_t3",
+    "decision_seconds": 90,
+    "profiles": [
+      {
+        "id": "t1",
+        "weight": 45,
+        "min_multiplier": 0.35,
+        "max_multiplier": 0.6,
+        "priority": [
+          "safe_bandit",
+          "empty_outpost",
+          "retreat"
+        ]
+      },
+      {
+        "id": "t2",
+        "weight": 35,
+        "min_multiplier": 0.85,
+        "max_multiplier": 1.3,
+        "priority": [
+          "supply",
+          "town",
+          "weak_bandit"
+        ]
+      },
+      {
+        "id": "t3",
+        "weight": 15,
+        "min_multiplier": 1.8,
+        "max_multiplier": 3.2,
+        "priority": [
+          "adjacent_capital",
+          "enemy_supply",
+          "safe_town"
+        ]
+      },
+      {
+        "id": "t4",
+        "weight": 5,
+        "cap": 3,
+        "min_multiplier": 5,
+        "max_multiplier": 7.5,
+        "priority": [
+          "throne",
+          "capital",
+          "fire_camp",
+          "weak_enemy"
+        ]
+      }
+    ]
+  },
+  "orders": {
+    "scout":{"cost_grain":5,"max_range_edges":2,"reveal_seconds":90,"cooldown_seconds":60},
+    "occupy":{"neutral_channel_seconds":10,"enemy_resolution":"battle_keep_surviving_hp","friendly":"garrison"},
+    "build_camp":{"grain_cost":40,"channel_seconds":60,"max_per_player":2,"allowed_kinds":["town","pass","forest","supply"],"requires_connected_owned_node":true},
+    "abandon_camp":{"refund_grain":0,"release_slot":true},
+    "retreat":{"unspent_grain_refund_bp":5000,"under_combat":"finish_current_battle"},
+    "resupply":{"team_action":"use_movement_restore_terms","locations":["connected_camp","connected_supply","main_base"]},
+    "dam_charge":{"reset_on_control_change":true},
+    "eliminated":{"allowed":["spectate","read_battle_report","receive_rewards"]}
+  },
+  "movement": {
+    "teams": 3,
+    "max_units_per_team": 6,
+    "base_seconds_per_edge": 45,
+    "min_seconds_per_edge": 12,
+    "flood_time_multiplier": 2.85,
+    "grain_per_edge": 10,
+    "grain_start": 300,
+    "grain_cap": 300,
+    "grain_per_minute": 2,
+    "recall_untraveled_refund_bp": 5000,
+    "restore_army_grain": 30,
+    "restore_army_pct": 25,
+    "restore_cooldown_seconds": 180
+  },
+  "exile": {
+    "before_hour": 48,
+    "max_uses": 1,
+    "protection_minutes": 30,
+    "restore_army_percent": 100,
+    "evacuation_warning_minutes": 15,
+    "abandoned_node_max_hp_loss_per_minute_bp": 500
+  },
+  "bandits": {
+    "refresh_minutes": 30,
+    "max_total": 60,
+    "max_rewarded_token_victories_per_daily_reset": 20,
+    "extra_token_roll":{"base_probability":0,"quantity":1,"max_rolls_per_eligible_victory":1,"stratagem_id":301,"effect":"token_drop","requires_remaining_daily_eligibility":true},
+    "reset": "00:00",
+    "profiles": [
+      {
+        "id": "raider",
+        "max": 35,
+        "power_ratio": 0.3,
+        "grain": 15,
+        "tokens": 1,
+        "score": 8
+      },
+      {
+        "id": "veteran",
+        "max": 18,
+        "power_ratio": 0.7,
+        "grain": 25,
+        "tokens": 2,
+        "score": 16
+      },
+      {
+        "id": "chief",
+        "max": 7,
+        "power_ratio": 1.4,
+        "grain": 40,
+        "tokens": 3,
+        "score": 30
+      }
+    ]
+  },
+  "weather": {
+    "period_hours": 3,
+    "forecast_hours": 24,
+    "utc_offset": "+08:00",
+    "cycle": [
+      "clear",
+      "southeast_wind",
+      "rain",
+      "fog"
+    ]
+  },
+  "tactics": [
+    {
+      "id": "fire",
+      "token_cost": 2,
+      "terrain": [
+        "forest",
+        "camp"
+      ],
+      "duration_seconds": 900,
+      "wind_extra_nodes": 2,
+      "map_hp_loss_per_minute_bp": 350,
+      "battle_hp_loss_per_second_bp": 150,
+      "defense_modifier_bp": -2500,
+      "blocks_healing": true,
+      "counters": [
+        102
+      ],
+      "synergy": [
+        101
+      ]
+    },
+    {
+      "id": "flood",
+      "token_cost": 3,
+      "terrain": [
+        "dam"
+      ],
+      "charge_seconds": 1800,
+      "duration_seconds": 900,
+      "march_speed_modifier_bp": -6500,
+      "fire_damage_modifier_bp": -4000,
+      "attack_modifier_bp": -2000,
+      "defense_modifier_bp": -2500,
+      "attack_speed_modifier_bp": -3000,
+      "extinguishes_fire": true,
+      "camp_impact": {
+        "event": "camp_flooded",
+        "applies_to": "completed_temporary_camp",
+        "unguarded": "destroy_and_release_slot",
+        "guard_requires": "living_carrier_garrisoned_in_own_camp_at_impact",
+        "stratagem_id": 104,
+        "effect": "camp_flood_guard",
+        "charge_scope": "camp_instance",
+        "uses_parameter": "uses_per_camp",
+        "guard_uses_per_camp": 1,
+        "duplicate_guards": "share_single_charge",
+        "dedup_key": ["camp_instance_id", "flood_event_id"],
+        "guarded": "consume_charge_keep_camp_and_slot",
+        "after_charge_spent": "destroy_and_release_slot",
+        "terrain_result": "flood_even_when_guarded"
+      },
+      "counters": [
+        103,
+        104
+      ]
+    },
+    {
+      "id": "ambush",
+      "token_cost": 1,
+      "terrain": [
+        "forest"
+      ],
+      "weather": [
+        "fog"
+      ],
+      "opening_seconds": 6,
+      "visibility_edges": 1,
+      "initial_rage": 400,
+      "guaranteed_first_crit": true,
+      "panic_seconds": 2,
+      "panic_defense_modifier_bp": -2000,
+      "expires_seconds": 900,
+      "counters": [
+        108
+      ],
+      "synergy": [
+        107
+      ]
+    },
+    {
+      "id": "cut_supply",
+      "token_cost": 0,
+      "terrain": [
+        "supply"
+      ],
+      "duration_seconds": 900,
+      "defense_modifier_bp": -4500,
+      "armor_resist_modifier_bp": -10000,
+      "final_dr_modifier_bp": -2500,
+      "attack_modifier_bp": -3500,
+      "attack_speed_modifier_bp": -3000,
+      "blocks_healing": true,
+      "counters": [
+        106
+      ],
+      "synergy": [
+        105
+      ]
+    }
+  ],
+  "score": {
+    "hold_tick_seconds": 300,
+    "hold_score_by_kind": {
+      "spawn": 0,
+      "supply": 4,
+      "forest": 2,
+      "dam": 4,
+      "town": 6,
+      "pass": 6,
+      "capital": 12,
+      "fort": 16,
+      "throne": 40
+    },
+    "first_capture_by_kind": {
+      "spawn": 0,
+      "supply": 10,
+      "forest": 5,
+      "dam": 10,
+      "town": 12,
+      "pass": 15,
+      "capital": 35,
+      "fort": 50,
+      "throne": 100
+    },
+    "defeat_enemy_team": {
+      "human": 30,
+      "ai": 10,
+      "same_victim_daily_scoring_limit": 2
+    },
+    "tactic_assist": {
+      "cut_supply": 20,
+      "fire": 12,
+      "flood": 12,
+      "ambush": 10,
+      "unique_enemy_per_15_minutes": true
+    },
+    "participation_min_score": 1,
+    "rank_rewards": [
+      {
+        "min": 1,
+        "max": 1,
+        "sandtable_merit": 1600,
+        "merit_badge": 160
+      },
+      {
+        "min": 2,
+        "max": 3,
+        "sandtable_merit": 1200,
+        "merit_badge": 120
+      },
+      {
+        "min": 4,
+        "max": 10,
+        "sandtable_merit": 900,
+        "merit_badge": 90
+      },
+      {
+        "min": 11,
+        "max": 30,
+        "sandtable_merit": 600,
+        "merit_badge": 60
+      },
+      {
+        "min": 31,
+        "max": 80,
+        "sandtable_merit": 350,
+        "merit_badge": 40
+      }
+    ],
+    "bandit_merit_per_rewarded_victory": 5,
+    "tie_order": [
+      "score_desc",
+      "throne_seconds_desc",
+      "first_reached_at_asc",
+      "player_id_asc"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "version": "3.4",
+  "recruit_design": "two_halls_fixed_quality_star_identity",
+  "halls": [
+    {
+      "hall_id": "normal_recruit",
+      "name": "普通招募馆",
+      "cost_item": "normal_recruit_token",
+      "copper_single_cost": 50000,
+      "copper_daily_limit": 10,
+      "pity_blue": 10,
+      "rates": {"white": 0.5, "green": 0.38, "blue": 0.12, "purple": 0.0, "red": 0.0, "gold": 0.0},
+      "allowed_qualities": ["white", "green", "blue"],
+      "note": "普通馆从白、绿、蓝将中抽取，十抽保护蓝；首次获得独立ID登记1星，再次取得返100片。",
+      "weights_bps": {"white": 5000, "green": 3800, "blue": 1200, "purple": 0, "red": 0, "gold": 0}
+    },
+    {
+      "hall_id": "advanced_recruit",
+      "name": "高级招募馆",
+      "cost_item": "advanced_recruit_token",
+      "gold_single_cost": 300,
+      "gold_ten_cost": 2800,
+      "pity_purple": 10,
+      "pity_red_hard": 200,
+      "rates": {"white": 0.0, "green": 0.35, "blue": 0.487, "purple": 0.16, "red": 0.003, "gold": 0.0},
+      "allowed_qualities": ["green", "blue", "purple", "red"],
+      "note": "高招绿、蓝、紫、红，红基础0.30%，200抽硬保底，彩金概率0%。重复同ID返回100本将碎片。",
+      "weights_bps": {"white": 0, "green": 3500, "blue": 4870, "purple": 1600, "red": 30, "gold": 0}
+    }
+  ],
+  "recharge_rank_exclusives": {
+    "quality": "gold",
+    "aptitude": 22,
+    "recruit_hall_rate": 0.0,
+    "sources": ["open_server_recharge_rank", "weekly_recharge_rank", "merge_server_emperor_rank", "limited_paid_events"],
+    "open_server_top3": [
+      {"rank": 1, "min_rmb": 5000, "general_id": 6401, "copies": 3, "name": "戟破苍穹·吕布"},
+      {"rank": 2, "min_rmb": 3000, "general_id": 6101, "copies": 2, "name": "魏武吞天·曹操"},
+      {"rank": 3, "min_rmb": 1500, "general_id": 6202, "copies": 1, "name": "龙胆破晓·赵云"}
+    ]
+  },
+  "sampling": {
+    "unit": "basis_points",
+    "uniform_integer_inclusive": [1, 10000],
+    "quality_order": ["white", "green", "blue", "purple", "red", "gold"],
+    "quality_selection": "first_cumulative_weight_gte_roll",
+    "normal_member_selection": "uniform_within_selected_quality_from_generals",
+    "collection_bias": false,
+    "batch_order": "sequential_single_draws",
+    "pity_order": "roll_base_quality_then_upgrade_to_highest_due_floor",
+    "pity_counters": "consecutive_draws_below_threshold",
+    "reset_on": "quality_at_or_above_threshold",
+    "counter_scope": "origin_role_per_hall_lifetime",
+    "origin_role_key": ["origin_server_id", "role_id"],
+    "counter_key": "origin_server_id+role_id+hall_id",
+    "counter_fields_by_hall": {"normal_recruit": ["blue"], "advanced_recruit": ["purple", "red"]},
+    "tutorial_once_key": "origin_server_id+role_id+hall_id+trigger",
+    "retry_key": "origin_server_id+role_id+draw_request_id",
+    "retry_payload_fields": ["hall_id", "draw_count", "payment_method", "tutorial_trigger"],
+    "merge_policy": "preserve_origin_role_keys_and_receipts",
+    "settlement": "确认登录账号对所选原区角色的归属，冻结本次载荷。一次事务执行扣费、逐抽品阶及保底更新、教学领取、武将或碎片发放及原始回执。同角色同请求号同载荷返回原回执；同号异载荷拒绝。显式教学领取已完成时，即使换请求号也依原教学领取记录返回，禁止再扣费或增加保底。",
+    "merge_history": "原区角色键永久不变，合服、切设备和切当前逻辑服只改变路由。原区不同角色各自保留保底、两项教学标记和历史回执。旧行按角色主档/抽取流水补齐原区，按原始角色重建状态；不能将一个账号级累计复制给多个角色。",
+    "tutorial_overrides": [
+      {"hall_id": "normal_recruit", "trigger": "free_first_single", "slot": 1, "general_id": 3401, "charged": false},
+      {
+        "hall_id": "normal_recruit",
+        "trigger": "first_guided_ten",
+        "slot": 10,
+        "general_id": 3201,
+        "charged": true,
+        "cost_item": "normal_recruit_token",
+        "cost_quantity": 10
+      }
+    ],
+    "tutorial_pity_rule": "教学首抽和十连都计入普通馆。首单十连第10位固定，前9位照常逐抽执行；固定保底达到门槛时清零计数。首次单抽已领才启动教学十连。",
+    "token_payment": "玩家选择令牌或整单货币。令牌十连消耗10枚，商城元宝十连整单2800；不混付。"
+  },
+  "reward_settlement_ref": "items.json.general_reward_rules"
+}

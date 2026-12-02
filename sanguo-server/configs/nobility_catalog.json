@@ -1,0 +1,4404 @@
+{
+  "version": "3.3",
+  "owner": "account",
+  "regular": [
+    {
+      "rank": 1,
+      "id": "office_001",
+      "office": "亭长",
+      "grade": "初授",
+      "name": "亭长·初授",
+      "family": "乡里",
+      "exp_from_previous": 2,
+      "total_exp": 2,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 2,
+        "HP": 2
+      }
+    },
+    {
+      "rank": 2,
+      "id": "office_002",
+      "office": "亭长",
+      "grade": "正授",
+      "name": "亭长·正授",
+      "family": "乡里",
+      "exp_from_previous": 2,
+      "total_exp": 4,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 4,
+        "HP": 4
+      }
+    },
+    {
+      "rank": 3,
+      "id": "office_003",
+      "office": "亭长",
+      "grade": "加秩",
+      "name": "亭长·加秩",
+      "family": "乡里",
+      "exp_from_previous": 2,
+      "total_exp": 6,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 6,
+        "HP": 6
+      }
+    },
+    {
+      "rank": 4,
+      "id": "office_004",
+      "office": "亭长",
+      "grade": "进秩",
+      "name": "亭长·进秩",
+      "family": "乡里",
+      "exp_from_previous": 3,
+      "total_exp": 9,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 8,
+        "HP": 8
+      }
+    },
+    {
+      "rank": 5,
+      "id": "office_005",
+      "office": "亭长",
+      "grade": "上考",
+      "name": "亭长·上考",
+      "family": "乡里",
+      "exp_from_previous": 3,
+      "total_exp": 12,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 10,
+        "HP": 10
+      }
+    },
+    {
+      "rank": 6,
+      "id": "office_006",
+      "office": "乡啬夫",
+      "grade": "初授",
+      "name": "乡啬夫·初授",
+      "family": "乡里",
+      "exp_from_previous": 3,
+      "total_exp": 15,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 12,
+        "HP": 12
+      }
+    },
+    {
+      "rank": 7,
+      "id": "office_007",
+      "office": "乡啬夫",
+      "grade": "正授",
+      "name": "乡啬夫·正授",
+      "family": "乡里",
+      "exp_from_previous": 4,
+      "total_exp": 19,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 14,
+        "HP": 14
+      }
+    },
+    {
+      "rank": 8,
+      "id": "office_008",
+      "office": "乡啬夫",
+      "grade": "加秩",
+      "name": "乡啬夫·加秩",
+      "family": "乡里",
+      "exp_from_previous": 4,
+      "total_exp": 23,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 16,
+        "HP": 16
+      }
+    },
+    {
+      "rank": 9,
+      "id": "office_009",
+      "office": "乡啬夫",
+      "grade": "进秩",
+      "name": "乡啬夫·进秩",
+      "family": "乡里",
+      "exp_from_previous": 4,
+      "total_exp": 27,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 18,
+        "HP": 18
+      }
+    },
+    {
+      "rank": 10,
+      "id": "office_010",
+      "office": "乡啬夫",
+      "grade": "上考",
+      "name": "乡啬夫·上考",
+      "family": "乡里",
+      "exp_from_previous": 5,
+      "total_exp": 32,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 20,
+        "HP": 20
+      }
+    },
+    {
+      "rank": 11,
+      "id": "office_011",
+      "office": "县丞",
+      "grade": "初授",
+      "name": "县丞·初授",
+      "family": "乡里",
+      "exp_from_previous": 5,
+      "total_exp": 37,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 22,
+        "HP": 22
+      }
+    },
+    {
+      "rank": 12,
+      "id": "office_012",
+      "office": "县丞",
+      "grade": "正授",
+      "name": "县丞·正授",
+      "family": "乡里",
+      "exp_from_previous": 5,
+      "total_exp": 42,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 24,
+        "HP": 24
+      }
+    },
+    {
+      "rank": 13,
+      "id": "office_013",
+      "office": "县丞",
+      "grade": "加秩",
+      "name": "县丞·加秩",
+      "family": "乡里",
+      "exp_from_previous": 6,
+      "total_exp": 48,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 26,
+        "HP": 26
+      }
+    },
+    {
+      "rank": 14,
+      "id": "office_014",
+      "office": "县丞",
+      "grade": "进秩",
+      "name": "县丞·进秩",
+      "family": "乡里",
+      "exp_from_previous": 6,
+      "total_exp": 54,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 28,
+        "HP": 28
+      }
+    },
+    {
+      "rank": 15,
+      "id": "office_015",
+      "office": "县丞",
+      "grade": "上考",
+      "name": "县丞·上考",
+      "family": "乡里",
+      "exp_from_previous": 6,
+      "total_exp": 60,
+      "pvp_band": 1,
+      "army_bonus_bp": {
+        "ATK": 30,
+        "HP": 30
+      }
+    },
+    {
+      "rank": 16,
+      "id": "office_016",
+      "office": "县令",
+      "grade": "初授",
+      "name": "县令·初授",
+      "family": "乡里",
+      "exp_from_previous": 7,
+      "total_exp": 67,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 32,
+        "HP": 32
+      }
+    },
+    {
+      "rank": 17,
+      "id": "office_017",
+      "office": "县令",
+      "grade": "正授",
+      "name": "县令·正授",
+      "family": "乡里",
+      "exp_from_previous": 7,
+      "total_exp": 74,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 34,
+        "HP": 34
+      }
+    },
+    {
+      "rank": 18,
+      "id": "office_018",
+      "office": "县令",
+      "grade": "加秩",
+      "name": "县令·加秩",
+      "family": "乡里",
+      "exp_from_previous": 7,
+      "total_exp": 81,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 36,
+        "HP": 36
+      }
+    },
+    {
+      "rank": 19,
+      "id": "office_019",
+      "office": "县令",
+      "grade": "进秩",
+      "name": "县令·进秩",
+      "family": "乡里",
+      "exp_from_previous": 8,
+      "total_exp": 89,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 38,
+        "HP": 38
+      }
+    },
+    {
+      "rank": 20,
+      "id": "office_020",
+      "office": "县令",
+      "grade": "上考",
+      "name": "县令·上考",
+      "family": "乡里",
+      "exp_from_previous": 8,
+      "total_exp": 97,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 40,
+        "HP": 40
+      }
+    },
+    {
+      "rank": 21,
+      "id": "office_021",
+      "office": "郡丞",
+      "grade": "初授",
+      "name": "郡丞·初授",
+      "family": "乡里",
+      "exp_from_previous": 8,
+      "total_exp": 105,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 42,
+        "HP": 42
+      }
+    },
+    {
+      "rank": 22,
+      "id": "office_022",
+      "office": "郡丞",
+      "grade": "正授",
+      "name": "郡丞·正授",
+      "family": "乡里",
+      "exp_from_previous": 9,
+      "total_exp": 114,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 44,
+        "HP": 44
+      }
+    },
+    {
+      "rank": 23,
+      "id": "office_023",
+      "office": "郡丞",
+      "grade": "加秩",
+      "name": "郡丞·加秩",
+      "family": "乡里",
+      "exp_from_previous": 9,
+      "total_exp": 123,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 46,
+        "HP": 46
+      }
+    },
+    {
+      "rank": 24,
+      "id": "office_024",
+      "office": "郡丞",
+      "grade": "进秩",
+      "name": "郡丞·进秩",
+      "family": "乡里",
+      "exp_from_previous": 9,
+      "total_exp": 132,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 48,
+        "HP": 48
+      }
+    },
+    {
+      "rank": 25,
+      "id": "office_025",
+      "office": "郡丞",
+      "grade": "上考",
+      "name": "郡丞·上考",
+      "family": "乡里",
+      "exp_from_previous": 10,
+      "total_exp": 142,
+      "pvp_band": 2,
+      "army_bonus_bp": {
+        "ATK": 50,
+        "HP": 50
+      }
+    },
+    {
+      "rank": 26,
+      "id": "office_026",
+      "office": "都尉",
+      "grade": "初授",
+      "name": "都尉·初授",
+      "family": "州郡",
+      "exp_from_previous": 10,
+      "total_exp": 152,
+      "pvp_band": 3,
+      "army_bonus_bp": {
+        "ATK": 52,
+        "HP": 52
+      }
+    },
+    {
+      "rank": 27,
+      "id": "office_027",
+      "office": "都尉",
+      "grade": "正授",
+      "name": "都尉·正授",
+      "family": "州郡",
+      "exp_from_previous": 10,
+      "total_exp": 162,
+      "pvp_band": 3,
+      "army_bonus_bp": {
+        "ATK": 54,
+        "HP": 54
+      }
+    },
+    {
+      "rank": 28,
+      "id": "office_028",
+      "office": "都尉",
+      "grade": "加秩",
+      "name": "都尉·加秩",
+      "family": "州郡",
+      "exp_from_previous": 11,
+      "total_exp": 173,
+      "pvp_band": 3,
+      "army_bonus_bp": {
+        "ATK": 56,
+        "HP": 56
+      }
+    },
+    {
+      "rank": 29,
+      "id": "office_029",
+      "office": "都尉",
+      "grade": "进秩",
+      "name": "都尉·进秩",
+      "family": "州郡",
+      "exp_from_previous": 11,
+      "total_exp": 184,
+      "pvp_band": 3,
+      "army_bonus_bp": {
+        "ATK": 58,
+        "HP": 58
+      }
+    },
+    {
+      "rank": 30,
+      "id": "office_030",
+      "office": "都尉",
+      "grade": "上考",
+      "name": "都尉·上考",
+      "family": "州郡",
+      "exp_from_previous": 11,
+      "total_exp": 195,
+      "pvp_band": 3,
+      "army_bonus_bp": {
+        "ATK": 60,
+        "HP": 60
+      }
+    },
+    {
+      "rank": 31,
+      "id": "office_031",
+      "office": "校尉",
+      "grade": "初授",
+      "name": "校尉·初授",
+      "family": "州郡",
+      "exp_from_previous": 12,
+      "total_exp": 207,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 62,
+        "HP": 62
+      }
+    },
+    {
+      "rank": 32,
+      "id": "office_032",
+      "office": "校尉",
+      "grade": "正授",
+      "name": "校尉·正授",
+      "family": "州郡",
+      "exp_from_previous": 12,
+      "total_exp": 219,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 64,
+        "HP": 64
+      }
+    },
+    {
+      "rank": 33,
+      "id": "office_033",
+      "office": "校尉",
+      "grade": "加秩",
+      "name": "校尉·加秩",
+      "family": "州郡",
+      "exp_from_previous": 12,
+      "total_exp": 231,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 66,
+        "HP": 66
+      }
+    },
+    {
+      "rank": 34,
+      "id": "office_034",
+      "office": "校尉",
+      "grade": "进秩",
+      "name": "校尉·进秩",
+      "family": "州郡",
+      "exp_from_previous": 13,
+      "total_exp": 244,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 68,
+        "HP": 68
+      }
+    },
+    {
+      "rank": 35,
+      "id": "office_035",
+      "office": "校尉",
+      "grade": "上考",
+      "name": "校尉·上考",
+      "family": "州郡",
+      "exp_from_previous": 13,
+      "total_exp": 257,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 70,
+        "HP": 70
+      }
+    },
+    {
+      "rank": 36,
+      "id": "office_036",
+      "office": "郡尉",
+      "grade": "初授",
+      "name": "郡尉·初授",
+      "family": "州郡",
+      "exp_from_previous": 13,
+      "total_exp": 270,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 72,
+        "HP": 72
+      }
+    },
+    {
+      "rank": 37,
+      "id": "office_037",
+      "office": "郡尉",
+      "grade": "正授",
+      "name": "郡尉·正授",
+      "family": "州郡",
+      "exp_from_previous": 14,
+      "total_exp": 284,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 74,
+        "HP": 74
+      }
+    },
+    {
+      "rank": 38,
+      "id": "office_038",
+      "office": "郡尉",
+      "grade": "加秩",
+      "name": "郡尉·加秩",
+      "family": "州郡",
+      "exp_from_previous": 14,
+      "total_exp": 298,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 76,
+        "HP": 76
+      }
+    },
+    {
+      "rank": 39,
+      "id": "office_039",
+      "office": "郡尉",
+      "grade": "进秩",
+      "name": "郡尉·进秩",
+      "family": "州郡",
+      "exp_from_previous": 14,
+      "total_exp": 312,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 78,
+        "HP": 78
+      }
+    },
+    {
+      "rank": 40,
+      "id": "office_040",
+      "office": "郡尉",
+      "grade": "上考",
+      "name": "郡尉·上考",
+      "family": "州郡",
+      "exp_from_previous": 15,
+      "total_exp": 327,
+      "pvp_band": 4,
+      "army_bonus_bp": {
+        "ATK": 80,
+        "HP": 80
+      }
+    },
+    {
+      "rank": 41,
+      "id": "office_041",
+      "office": "太守",
+      "grade": "初授",
+      "name": "太守·初授",
+      "family": "州郡",
+      "exp_from_previous": 15,
+      "total_exp": 342,
+      "pvp_band": 5,
+      "army_bonus_bp": {
+        "ATK": 82,
+        "HP": 82
+      }
+    },
+    {
+      "rank": 42,
+      "id": "office_042",
+      "office": "太守",
+      "grade": "正授",
+      "name": "太守·正授",
+      "family": "州郡",
+      "exp_from_previous": 15,
+      "total_exp": 357,
+      "pvp_band": 5,
+      "army_bonus_bp": {
+        "ATK": 84,
+        "HP": 84
+      }
+    },
+    {
+      "rank": 43,
+      "id": "office_043",
+      "office": "太守",
+      "grade": "加秩",
+      "name": "太守·加秩",
+      "family": "州郡",
+      "exp_from_previous": 16,
+      "total_exp": 373,
+      "pvp_band": 5,
+      "army_bonus_bp": {
+        "ATK": 86,
+        "HP": 86
+      }
+    },
+    {
+      "rank": 44,
+      "id": "office_044",
+      "office": "太守",
+      "grade": "进秩",
+      "name": "太守·进秩",
+      "family": "州郡",
+      "exp_from_previous": 16,
+      "total_exp": 389,
+      "pvp_band": 5,
+      "army_bonus_bp": {
+        "ATK": 88,
+        "HP": 88
+      }
+    },
+    {
+      "rank": 45,
+      "id": "office_045",
+      "office": "太守",
+      "grade": "上考",
+      "name": "太守·上考",
+      "family": "州郡",
+      "exp_from_previous": 16,
+      "total_exp": 405,
+      "pvp_band": 5,
+      "army_bonus_bp": {
+        "ATK": 90,
+        "HP": 90
+      }
+    },
+    {
+      "rank": 46,
+      "id": "office_046",
+      "office": "刺史",
+      "grade": "初授",
+      "name": "刺史·初授",
+      "family": "州郡",
+      "exp_from_previous": 17,
+      "total_exp": 422,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 92,
+        "HP": 92
+      }
+    },
+    {
+      "rank": 47,
+      "id": "office_047",
+      "office": "刺史",
+      "grade": "正授",
+      "name": "刺史·正授",
+      "family": "州郡",
+      "exp_from_previous": 17,
+      "total_exp": 439,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 94,
+        "HP": 94
+      }
+    },
+    {
+      "rank": 48,
+      "id": "office_048",
+      "office": "刺史",
+      "grade": "加秩",
+      "name": "刺史·加秩",
+      "family": "州郡",
+      "exp_from_previous": 17,
+      "total_exp": 456,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 96,
+        "HP": 96
+      }
+    },
+    {
+      "rank": 49,
+      "id": "office_049",
+      "office": "刺史",
+      "grade": "进秩",
+      "name": "刺史·进秩",
+      "family": "州郡",
+      "exp_from_previous": 18,
+      "total_exp": 474,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 98,
+        "HP": 98
+      }
+    },
+    {
+      "rank": 50,
+      "id": "office_050",
+      "office": "刺史",
+      "grade": "上考",
+      "name": "刺史·上考",
+      "family": "州郡",
+      "exp_from_previous": 18,
+      "total_exp": 492,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 100,
+        "HP": 100
+      }
+    },
+    {
+      "rank": 51,
+      "id": "office_051",
+      "office": "裨将军",
+      "grade": "初授",
+      "name": "裨将军·初授",
+      "family": "军府",
+      "exp_from_previous": 18,
+      "total_exp": 510,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 102,
+        "HP": 102
+      }
+    },
+    {
+      "rank": 52,
+      "id": "office_052",
+      "office": "裨将军",
+      "grade": "正授",
+      "name": "裨将军·正授",
+      "family": "军府",
+      "exp_from_previous": 19,
+      "total_exp": 529,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 104,
+        "HP": 104
+      }
+    },
+    {
+      "rank": 53,
+      "id": "office_053",
+      "office": "裨将军",
+      "grade": "加秩",
+      "name": "裨将军·加秩",
+      "family": "军府",
+      "exp_from_previous": 19,
+      "total_exp": 548,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 106,
+        "HP": 106
+      }
+    },
+    {
+      "rank": 54,
+      "id": "office_054",
+      "office": "裨将军",
+      "grade": "进秩",
+      "name": "裨将军·进秩",
+      "family": "军府",
+      "exp_from_previous": 19,
+      "total_exp": 567,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 108,
+        "HP": 108
+      }
+    },
+    {
+      "rank": 55,
+      "id": "office_055",
+      "office": "裨将军",
+      "grade": "上考",
+      "name": "裨将军·上考",
+      "family": "军府",
+      "exp_from_previous": 20,
+      "total_exp": 587,
+      "pvp_band": 6,
+      "army_bonus_bp": {
+        "ATK": 110,
+        "HP": 110
+      }
+    },
+    {
+      "rank": 56,
+      "id": "office_056",
+      "office": "偏将军",
+      "grade": "初授",
+      "name": "偏将军·初授",
+      "family": "军府",
+      "exp_from_previous": 20,
+      "total_exp": 607,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 112,
+        "HP": 112
+      }
+    },
+    {
+      "rank": 57,
+      "id": "office_057",
+      "office": "偏将军",
+      "grade": "正授",
+      "name": "偏将军·正授",
+      "family": "军府",
+      "exp_from_previous": 20,
+      "total_exp": 627,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 114,
+        "HP": 114
+      }
+    },
+    {
+      "rank": 58,
+      "id": "office_058",
+      "office": "偏将军",
+      "grade": "加秩",
+      "name": "偏将军·加秩",
+      "family": "军府",
+      "exp_from_previous": 21,
+      "total_exp": 648,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 116,
+        "HP": 116
+      }
+    },
+    {
+      "rank": 59,
+      "id": "office_059",
+      "office": "偏将军",
+      "grade": "进秩",
+      "name": "偏将军·进秩",
+      "family": "军府",
+      "exp_from_previous": 21,
+      "total_exp": 669,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 118,
+        "HP": 118
+      }
+    },
+    {
+      "rank": 60,
+      "id": "office_060",
+      "office": "偏将军",
+      "grade": "上考",
+      "name": "偏将军·上考",
+      "family": "军府",
+      "exp_from_previous": 21,
+      "total_exp": 690,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 120,
+        "HP": 120
+      }
+    },
+    {
+      "rank": 61,
+      "id": "office_061",
+      "office": "牙门将军",
+      "grade": "初授",
+      "name": "牙门将军·初授",
+      "family": "军府",
+      "exp_from_previous": 22,
+      "total_exp": 712,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 122,
+        "HP": 122
+      }
+    },
+    {
+      "rank": 62,
+      "id": "office_062",
+      "office": "牙门将军",
+      "grade": "正授",
+      "name": "牙门将军·正授",
+      "family": "军府",
+      "exp_from_previous": 22,
+      "total_exp": 734,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 124,
+        "HP": 124
+      }
+    },
+    {
+      "rank": 63,
+      "id": "office_063",
+      "office": "牙门将军",
+      "grade": "加秩",
+      "name": "牙门将军·加秩",
+      "family": "军府",
+      "exp_from_previous": 22,
+      "total_exp": 756,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 126,
+        "HP": 126
+      }
+    },
+    {
+      "rank": 64,
+      "id": "office_064",
+      "office": "牙门将军",
+      "grade": "进秩",
+      "name": "牙门将军·进秩",
+      "family": "军府",
+      "exp_from_previous": 23,
+      "total_exp": 779,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 128,
+        "HP": 128
+      }
+    },
+    {
+      "rank": 65,
+      "id": "office_065",
+      "office": "牙门将军",
+      "grade": "上考",
+      "name": "牙门将军·上考",
+      "family": "军府",
+      "exp_from_previous": 23,
+      "total_exp": 802,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 130,
+        "HP": 130
+      }
+    },
+    {
+      "rank": 66,
+      "id": "office_066",
+      "office": "讨逆将军",
+      "grade": "初授",
+      "name": "讨逆将军·初授",
+      "family": "军府",
+      "exp_from_previous": 23,
+      "total_exp": 825,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 132,
+        "HP": 132
+      }
+    },
+    {
+      "rank": 67,
+      "id": "office_067",
+      "office": "讨逆将军",
+      "grade": "正授",
+      "name": "讨逆将军·正授",
+      "family": "军府",
+      "exp_from_previous": 24,
+      "total_exp": 849,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 134,
+        "HP": 134
+      }
+    },
+    {
+      "rank": 68,
+      "id": "office_068",
+      "office": "讨逆将军",
+      "grade": "加秩",
+      "name": "讨逆将军·加秩",
+      "family": "军府",
+      "exp_from_previous": 24,
+      "total_exp": 873,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 136,
+        "HP": 136
+      }
+    },
+    {
+      "rank": 69,
+      "id": "office_069",
+      "office": "讨逆将军",
+      "grade": "进秩",
+      "name": "讨逆将军·进秩",
+      "family": "军府",
+      "exp_from_previous": 24,
+      "total_exp": 897,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 138,
+        "HP": 138
+      }
+    },
+    {
+      "rank": 70,
+      "id": "office_070",
+      "office": "讨逆将军",
+      "grade": "上考",
+      "name": "讨逆将军·上考",
+      "family": "军府",
+      "exp_from_previous": 25,
+      "total_exp": 922,
+      "pvp_band": 7,
+      "army_bonus_bp": {
+        "ATK": 140,
+        "HP": 140
+      }
+    },
+    {
+      "rank": 71,
+      "id": "office_071",
+      "office": "荡寇将军",
+      "grade": "初授",
+      "name": "荡寇将军·初授",
+      "family": "军府",
+      "exp_from_previous": 25,
+      "total_exp": 947,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 142,
+        "HP": 142
+      }
+    },
+    {
+      "rank": 72,
+      "id": "office_072",
+      "office": "荡寇将军",
+      "grade": "正授",
+      "name": "荡寇将军·正授",
+      "family": "军府",
+      "exp_from_previous": 25,
+      "total_exp": 972,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 144,
+        "HP": 144
+      }
+    },
+    {
+      "rank": 73,
+      "id": "office_073",
+      "office": "荡寇将军",
+      "grade": "加秩",
+      "name": "荡寇将军·加秩",
+      "family": "军府",
+      "exp_from_previous": 26,
+      "total_exp": 998,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 146,
+        "HP": 146
+      }
+    },
+    {
+      "rank": 74,
+      "id": "office_074",
+      "office": "荡寇将军",
+      "grade": "进秩",
+      "name": "荡寇将军·进秩",
+      "family": "军府",
+      "exp_from_previous": 26,
+      "total_exp": 1024,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 148,
+        "HP": 148
+      }
+    },
+    {
+      "rank": 75,
+      "id": "office_075",
+      "office": "荡寇将军",
+      "grade": "上考",
+      "name": "荡寇将军·上考",
+      "family": "军府",
+      "exp_from_previous": 26,
+      "total_exp": 1050,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 150,
+        "HP": 150
+      }
+    },
+    {
+      "rank": 76,
+      "id": "office_076",
+      "office": "安东将军",
+      "grade": "初授",
+      "name": "安东将军·初授",
+      "family": "征镇",
+      "exp_from_previous": 27,
+      "total_exp": 1077,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 152,
+        "HP": 152
+      }
+    },
+    {
+      "rank": 77,
+      "id": "office_077",
+      "office": "安东将军",
+      "grade": "正授",
+      "name": "安东将军·正授",
+      "family": "征镇",
+      "exp_from_previous": 27,
+      "total_exp": 1104,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 154,
+        "HP": 154
+      }
+    },
+    {
+      "rank": 78,
+      "id": "office_078",
+      "office": "安东将军",
+      "grade": "加秩",
+      "name": "安东将军·加秩",
+      "family": "征镇",
+      "exp_from_previous": 27,
+      "total_exp": 1131,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 156,
+        "HP": 156
+      }
+    },
+    {
+      "rank": 79,
+      "id": "office_079",
+      "office": "安东将军",
+      "grade": "进秩",
+      "name": "安东将军·进秩",
+      "family": "征镇",
+      "exp_from_previous": 28,
+      "total_exp": 1159,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 158,
+        "HP": 158
+      }
+    },
+    {
+      "rank": 80,
+      "id": "office_080",
+      "office": "安东将军",
+      "grade": "上考",
+      "name": "安东将军·上考",
+      "family": "征镇",
+      "exp_from_previous": 28,
+      "total_exp": 1187,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 160,
+        "HP": 160
+      }
+    },
+    {
+      "rank": 81,
+      "id": "office_081",
+      "office": "安西将军",
+      "grade": "初授",
+      "name": "安西将军·初授",
+      "family": "征镇",
+      "exp_from_previous": 28,
+      "total_exp": 1215,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 162,
+        "HP": 162
+      }
+    },
+    {
+      "rank": 82,
+      "id": "office_082",
+      "office": "安西将军",
+      "grade": "正授",
+      "name": "安西将军·正授",
+      "family": "征镇",
+      "exp_from_previous": 29,
+      "total_exp": 1244,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 164,
+        "HP": 164
+      }
+    },
+    {
+      "rank": 83,
+      "id": "office_083",
+      "office": "安西将军",
+      "grade": "加秩",
+      "name": "安西将军·加秩",
+      "family": "征镇",
+      "exp_from_previous": 29,
+      "total_exp": 1273,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 166,
+        "HP": 166
+      }
+    },
+    {
+      "rank": 84,
+      "id": "office_084",
+      "office": "安西将军",
+      "grade": "进秩",
+      "name": "安西将军·进秩",
+      "family": "征镇",
+      "exp_from_previous": 29,
+      "total_exp": 1302,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 168,
+        "HP": 168
+      }
+    },
+    {
+      "rank": 85,
+      "id": "office_085",
+      "office": "安西将军",
+      "grade": "上考",
+      "name": "安西将军·上考",
+      "family": "征镇",
+      "exp_from_previous": 30,
+      "total_exp": 1332,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 170,
+        "HP": 170
+      }
+    },
+    {
+      "rank": 86,
+      "id": "office_086",
+      "office": "镇南将军",
+      "grade": "初授",
+      "name": "镇南将军·初授",
+      "family": "征镇",
+      "exp_from_previous": 30,
+      "total_exp": 1362,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 172,
+        "HP": 172
+      }
+    },
+    {
+      "rank": 87,
+      "id": "office_087",
+      "office": "镇南将军",
+      "grade": "正授",
+      "name": "镇南将军·正授",
+      "family": "征镇",
+      "exp_from_previous": 30,
+      "total_exp": 1392,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 174,
+        "HP": 174
+      }
+    },
+    {
+      "rank": 88,
+      "id": "office_088",
+      "office": "镇南将军",
+      "grade": "加秩",
+      "name": "镇南将军·加秩",
+      "family": "征镇",
+      "exp_from_previous": 31,
+      "total_exp": 1423,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 176,
+        "HP": 176
+      }
+    },
+    {
+      "rank": 89,
+      "id": "office_089",
+      "office": "镇南将军",
+      "grade": "进秩",
+      "name": "镇南将军·进秩",
+      "family": "征镇",
+      "exp_from_previous": 31,
+      "total_exp": 1454,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 178,
+        "HP": 178
+      }
+    },
+    {
+      "rank": 90,
+      "id": "office_090",
+      "office": "镇南将军",
+      "grade": "上考",
+      "name": "镇南将军·上考",
+      "family": "征镇",
+      "exp_from_previous": 31,
+      "total_exp": 1485,
+      "pvp_band": 8,
+      "army_bonus_bp": {
+        "ATK": 180,
+        "HP": 180
+      }
+    },
+    {
+      "rank": 91,
+      "id": "office_091",
+      "office": "征东将军",
+      "grade": "初授",
+      "name": "征东将军·初授",
+      "family": "征镇",
+      "exp_from_previous": 32,
+      "total_exp": 1517,
+      "pvp_band": 9,
+      "army_bonus_bp": {
+        "ATK": 182,
+        "HP": 182
+      }
+    },
+    {
+      "rank": 92,
+      "id": "office_092",
+      "office": "征东将军",
+      "grade": "正授",
+      "name": "征东将军·正授",
+      "family": "征镇",
+      "exp_from_previous": 32,
+      "total_exp": 1549,
+      "pvp_band": 9,
+      "army_bonus_bp": {
+        "ATK": 184,
+        "HP": 184
+      }
+    },
+    {
+      "rank": 93,
+      "id": "office_093",
+      "office": "征东将军",
+      "grade": "加秩",
+      "name": "征东将军·加秩",
+      "family": "征镇",
+      "exp_from_previous": 32,
+      "total_exp": 1581,
+      "pvp_band": 9,
+      "army_bonus_bp": {
+        "ATK": 186,
+        "HP": 186
+      }
+    },
+    {
+      "rank": 94,
+      "id": "office_094",
+      "office": "征东将军",
+      "grade": "进秩",
+      "name": "征东将军·进秩",
+      "family": "征镇",
+      "exp_from_previous": 33,
+      "total_exp": 1614,
+      "pvp_band": 9,
+      "army_bonus_bp": {
+        "ATK": 188,
+        "HP": 188
+      }
+    },
+    {
+      "rank": 95,
+      "id": "office_095",
+      "office": "征东将军",
+      "grade": "上考",
+      "name": "征东将军·上考",
+      "family": "征镇",
+      "exp_from_previous": 33,
+      "total_exp": 1647,
+      "pvp_band": 9,
+      "army_bonus_bp": {
+        "ATK": 190,
+        "HP": 190
+      }
+    },
+    {
+      "rank": 96,
+      "id": "office_096",
+      "office": "镇西将军",
+      "grade": "初授",
+      "name": "镇西将军·初授",
+      "family": "征镇",
+      "exp_from_previous": 33,
+      "total_exp": 1680,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 192,
+        "HP": 192
+      }
+    },
+    {
+      "rank": 97,
+      "id": "office_097",
+      "office": "镇西将军",
+      "grade": "正授",
+      "name": "镇西将军·正授",
+      "family": "征镇",
+      "exp_from_previous": 34,
+      "total_exp": 1714,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 194,
+        "HP": 194
+      }
+    },
+    {
+      "rank": 98,
+      "id": "office_098",
+      "office": "镇西将军",
+      "grade": "加秩",
+      "name": "镇西将军·加秩",
+      "family": "征镇",
+      "exp_from_previous": 34,
+      "total_exp": 1748,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 196,
+        "HP": 196
+      }
+    },
+    {
+      "rank": 99,
+      "id": "office_099",
+      "office": "镇西将军",
+      "grade": "进秩",
+      "name": "镇西将军·进秩",
+      "family": "征镇",
+      "exp_from_previous": 34,
+      "total_exp": 1782,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 198,
+        "HP": 198
+      }
+    },
+    {
+      "rank": 100,
+      "id": "office_100",
+      "office": "镇西将军",
+      "grade": "上考",
+      "name": "镇西将军·上考",
+      "family": "征镇",
+      "exp_from_previous": 35,
+      "total_exp": 1817,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 200,
+        "HP": 200
+      }
+    },
+    {
+      "rank": 101,
+      "id": "office_101",
+      "office": "尚书侍郎",
+      "grade": "初授",
+      "name": "尚书侍郎·初授",
+      "family": "台阁",
+      "exp_from_previous": 35,
+      "total_exp": 1852,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 202,
+        "HP": 202
+      }
+    },
+    {
+      "rank": 102,
+      "id": "office_102",
+      "office": "尚书侍郎",
+      "grade": "正授",
+      "name": "尚书侍郎·正授",
+      "family": "台阁",
+      "exp_from_previous": 35,
+      "total_exp": 1887,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 204,
+        "HP": 204
+      }
+    },
+    {
+      "rank": 103,
+      "id": "office_103",
+      "office": "尚书侍郎",
+      "grade": "加秩",
+      "name": "尚书侍郎·加秩",
+      "family": "台阁",
+      "exp_from_previous": 36,
+      "total_exp": 1923,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 206,
+        "HP": 206
+      }
+    },
+    {
+      "rank": 104,
+      "id": "office_104",
+      "office": "尚书侍郎",
+      "grade": "进秩",
+      "name": "尚书侍郎·进秩",
+      "family": "台阁",
+      "exp_from_previous": 36,
+      "total_exp": 1959,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 208,
+        "HP": 208
+      }
+    },
+    {
+      "rank": 105,
+      "id": "office_105",
+      "office": "尚书侍郎",
+      "grade": "上考",
+      "name": "尚书侍郎·上考",
+      "family": "台阁",
+      "exp_from_previous": 36,
+      "total_exp": 1995,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 210,
+        "HP": 210
+      }
+    },
+    {
+      "rank": 106,
+      "id": "office_106",
+      "office": "羽林中郎将",
+      "grade": "初授",
+      "name": "羽林中郎将·初授",
+      "family": "台阁",
+      "exp_from_previous": 37,
+      "total_exp": 2032,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 212,
+        "HP": 212
+      }
+    },
+    {
+      "rank": 107,
+      "id": "office_107",
+      "office": "羽林中郎将",
+      "grade": "正授",
+      "name": "羽林中郎将·正授",
+      "family": "台阁",
+      "exp_from_previous": 37,
+      "total_exp": 2069,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 214,
+        "HP": 214
+      }
+    },
+    {
+      "rank": 108,
+      "id": "office_108",
+      "office": "羽林中郎将",
+      "grade": "加秩",
+      "name": "羽林中郎将·加秩",
+      "family": "台阁",
+      "exp_from_previous": 37,
+      "total_exp": 2106,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 216,
+        "HP": 216
+      }
+    },
+    {
+      "rank": 109,
+      "id": "office_109",
+      "office": "羽林中郎将",
+      "grade": "进秩",
+      "name": "羽林中郎将·进秩",
+      "family": "台阁",
+      "exp_from_previous": 38,
+      "total_exp": 2144,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 218,
+        "HP": 218
+      }
+    },
+    {
+      "rank": 110,
+      "id": "office_110",
+      "office": "羽林中郎将",
+      "grade": "上考",
+      "name": "羽林中郎将·上考",
+      "family": "台阁",
+      "exp_from_previous": 38,
+      "total_exp": 2182,
+      "pvp_band": 10,
+      "army_bonus_bp": {
+        "ATK": 220,
+        "HP": 220
+      }
+    },
+    {
+      "rank": 111,
+      "id": "office_111",
+      "office": "卫将军",
+      "grade": "初授",
+      "name": "卫将军·初授",
+      "family": "台阁",
+      "exp_from_previous": 38,
+      "total_exp": 2220,
+      "pvp_band": 11,
+      "army_bonus_bp": {
+        "ATK": 222,
+        "HP": 222
+      }
+    },
+    {
+      "rank": 112,
+      "id": "office_112",
+      "office": "卫将军",
+      "grade": "正授",
+      "name": "卫将军·正授",
+      "family": "台阁",
+      "exp_from_previous": 39,
+      "total_exp": 2259,
+      "pvp_band": 11,
+      "army_bonus_bp": {
+        "ATK": 224,
+        "HP": 224
+      }
+    },
+    {
+      "rank": 113,
+      "id": "office_113",
+      "office": "卫将军",
+      "grade": "加秩",
+      "name": "卫将军·加秩",
+      "family": "台阁",
+      "exp_from_previous": 39,
+      "total_exp": 2298,
+      "pvp_band": 11,
+      "army_bonus_bp": {
+        "ATK": 226,
+        "HP": 226
+      }
+    },
+    {
+      "rank": 114,
+      "id": "office_114",
+      "office": "卫将军",
+      "grade": "进秩",
+      "name": "卫将军·进秩",
+      "family": "台阁",
+      "exp_from_previous": 39,
+      "total_exp": 2337,
+      "pvp_band": 11,
+      "army_bonus_bp": {
+        "ATK": 228,
+        "HP": 228
+      }
+    },
+    {
+      "rank": 115,
+      "id": "office_115",
+      "office": "卫将军",
+      "grade": "上考",
+      "name": "卫将军·上考",
+      "family": "台阁",
+      "exp_from_previous": 40,
+      "total_exp": 2377,
+      "pvp_band": 11,
+      "army_bonus_bp": {
+        "ATK": 230,
+        "HP": 230
+      }
+    },
+    {
+      "rank": 116,
+      "id": "office_116",
+      "office": "车骑将军",
+      "grade": "初授",
+      "name": "车骑将军·初授",
+      "family": "台阁",
+      "exp_from_previous": 40,
+      "total_exp": 2417,
+      "pvp_band": 12,
+      "army_bonus_bp": {
+        "ATK": 232,
+        "HP": 232
+      }
+    },
+    {
+      "rank": 117,
+      "id": "office_117",
+      "office": "车骑将军",
+      "grade": "正授",
+      "name": "车骑将军·正授",
+      "family": "台阁",
+      "exp_from_previous": 40,
+      "total_exp": 2457,
+      "pvp_band": 12,
+      "army_bonus_bp": {
+        "ATK": 234,
+        "HP": 234
+      }
+    },
+    {
+      "rank": 118,
+      "id": "office_118",
+      "office": "车骑将军",
+      "grade": "加秩",
+      "name": "车骑将军·加秩",
+      "family": "台阁",
+      "exp_from_previous": 41,
+      "total_exp": 2498,
+      "pvp_band": 12,
+      "army_bonus_bp": {
+        "ATK": 236,
+        "HP": 236
+      }
+    },
+    {
+      "rank": 119,
+      "id": "office_119",
+      "office": "车骑将军",
+      "grade": "进秩",
+      "name": "车骑将军·进秩",
+      "family": "台阁",
+      "exp_from_previous": 41,
+      "total_exp": 2539,
+      "pvp_band": 12,
+      "army_bonus_bp": {
+        "ATK": 238,
+        "HP": 238
+      }
+    },
+    {
+      "rank": 120,
+      "id": "office_120",
+      "office": "车骑将军",
+      "grade": "上考",
+      "name": "车骑将军·上考",
+      "family": "台阁",
+      "exp_from_previous": 41,
+      "total_exp": 2580,
+      "pvp_band": 12,
+      "army_bonus_bp": {
+        "ATK": 240,
+        "HP": 240
+      }
+    },
+    {
+      "rank": 121,
+      "id": "office_121",
+      "office": "骠骑将军",
+      "grade": "初授",
+      "name": "骠骑将军·初授",
+      "family": "台阁",
+      "exp_from_previous": 42,
+      "total_exp": 2622,
+      "pvp_band": 13,
+      "army_bonus_bp": {
+        "ATK": 242,
+        "HP": 242
+      }
+    },
+    {
+      "rank": 122,
+      "id": "office_122",
+      "office": "骠骑将军",
+      "grade": "正授",
+      "name": "骠骑将军·正授",
+      "family": "台阁",
+      "exp_from_previous": 42,
+      "total_exp": 2664,
+      "pvp_band": 13,
+      "army_bonus_bp": {
+        "ATK": 244,
+        "HP": 244
+      }
+    },
+    {
+      "rank": 123,
+      "id": "office_123",
+      "office": "骠骑将军",
+      "grade": "加秩",
+      "name": "骠骑将军·加秩",
+      "family": "台阁",
+      "exp_from_previous": 42,
+      "total_exp": 2706,
+      "pvp_band": 13,
+      "army_bonus_bp": {
+        "ATK": 246,
+        "HP": 246
+      }
+    },
+    {
+      "rank": 124,
+      "id": "office_124",
+      "office": "骠骑将军",
+      "grade": "进秩",
+      "name": "骠骑将军·进秩",
+      "family": "台阁",
+      "exp_from_previous": 43,
+      "total_exp": 2749,
+      "pvp_band": 13,
+      "army_bonus_bp": {
+        "ATK": 248,
+        "HP": 248
+      }
+    },
+    {
+      "rank": 125,
+      "id": "office_125",
+      "office": "骠骑将军",
+      "grade": "上考",
+      "name": "骠骑将军·上考",
+      "family": "台阁",
+      "exp_from_previous": 43,
+      "total_exp": 2792,
+      "pvp_band": 13,
+      "army_bonus_bp": {
+        "ATK": 250,
+        "HP": 250
+      }
+    },
+    {
+      "rank": 126,
+      "id": "office_126",
+      "office": "大将军",
+      "grade": "初授",
+      "name": "大将军·初授",
+      "family": "公府",
+      "exp_from_previous": 43,
+      "total_exp": 2835,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 252,
+        "HP": 252
+      }
+    },
+    {
+      "rank": 127,
+      "id": "office_127",
+      "office": "大将军",
+      "grade": "正授",
+      "name": "大将军·正授",
+      "family": "公府",
+      "exp_from_previous": 44,
+      "total_exp": 2879,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 254,
+        "HP": 254
+      }
+    },
+    {
+      "rank": 128,
+      "id": "office_128",
+      "office": "大将军",
+      "grade": "加秩",
+      "name": "大将军·加秩",
+      "family": "公府",
+      "exp_from_previous": 44,
+      "total_exp": 2923,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 256,
+        "HP": 256
+      }
+    },
+    {
+      "rank": 129,
+      "id": "office_129",
+      "office": "大将军",
+      "grade": "进秩",
+      "name": "大将军·进秩",
+      "family": "公府",
+      "exp_from_previous": 44,
+      "total_exp": 2967,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 258,
+        "HP": 258
+      }
+    },
+    {
+      "rank": 130,
+      "id": "office_130",
+      "office": "大将军",
+      "grade": "上考",
+      "name": "大将军·上考",
+      "family": "公府",
+      "exp_from_previous": 45,
+      "total_exp": 3012,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 260,
+        "HP": 260
+      }
+    },
+    {
+      "rank": 131,
+      "id": "office_131",
+      "office": "司空",
+      "grade": "初授",
+      "name": "司空·初授",
+      "family": "公府",
+      "exp_from_previous": 45,
+      "total_exp": 3057,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 262,
+        "HP": 262
+      }
+    },
+    {
+      "rank": 132,
+      "id": "office_132",
+      "office": "司空",
+      "grade": "正授",
+      "name": "司空·正授",
+      "family": "公府",
+      "exp_from_previous": 45,
+      "total_exp": 3102,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 264,
+        "HP": 264
+      }
+    },
+    {
+      "rank": 133,
+      "id": "office_133",
+      "office": "司空",
+      "grade": "加秩",
+      "name": "司空·加秩",
+      "family": "公府",
+      "exp_from_previous": 46,
+      "total_exp": 3148,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 266,
+        "HP": 266
+      }
+    },
+    {
+      "rank": 134,
+      "id": "office_134",
+      "office": "司空",
+      "grade": "进秩",
+      "name": "司空·进秩",
+      "family": "公府",
+      "exp_from_previous": 46,
+      "total_exp": 3194,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 268,
+        "HP": 268
+      }
+    },
+    {
+      "rank": 135,
+      "id": "office_135",
+      "office": "司空",
+      "grade": "上考",
+      "name": "司空·上考",
+      "family": "公府",
+      "exp_from_previous": 46,
+      "total_exp": 3240,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 270,
+        "HP": 270
+      }
+    },
+    {
+      "rank": 136,
+      "id": "office_136",
+      "office": "司徒",
+      "grade": "初授",
+      "name": "司徒·初授",
+      "family": "公府",
+      "exp_from_previous": 47,
+      "total_exp": 3287,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 272,
+        "HP": 272
+      }
+    },
+    {
+      "rank": 137,
+      "id": "office_137",
+      "office": "司徒",
+      "grade": "正授",
+      "name": "司徒·正授",
+      "family": "公府",
+      "exp_from_previous": 47,
+      "total_exp": 3334,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 274,
+        "HP": 274
+      }
+    },
+    {
+      "rank": 138,
+      "id": "office_138",
+      "office": "司徒",
+      "grade": "加秩",
+      "name": "司徒·加秩",
+      "family": "公府",
+      "exp_from_previous": 47,
+      "total_exp": 3381,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 276,
+        "HP": 276
+      }
+    },
+    {
+      "rank": 139,
+      "id": "office_139",
+      "office": "司徒",
+      "grade": "进秩",
+      "name": "司徒·进秩",
+      "family": "公府",
+      "exp_from_previous": 48,
+      "total_exp": 3429,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 278,
+        "HP": 278
+      }
+    },
+    {
+      "rank": 140,
+      "id": "office_140",
+      "office": "司徒",
+      "grade": "上考",
+      "name": "司徒·上考",
+      "family": "公府",
+      "exp_from_previous": 48,
+      "total_exp": 3477,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 280,
+        "HP": 280
+      }
+    },
+    {
+      "rank": 141,
+      "id": "office_141",
+      "office": "太尉",
+      "grade": "初授",
+      "name": "太尉·初授",
+      "family": "公府",
+      "exp_from_previous": 48,
+      "total_exp": 3525,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 282,
+        "HP": 282
+      }
+    },
+    {
+      "rank": 142,
+      "id": "office_142",
+      "office": "太尉",
+      "grade": "正授",
+      "name": "太尉·正授",
+      "family": "公府",
+      "exp_from_previous": 49,
+      "total_exp": 3574,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 284,
+        "HP": 284
+      }
+    },
+    {
+      "rank": 143,
+      "id": "office_143",
+      "office": "太尉",
+      "grade": "加秩",
+      "name": "太尉·加秩",
+      "family": "公府",
+      "exp_from_previous": 49,
+      "total_exp": 3623,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 286,
+        "HP": 286
+      }
+    },
+    {
+      "rank": 144,
+      "id": "office_144",
+      "office": "太尉",
+      "grade": "进秩",
+      "name": "太尉·进秩",
+      "family": "公府",
+      "exp_from_previous": 49,
+      "total_exp": 3672,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 288,
+        "HP": 288
+      }
+    },
+    {
+      "rank": 145,
+      "id": "office_145",
+      "office": "太尉",
+      "grade": "上考",
+      "name": "太尉·上考",
+      "family": "公府",
+      "exp_from_previous": 50,
+      "total_exp": 3722,
+      "pvp_band": 14,
+      "army_bonus_bp": {
+        "ATK": 290,
+        "HP": 290
+      }
+    },
+    {
+      "rank": 146,
+      "id": "office_146",
+      "office": "大司马",
+      "grade": "初授",
+      "name": "大司马·初授",
+      "family": "公府",
+      "exp_from_previous": 50,
+      "total_exp": 3772,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 292,
+        "HP": 292
+      }
+    },
+    {
+      "rank": 147,
+      "id": "office_147",
+      "office": "大司马",
+      "grade": "正授",
+      "name": "大司马·正授",
+      "family": "公府",
+      "exp_from_previous": 50,
+      "total_exp": 3822,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 294,
+        "HP": 294
+      }
+    },
+    {
+      "rank": 148,
+      "id": "office_148",
+      "office": "大司马",
+      "grade": "加秩",
+      "name": "大司马·加秩",
+      "family": "公府",
+      "exp_from_previous": 51,
+      "total_exp": 3873,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 296,
+        "HP": 296
+      }
+    },
+    {
+      "rank": 149,
+      "id": "office_149",
+      "office": "大司马",
+      "grade": "进秩",
+      "name": "大司马·进秩",
+      "family": "公府",
+      "exp_from_previous": 51,
+      "total_exp": 3924,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 298,
+        "HP": 298
+      }
+    },
+    {
+      "rank": 150,
+      "id": "office_150",
+      "office": "大司马",
+      "grade": "上考",
+      "name": "大司马·上考",
+      "family": "公府",
+      "exp_from_previous": 51,
+      "total_exp": 3975,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 300,
+        "HP": 300
+      }
+    },
+    {
+      "rank": 151,
+      "id": "office_151",
+      "office": "关内侯",
+      "grade": "初授",
+      "name": "关内侯·初授",
+      "family": "封侯",
+      "exp_from_previous": 52,
+      "total_exp": 4027,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 302,
+        "HP": 302
+      }
+    },
+    {
+      "rank": 152,
+      "id": "office_152",
+      "office": "关内侯",
+      "grade": "正授",
+      "name": "关内侯·正授",
+      "family": "封侯",
+      "exp_from_previous": 52,
+      "total_exp": 4079,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 304,
+        "HP": 304
+      }
+    },
+    {
+      "rank": 153,
+      "id": "office_153",
+      "office": "关内侯",
+      "grade": "加秩",
+      "name": "关内侯·加秩",
+      "family": "封侯",
+      "exp_from_previous": 52,
+      "total_exp": 4131,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 306,
+        "HP": 306
+      }
+    },
+    {
+      "rank": 154,
+      "id": "office_154",
+      "office": "关内侯",
+      "grade": "进秩",
+      "name": "关内侯·进秩",
+      "family": "封侯",
+      "exp_from_previous": 53,
+      "total_exp": 4184,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 308,
+        "HP": 308
+      }
+    },
+    {
+      "rank": 155,
+      "id": "office_155",
+      "office": "关内侯",
+      "grade": "上考",
+      "name": "关内侯·上考",
+      "family": "封侯",
+      "exp_from_previous": 53,
+      "total_exp": 4237,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 310,
+        "HP": 310
+      }
+    },
+    {
+      "rank": 156,
+      "id": "office_156",
+      "office": "亭侯",
+      "grade": "初授",
+      "name": "亭侯·初授",
+      "family": "封侯",
+      "exp_from_previous": 53,
+      "total_exp": 4290,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 312,
+        "HP": 312
+      }
+    },
+    {
+      "rank": 157,
+      "id": "office_157",
+      "office": "亭侯",
+      "grade": "正授",
+      "name": "亭侯·正授",
+      "family": "封侯",
+      "exp_from_previous": 54,
+      "total_exp": 4344,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 314,
+        "HP": 314
+      }
+    },
+    {
+      "rank": 158,
+      "id": "office_158",
+      "office": "亭侯",
+      "grade": "加秩",
+      "name": "亭侯·加秩",
+      "family": "封侯",
+      "exp_from_previous": 54,
+      "total_exp": 4398,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 316,
+        "HP": 316
+      }
+    },
+    {
+      "rank": 159,
+      "id": "office_159",
+      "office": "亭侯",
+      "grade": "进秩",
+      "name": "亭侯·进秩",
+      "family": "封侯",
+      "exp_from_previous": 54,
+      "total_exp": 4452,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 318,
+        "HP": 318
+      }
+    },
+    {
+      "rank": 160,
+      "id": "office_160",
+      "office": "亭侯",
+      "grade": "上考",
+      "name": "亭侯·上考",
+      "family": "封侯",
+      "exp_from_previous": 55,
+      "total_exp": 4507,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 320,
+        "HP": 320
+      }
+    },
+    {
+      "rank": 161,
+      "id": "office_161",
+      "office": "乡侯",
+      "grade": "初授",
+      "name": "乡侯·初授",
+      "family": "封侯",
+      "exp_from_previous": 55,
+      "total_exp": 4562,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 322,
+        "HP": 322
+      }
+    },
+    {
+      "rank": 162,
+      "id": "office_162",
+      "office": "乡侯",
+      "grade": "正授",
+      "name": "乡侯·正授",
+      "family": "封侯",
+      "exp_from_previous": 55,
+      "total_exp": 4617,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 324,
+        "HP": 324
+      }
+    },
+    {
+      "rank": 163,
+      "id": "office_163",
+      "office": "乡侯",
+      "grade": "加秩",
+      "name": "乡侯·加秩",
+      "family": "封侯",
+      "exp_from_previous": 56,
+      "total_exp": 4673,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 326,
+        "HP": 326
+      }
+    },
+    {
+      "rank": 164,
+      "id": "office_164",
+      "office": "乡侯",
+      "grade": "进秩",
+      "name": "乡侯·进秩",
+      "family": "封侯",
+      "exp_from_previous": 56,
+      "total_exp": 4729,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 328,
+        "HP": 328
+      }
+    },
+    {
+      "rank": 165,
+      "id": "office_165",
+      "office": "乡侯",
+      "grade": "上考",
+      "name": "乡侯·上考",
+      "family": "封侯",
+      "exp_from_previous": 56,
+      "total_exp": 4785,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 330,
+        "HP": 330
+      }
+    },
+    {
+      "rank": 166,
+      "id": "office_166",
+      "office": "县侯",
+      "grade": "初授",
+      "name": "县侯·初授",
+      "family": "封侯",
+      "exp_from_previous": 57,
+      "total_exp": 4842,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 332,
+        "HP": 332
+      }
+    },
+    {
+      "rank": 167,
+      "id": "office_167",
+      "office": "县侯",
+      "grade": "正授",
+      "name": "县侯·正授",
+      "family": "封侯",
+      "exp_from_previous": 57,
+      "total_exp": 4899,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 334,
+        "HP": 334
+      }
+    },
+    {
+      "rank": 168,
+      "id": "office_168",
+      "office": "县侯",
+      "grade": "加秩",
+      "name": "县侯·加秩",
+      "family": "封侯",
+      "exp_from_previous": 57,
+      "total_exp": 4956,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 336,
+        "HP": 336
+      }
+    },
+    {
+      "rank": 169,
+      "id": "office_169",
+      "office": "县侯",
+      "grade": "进秩",
+      "name": "县侯·进秩",
+      "family": "封侯",
+      "exp_from_previous": 58,
+      "total_exp": 5014,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 338,
+        "HP": 338
+      }
+    },
+    {
+      "rank": 170,
+      "id": "office_170",
+      "office": "县侯",
+      "grade": "上考",
+      "name": "县侯·上考",
+      "family": "封侯",
+      "exp_from_previous": 58,
+      "total_exp": 5072,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 340,
+        "HP": 340
+      }
+    },
+    {
+      "rank": 171,
+      "id": "office_171",
+      "office": "郡侯",
+      "grade": "初授",
+      "name": "郡侯·初授",
+      "family": "封侯",
+      "exp_from_previous": 58,
+      "total_exp": 5130,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 342,
+        "HP": 342
+      }
+    },
+    {
+      "rank": 172,
+      "id": "office_172",
+      "office": "郡侯",
+      "grade": "正授",
+      "name": "郡侯·正授",
+      "family": "封侯",
+      "exp_from_previous": 59,
+      "total_exp": 5189,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 344,
+        "HP": 344
+      }
+    },
+    {
+      "rank": 173,
+      "id": "office_173",
+      "office": "郡侯",
+      "grade": "加秩",
+      "name": "郡侯·加秩",
+      "family": "封侯",
+      "exp_from_previous": 59,
+      "total_exp": 5248,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 346,
+        "HP": 346
+      }
+    },
+    {
+      "rank": 174,
+      "id": "office_174",
+      "office": "郡侯",
+      "grade": "进秩",
+      "name": "郡侯·进秩",
+      "family": "封侯",
+      "exp_from_previous": 59,
+      "total_exp": 5307,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 348,
+        "HP": 348
+      }
+    },
+    {
+      "rank": 175,
+      "id": "office_175",
+      "office": "郡侯",
+      "grade": "上考",
+      "name": "郡侯·上考",
+      "family": "封侯",
+      "exp_from_previous": 60,
+      "total_exp": 5367,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 350,
+        "HP": 350
+      }
+    },
+    {
+      "rank": 176,
+      "id": "office_176",
+      "office": "郡公",
+      "grade": "初授",
+      "name": "郡公·初授",
+      "family": "封国",
+      "exp_from_previous": 60,
+      "total_exp": 5427,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 352,
+        "HP": 352
+      }
+    },
+    {
+      "rank": 177,
+      "id": "office_177",
+      "office": "郡公",
+      "grade": "正授",
+      "name": "郡公·正授",
+      "family": "封国",
+      "exp_from_previous": 60,
+      "total_exp": 5487,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 354,
+        "HP": 354
+      }
+    },
+    {
+      "rank": 178,
+      "id": "office_178",
+      "office": "郡公",
+      "grade": "加秩",
+      "name": "郡公·加秩",
+      "family": "封国",
+      "exp_from_previous": 61,
+      "total_exp": 5548,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 356,
+        "HP": 356
+      }
+    },
+    {
+      "rank": 179,
+      "id": "office_179",
+      "office": "郡公",
+      "grade": "进秩",
+      "name": "郡公·进秩",
+      "family": "封国",
+      "exp_from_previous": 61,
+      "total_exp": 5609,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 358,
+        "HP": 358
+      }
+    },
+    {
+      "rank": 180,
+      "id": "office_180",
+      "office": "郡公",
+      "grade": "上考",
+      "name": "郡公·上考",
+      "family": "封国",
+      "exp_from_previous": 61,
+      "total_exp": 5670,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 360,
+        "HP": 360
+      }
+    },
+    {
+      "rank": 181,
+      "id": "office_181",
+      "office": "国公",
+      "grade": "初授",
+      "name": "国公·初授",
+      "family": "封国",
+      "exp_from_previous": 62,
+      "total_exp": 5732,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 362,
+        "HP": 362
+      }
+    },
+    {
+      "rank": 182,
+      "id": "office_182",
+      "office": "国公",
+      "grade": "正授",
+      "name": "国公·正授",
+      "family": "封国",
+      "exp_from_previous": 62,
+      "total_exp": 5794,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 364,
+        "HP": 364
+      }
+    },
+    {
+      "rank": 183,
+      "id": "office_183",
+      "office": "国公",
+      "grade": "加秩",
+      "name": "国公·加秩",
+      "family": "封国",
+      "exp_from_previous": 62,
+      "total_exp": 5856,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 366,
+        "HP": 366
+      }
+    },
+    {
+      "rank": 184,
+      "id": "office_184",
+      "office": "国公",
+      "grade": "进秩",
+      "name": "国公·进秩",
+      "family": "封国",
+      "exp_from_previous": 63,
+      "total_exp": 5919,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 368,
+        "HP": 368
+      }
+    },
+    {
+      "rank": 185,
+      "id": "office_185",
+      "office": "国公",
+      "grade": "上考",
+      "name": "国公·上考",
+      "family": "封国",
+      "exp_from_previous": 63,
+      "total_exp": 5982,
+      "pvp_band": 15,
+      "army_bonus_bp": {
+        "ATK": 370,
+        "HP": 370
+      }
+    },
+    {
+      "rank": 186,
+      "id": "office_186",
+      "office": "州牧王",
+      "grade": "初授",
+      "name": "州牧王·初授",
+      "family": "封国",
+      "exp_from_previous": 63,
+      "total_exp": 6045,
+      "pvp_band": 16,
+      "army_bonus_bp": {
+        "ATK": 372,
+        "HP": 372
+      }
+    },
+    {
+      "rank": 187,
+      "id": "office_187",
+      "office": "州牧王",
+      "grade": "正授",
+      "name": "州牧王·正授",
+      "family": "封国",
+      "exp_from_previous": 64,
+      "total_exp": 6109,
+      "pvp_band": 16,
+      "army_bonus_bp": {
+        "ATK": 374,
+        "HP": 374
+      }
+    },
+    {
+      "rank": 188,
+      "id": "office_188",
+      "office": "州牧王",
+      "grade": "加秩",
+      "name": "州牧王·加秩",
+      "family": "封国",
+      "exp_from_previous": 64,
+      "total_exp": 6173,
+      "pvp_band": 16,
+      "army_bonus_bp": {
+        "ATK": 376,
+        "HP": 376
+      }
+    },
+    {
+      "rank": 189,
+      "id": "office_189",
+      "office": "州牧王",
+      "grade": "进秩",
+      "name": "州牧王·进秩",
+      "family": "封国",
+      "exp_from_previous": 64,
+      "total_exp": 6237,
+      "pvp_band": 16,
+      "army_bonus_bp": {
+        "ATK": 378,
+        "HP": 378
+      }
+    },
+    {
+      "rank": 190,
+      "id": "office_190",
+      "office": "州牧王",
+      "grade": "上考",
+      "name": "州牧王·上考",
+      "family": "封国",
+      "exp_from_previous": 65,
+      "total_exp": 6302,
+      "pvp_band": 16,
+      "army_bonus_bp": {
+        "ATK": 380,
+        "HP": 380
+      }
+    },
+    {
+      "rank": 191,
+      "id": "office_191",
+      "office": "三国王",
+      "grade": "初授",
+      "name": "三国王·初授",
+      "family": "封国",
+      "exp_from_previous": 65,
+      "total_exp": 6367,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 382,
+        "HP": 382
+      }
+    },
+    {
+      "rank": 192,
+      "id": "office_192",
+      "office": "三国王",
+      "grade": "正授",
+      "name": "三国王·正授",
+      "family": "封国",
+      "exp_from_previous": 65,
+      "total_exp": 6432,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 384,
+        "HP": 384
+      }
+    },
+    {
+      "rank": 193,
+      "id": "office_193",
+      "office": "三国王",
+      "grade": "加秩",
+      "name": "三国王·加秩",
+      "family": "封国",
+      "exp_from_previous": 66,
+      "total_exp": 6498,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 386,
+        "HP": 386
+      }
+    },
+    {
+      "rank": 194,
+      "id": "office_194",
+      "office": "三国王",
+      "grade": "进秩",
+      "name": "三国王·进秩",
+      "family": "封国",
+      "exp_from_previous": 66,
+      "total_exp": 6564,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 388,
+        "HP": 388
+      }
+    },
+    {
+      "rank": 195,
+      "id": "office_195",
+      "office": "三国王",
+      "grade": "上考",
+      "name": "三国王·上考",
+      "family": "封国",
+      "exp_from_previous": 66,
+      "total_exp": 6630,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 390,
+        "HP": 390
+      }
+    },
+    {
+      "rank": 196,
+      "id": "office_196",
+      "office": "汉丞相",
+      "grade": "初授",
+      "name": "汉丞相·初授",
+      "family": "封国",
+      "exp_from_previous": 67,
+      "total_exp": 6697,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 392,
+        "HP": 392
+      }
+    },
+    {
+      "rank": 197,
+      "id": "office_197",
+      "office": "汉丞相",
+      "grade": "正授",
+      "name": "汉丞相·正授",
+      "family": "封国",
+      "exp_from_previous": 67,
+      "total_exp": 6764,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 394,
+        "HP": 394
+      }
+    },
+    {
+      "rank": 198,
+      "id": "office_198",
+      "office": "汉丞相",
+      "grade": "加秩",
+      "name": "汉丞相·加秩",
+      "family": "封国",
+      "exp_from_previous": 67,
+      "total_exp": 6831,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 396,
+        "HP": 396
+      }
+    },
+    {
+      "rank": 199,
+      "id": "office_199",
+      "office": "汉丞相",
+      "grade": "进秩",
+      "name": "汉丞相·进秩",
+      "family": "封国",
+      "exp_from_previous": 68,
+      "total_exp": 6899,
+      "pvp_band": 17,
+      "army_bonus_bp": {
+        "ATK": 398,
+        "HP": 398
+      }
+    },
+    {
+      "rank": 200,
+      "id": "office_200",
+      "office": "汉丞相",
+      "grade": "上考",
+      "name": "汉丞相·上考",
+      "family": "封国",
+      "exp_from_previous": 68,
+      "total_exp": 6967,
+      "pvp_band": 18,
+      "army_bonus_bp": {
+        "ATK": 400,
+        "HP": 400
+      }
+    }
+  ],
+  "special": [
+    {
+      "id": "honor_001",
+      "name": "劝农使",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 50
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_002",
+      "name": "玉田伯",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 100
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_003",
+      "name": "屯田英杰",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 150
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_004",
+      "name": "金穗侯",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_005",
+      "name": "平籴使",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 250
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_006",
+      "name": "稻香亭侯",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 300
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_007",
+      "name": "灌园卿",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 350
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_008",
+      "name": "桑梓侯",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_009",
+      "name": "五谷司农",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 450
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_010",
+      "name": "九州丰稔公",
+      "family": "垦殖",
+      "unlock": {
+        "metric": "daily_dungeon_victories",
+        "at_least": 500
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_011",
+      "name": "市易使",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 1440
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_012",
+      "name": "白圭子",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 2880
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_013",
+      "name": "通关侯",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 4320
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_014",
+      "name": "金衡伯",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 5760
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_015",
+      "name": "货殖名卿",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 7200
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_016",
+      "name": "互市都护",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 8640
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_017",
+      "name": "平准侯",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 10080
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_018",
+      "name": "百工司计",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 11520
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_019",
+      "name": "海贸郡伯",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 12960
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_020",
+      "name": "四海通商公",
+      "family": "通商",
+      "unlock": {
+        "metric": "sheji_held_minutes",
+        "at_least": 14400
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_021",
+      "name": "乡望",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_022",
+      "name": "里社贤达",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_023",
+      "name": "守土伯",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_024",
+      "name": "恤孤侯",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_025",
+      "name": "安邑亭侯",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_026",
+      "name": "抚民中正",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_027",
+      "name": "怀柔侯",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_028",
+      "name": "靖境君",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_029",
+      "name": "百姓所仰",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_030",
+      "name": "万家安国公",
+      "family": "护民",
+      "unlock": {
+        "metric": "training_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_031",
+      "name": "牙门前锋",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_032",
+      "name": "羽林骁伯",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_033",
+      "name": "定策亭侯",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_034",
+      "name": "佐军都护",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_035",
+      "name": "奋武侯",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_036",
+      "name": "九阵都统",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_037",
+      "name": "破围名将",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_038",
+      "name": "奇谋郡侯",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_039",
+      "name": "镇军国柱",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_040",
+      "name": "八阵定襄公",
+      "family": "军略",
+      "unlock": {
+        "metric": "library_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_041",
+      "name": "津渡使",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_042",
+      "name": "河渠伯",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_043",
+      "name": "巡江侯",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_044",
+      "name": "通漕都尉",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_045",
+      "name": "护粮亭侯",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_046",
+      "name": "百舸都督",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_047",
+      "name": "凌波乡侯",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_048",
+      "name": "江汉转运卿",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_049",
+      "name": "东南镇海侯",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_050",
+      "name": "万舟济川公",
+      "family": "漕运",
+      "unlock": {
+        "metric": "treasury_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_051",
+      "name": "城门校尉",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_052",
+      "name": "望楼伯",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_053",
+      "name": "拒马乡侯",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_054",
+      "name": "北门都护",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_055",
+      "name": "固垒侯",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_056",
+      "name": "铁壁金吾",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_057",
+      "name": "磐石郡伯",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_058",
+      "name": "守阙名卿",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_059",
+      "name": "长城镇守侯",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_060",
+      "name": "四镇安疆公",
+      "family": "守城",
+      "unlock": {
+        "metric": "excavation_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_061",
+      "name": "经生祭酒",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 14
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_062",
+      "name": "青简伯",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_063",
+      "name": "校书侯",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 42
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_064",
+      "name": "东观学士",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 56
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_065",
+      "name": "明经亭侯",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 70
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_066",
+      "name": "石渠博士",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 84
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_067",
+      "name": "文林乡侯",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 98
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_068",
+      "name": "通儒国卿",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 112
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_069",
+      "name": "经世名侯",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 126
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_070",
+      "name": "群贤文宣公",
+      "family": "书院",
+      "unlock": {
+        "metric": "pasture_victories",
+        "at_least": 140
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_071",
+      "name": "司仪使",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 40
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_072",
+      "name": "青绶伯",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 80
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_073",
+      "name": "执节侯",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 120
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_074",
+      "name": "奉常学士",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 160
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_075",
+      "name": "金册亭侯",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_076",
+      "name": "司礼国卿",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 240
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_077",
+      "name": "明堂乡侯",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 280
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_078",
+      "name": "鸣玉礼官",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 320
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_079",
+      "name": "礼贤郡公",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 360
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_080",
+      "name": "九宾赞礼公",
+      "family": "典礼",
+      "unlock": {
+        "metric": "main_stage_highest",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_081",
+      "name": "破虏先锋",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 4
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_082",
+      "name": "合围伯",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 8
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_083",
+      "name": "沮敌亭侯",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 12
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_084",
+      "name": "追锋都尉",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 16
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_085",
+      "name": "荡寇乡侯",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 20
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_086",
+      "name": "折冲名将",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 24
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_087",
+      "name": "决胜侯",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 28
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_088",
+      "name": "定远国卿",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 32
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_089",
+      "name": "山河柱石",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 36
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_090",
+      "name": "万里靖边公",
+      "family": "战功",
+      "unlock": {
+        "metric": "elite_distinct_first_wins",
+        "at_least": 40
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_091",
+      "name": "驿传使",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 50
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_092",
+      "name": "巡方伯",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 100
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_093",
+      "name": "抚远亭侯",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 150
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_094",
+      "name": "宣威使者",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 200
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_095",
+      "name": "安边乡侯",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 250
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_096",
+      "name": "怀远都护",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 300
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_097",
+      "name": "开府名卿",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 350
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    },
+    {
+      "id": "honor_098",
+      "name": "经略郡侯",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 400
+      },
+      "permanent_bonus_bp": {
+        "ATK": 8
+      }
+    },
+    {
+      "id": "honor_099",
+      "name": "镇抚诸州",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 450
+      },
+      "permanent_bonus_bp": {
+        "HP": 8
+      }
+    },
+    {
+      "id": "honor_100",
+      "name": "九州经略公",
+      "family": "经略",
+      "unlock": {
+        "metric": "tower_highest",
+        "at_least": 500
+      },
+      "permanent_bonus_bp": {
+        "DEF": 8
+      }
+    }
+  ],
+  "metric_definitions": [
+    {
+      "id": "main_stage_highest",
+      "basis": "主线最高连续首通关号",
+      "counter": "historical_max",
+      "event": "main_stage_clear",
+      "value_field": "stage_id",
+      "match": {}
+    },
+    {
+      "id": "elite_distinct_first_wins",
+      "basis": "不同精英关首通数",
+      "counter": "distinct_count",
+      "event": "elite_stage_clear",
+      "value_field": "elite_id",
+      "match": {
+        "first_clear": true
+      }
+    },
+    {
+      "id": "tower_highest",
+      "basis": "过关斩将最高层",
+      "counter": "historical_max",
+      "event": "tower_floor_clear",
+      "value_field": "floor",
+      "match": {}
+    },
+    {
+      "id": "daily_dungeon_victories",
+      "basis": "任意日常副本胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success"
+      }
+    },
+    {
+      "id": "sheji_held_minutes",
+      "basis": "累计结算的社稷占领分钟",
+      "counter": "floor_total_seconds_divided_by_60",
+      "event": "sheji_income_settled",
+      "value_field": "newly_settled_seconds",
+      "match": {}
+    },
+    {
+      "id": "training_victories",
+      "basis": "演武练兵胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "training"
+      }
+    },
+    {
+      "id": "library_victories",
+      "basis": "卧龙藏书胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "library"
+      }
+    },
+    {
+      "id": "treasury_victories",
+      "basis": "铜雀敛财胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "treasury"
+      }
+    },
+    {
+      "id": "excavation_victories",
+      "basis": "摸金校尉胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "excavation"
+      }
+    },
+    {
+      "id": "pasture_victories",
+      "basis": "塞外牧马胜利或扫荡次数",
+      "counter": "lifetime_sum",
+      "event": "daily_dungeon_settled",
+      "value_field": "victory_count",
+      "match": {
+        "result": "success",
+        "dungeon_id": "pasture"
+      }
+    }
+  ],
+  "progression": {
+    "initial_rank": 0,
+    "first_unlock_day": 5,
+    "xp_item": {
+      "item_id": "merit_badge",
+      "xp_each": 1
+    },
+    "apply": "已入账功勋经验跨过门槛即自动晋升，可跨多阶。只扣到顶阶所需功勋，没投入的功勋章留在背包。所有等级、称号与奖励跨赛季保留。",
+    "earned_in": [
+      "sheji",
+      "sandtable",
+      "imperial"
+    ],
+    "stats": "常规只结算当前阶 army_bonus_bp。特殊爵位首次获得即计入永久基础属性，同名一次；展示称号单独选择。",
+    "unranked": {
+      "rank": 0,
+      "name": "未授官",
+      "pvp_band": 0,
+      "army_bonus_bp": {
+        "ATK": 0,
+        "HP": 0
+      }
+    }
+  },
+  "pvp": {
+    "band_difference_bonus_bp": 150,
+    "maximum_bonus_bp": 1200,
+    "formula": "每次造成伤害读取伤害来源及目标的官爵段位。额外伤害基点=min(1200,max(0,来源.pvp_band−目标.pvp_band)×150)。反击交换来源与目标。未授官取段0。特殊爵位不参与压制。"
+  },
+  "legacy": {
+    "rank_by_old_rank": [
+      0,
+      1,
+      16,
+      26,
+      31,
+      41,
+      46,
+      56,
+      71,
+      91,
+      96,
+      111,
+      116,
+      121,
+      126,
+      146,
+      186,
+      191,
+      200
+    ],
+    "old_band_names": [
+      "亭长",
+      "县令",
+      "都尉",
+      "校尉",
+      "太守",
+      "刺史",
+      "偏将军",
+      "荡寇将军",
+      "征东将军",
+      "镇西将军",
+      "卫将军",
+      "车骑将军",
+      "骠骑将军",
+      "大将军",
+      "大司马",
+      "州牧王",
+      "三国王",
+      "汉丞相"
+    ],
+    "transfer": "旧官职18阶依次保留等价压制段，计入对应新阶累计经验，旧汉丞相为200阶。不再扣旧功勋，转账幂等。旧活动称号仍按商品的同类取最高规则单独结算；不再映射成特殊爵位叠加。"
+  },
+  "unique_claim_key": [
+    "account_id",
+    "special_id"
+  ],
+  "full_special_collection_bonus_bp": {
+    "ATK": 240,
+    "HP": 320,
+    "DEF": 240
+  },
+  "settlement": {
+    "unlock_key": [
+      "account_id",
+      "special_id"
+    ],
+    "progress_key": [
+      "account_id",
+      "event_id"
+    ],
+    "batch": "扫荡按有效胜利次数，历史最高与首通以持久记录补录。离线持城以结算的净秒累计，不逐段取整。",
+    "grant": "特殊资格、拥有记录、属性版本同事务入账；遇到已拥有条目返回已领取。重复投放无额外属性。",
+    "snapshots": "占领中与战斗中的阵容读取既有快照；下一次部署或开战才取新值。"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Sanguo.Sheji",
+  "rootNamespace": "Sanguo.Domains.Sheji",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.Network",
+    "Sanguo.BattlePlayer",
+    "Sanguo.SandboxShared"
+  ],
+  "noEngineReferences": true
+}

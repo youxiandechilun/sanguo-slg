@@ -1,0 +1,687 @@
+{
+  "version": "3.4",
+  "scale_mode": "trillion_visual_burst",
+  "account_level_system": {
+    "min_level": 1,
+    "max_level": 200,
+    "hero_level_rule": "各品质武将等级上限=min(主公等级,200)，资质影响升级增量。",
+    "equip_level_rule": "min(300, floor(account_level * 1.5))",
+    "barrack_level_rule": "account_level",
+    "exp_per_stamina": 10
+  },
+  "unified_caps": {
+    "max_level": 200,
+    "max_break": 18,
+    "max_cultivation": 15,
+    "max_star": 5,
+    "max_hero_aptitude_training": 20,
+    "max_hero_divine": 18,
+    "max_hero_awakening": 15
+  },
+  "permanent_quality_caps": {
+    "white": {
+      "label": "偏将",
+      "aptitude": 6,
+      "prefix": "偏将·",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 0.35,
+      "max_cultivation_mul": 1.4,
+      "unlock_weapon": false
+    },
+    "green": {
+      "label": "校尉",
+      "aptitude": 10,
+      "prefix": "校尉·",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 0.65,
+      "max_cultivation_mul": 2.6,
+      "unlock_weapon": false
+    },
+    "blue": {
+      "label": "良将",
+      "aptitude": 12,
+      "prefix": "骁锐·",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 1.0,
+      "max_cultivation_mul": 4.5,
+      "unlock_weapon": false
+    },
+    "purple": {
+      "label": "名将",
+      "aptitude": 15,
+      "prefix": "破军·",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 2.2,
+      "max_cultivation_mul": 11.0,
+      "unlock_weapon": false
+    },
+    "red": {
+      "label": "无双",
+      "aptitude": 18,
+      "prefix": "无双·",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 4.2,
+      "max_cultivation_mul": 24.0,
+      "unlock_weapon": true,
+      "weapon_cap": 15
+    },
+    "gold": {
+      "label": "至尊",
+      "aptitude": 22,
+      "prefix": "四字至尊尊号",
+      "can_upgrade_quality": false,
+      "max_level": 200,
+      "max_break": 18,
+      "max_cultivation": 15,
+      "base_mul": 8.5,
+      "max_cultivation_mul": 60.0,
+      "unlock_weapon": true,
+      "weapon_cap": 30
+    }
+  },
+  "modules": [
+    {
+      "id": 1,
+      "dim": "hero",
+      "name": "武将等级",
+      "weight_pct": 4.8,
+      "unlock_day": 1,
+      "whale_leverage": 1.25,
+      "catalog_ref": "hero_growth.json",
+      "feature": "level"
+    },
+    {
+      "id": 2,
+      "dim": "hero",
+      "name": "神将突破（18阶）",
+      "weight_pct": 4.0,
+      "unlock_day": 1,
+      "whale_leverage": 1.4,
+      "catalog_ref": "hero_growth.json",
+      "feature": "divine"
+    },
+    {
+      "id": 3,
+      "dim": "hero",
+      "name": "觉醒（15阶）",
+      "weight_pct": 9.6,
+      "unlock_day": 1,
+      "whale_leverage": 3.0,
+      "catalog_ref": "hero_growth.json",
+      "feature": "awakening"
+    },
+    {
+      "id": 4,
+      "dim": "hero",
+      "name": "技能升级(被动+大招)",
+      "weight_pct": 3.2,
+      "unlock_day": 1,
+      "whale_leverage": 1.6,
+      "feature": "skill"
+    },
+    {
+      "id": 5,
+      "dim": "hero",
+      "name": "武将天赋树",
+      "weight_pct": 2.4,
+      "unlock_day": 6,
+      "whale_leverage": 1.85,
+      "feature": "talent"
+    },
+    {
+      "id": 6,
+      "dim": "hero",
+      "name": "自由锦囊槽",
+      "weight_pct": 3.2,
+      "unlock_day": 3,
+      "whale_leverage": 2.0,
+      "feature": "stratagem"
+    },
+    {
+      "id": 7,
+      "dim": "hero",
+      "name": "四件套强化",
+      "weight_pct": 4.0,
+      "unlock_day": 1,
+      "whale_leverage": 1.4,
+      "feature": "hero_artifact"
+    },
+    {
+      "id": 8,
+      "dim": "hero",
+      "name": "装备精炼升品",
+      "weight_pct": 3.2,
+      "unlock_day": 3,
+      "whale_leverage": 1.95,
+      "feature": "hero_artifact"
+    },
+    {
+      "id": 9,
+      "dim": "hero",
+      "name": "装备词条洗练",
+      "weight_pct": 3.6,
+      "unlock_day": 16,
+      "whale_leverage": 2.5,
+      "feature": "hero_artifact"
+    },
+    {
+      "id": 10,
+      "dim": "hero",
+      "name": "武将灵玉镶嵌",
+      "weight_pct": 2.8,
+      "unlock_day": 4,
+      "whale_leverage": 2.15,
+      "catalog_ref": "gem_catalog.json",
+      "feature": "jade"
+    },
+    {
+      "id": 11,
+      "dim": "hero",
+      "name": "武将神器与专属器形",
+      "weight_pct": 4.8,
+      "unlock_day": 11,
+      "whale_leverage": 2.6,
+      "catalog_ref": "hero_growth.json",
+      "feature": "hero_artifact"
+    },
+    {
+      "id": 12,
+      "dim": "hero",
+      "name": "将印兵符",
+      "weight_pct": 2.4,
+      "unlock_day": 12,
+      "whale_leverage": 2.0,
+      "feature": "seal"
+    },
+    {
+      "id": 13,
+      "dim": "lord",
+      "name": "四大兵营等级",
+      "weight_pct": 4.8,
+      "unlock_day": 1,
+      "whale_leverage": 1.45,
+      "feature": "barracks"
+    },
+    {
+      "id": 14,
+      "dim": "lord",
+      "name": "特种兵进阶",
+      "weight_pct": 4.0,
+      "unlock_day": 8,
+      "whale_leverage": 2.25,
+      "feature": "special_troops"
+    },
+    {
+      "id": 15,
+      "dim": "lord",
+      "name": "攻城军械",
+      "weight_pct": 1.6,
+      "unlock_day": 13,
+      "whale_leverage": 1.85,
+      "feature": "siege"
+    },
+    {
+      "id": 16,
+      "dim": "lord",
+      "name": "军阵研习",
+      "weight_pct": 2.4,
+      "unlock_day": 7,
+      "whale_leverage": 1.65,
+      "feature": "formation"
+    },
+    {
+      "id": 17,
+      "dim": "lord",
+      "name": "主公共享坐骑",
+      "weight_pct": 3.2,
+      "unlock_day": 6,
+      "whale_leverage": 2.15,
+      "catalog_ref": "mount_catalog.json",
+      "feature": "mount"
+    },
+    {
+      "id": 18,
+      "dim": "lord",
+      "name": "传世珍宝",
+      "weight_pct": 3.2,
+      "unlock_day": 18,
+      "whale_leverage": 2.45,
+      "catalog_ref": "treasure_catalog.json",
+      "feature": "treasure"
+    },
+    {
+      "id": 19,
+      "dim": "lord",
+      "name": "军师幕僚助战",
+      "weight_pct": 2.8,
+      "unlock_day": 20,
+      "whale_leverage": 2.35,
+      "catalog_ref": "advisors_catalog.json",
+      "feature": "advisor"
+    },
+    {
+      "id": 20,
+      "dim": "lord",
+      "name": "红颜府邸羁绊",
+      "weight_pct": 2.0,
+      "unlock_day": 14,
+      "whale_leverage": 1.9,
+      "catalog_ref": "residence_catalog.json",
+      "feature": "residence"
+    },
+    {
+      "id": 21,
+      "dim": "lord",
+      "name": "点将录图鉴",
+      "weight_pct": 2.4,
+      "unlock_day": 1,
+      "whale_leverage": 2.05,
+      "feature": "codex"
+    },
+    {
+      "id": 22,
+      "dim": "lord",
+      "name": "名将列传共鸣（全局）",
+      "weight_pct": 2.0,
+      "unlock_day": 2,
+      "whale_leverage": 2.05,
+      "feature": "chronicles"
+    },
+    {
+      "id": 23,
+      "dim": "lord",
+      "name": "官职爵位",
+      "weight_pct": 2.0,
+      "unlock_day": 5,
+      "whale_leverage": 1.95,
+      "catalog_ref": "nobility_catalog.json",
+      "feature": "nobility"
+    },
+    {
+      "id": 24,
+      "dim": "lord",
+      "name": "太学院科技",
+      "weight_pct": 1.6,
+      "unlock_day": 4,
+      "whale_leverage": 1.35,
+      "catalog_ref": "academy_rules.json",
+      "feature": "academy"
+    },
+    {
+      "id": 25,
+      "name": "资质潜力",
+      "weight_pct": 2,
+      "unlock_day": 1,
+      "catalog_ref": "hero_growth.json",
+      "dim": "hero",
+      "feature": "aptitude"
+    },
+    {
+      "id": 26,
+      "name": "武将升星",
+      "weight_pct": 4,
+      "unlock_day": 1,
+      "catalog_ref": "hero_growth.json",
+      "dim": "hero",
+      "feature": "stars"
+    },
+    {
+      "id": 27,
+      "name": "双将星级羁绊",
+      "weight_pct": 2,
+      "unlock_day": 2,
+      "catalog_ref": "hero_growth.json",
+      "dim": "hero",
+      "feature": "hero_bonds"
+    },
+    {
+      "id": 28,
+      "name": "主公十二件装备",
+      "weight_pct": 3,
+      "unlock_day": 2,
+      "catalog_ref": "lord_equipment.json",
+      "dim": "lord",
+      "feature": "lord_equipment"
+    },
+    {
+      "id": 29,
+      "name": "军旗升星",
+      "weight_pct": 2,
+      "unlock_day": 4,
+      "catalog_ref": "lord_equipment.json",
+      "dim": "lord",
+      "feature": "banner"
+    },
+    {
+      "id": 30,
+      "name": "炼魂",
+      "weight_pct": 2,
+      "unlock_day": 8,
+      "catalog_ref": "lord_equipment.json",
+      "dim": "lord",
+      "feature": "soul"
+    },
+    {
+      "id": 31,
+      "name": "主公神器",
+      "weight_pct": 2.5,
+      "unlock_day": 11,
+      "catalog_ref": "lord_collections.json",
+      "dim": "lord",
+      "feature": "lord_artifacts"
+    },
+    {
+      "id": 32,
+      "name": "古物",
+      "weight_pct": 2.5,
+      "unlock_day": 14,
+      "catalog_ref": "lord_collections.json",
+      "dim": "lord",
+      "feature": "antiques"
+    }
+  ],
+  "milestones_team_power": [
+    {
+      "day": 1,
+      "f2p_acc_lv": 30,
+      "whale_acc_lv": 38,
+      "f2p": 250000,
+      "monthly": 620000,
+      "mid_spender": 1350000,
+      "whale": 2800000
+    },
+    {
+      "day": 7,
+      "f2p_acc_lv": 65,
+      "whale_acc_lv": 80,
+      "f2p": 18000000,
+      "monthly": 48000000,
+      "mid_spender": 105000000,
+      "whale": 220000000
+    },
+    {
+      "day": 30,
+      "f2p_acc_lv": 110,
+      "whale_acc_lv": 130,
+      "f2p": 450000000,
+      "monthly": 1250000000,
+      "mid_spender": 2800000000,
+      "whale": 6200000000
+    },
+    {
+      "day": 90,
+      "f2p_acc_lv": 150,
+      "whale_acc_lv": 172,
+      "f2p": 6500000000,
+      "monthly": 19500000000,
+      "mid_spender": 46000000000,
+      "whale": 98000000000
+    },
+    {
+      "day": 180,
+      "f2p_acc_lv": 180,
+      "whale_acc_lv": 200,
+      "f2p": 120000000000,
+      "monthly": 420000000000,
+      "mid_spender": 1080000000000,
+      "whale": 2100000000000
+    }
+  ],
+  "stat_baking": {
+    "ratio_unit": "0.15表示15%。成长线权重用于产品配比和回归参考，不作为战斗中再次相乘的系数。",
+    "base_order": [
+      "读取武将表一级面板，按原生资质、兵种、潜力和等级曲线添加等级净增量；一级不重复乘资质系数。",
+      "对生命、攻击、防御应用当前觉醒累计倍率，再应用神将突破的四维累计增幅。",
+      "加个人装备及灵玉固定值，再合并个人百分比，包括本将当前星级、个人神器以及适用于该武将的双将羁绊。相同星级奖励或关系只算一次。",
+      "兵种、军阵和主公全局效果按各自条件从同一账号快照读取；每个来源对适用方阵计一次。主公坐骑、装备、军旗、炼魂、80件神器与80件古物不经过武将重生账。",
+      "应用战斗属性上限与最终取整，已开始的战斗保留配置版本。"
+    ],
+    "snapshot_key": "角色＋阵容种类＋养成版本＋配置版本；更新养成使后续快照失效，已开打战报保持原快照。",
+    "targets_are": "milestones_team_power 为阶段平衡目标，实际六人阵容按战力公式单将求值后相加。",
+    "long_term": "武将灵玉用无灵玉快照，主公装备宝石另走全局乘区。主公三条普通进阶线各取当前阶快照，收藏按唯一藏品ID，府邸和科技按对应领域的汇总规则生效。",
+    "hero_pipeline_ref": "hero_growth.json.bookkeeping.stat_pipeline"
+  },
+  "growth_classes": [
+    {
+      "id": "hero",
+      "name": "武将养成",
+      "ownership": "投入与武将ID/实例、其装备或两名参与羁绊的武将关联。切换阵容后随实际出战者结算。",
+      "features": [
+        {
+          "id": "aptitude",
+          "label": "资质",
+          "modules": [
+            25
+          ]
+        },
+        {
+          "id": "level",
+          "label": "等级",
+          "modules": [
+            1
+          ]
+        },
+        {
+          "id": "skill",
+          "label": "技能升级",
+          "modules": [
+            4
+          ]
+        },
+        {
+          "id": "stars",
+          "label": "升星",
+          "modules": [
+            26
+          ]
+        },
+        {
+          "id": "hero_bonds",
+          "label": "武将星级羁绊",
+          "modules": [
+            27
+          ]
+        },
+        {
+          "id": "talent",
+          "label": "天赋",
+          "modules": [
+            5
+          ]
+        },
+        {
+          "id": "hero_artifact",
+          "label": "武将神器与个人装备",
+          "modules": [
+            7,
+            8,
+            9,
+            11
+          ]
+        },
+        {
+          "id": "divine",
+          "label": "神将突破",
+          "modules": [
+            2
+          ]
+        },
+        {
+          "id": "awakening",
+          "label": "觉醒",
+          "modules": [
+            3
+          ]
+        },
+        {
+          "id": "jade",
+          "label": "灵玉镶嵌",
+          "modules": [
+            10
+          ]
+        },
+        {
+          "id": "stratagem",
+          "label": "自由锦囊",
+          "modules": [
+            6
+          ]
+        },
+        {
+          "id": "seal",
+          "label": "将印兵符",
+          "modules": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lord",
+      "name": "主公养成",
+      "ownership": "同一账号培养一次，主公效果对所有符合条件的上阵武将或玩法生效。五套编队共读一份主公养成记录。",
+      "features": [
+        {
+          "id": "treasure",
+          "label": "宝物（传世珍宝）",
+          "modules": [
+            18
+          ]
+        },
+        {
+          "id": "mount",
+          "label": "坐骑",
+          "modules": [
+            17
+          ]
+        },
+        {
+          "id": "nobility",
+          "label": "爵位",
+          "modules": [
+            23
+          ]
+        },
+        {
+          "id": "lord_equipment",
+          "label": "主公装备",
+          "modules": [
+            28
+          ]
+        },
+        {
+          "id": "banner",
+          "label": "军旗",
+          "modules": [
+            29
+          ]
+        },
+        {
+          "id": "soul",
+          "label": "炼魂",
+          "modules": [
+            30
+          ]
+        },
+        {
+          "id": "lord_artifacts",
+          "label": "主公神器",
+          "modules": [
+            31
+          ]
+        },
+        {
+          "id": "antiques",
+          "label": "古物",
+          "modules": [
+            32
+          ]
+        },
+        {
+          "id": "barracks",
+          "label": "四大兵营",
+          "modules": [
+            13
+          ]
+        },
+        {
+          "id": "special_troops",
+          "label": "特种兵",
+          "modules": [
+            14
+          ]
+        },
+        {
+          "id": "siege",
+          "label": "攻城军械",
+          "modules": [
+            15
+          ]
+        },
+        {
+          "id": "formation",
+          "label": "军阵研习",
+          "modules": [
+            16
+          ]
+        },
+        {
+          "id": "advisor",
+          "label": "军师幕僚",
+          "modules": [
+            19
+          ]
+        },
+        {
+          "id": "residence",
+          "label": "红颜府邸",
+          "modules": [
+            20
+          ]
+        },
+        {
+          "id": "codex",
+          "label": "点将录图鉴",
+          "modules": [
+            21
+          ]
+        },
+        {
+          "id": "chronicles",
+          "label": "名将列传共鸣",
+          "modules": [
+            22
+          ]
+        },
+        {
+          "id": "academy",
+          "label": "太学院科技",
+          "modules": [
+            24
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy_key_names": {
+    "max_break": "神将突破上限",
+    "max_cultivation": "觉醒上限",
+    "max_cultivation_mul": "觉醒满阶倍率，旧键仅用于兼容既有武将表和战报。"
+  },
+  "weight_basis": "v3.4 设计占比合计100%，用于检查内容分配。原24行按旧占比的80%保留，新增8行合计20%，不作为运行时属性系数。"
+}

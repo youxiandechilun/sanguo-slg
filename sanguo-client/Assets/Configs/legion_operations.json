@@ -1,0 +1,273 @@
+{
+  "version": "3.2",
+  "legion": {
+    "create_level": 25,
+    "create_gold": 500,
+    "create_vip_discount_level": 2,
+    "discounted_create_gold": 200,
+    "pre_merge_capacity": 8,
+    "post_merge_capacity": 10,
+    "leave_cooldown_hours": 4,
+    "leader_inactive_hours": 72,
+    "deputies": 1,
+    "permissions": {
+      "leader": [
+        "approve",
+        "remove",
+        "promote",
+        "transfer",
+        "register",
+        "assign_camp",
+        "disband",
+        "announce"
+      ],
+      "deputy": [
+        "approve",
+        "remove_member",
+        "register",
+        "assign_camp",
+        "announce"
+      ],
+      "member": [
+        "apply_event",
+        "contribute",
+        "bid"
+      ]
+    },
+    "checkin": {
+      "daily_limit": 1,
+      "tiers": [
+        {
+          "currency": "copper",
+          "cost": 10000,
+          "progress": 10
+        },
+        {
+          "currency": "gold",
+          "cost": 30,
+          "progress": 20
+        }
+      ],
+      "daily_chests": [
+        {
+          "progress": 20,
+          "items": {
+            "wash_stone": 2
+          }
+        },
+        {
+          "progress": 40,
+          "items": {
+            "equip_stone": 10
+          }
+        },
+        {
+          "progress": 70,
+          "items": {
+            "tiger_tally": 2
+          }
+        }
+      ]
+    },
+    "research": {
+      "max_level": 10,
+      "branches": [
+        {
+          "id": "attack",
+          "stat": "attack_pct",
+          "basis_points_per_level": 20
+        },
+        {
+          "id": "defense",
+          "stat": "defense_pct",
+          "basis_points_per_level": 20
+        },
+        {
+          "id": "siege",
+          "stat": "gate_damage_pct",
+          "basis_points_per_level": 100
+        }
+      ],
+      "donation_copper_per_point": 1000,
+      "max_daily_points_per_member": 30,
+      "required_points_by_next_level": [
+        30,
+        50,
+        75,
+        105,
+        140,
+        180,
+        225,
+        275,
+        330,
+        400
+      ]
+    },
+    "boss": {
+      "window": [
+        "19:30",
+        "19:45"
+      ],
+      "daily_attempts": 2,
+      "max_hp_per_active_member_power": 12,
+      "contribution_qualifier_hits": 1,
+      "participation_items": {
+        "wash_stone": 3
+      },
+      "clear_items": {
+        "tiger_tally": 2
+      }
+    }
+  },
+  "merge": {
+    "min_sources": 2,
+    "max_sources": 4,
+    "candidate_max_7d_mean_dau": 20,
+    "reference_low_dau": 15,
+    "weekday": 1,
+    "weekday_standard": "ISO_8601",
+    "registration_on_reopen": "resume_open_windows_using_source_week_and_deadline",
+    "sheji_rollover": "settle_source_week_once_at_monday_0000_then_open_neutral_target_cities_after_routing",
+    "start": "01:00",
+    "deadline": "05:00",
+    "abort_before_commit_on_mismatch": true,
+    "origin_identity_preserved": true,
+    "rename_items": [
+      "rename_card",
+      "legion_rename_token"
+    ],
+    "archive_all_of": {
+      "offline_days_min": 30,
+      "account_level_max": 15,
+      "rmb_total_max": 0,
+      "legion_absent": true
+    },
+    "steps": [
+      "snapshot_and_freeze",
+      "settle_once",
+      "restore_and_check_staging",
+      "route_atomically",
+      "rebuild_indexes",
+      "reopen"
+    ]
+  },
+  "social": {
+    "channels": [
+      "world",
+      "legion",
+      "whisper",
+      "system"
+    ],
+    "world_min_level": 20,
+    "stranger_whisper_min_level": 20,
+    "world_interval_seconds": 3,
+    "whisper_interval_seconds": 1,
+    "max_chars": 160,
+    "friend_cap": 100,
+    "friend_request_daily_cap": 20,
+    "blacklist_cap": 100,
+    "duel_daily_reward": 0,
+    "normalize": "NFKC",
+    "risk_window_seconds": 300,
+    "distinct_stranger_recipients_threshold": 5,
+    "shadow_review_ttl_minutes": 30,
+    "risk_decision": [
+      {
+        "signals": [
+          "contact_identifier",
+          "external_trade_invite"
+        ],
+        "channel": [
+          "world",
+          "whisper",
+          "legion"
+        ],
+        "action": "hold_for_review"
+      },
+      {
+        "signals": [
+          "duplicate_text",
+          "distinct_stranger_threshold"
+        ],
+        "channel": [
+          "whisper"
+        ],
+        "action": "rate_limit_and_review"
+      }
+    ],
+    "appeal_channel": "customer_support",
+    "moderation_roles": [
+      "moderator",
+      "review_supervisor"
+    ]
+  },
+  "leaderboards": [
+    {"id":"power","entity":"player","sort":["strongest_saved_team_power_desc","first_reached_at_asc","player_id_asc"],"scope":"logical_server","period":"persistent","events":["formation_saved","stats_changed"],"award":"none"},
+    {"id":"sheji","entity":"player","sort_ref":"pvp_seasons.sheji.tie_order","scope":"logical_server","period":"iso_week","events":["city_score_accrued"],"award":"sheji_weekly"},
+    {"id":"sandtable","entity":"player","sort_ref":"sandtable_rules.score.tie_order","scope":"season_shard","period":"match","events":["sandtable_score"],"award":"sandtable_weekly"},
+    {"id":"legion","entity":"legion","sort":["member_primary_power_sum_desc","first_reached_at_asc","legion_id_asc"],"scope":"logical_server","period":"persistent","events":["legion_member_changed","stats_changed"],"award":"none"}
+  ],
+  "notices": {
+    "max_visible_queue":5,"display_seconds":5,"collapse_same_subject_seconds":30,
+    "triggers":[
+      {"id":"recharge_rank_changed","condition":"paid_rank_leader_changed_inside_top3","scope":"logical_server"},
+      {"id":"recruit_red","condition":"advanced_pool_awarded_regular_red","scope":"logical_server"},
+      {"id":"city_mythic_taken","condition":"mythic_city_owner_changed","scope":"logical_server"},
+      {"id":"terrain_highlight","condition":"wind_fire_spread_or_dam_released_or_first_rank_defeated","scope":"logical_server"},
+      {"id":"gear_highlight","condition":"first_double_red_affixes_or_weapon_level_30","scope":"logical_server"}
+    ]
+  },
+  "telemetry": {
+    "common": [
+      "event_id",
+      "logical_server_id",
+      "origin_server_id",
+      "player_id",
+      "server_time_utc",
+      "config_version"
+    ],
+    "events": {
+      "sandtable_register": [
+        "season_id",
+        "shard_id"
+      ],
+      "sandtable_tactic": [
+        "season_id",
+        "tactic",
+        "source_node",
+        "affected_units"
+      ],
+      "sandtable_score": [
+        "source_event_id",
+        "season_id",
+        "reason",
+        "score_delta"
+      ],
+      "imperial_result": [
+        "season_id",
+        "legion_id",
+        "division",
+        "rank",
+        "contribution"
+      ],
+      "auction_settle": [
+        "auction_id",
+        "lot_id",
+        "price_gold",
+        "tax_gold",
+        "paid_gold"
+      ],
+      "merge_commit": [
+        "batch_id",
+        "source_ids",
+        "target_id",
+        "ledger_delta"
+      ],
+      "chat_review": [
+        "case_id",
+        "rule_id",
+        "review_result"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5359 @@
+{
+  "version": "3.4",
+  "module_id": 17,
+  "unlock_server_day": 6,
+  "normal_progress": {
+    "owner": "account",
+    "one_track_per_owner": true,
+    "starting_rank": 1,
+    "starting_xp": 0,
+    "max_rank": 200,
+    "materials_xp": {
+      "horse_grass": 1,
+      "horse_token": 20
+    },
+    "materials_are_alternatives": true,
+    "advance": {
+      "trigger": "experience_threshold_reached",
+      "multi_rank": true,
+      "additional_required_items": [],
+      "consume_order": [
+        "horse_grass",
+        "horse_token"
+      ],
+      "cap_change_item": "horse_grass",
+      "return_unspent_inputs": true
+    },
+    "spent_formula": "经验与各材料等价值相加。新阶取 total_xp 不高于总经验的最高一行；一次喂养可穿过多个阈值，形态自动获得。中间阶不等待手动突破，没有额外道具条件。",
+    "cap_handling": "指定用量内先扣马草、再扣相马令，满阶后其余整件不扣。最后一枚相马令若超过满阶所需，扣该令并在同一事务返还剩余经验的等量马草（1～19），仅持相马令也可升至200阶。已满阶返回未消耗。",
+    "idempotency": "喂养按 account_id 与业务操作号记一次，背包扣料、主公坐骑累计经验、已解锁阶形、账号属性版本和找零同事务。更新冲突按当前账户经验重算。",
+    "stats_scope": "主公常规坐骑对账号下各出战方阵生效。只读取当前阶 army_stats 一次，HP/ATK/DEF 并入全军基础百分比，加算后乘一次；SPD_flat 为每个有效方阵加对应点数。在多个将、多队与镜像中不重复累叠。",
+    "at_max": {
+      "HP_bp": 600,
+      "ATK_bp": 400,
+      "DEF_bp": 400,
+      "SPD_flat": 20
+    },
+    "max_total_xp": 2003320,
+    "appearance": "主公可自动显示当前常规阶、固定账号已到达的常规阶或显示某个已藏特殊外观，所有角色共用账号图鉴。外观与骑乘特性、四槽马具、全军属性独立。",
+    "stable_groups": [
+      {
+        "id": "zhuojun",
+        "name": "涿郡乡牧",
+        "rank_min": 1,
+        "rank_max": 20,
+        "appearance": "乡里草鞍与麻缰，额鬃自然散开"
+      },
+      {
+        "id": "youzhou",
+        "name": "幽州驿路",
+        "rank_min": 21,
+        "rank_max": 40,
+        "appearance": "皮质驿鞍配小铜铃，腿侧有短程邮囊"
+      },
+      {
+        "id": "bingzhou",
+        "name": "并州骑营",
+        "rank_min": 41,
+        "rank_max": 60,
+        "appearance": "窄骑鞍与短辔，鬃尾束成战结"
+      },
+      {
+        "id": "liangzhou",
+        "name": "凉州马市",
+        "rank_min": 61,
+        "rank_max": 80,
+        "appearance": "毛毡披肩和革水袋，四蹄裹防沙绦"
+      },
+      {
+        "id": "ruying",
+        "name": "汝颍粮道",
+        "rank_min": 81,
+        "rank_max": 100,
+        "appearance": "辎重鞍带与青麻缰，鞍桥挂粮签"
+      },
+      {
+        "id": "jingxiang",
+        "name": "荆襄水岸",
+        "rank_min": 101,
+        "rank_max": 120,
+        "appearance": "油布马衣和竹节束带，便于渡浅水"
+      },
+      {
+        "id": "jiangdong",
+        "name": "江东舟师",
+        "rank_min": 121,
+        "rank_max": 140,
+        "appearance": "短鞍系舟绳，胸带缀小片贝饰"
+      },
+      {
+        "id": "bashu",
+        "name": "巴蜀栈道",
+        "rank_min": 141,
+        "rank_max": 160,
+        "appearance": "腹带配双侧栈道防滑钉，后鞍挂竹篓"
+      },
+      {
+        "id": "longyou",
+        "name": "陇右征骑",
+        "rank_min": 161,
+        "rank_max": 180,
+        "appearance": "边骑护胸与长缰，鞍旁垂熟羊皮"
+      },
+      {
+        "id": "hanque",
+        "name": "汉阙御厩",
+        "rank_min": 181,
+        "rank_max": 200,
+        "appearance": "漆鞍、朱缨与汉纹锦障泥"
+      }
+    ],
+    "d6_rank_metric": "主公账号常规阶取 min(10,floor(rank/2))，加活动所属角色的四个兵营等级之和。"
+  },
+  "regular_forms": [
+    {
+      "rank": 1,
+      "name": "桃园春驹",
+      "stable_id": "zhuojun",
+      "total_xp": 0,
+      "xp_from_previous": 0,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 3,
+        "ATK_bp": 2,
+        "DEF_bp": 2,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 2,
+      "name": "麦芒",
+      "stable_id": "zhuojun",
+      "total_xp": 40,
+      "xp_from_previous": 40,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 6,
+        "ATK_bp": 4,
+        "DEF_bp": 4,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 3,
+      "name": "小枣",
+      "stable_id": "zhuojun",
+      "total_xp": 100,
+      "xp_from_previous": 60,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 9,
+        "ATK_bp": 6,
+        "DEF_bp": 6,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 4,
+      "name": "红缨豆",
+      "stable_id": "zhuojun",
+      "total_xp": 160,
+      "xp_from_previous": 60,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 12,
+        "ATK_bp": 8,
+        "DEF_bp": 8,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 5,
+      "name": "露蹄",
+      "stable_id": "zhuojun",
+      "total_xp": 280,
+      "xp_from_previous": 120,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 15,
+        "ATK_bp": 10,
+        "DEF_bp": 10,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 6,
+      "name": "青桑",
+      "stable_id": "zhuojun",
+      "total_xp": 400,
+      "xp_from_previous": 120,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 18,
+        "ATK_bp": 12,
+        "DEF_bp": 12,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 7,
+      "name": "柳梢",
+      "stable_id": "zhuojun",
+      "total_xp": 600,
+      "xp_from_previous": 200,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 21,
+        "ATK_bp": 14,
+        "DEF_bp": 14,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 8,
+      "name": "榆钱",
+      "stable_id": "zhuojun",
+      "total_xp": 800,
+      "xp_from_previous": 200,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 24,
+        "ATK_bp": 16,
+        "DEF_bp": 16,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 9,
+      "name": "白额星",
+      "stable_id": "zhuojun",
+      "total_xp": 1100,
+      "xp_from_previous": 300,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 27,
+        "ATK_bp": 18,
+        "DEF_bp": 18,
+        "SPD_flat": 0
+      }
+    },
+    {
+      "rank": 10,
+      "name": "杏花斑",
+      "stable_id": "zhuojun",
+      "total_xp": 1400,
+      "xp_from_previous": 300,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 30,
+        "ATK_bp": 20,
+        "DEF_bp": 20,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 11,
+      "name": "槐影",
+      "stable_id": "zhuojun",
+      "total_xp": 1820,
+      "xp_from_previous": 420,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 33,
+        "ATK_bp": 22,
+        "DEF_bp": 22,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 12,
+      "name": "青团",
+      "stable_id": "zhuojun",
+      "total_xp": 2240,
+      "xp_from_previous": 420,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 36,
+        "ATK_bp": 24,
+        "DEF_bp": 24,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 13,
+      "name": "栗穗",
+      "stable_id": "zhuojun",
+      "total_xp": 2800,
+      "xp_from_previous": 560,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 39,
+        "ATK_bp": 26,
+        "DEF_bp": 26,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 14,
+      "name": "铜铃",
+      "stable_id": "zhuojun",
+      "total_xp": 3360,
+      "xp_from_previous": 560,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 42,
+        "ATK_bp": 28,
+        "DEF_bp": 28,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 15,
+      "name": "郊燕",
+      "stable_id": "zhuojun",
+      "total_xp": 4080,
+      "xp_from_previous": 720,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 45,
+        "ATK_bp": 30,
+        "DEF_bp": 30,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 16,
+      "name": "细雨蹄",
+      "stable_id": "zhuojun",
+      "total_xp": 4800,
+      "xp_from_previous": 720,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 48,
+        "ATK_bp": 32,
+        "DEF_bp": 32,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 17,
+      "name": "泥鳅",
+      "stable_id": "zhuojun",
+      "total_xp": 5700,
+      "xp_from_previous": 900,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 51,
+        "ATK_bp": 34,
+        "DEF_bp": 34,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 18,
+      "name": "黄犊犊",
+      "stable_id": "zhuojun",
+      "total_xp": 6600,
+      "xp_from_previous": 900,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 54,
+        "ATK_bp": 36,
+        "DEF_bp": 36,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 19,
+      "name": "新篁",
+      "stable_id": "zhuojun",
+      "total_xp": 7700,
+      "xp_from_previous": 1100,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 57,
+        "ATK_bp": 38,
+        "DEF_bp": 38,
+        "SPD_flat": 1
+      }
+    },
+    {
+      "rank": 20,
+      "name": "桃枝",
+      "stable_id": "zhuojun",
+      "total_xp": 8800,
+      "xp_from_previous": 1100,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 60,
+        "ATK_bp": 40,
+        "DEF_bp": 40,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 21,
+      "name": "蓟门青",
+      "stable_id": "youzhou",
+      "total_xp": 11050,
+      "xp_from_previous": 2250,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 63,
+        "ATK_bp": 42,
+        "DEF_bp": 42,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 22,
+      "name": "燕尾骢",
+      "stable_id": "youzhou",
+      "total_xp": 13351,
+      "xp_from_previous": 2301,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 66,
+        "ATK_bp": 44,
+        "DEF_bp": 44,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 23,
+      "name": "银鸦",
+      "stable_id": "youzhou",
+      "total_xp": 15704,
+      "xp_from_previous": 2353,
+      "appearance": {
+        "coat": "月白",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 69,
+        "ATK_bp": 46,
+        "DEF_bp": 46,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 24,
+      "name": "边笛",
+      "stable_id": "youzhou",
+      "total_xp": 18110,
+      "xp_from_previous": 2406,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 72,
+        "ATK_bp": 48,
+        "DEF_bp": 48,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 25,
+      "name": "短亭客",
+      "stable_id": "youzhou",
+      "total_xp": 20570,
+      "xp_from_previous": 2460,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 75,
+        "ATK_bp": 50,
+        "DEF_bp": 50,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 26,
+      "name": "传檄",
+      "stable_id": "youzhou",
+      "total_xp": 23084,
+      "xp_from_previous": 2514,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 78,
+        "ATK_bp": 52,
+        "DEF_bp": 52,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 27,
+      "name": "乌羽",
+      "stable_id": "youzhou",
+      "total_xp": 25653,
+      "xp_from_previous": 2569,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 81,
+        "ATK_bp": 54,
+        "DEF_bp": 54,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 28,
+      "name": "浅草白",
+      "stable_id": "youzhou",
+      "total_xp": 28278,
+      "xp_from_previous": 2625,
+      "appearance": {
+        "coat": "月白",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 84,
+        "ATK_bp": 56,
+        "DEF_bp": 56,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 29,
+      "name": "过苇",
+      "stable_id": "youzhou",
+      "total_xp": 30960,
+      "xp_from_previous": 2682,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 87,
+        "ATK_bp": 58,
+        "DEF_bp": 58,
+        "SPD_flat": 2
+      }
+    },
+    {
+      "rank": 30,
+      "name": "芦花雪",
+      "stable_id": "youzhou",
+      "total_xp": 33700,
+      "xp_from_previous": 2740,
+      "appearance": {
+        "coat": "月白",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 90,
+        "ATK_bp": 60,
+        "DEF_bp": 60,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 31,
+      "name": "松烟墨",
+      "stable_id": "youzhou",
+      "total_xp": 36498,
+      "xp_from_previous": 2798,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 93,
+        "ATK_bp": 62,
+        "DEF_bp": 62,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 32,
+      "name": "望烽",
+      "stable_id": "youzhou",
+      "total_xp": 39355,
+      "xp_from_previous": 2857,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 96,
+        "ATK_bp": 64,
+        "DEF_bp": 64,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 33,
+      "name": "早雁",
+      "stable_id": "youzhou",
+      "total_xp": 42272,
+      "xp_from_previous": 2917,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 99,
+        "ATK_bp": 66,
+        "DEF_bp": 66,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 34,
+      "name": "驿星",
+      "stable_id": "youzhou",
+      "total_xp": 45250,
+      "xp_from_previous": 2978,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 102,
+        "ATK_bp": 68,
+        "DEF_bp": 68,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 35,
+      "name": "拂柳青",
+      "stable_id": "youzhou",
+      "total_xp": 48290,
+      "xp_from_previous": 3040,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 105,
+        "ATK_bp": 70,
+        "DEF_bp": 70,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 36,
+      "name": "青石响",
+      "stable_id": "youzhou",
+      "total_xp": 51392,
+      "xp_from_previous": 3102,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 108,
+        "ATK_bp": 72,
+        "DEF_bp": 72,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 37,
+      "name": "朔月",
+      "stable_id": "youzhou",
+      "total_xp": 54557,
+      "xp_from_previous": 3165,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 111,
+        "ATK_bp": 74,
+        "DEF_bp": 74,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 38,
+      "name": "归燕",
+      "stable_id": "youzhou",
+      "total_xp": 57786,
+      "xp_from_previous": 3229,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 114,
+        "ATK_bp": 76,
+        "DEF_bp": 76,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 39,
+      "name": "遥铃",
+      "stable_id": "youzhou",
+      "total_xp": 61080,
+      "xp_from_previous": 3294,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 117,
+        "ATK_bp": 78,
+        "DEF_bp": 78,
+        "SPD_flat": 3
+      }
+    },
+    {
+      "rank": 40,
+      "name": "白翎",
+      "stable_id": "youzhou",
+      "total_xp": 64440,
+      "xp_from_previous": 3360,
+      "appearance": {
+        "coat": "月白",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 120,
+        "ATK_bp": 80,
+        "DEF_bp": 80,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 41,
+      "name": "雁门紫",
+      "stable_id": "bingzhou",
+      "total_xp": 67866,
+      "xp_from_previous": 3426,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 123,
+        "ATK_bp": 82,
+        "DEF_bp": 82,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 42,
+      "name": "飞霜毫",
+      "stable_id": "bingzhou",
+      "total_xp": 71359,
+      "xp_from_previous": 3493,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 126,
+        "ATK_bp": 84,
+        "DEF_bp": 84,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 43,
+      "name": "并刀青",
+      "stable_id": "bingzhou",
+      "total_xp": 74920,
+      "xp_from_previous": 3561,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 129,
+        "ATK_bp": 86,
+        "DEF_bp": 86,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 44,
+      "name": "照峡",
+      "stable_id": "bingzhou",
+      "total_xp": 78550,
+      "xp_from_previous": 3630,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 132,
+        "ATK_bp": 88,
+        "DEF_bp": 88,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 45,
+      "name": "铜蹄",
+      "stable_id": "bingzhou",
+      "total_xp": 82250,
+      "xp_from_previous": 3700,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 135,
+        "ATK_bp": 90,
+        "DEF_bp": 90,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 46,
+      "name": "赤褐骠",
+      "stable_id": "bingzhou",
+      "total_xp": 86020,
+      "xp_from_previous": 3770,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 138,
+        "ATK_bp": 92,
+        "DEF_bp": 92,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 47,
+      "name": "流沙墨",
+      "stable_id": "bingzhou",
+      "total_xp": 89861,
+      "xp_from_previous": 3841,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 141,
+        "ATK_bp": 94,
+        "DEF_bp": 94,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 48,
+      "name": "避石",
+      "stable_id": "bingzhou",
+      "total_xp": 93774,
+      "xp_from_previous": 3913,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 144,
+        "ATK_bp": 96,
+        "DEF_bp": 96,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 49,
+      "name": "棘针",
+      "stable_id": "bingzhou",
+      "total_xp": 97760,
+      "xp_from_previous": 3986,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 147,
+        "ATK_bp": 98,
+        "DEF_bp": 98,
+        "SPD_flat": 4
+      }
+    },
+    {
+      "rank": 50,
+      "name": "逐兔",
+      "stable_id": "bingzhou",
+      "total_xp": 101820,
+      "xp_from_previous": 4060,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 150,
+        "ATK_bp": 100,
+        "DEF_bp": 100,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 51,
+      "name": "骤雨点",
+      "stable_id": "bingzhou",
+      "total_xp": 105954,
+      "xp_from_previous": 4134,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 153,
+        "ATK_bp": 102,
+        "DEF_bp": 102,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 52,
+      "name": "苍狼鬃",
+      "stable_id": "bingzhou",
+      "total_xp": 110163,
+      "xp_from_previous": 4209,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 156,
+        "ATK_bp": 104,
+        "DEF_bp": 104,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 53,
+      "name": "麦铁",
+      "stable_id": "bingzhou",
+      "total_xp": 114448,
+      "xp_from_previous": 4285,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 159,
+        "ATK_bp": 106,
+        "DEF_bp": 106,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 54,
+      "name": "乌金豆",
+      "stable_id": "bingzhou",
+      "total_xp": 118810,
+      "xp_from_previous": 4362,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 162,
+        "ATK_bp": 108,
+        "DEF_bp": 108,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 55,
+      "name": "独石苍",
+      "stable_id": "bingzhou",
+      "total_xp": 123250,
+      "xp_from_previous": 4440,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 165,
+        "ATK_bp": 110,
+        "DEF_bp": 110,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 56,
+      "name": "黑松",
+      "stable_id": "bingzhou",
+      "total_xp": 127768,
+      "xp_from_previous": 4518,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 168,
+        "ATK_bp": 112,
+        "DEF_bp": 112,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 57,
+      "name": "烟岚青",
+      "stable_id": "bingzhou",
+      "total_xp": 132365,
+      "xp_from_previous": 4597,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 171,
+        "ATK_bp": 114,
+        "DEF_bp": 114,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 58,
+      "name": "抢风",
+      "stable_id": "bingzhou",
+      "total_xp": 137042,
+      "xp_from_previous": 4677,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 174,
+        "ATK_bp": 116,
+        "DEF_bp": 116,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 59,
+      "name": "擒星",
+      "stable_id": "bingzhou",
+      "total_xp": 141800,
+      "xp_from_previous": 4758,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 177,
+        "ATK_bp": 118,
+        "DEF_bp": 118,
+        "SPD_flat": 5
+      }
+    },
+    {
+      "rank": 60,
+      "name": "鹰哨",
+      "stable_id": "bingzhou",
+      "total_xp": 146640,
+      "xp_from_previous": 4840,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 180,
+        "ATK_bp": 120,
+        "DEF_bp": 120,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 61,
+      "name": "河西骝",
+      "stable_id": "liangzhou",
+      "total_xp": 151562,
+      "xp_from_previous": 4922,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 183,
+        "ATK_bp": 122,
+        "DEF_bp": 122,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 62,
+      "name": "酒泉金",
+      "stable_id": "liangzhou",
+      "total_xp": 156567,
+      "xp_from_previous": 5005,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 186,
+        "ATK_bp": 124,
+        "DEF_bp": 124,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 63,
+      "name": "武威雪",
+      "stable_id": "liangzhou",
+      "total_xp": 161656,
+      "xp_from_previous": 5089,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 189,
+        "ATK_bp": 126,
+        "DEF_bp": 126,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 64,
+      "name": "敦煌沙",
+      "stable_id": "liangzhou",
+      "total_xp": 166830,
+      "xp_from_previous": 5174,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 192,
+        "ATK_bp": 128,
+        "DEF_bp": 128,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 65,
+      "name": "张掖红",
+      "stable_id": "liangzhou",
+      "total_xp": 172090,
+      "xp_from_previous": 5260,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 195,
+        "ATK_bp": 130,
+        "DEF_bp": 130,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 66,
+      "name": "玉关烟",
+      "stable_id": "liangzhou",
+      "total_xp": 177436,
+      "xp_from_previous": 5346,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 198,
+        "ATK_bp": 132,
+        "DEF_bp": 132,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 67,
+      "name": "朔漠云",
+      "stable_id": "liangzhou",
+      "total_xp": 182869,
+      "xp_from_previous": 5433,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 201,
+        "ATK_bp": 134,
+        "DEF_bp": 134,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 68,
+      "name": "雪盐花",
+      "stable_id": "liangzhou",
+      "total_xp": 188390,
+      "xp_from_previous": 5521,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 204,
+        "ATK_bp": 136,
+        "DEF_bp": 136,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 69,
+      "name": "金盏儿",
+      "stable_id": "liangzhou",
+      "total_xp": 194000,
+      "xp_from_previous": 5610,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 207,
+        "ATK_bp": 138,
+        "DEF_bp": 138,
+        "SPD_flat": 6
+      }
+    },
+    {
+      "rank": 70,
+      "name": "戈壁银",
+      "stable_id": "liangzhou",
+      "total_xp": 199700,
+      "xp_from_previous": 5700,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 210,
+        "ATK_bp": 140,
+        "DEF_bp": 140,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 71,
+      "name": "黄羊角",
+      "stable_id": "liangzhou",
+      "total_xp": 205490,
+      "xp_from_previous": 5790,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 213,
+        "ATK_bp": 142,
+        "DEF_bp": 142,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 72,
+      "name": "追驼",
+      "stable_id": "liangzhou",
+      "total_xp": 211371,
+      "xp_from_previous": 5881,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 216,
+        "ATK_bp": 144,
+        "DEF_bp": 144,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 73,
+      "name": "葡萄青",
+      "stable_id": "liangzhou",
+      "total_xp": 217344,
+      "xp_from_previous": 5973,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 219,
+        "ATK_bp": 146,
+        "DEF_bp": 146,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 74,
+      "name": "断蓬",
+      "stable_id": "liangzhou",
+      "total_xp": 223410,
+      "xp_from_previous": 6066,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 222,
+        "ATK_bp": 148,
+        "DEF_bp": 148,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 75,
+      "name": "蓝田碧",
+      "stable_id": "liangzhou",
+      "total_xp": 229570,
+      "xp_from_previous": 6160,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 225,
+        "ATK_bp": 150,
+        "DEF_bp": 150,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 76,
+      "name": "旱雷",
+      "stable_id": "liangzhou",
+      "total_xp": 235824,
+      "xp_from_previous": 6254,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 228,
+        "ATK_bp": 152,
+        "DEF_bp": 152,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 77,
+      "name": "冷泉",
+      "stable_id": "liangzhou",
+      "total_xp": 242173,
+      "xp_from_previous": 6349,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 231,
+        "ATK_bp": 154,
+        "DEF_bp": 154,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 78,
+      "name": "银胡旋",
+      "stable_id": "liangzhou",
+      "total_xp": 248618,
+      "xp_from_previous": 6445,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 234,
+        "ATK_bp": 156,
+        "DEF_bp": 156,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 79,
+      "name": "望雪山",
+      "stable_id": "liangzhou",
+      "total_xp": 255160,
+      "xp_from_previous": 6542,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 237,
+        "ATK_bp": 158,
+        "DEF_bp": 158,
+        "SPD_flat": 7
+      }
+    },
+    {
+      "rank": 80,
+      "name": "凿空",
+      "stable_id": "liangzhou",
+      "total_xp": 261800,
+      "xp_from_previous": 6640,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 240,
+        "ATK_bp": 160,
+        "DEF_bp": 160,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 81,
+      "name": "许都枣",
+      "stable_id": "ruying",
+      "total_xp": 268538,
+      "xp_from_previous": 6738,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 243,
+        "ATK_bp": 162,
+        "DEF_bp": 162,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 82,
+      "name": "乌巢风",
+      "stable_id": "ruying",
+      "total_xp": 275375,
+      "xp_from_previous": 6837,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 246,
+        "ATK_bp": 164,
+        "DEF_bp": 164,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 83,
+      "name": "白马汀",
+      "stable_id": "ruying",
+      "total_xp": 282312,
+      "xp_from_previous": 6937,
+      "appearance": {
+        "coat": "月白",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 249,
+        "ATK_bp": 166,
+        "DEF_bp": 166,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 84,
+      "name": "官渡雨",
+      "stable_id": "ruying",
+      "total_xp": 289350,
+      "xp_from_previous": 7038,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 252,
+        "ATK_bp": 168,
+        "DEF_bp": 168,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 85,
+      "name": "延津青",
+      "stable_id": "ruying",
+      "total_xp": 296490,
+      "xp_from_previous": 7140,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 255,
+        "ATK_bp": 170,
+        "DEF_bp": 170,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 86,
+      "name": "陈仓粟",
+      "stable_id": "ruying",
+      "total_xp": 303732,
+      "xp_from_previous": 7242,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 258,
+        "ATK_bp": 172,
+        "DEF_bp": 172,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 87,
+      "name": "颍水光",
+      "stable_id": "ruying",
+      "total_xp": 311077,
+      "xp_from_previous": 7345,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 261,
+        "ATK_bp": 174,
+        "DEF_bp": 174,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 88,
+      "name": "夜运星",
+      "stable_id": "ruying",
+      "total_xp": 318526,
+      "xp_from_previous": 7449,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 264,
+        "ATK_bp": 176,
+        "DEF_bp": 176,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 89,
+      "name": "守仓栗",
+      "stable_id": "ruying",
+      "total_xp": 326080,
+      "xp_from_previous": 7554,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 267,
+        "ATK_bp": 178,
+        "DEF_bp": 178,
+        "SPD_flat": 8
+      }
+    },
+    {
+      "rank": 90,
+      "name": "辎车伴",
+      "stable_id": "ruying",
+      "total_xp": 333740,
+      "xp_from_previous": 7660,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 270,
+        "ATK_bp": 180,
+        "DEF_bp": 180,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 91,
+      "name": "敲辕",
+      "stable_id": "ruying",
+      "total_xp": 341506,
+      "xp_from_previous": 7766,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 273,
+        "ATK_bp": 182,
+        "DEF_bp": 182,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 92,
+      "name": "碎冰蹄",
+      "stable_id": "ruying",
+      "total_xp": 349379,
+      "xp_from_previous": 7873,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 276,
+        "ATK_bp": 184,
+        "DEF_bp": 184,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 93,
+      "name": "驮月",
+      "stable_id": "ruying",
+      "total_xp": 357360,
+      "xp_from_previous": 7981,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 279,
+        "ATK_bp": 186,
+        "DEF_bp": 186,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 94,
+      "name": "青刍",
+      "stable_id": "ruying",
+      "total_xp": 365450,
+      "xp_from_previous": 8090,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 282,
+        "ATK_bp": 188,
+        "DEF_bp": 188,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 95,
+      "name": "斜阳驳",
+      "stable_id": "ruying",
+      "total_xp": 373650,
+      "xp_from_previous": 8200,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 285,
+        "ATK_bp": 190,
+        "DEF_bp": 190,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 96,
+      "name": "燕麦香",
+      "stable_id": "ruying",
+      "total_xp": 381960,
+      "xp_from_previous": 8310,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 288,
+        "ATK_bp": 192,
+        "DEF_bp": 192,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 97,
+      "name": "伏枥赤",
+      "stable_id": "ruying",
+      "total_xp": 390381,
+      "xp_from_previous": 8421,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 291,
+        "ATK_bp": 194,
+        "DEF_bp": 194,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 98,
+      "name": "长亭雾",
+      "stable_id": "ruying",
+      "total_xp": 398914,
+      "xp_from_previous": 8533,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 294,
+        "ATK_bp": 196,
+        "DEF_bp": 196,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 99,
+      "name": "逆旅客",
+      "stable_id": "ruying",
+      "total_xp": 407560,
+      "xp_from_previous": 8646,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 297,
+        "ATK_bp": 198,
+        "DEF_bp": 198,
+        "SPD_flat": 9
+      }
+    },
+    {
+      "rank": 100,
+      "name": "麦浪",
+      "stable_id": "ruying",
+      "total_xp": 416320,
+      "xp_from_previous": 8760,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 300,
+        "ATK_bp": 200,
+        "DEF_bp": 200,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 101,
+      "name": "汉津雾",
+      "stable_id": "jingxiang",
+      "total_xp": 425194,
+      "xp_from_previous": 8874,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 303,
+        "ATK_bp": 202,
+        "DEF_bp": 202,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 102,
+      "name": "檀溪白",
+      "stable_id": "jingxiang",
+      "total_xp": 434183,
+      "xp_from_previous": 8989,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 306,
+        "ATK_bp": 204,
+        "DEF_bp": 204,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 103,
+      "name": "云梦泽",
+      "stable_id": "jingxiang",
+      "total_xp": 443288,
+      "xp_from_previous": 9105,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 309,
+        "ATK_bp": 206,
+        "DEF_bp": 206,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 104,
+      "name": "藕花青",
+      "stable_id": "jingxiang",
+      "total_xp": 452510,
+      "xp_from_previous": 9222,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 312,
+        "ATK_bp": 208,
+        "DEF_bp": 208,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 105,
+      "name": "鹿门岚",
+      "stable_id": "jingxiang",
+      "total_xp": 461850,
+      "xp_from_previous": 9340,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 315,
+        "ATK_bp": 210,
+        "DEF_bp": 210,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 106,
+      "name": "洞庭秋",
+      "stable_id": "jingxiang",
+      "total_xp": 471308,
+      "xp_from_previous": 9458,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 318,
+        "ATK_bp": 212,
+        "DEF_bp": 212,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 107,
+      "name": "江陵月",
+      "stable_id": "jingxiang",
+      "total_xp": 480885,
+      "xp_from_previous": 9577,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 321,
+        "ATK_bp": 214,
+        "DEF_bp": 214,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 108,
+      "name": "麾下柳",
+      "stable_id": "jingxiang",
+      "total_xp": 490582,
+      "xp_from_previous": 9697,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 324,
+        "ATK_bp": 216,
+        "DEF_bp": 216,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 109,
+      "name": "渚沙金",
+      "stable_id": "jingxiang",
+      "total_xp": 500400,
+      "xp_from_previous": 9818,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 327,
+        "ATK_bp": 218,
+        "DEF_bp": 218,
+        "SPD_flat": 10
+      }
+    },
+    {
+      "rank": 110,
+      "name": "芦汀雀",
+      "stable_id": "jingxiang",
+      "total_xp": 510340,
+      "xp_from_previous": 9940,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 330,
+        "ATK_bp": 220,
+        "DEF_bp": 220,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 111,
+      "name": "折荻",
+      "stable_id": "jingxiang",
+      "total_xp": 520402,
+      "xp_from_previous": 10062,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 333,
+        "ATK_bp": 222,
+        "DEF_bp": 222,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 112,
+      "name": "长坂烟",
+      "stable_id": "jingxiang",
+      "total_xp": 530587,
+      "xp_from_previous": 10185,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 336,
+        "ATK_bp": 224,
+        "DEF_bp": 224,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 113,
+      "name": "沔水蓝",
+      "stable_id": "jingxiang",
+      "total_xp": 540896,
+      "xp_from_previous": 10309,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 339,
+        "ATK_bp": 226,
+        "DEF_bp": 226,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 114,
+      "name": "晴川锦",
+      "stable_id": "jingxiang",
+      "total_xp": 551330,
+      "xp_from_previous": 10434,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 342,
+        "ATK_bp": 228,
+        "DEF_bp": 228,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 115,
+      "name": "踏蓼",
+      "stable_id": "jingxiang",
+      "total_xp": 561890,
+      "xp_from_previous": 10560,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 345,
+        "ATK_bp": 230,
+        "DEF_bp": 230,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 116,
+      "name": "越堤",
+      "stable_id": "jingxiang",
+      "total_xp": 572576,
+      "xp_from_previous": 10686,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 348,
+        "ATK_bp": 232,
+        "DEF_bp": 232,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 117,
+      "name": "石梁响",
+      "stable_id": "jingxiang",
+      "total_xp": 583389,
+      "xp_from_previous": 10813,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 351,
+        "ATK_bp": 234,
+        "DEF_bp": 234,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 118,
+      "name": "皂角乌",
+      "stable_id": "jingxiang",
+      "total_xp": 594330,
+      "xp_from_previous": 10941,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 354,
+        "ATK_bp": 236,
+        "DEF_bp": 236,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 119,
+      "name": "青萍",
+      "stable_id": "jingxiang",
+      "total_xp": 605400,
+      "xp_from_previous": 11070,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 357,
+        "ATK_bp": 238,
+        "DEF_bp": 238,
+        "SPD_flat": 11
+      }
+    },
+    {
+      "rank": 120,
+      "name": "青泥落",
+      "stable_id": "jingxiang",
+      "total_xp": 616600,
+      "xp_from_previous": 11200,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 360,
+        "ATK_bp": 240,
+        "DEF_bp": 240,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 121,
+      "name": "濡须浪",
+      "stable_id": "jiangdong",
+      "total_xp": 627930,
+      "xp_from_previous": 11330,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 363,
+        "ATK_bp": 242,
+        "DEF_bp": 242,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 122,
+      "name": "柴桑碧",
+      "stable_id": "jiangdong",
+      "total_xp": 639391,
+      "xp_from_previous": 11461,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 366,
+        "ATK_bp": 244,
+        "DEF_bp": 244,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 123,
+      "name": "京口潮",
+      "stable_id": "jiangdong",
+      "total_xp": 650984,
+      "xp_from_previous": 11593,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 369,
+        "ATK_bp": 246,
+        "DEF_bp": 246,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 124,
+      "name": "甘露青",
+      "stable_id": "jiangdong",
+      "total_xp": 662710,
+      "xp_from_previous": 11726,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 372,
+        "ATK_bp": 248,
+        "DEF_bp": 248,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 125,
+      "name": "横江白",
+      "stable_id": "jiangdong",
+      "total_xp": 674570,
+      "xp_from_previous": 11860,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 375,
+        "ATK_bp": 250,
+        "DEF_bp": 250,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 126,
+      "name": "船头燕",
+      "stable_id": "jiangdong",
+      "total_xp": 686564,
+      "xp_from_previous": 11994,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 378,
+        "ATK_bp": 252,
+        "DEF_bp": 252,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 127,
+      "name": "江鸥灰",
+      "stable_id": "jiangdong",
+      "total_xp": 698693,
+      "xp_from_previous": 12129,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 381,
+        "ATK_bp": 254,
+        "DEF_bp": 254,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 128,
+      "name": "海门红",
+      "stable_id": "jiangdong",
+      "total_xp": 710958,
+      "xp_from_previous": 12265,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 384,
+        "ATK_bp": 256,
+        "DEF_bp": 256,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 129,
+      "name": "蚌光",
+      "stable_id": "jiangdong",
+      "total_xp": 723360,
+      "xp_from_previous": 12402,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 387,
+        "ATK_bp": 258,
+        "DEF_bp": 258,
+        "SPD_flat": 12
+      }
+    },
+    {
+      "rank": 130,
+      "name": "白檀香",
+      "stable_id": "jiangdong",
+      "total_xp": 735900,
+      "xp_from_previous": 12540,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 390,
+        "ATK_bp": 260,
+        "DEF_bp": 260,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 131,
+      "name": "战鼓栗",
+      "stable_id": "jiangdong",
+      "total_xp": 748578,
+      "xp_from_previous": 12678,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 393,
+        "ATK_bp": 262,
+        "DEF_bp": 262,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 132,
+      "name": "赤壁霞",
+      "stable_id": "jiangdong",
+      "total_xp": 761395,
+      "xp_from_previous": 12817,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 396,
+        "ATK_bp": 264,
+        "DEF_bp": 264,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 133,
+      "name": "烟帆浅",
+      "stable_id": "jiangdong",
+      "total_xp": 774352,
+      "xp_from_previous": 12957,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 399,
+        "ATK_bp": 266,
+        "DEF_bp": 266,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 134,
+      "name": "秋汛青",
+      "stable_id": "jiangdong",
+      "total_xp": 787450,
+      "xp_from_previous": 13098,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 402,
+        "ATK_bp": 268,
+        "DEF_bp": 268,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 135,
+      "name": "枕潮",
+      "stable_id": "jiangdong",
+      "total_xp": 800690,
+      "xp_from_previous": 13240,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 405,
+        "ATK_bp": 270,
+        "DEF_bp": 270,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 136,
+      "name": "锦鳞斑",
+      "stable_id": "jiangdong",
+      "total_xp": 814072,
+      "xp_from_previous": 13382,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 408,
+        "ATK_bp": 272,
+        "DEF_bp": 272,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 137,
+      "name": "水镜乌",
+      "stable_id": "jiangdong",
+      "total_xp": 827597,
+      "xp_from_previous": 13525,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 411,
+        "ATK_bp": 274,
+        "DEF_bp": 274,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 138,
+      "name": "临浦",
+      "stable_id": "jiangdong",
+      "total_xp": 841266,
+      "xp_from_previous": 13669,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 414,
+        "ATK_bp": 276,
+        "DEF_bp": 276,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 139,
+      "name": "南徐青",
+      "stable_id": "jiangdong",
+      "total_xp": 855080,
+      "xp_from_previous": 13814,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 417,
+        "ATK_bp": 278,
+        "DEF_bp": 278,
+        "SPD_flat": 13
+      }
+    },
+    {
+      "rank": 140,
+      "name": "鸣橹",
+      "stable_id": "jiangdong",
+      "total_xp": 869040,
+      "xp_from_previous": 13960,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 420,
+        "ATK_bp": 280,
+        "DEF_bp": 280,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 141,
+      "name": "剑阁云",
+      "stable_id": "bashu",
+      "total_xp": 883146,
+      "xp_from_previous": 14106,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 423,
+        "ATK_bp": 282,
+        "DEF_bp": 282,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 142,
+      "name": "葭萌雪",
+      "stable_id": "bashu",
+      "total_xp": 897399,
+      "xp_from_previous": 14253,
+      "appearance": {
+        "coat": "月白",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 426,
+        "ATK_bp": 284,
+        "DEF_bp": 284,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 143,
+      "name": "白帝朝霞",
+      "stable_id": "bashu",
+      "total_xp": 911800,
+      "xp_from_previous": 14401,
+      "appearance": {
+        "coat": "月白",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 429,
+        "ATK_bp": 286,
+        "DEF_bp": 286,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 144,
+      "name": "岷江碧",
+      "stable_id": "bashu",
+      "total_xp": 926350,
+      "xp_from_previous": 14550,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 432,
+        "ATK_bp": 288,
+        "DEF_bp": 288,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 145,
+      "name": "青城烟",
+      "stable_id": "bashu",
+      "total_xp": 941050,
+      "xp_from_previous": 14700,
+      "appearance": {
+        "coat": "沙金",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 435,
+        "ATK_bp": 290,
+        "DEF_bp": 290,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 146,
+      "name": "蜀锦鬃",
+      "stable_id": "bashu",
+      "total_xp": 955900,
+      "xp_from_previous": 14850,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 438,
+        "ATK_bp": 292,
+        "DEF_bp": 292,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 147,
+      "name": "踏栈",
+      "stable_id": "bashu",
+      "total_xp": 970901,
+      "xp_from_previous": 15001,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 441,
+        "ATK_bp": 294,
+        "DEF_bp": 294,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 148,
+      "name": "竹海风",
+      "stable_id": "bashu",
+      "total_xp": 986054,
+      "xp_from_previous": 15153,
+      "appearance": {
+        "coat": "青灰",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 444,
+        "ATK_bp": 296,
+        "DEF_bp": 296,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 149,
+      "name": "山茶朱",
+      "stable_id": "bashu",
+      "total_xp": 1001360,
+      "xp_from_previous": 15306,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 447,
+        "ATK_bp": 298,
+        "DEF_bp": 298,
+        "SPD_flat": 14
+      }
+    },
+    {
+      "rank": 150,
+      "name": "岩燕青",
+      "stable_id": "bashu",
+      "total_xp": 1016820,
+      "xp_from_previous": 15460,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 450,
+        "ATK_bp": 300,
+        "DEF_bp": 300,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 151,
+      "name": "藤萝紫",
+      "stable_id": "bashu",
+      "total_xp": 1032434,
+      "xp_from_previous": 15614,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 453,
+        "ATK_bp": 302,
+        "DEF_bp": 302,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 152,
+      "name": "云门乌",
+      "stable_id": "bashu",
+      "total_xp": 1048203,
+      "xp_from_previous": 15769,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 456,
+        "ATK_bp": 304,
+        "DEF_bp": 304,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 153,
+      "name": "巴岭金",
+      "stable_id": "bashu",
+      "total_xp": 1064128,
+      "xp_from_previous": 15925,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 459,
+        "ATK_bp": 306,
+        "DEF_bp": 306,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 154,
+      "name": "过索桥",
+      "stable_id": "bashu",
+      "total_xp": 1080210,
+      "xp_from_previous": 16082,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 462,
+        "ATK_bp": 308,
+        "DEF_bp": 308,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 155,
+      "name": "碎松影",
+      "stable_id": "bashu",
+      "total_xp": 1096450,
+      "xp_from_previous": 16240,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 465,
+        "ATK_bp": 310,
+        "DEF_bp": 310,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 156,
+      "name": "峡客",
+      "stable_id": "bashu",
+      "total_xp": 1112848,
+      "xp_from_previous": 16398,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 468,
+        "ATK_bp": 312,
+        "DEF_bp": 312,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 157,
+      "name": "石门青",
+      "stable_id": "bashu",
+      "total_xp": 1129405,
+      "xp_from_previous": 16557,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 471,
+        "ATK_bp": 314,
+        "DEF_bp": 314,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 158,
+      "name": "五尺道",
+      "stable_id": "bashu",
+      "total_xp": 1146122,
+      "xp_from_previous": 16717,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 474,
+        "ATK_bp": 316,
+        "DEF_bp": 316,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 159,
+      "name": "盘山月",
+      "stable_id": "bashu",
+      "total_xp": 1163000,
+      "xp_from_previous": 16878,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 477,
+        "ATK_bp": 318,
+        "DEF_bp": 318,
+        "SPD_flat": 15
+      }
+    },
+    {
+      "rank": 160,
+      "name": "栈铃",
+      "stable_id": "bashu",
+      "total_xp": 1180040,
+      "xp_from_previous": 17040,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 480,
+        "ATK_bp": 320,
+        "DEF_bp": 320,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 161,
+      "name": "祁山苍",
+      "stable_id": "longyou",
+      "total_xp": 1197242,
+      "xp_from_previous": 17202,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 483,
+        "ATK_bp": 322,
+        "DEF_bp": 322,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 162,
+      "name": "街亭火",
+      "stable_id": "longyou",
+      "total_xp": 1214607,
+      "xp_from_previous": 17365,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 486,
+        "ATK_bp": 324,
+        "DEF_bp": 324,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 163,
+      "name": "渭水寒",
+      "stable_id": "longyou",
+      "total_xp": 1232136,
+      "xp_from_previous": 17529,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 489,
+        "ATK_bp": 326,
+        "DEF_bp": 326,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 164,
+      "name": "木门雨",
+      "stable_id": "longyou",
+      "total_xp": 1249830,
+      "xp_from_previous": 17694,
+      "appearance": {
+        "coat": "褐骝",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 492,
+        "ATK_bp": 328,
+        "DEF_bp": 328,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 165,
+      "name": "卤城霜",
+      "stable_id": "longyou",
+      "total_xp": 1267690,
+      "xp_from_previous": 17860,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 495,
+        "ATK_bp": 330,
+        "DEF_bp": 330,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 166,
+      "name": "金城黑",
+      "stable_id": "longyou",
+      "total_xp": 1285716,
+      "xp_from_previous": 18026,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 498,
+        "ATK_bp": 332,
+        "DEF_bp": 332,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 167,
+      "name": "陇坂青",
+      "stable_id": "longyou",
+      "total_xp": 1303909,
+      "xp_from_previous": 18193,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 501,
+        "ATK_bp": 334,
+        "DEF_bp": 334,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 168,
+      "name": "流马影",
+      "stable_id": "longyou",
+      "total_xp": 1322270,
+      "xp_from_previous": 18361,
+      "appearance": {
+        "coat": "金褐",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 504,
+        "ATK_bp": 336,
+        "DEF_bp": 336,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 169,
+      "name": "秦川白",
+      "stable_id": "longyou",
+      "total_xp": 1340800,
+      "xp_from_previous": 18530,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 507,
+        "ATK_bp": 338,
+        "DEF_bp": 338,
+        "SPD_flat": 16
+      }
+    },
+    {
+      "rank": 170,
+      "name": "绕堡",
+      "stable_id": "longyou",
+      "total_xp": 1359500,
+      "xp_from_previous": 18700,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 510,
+        "ATK_bp": 340,
+        "DEF_bp": 340,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 171,
+      "name": "驰檄骠",
+      "stable_id": "longyou",
+      "total_xp": 1378370,
+      "xp_from_previous": 18870,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 513,
+        "ATK_bp": 342,
+        "DEF_bp": 342,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 172,
+      "name": "散关雷",
+      "stable_id": "longyou",
+      "total_xp": 1397411,
+      "xp_from_previous": 19041,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 516,
+        "ATK_bp": 344,
+        "DEF_bp": 344,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 173,
+      "name": "五丈秋",
+      "stable_id": "longyou",
+      "total_xp": 1416624,
+      "xp_from_previous": 19213,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 519,
+        "ATK_bp": 346,
+        "DEF_bp": 346,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 174,
+      "name": "伏榛",
+      "stable_id": "longyou",
+      "total_xp": 1436010,
+      "xp_from_previous": 19386,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 522,
+        "ATK_bp": 348,
+        "DEF_bp": 348,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 175,
+      "name": "定军红",
+      "stable_id": "longyou",
+      "total_xp": 1455570,
+      "xp_from_previous": 19560,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 525,
+        "ATK_bp": 350,
+        "DEF_bp": 350,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 176,
+      "name": "枹罕风",
+      "stable_id": "longyou",
+      "total_xp": 1475304,
+      "xp_from_previous": 19734,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 528,
+        "ATK_bp": 352,
+        "DEF_bp": 352,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 177,
+      "name": "敦煌炬",
+      "stable_id": "longyou",
+      "total_xp": 1495213,
+      "xp_from_previous": 19909,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 531,
+        "ATK_bp": 354,
+        "DEF_bp": 354,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 178,
+      "name": "列营星",
+      "stable_id": "longyou",
+      "total_xp": 1515298,
+      "xp_from_previous": 20085,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 534,
+        "ATK_bp": 356,
+        "DEF_bp": 356,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 179,
+      "name": "截辎",
+      "stable_id": "longyou",
+      "total_xp": 1535560,
+      "xp_from_previous": 20262,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 537,
+        "ATK_bp": 358,
+        "DEF_bp": 358,
+        "SPD_flat": 17
+      }
+    },
+    {
+      "rank": 180,
+      "name": "云中骑",
+      "stable_id": "longyou",
+      "total_xp": 1556000,
+      "xp_from_previous": 20440,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 540,
+        "ATK_bp": 360,
+        "DEF_bp": 360,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 181,
+      "name": "建章雪",
+      "stable_id": "hanque",
+      "total_xp": 1576618,
+      "xp_from_previous": 20618,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "四蹄露淡色短袜"
+      },
+      "army_stats": {
+        "HP_bp": 543,
+        "ATK_bp": 362,
+        "DEF_bp": 362,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 182,
+      "name": "未央红",
+      "stable_id": "hanque",
+      "total_xp": 1597415,
+      "xp_from_previous": 20797,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "鬓侧铜钱斑"
+      },
+      "army_stats": {
+        "HP_bp": 546,
+        "ATK_bp": 364,
+        "DEF_bp": 364,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 183,
+      "name": "铜雀青",
+      "stable_id": "hanque",
+      "total_xp": 1618392,
+      "xp_from_previous": 20977,
+      "appearance": {
+        "coat": "深栗",
+        "marking": "肩头浅旋纹"
+      },
+      "army_stats": {
+        "HP_bp": 549,
+        "ATK_bp": 366,
+        "DEF_bp": 366,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 184,
+      "name": "宣室钟",
+      "stable_id": "hanque",
+      "total_xp": 1639550,
+      "xp_from_previous": 21158,
+      "appearance": {
+        "coat": "白花骢",
+        "marking": "额毛似柳叶"
+      },
+      "army_stats": {
+        "HP_bp": 552,
+        "ATK_bp": 368,
+        "DEF_bp": 368,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 185,
+      "name": "平乐银",
+      "stable_id": "hanque",
+      "total_xp": 1660890,
+      "xp_from_previous": 21340,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "膝下一圈浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 555,
+        "ATK_bp": 370,
+        "DEF_bp": 370,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 186,
+      "name": "玉阶尘",
+      "stable_id": "hanque",
+      "total_xp": 1682412,
+      "xp_from_previous": 21522,
+      "appearance": {
+        "coat": "赤褐",
+        "marking": "额侧双旋"
+      },
+      "army_stats": {
+        "HP_bp": 558,
+        "ATK_bp": 372,
+        "DEF_bp": 372,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 187,
+      "name": "承明紫",
+      "stable_id": "hanque",
+      "total_xp": 1704117,
+      "xp_from_previous": 21705,
+      "appearance": {
+        "coat": "苍灰",
+        "marking": "鬐甲处一块浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 561,
+        "ATK_bp": 374,
+        "DEF_bp": 374,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 188,
+      "name": "飞廉鬃",
+      "stable_id": "hanque",
+      "total_xp": 1726006,
+      "xp_from_previous": 21889,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "颊侧细星点"
+      },
+      "army_stats": {
+        "HP_bp": 564,
+        "ATK_bp": 376,
+        "DEF_bp": 376,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 189,
+      "name": "甘泉碧",
+      "stable_id": "hanque",
+      "total_xp": 1748080,
+      "xp_from_previous": 22074,
+      "appearance": {
+        "coat": "月白",
+        "marking": "白色蹄缘"
+      },
+      "army_stats": {
+        "HP_bp": 567,
+        "ATK_bp": 378,
+        "DEF_bp": 378,
+        "SPD_flat": 18
+      }
+    },
+    {
+      "rank": 190,
+      "name": "椒房月",
+      "stable_id": "hanque",
+      "total_xp": 1770340,
+      "xp_from_previous": 22260,
+      "appearance": {
+        "coat": "暗红",
+        "marking": "后踵一道浅纹"
+      },
+      "army_stats": {
+        "HP_bp": 570,
+        "ATK_bp": 380,
+        "DEF_bp": 380,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 191,
+      "name": "合璧骢",
+      "stable_id": "hanque",
+      "total_xp": 1792786,
+      "xp_from_previous": 22446,
+      "appearance": {
+        "coat": "黄骠",
+        "marking": "眉间一绺白毛"
+      },
+      "army_stats": {
+        "HP_bp": 573,
+        "ATK_bp": 382,
+        "DEF_bp": 382,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 192,
+      "name": "羽林霞",
+      "stable_id": "hanque",
+      "total_xp": 1815419,
+      "xp_from_previous": 22633,
+      "appearance": {
+        "coat": "烟青",
+        "marking": "颈侧浅斑"
+      },
+      "army_stats": {
+        "HP_bp": 576,
+        "ATK_bp": 384,
+        "DEF_bp": 384,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 193,
+      "name": "长乐乌",
+      "stable_id": "hanque",
+      "total_xp": 1838240,
+      "xp_from_previous": 22821,
+      "appearance": {
+        "coat": "乌黑",
+        "marking": "额前半月白"
+      },
+      "army_stats": {
+        "HP_bp": 579,
+        "ATK_bp": 386,
+        "DEF_bp": 386,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 194,
+      "name": "北阙金",
+      "stable_id": "hanque",
+      "total_xp": 1861250,
+      "xp_from_previous": 23010,
+      "appearance": {
+        "coat": "枣红",
+        "marking": "额心一颗小星"
+      },
+      "army_stats": {
+        "HP_bp": 582,
+        "ATK_bp": 388,
+        "DEF_bp": 388,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 195,
+      "name": "灞桥柳",
+      "stable_id": "hanque",
+      "total_xp": 1884450,
+      "xp_from_previous": 23200,
+      "appearance": {
+        "coat": "栗褐",
+        "marking": "尾端一绺浅毛"
+      },
+      "army_stats": {
+        "HP_bp": 585,
+        "ATK_bp": 390,
+        "DEF_bp": 390,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 196,
+      "name": "建安锦",
+      "stable_id": "hanque",
+      "total_xp": 1907840,
+      "xp_from_previous": 23390,
+      "appearance": {
+        "coat": "铁青",
+        "marking": "鼻端一点粉白"
+      },
+      "army_stats": {
+        "HP_bp": 588,
+        "ATK_bp": 392,
+        "DEF_bp": 392,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 197,
+      "name": "天禄青",
+      "stable_id": "hanque",
+      "total_xp": 1931421,
+      "xp_from_previous": 23581,
+      "appearance": {
+        "coat": "黑骝",
+        "marking": "左后足白袜"
+      },
+      "army_stats": {
+        "HP_bp": 591,
+        "ATK_bp": 394,
+        "DEF_bp": 394,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 198,
+      "name": "振玉环",
+      "stable_id": "hanque",
+      "total_xp": 1955194,
+      "xp_from_previous": 23773,
+      "appearance": {
+        "coat": "浅栗",
+        "marking": "胁侧有三处花斑"
+      },
+      "army_stats": {
+        "HP_bp": 594,
+        "ATK_bp": 396,
+        "DEF_bp": 396,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 199,
+      "name": "丹墀霜",
+      "stable_id": "hanque",
+      "total_xp": 1979160,
+      "xp_from_previous": 23966,
+      "appearance": {
+        "coat": "银灰",
+        "marking": "左胁一块云斑"
+      },
+      "army_stats": {
+        "HP_bp": 597,
+        "ATK_bp": 398,
+        "DEF_bp": 398,
+        "SPD_flat": 19
+      }
+    },
+    {
+      "rank": 200,
+      "name": "承汉骧",
+      "stable_id": "hanque",
+      "total_xp": 2003320,
+      "xp_from_previous": 24160,
+      "appearance": {
+        "coat": "灰白",
+        "marking": "窄鼻梁白线"
+      },
+      "army_stats": {
+        "HP_bp": 600,
+        "ATK_bp": 400,
+        "DEF_bp": 400,
+        "SPD_flat": 20
+      }
+    }
+  ],
+  "special_collection": {
+    "owner": "account",
+    "key": [
+      "account_id",
+      "special_id"
+    ],
+    "unlock_rule": "首获满足开放批且对应条件已完成，或合法旧物品经适配器到账，直接永久点亮账号图鉴。已完成条件在功能开放、批次开放与登录时同样补查。无需坐骑出战或消耗相马令。",
+    "reward_contract": {
+      "event": "mount_collection_unlock",
+      "payload": [
+        "account_id",
+        "special_id",
+        "source_event_id"
+      ],
+      "atomic": "收藏按 account_id+special_id 只点亮一次。独立业务发放的旧具名坐骑信物使用 legacy_duplicate_grant 结算，多件逐份处理；同一来源事件重复投递、历史补判及迁移均不发替换材料。",
+      "legacy_duplicate_grant": {
+        "eligible_item_ids": [
+          "mount_chitu",
+          "mount_2",
+          "mount_3",
+          "mount_4",
+          "mount_5",
+          "mount_6",
+          "mount_7",
+          "mount_8"
+        ],
+        "eligible_business_grants": [
+          "named_reward",
+          "choice_redemption"
+        ],
+        "exclude": [
+          "historical_milestone",
+          "migration",
+          "retry"
+        ],
+        "ledger_key": [
+          "account_id",
+          "source_event_id",
+          "reward_line_id",
+          "unit_ordinal"
+        ],
+        "on_first_owned": "unlock_special_once",
+        "on_new_duplicate": [
+          {
+            "item_id": "horse_grass",
+            "quantity": 20
+          },
+          {
+            "item_id": "horse_token",
+            "quantity": 1
+          }
+        ],
+        "unit_rule": "原始奖励或选择箱兑换的行号与份序从入账到开箱保持一致。总数N、此前未持有时第1份首次激活，余下N-1份各发一组替换材料；已持有时N份均按重复处理。发货、开箱读取同一逐份流水，角色换区与重试不能二次获得。"
+      },
+      "transfer": "常规坐骑经验、特殊图鉴、收藏进度和已穿戴马具四槽均归主公账号。同账号换角色、换区或合服后按 account_id 读取同一份权益，图鉴按 special_id 去重，来源事件只累计一次。原区和角色保留发奖、扣料及旧物迁移凭据；退回的未穿戴备用马具保留实物和绑定。",
+      "ownership_checks": {
+        "account_shared": [
+          "regular_xp",
+          "special_collection",
+          "collection_source_counters",
+          "equipped_tack_slots"
+        ],
+        "on_role_switch": "read_existing_account_state",
+        "on_repeated_origin_event": "reuse_receipt_without_growth_or_grant",
+        "on_hero_rebirth": "preserve_account_state_and_tack"
+      }
+    },
+    "stats_scope": "同账号下所有已建及后续角色的全部方阵永久有效。HP/ATK/DEF 进全军基础百分比乘区；其他比率增加对应面板概率点，遵守战斗上限。全部 BP 使用 10000=100%。",
+    "max_total_stats": {
+      "HP_bp": 500,
+      "ATK_bp": 400,
+      "DEF_bp": 400,
+      "CritRate_bp": 120,
+      "HitRate_bp": 150,
+      "CritRes_bp": 150,
+      "DodgeRate_bp": 100,
+      "ArmorPen_bp": 120,
+      "EffectHit_bp": 150,
+      "EffectRes_bp": 150
+    },
+    "families": [
+      {
+        "id": "famous_steeds",
+        "name": "三国名骑"
+      },
+      {
+        "id": "directional_guardians",
+        "name": "四方神兽"
+      },
+      {
+        "id": "fierce_beasts",
+        "name": "太牢凶兽"
+      },
+      {
+        "id": "river_spirits",
+        "name": "江河水族"
+      },
+      {
+        "id": "mountain_spirits",
+        "name": "山岳灵兽"
+      },
+      {
+        "id": "star_beasts",
+        "name": "星官天骑"
+      },
+      {
+        "id": "northern_riders",
+        "name": "塞北异骑"
+      },
+      {
+        "id": "shu_spirits",
+        "name": "巴蜀山精"
+      },
+      {
+        "id": "mechanical_rides",
+        "name": "机关奇乘"
+      },
+      {
+        "id": "han_omens",
+        "name": "汉祚瑞征"
+      }
+    ],
+    "release_batches": [
+      {
+        "id": 1,
+        "open_server_day": 6,
+        "from_id": 1001,
+        "to_id": 1020
+      },
+      {
+        "id": 2,
+        "open_server_day": 14,
+        "from_id": 1021,
+        "to_id": 1040
+      },
+      {
+        "id": 3,
+        "open_server_day": 30,
+        "from_id": 1041,
+        "to_id": 1060
+      },
+      {
+        "id": 4,
+        "open_server_day": 60,
+        "from_id": 1061,
+        "to_id": 1080
+      },
+      {
+        "id": 5,
+        "open_server_day": 90,
+        "from_id": 1081,
+        "to_id": 1100
+      }
+    ],
+    "routes": [
+      {
+        "id": "campaign_boss_clear",
+        "source_table": "campaign.json",
+        "source_collection": "stages",
+        "event": "main_stage_clear",
+        "compare": "stage_id_exact_historical_clear",
+        "target_unit": "stage_id"
+      },
+      {
+        "id": "elite_boss_clear",
+        "source_table": "campaign.json",
+        "source_collection": "elite",
+        "event": "elite_stage_clear",
+        "compare": "elite_id_exact_historical_clear",
+        "target_unit": "elite_id"
+      },
+      {
+        "id": "tower_milestone",
+        "source_table": "pve_dungeons.json",
+        "source_collection": "tower",
+        "event": "tower_floor_clear",
+        "compare": "highest_cleared_floor_at_least",
+        "target_unit": "floor"
+      },
+      {
+        "id": "pasture_victories",
+        "source_table": "pve_dungeons.json",
+        "source_collection": "daily_dungeons",
+        "source_id": "pasture",
+        "event": "daily_dungeon_settled",
+        "value_field": "victory_count",
+        "match": {
+          "result": "success",
+          "dungeon_id": "pasture"
+        },
+        "compare": "lifetime_pasture_full_or_sweep_wins_at_least",
+        "target_unit": "victories"
+      },
+      {
+        "id": "sheji_holding",
+        "source_table": "pvp_seasons.json",
+        "source_collection": "sheji",
+        "event": "sheji_income_settled",
+        "value_field": "newly_settled_seconds",
+        "match": {},
+        "compare": "lifetime_settled_ownership_seconds_at_least_hours_times_3600",
+        "target_unit": "hours"
+      }
+    ],
+    "progress_key": [
+      "account_id",
+      "event_id"
+    ],
+    "historical_counters": "使用账号共享的已结算事件计数。一个事件号仅应用一次，一次成功牧场扫荡按 victory_count=N 同时更新所有适用指标。社稷只累加 newly_settled_seconds，不按次取整；与门槛小时数×3600对比。换城、换区或跨周不会清空历史。同一结算的实时投递、历史补录和再次投递共用同一事件号；缺少可信历史明细时从可核实的首次结算开始。共享计数更新完成后，坐骑、珍宝及官爵分别按自己的收藏唯一键判奖。"
+  },
+  "special_mounts": [
+    {
+      "id": 1001,
+      "name": "赤兔",
+      "family_id": "famous_steeds",
+      "appearance": "通体枣红，迎战先踏出三步。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 10
+      },
+      "legacy_item_id": "mount_chitu"
+    },
+    {
+      "id": 1002,
+      "name": "的卢",
+      "family_id": "famous_steeds",
+      "appearance": "额生白点，能跃檀溪急流。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 2
+      },
+      "legacy_item_id": "mount_2"
+    },
+    {
+      "id": 1003,
+      "name": "绝影",
+      "family_id": "famous_steeds",
+      "appearance": "暮色中只闻铁镫一响。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 25
+      },
+      "legacy_item_id": "mount_3"
+    },
+    {
+      "id": 1004,
+      "name": "爪黄飞电",
+      "family_id": "famous_steeds",
+      "appearance": "四蹄金黄，仗前列骑能望见其踪。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 3
+      },
+      "legacy_item_id": "mount_4"
+    },
+    {
+      "id": 1005,
+      "name": "照夜玉狮子",
+      "family_id": "famous_steeds",
+      "appearance": "霜鬃覆颈，夜行仍映出白光。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 24
+      },
+      "legacy_item_id": "mount_5"
+    },
+    {
+      "id": 1006,
+      "name": "乌骓",
+      "family_id": "famous_steeds",
+      "appearance": "乌身雪足，临阵足印深如钉。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 30
+      },
+      "legacy_item_id": "mount_6"
+    },
+    {
+      "id": 1007,
+      "name": "燎原火",
+      "family_id": "famous_steeds",
+      "appearance": "鬃尾赤焰，在乱草中留下焦痕。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 4
+      },
+      "legacy_item_id": "mount_7"
+    },
+    {
+      "id": 1008,
+      "name": "惊帆",
+      "family_id": "famous_steeds",
+      "appearance": "闻号便起，渡口的猎旗总落在它身后。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 50
+      },
+      "legacy_item_id": "mount_8"
+    },
+    {
+      "id": 1009,
+      "name": "踏雪胭脂",
+      "family_id": "famous_steeds",
+      "appearance": "白足红鬃，沿雪地留下四瓣花印。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 6
+      }
+    },
+    {
+      "id": 1010,
+      "name": "紫骍",
+      "family_id": "famous_steeds",
+      "appearance": "紫栗色透着黑金，常随仪仗入阙。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 48
+      }
+    },
+    {
+      "id": 1011,
+      "name": "苍龙应角",
+      "family_id": "directional_guardians",
+      "appearance": "双角托住春雨，沿东方旌旗盘行。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 50
+      }
+    },
+    {
+      "id": 1012,
+      "name": "白虎监兵",
+      "family_id": "directional_guardians",
+      "appearance": "霜纹绕肩，踞守西门的石阶。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 6
+      }
+    },
+    {
+      "id": 1013,
+      "name": "朱雀陵光",
+      "family_id": "directional_guardians",
+      "appearance": "朱羽张开如日轮，飞过南营的空烽。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 75
+      }
+    },
+    {
+      "id": 1014,
+      "name": "玄武执明",
+      "family_id": "directional_guardians",
+      "appearance": "龟甲负蛇，过冰河时脚下无声。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 9
+      }
+    },
+    {
+      "id": 1015,
+      "name": "黄麟承土",
+      "family_id": "directional_guardians",
+      "appearance": "土黄色独角在麦垄间随旗而起。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 72
+      }
+    },
+    {
+      "id": 1016,
+      "name": "应龙行雨",
+      "family_id": "directional_guardians",
+      "appearance": "两翼生水纹，云低时可作渡骑。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 70
+      }
+    },
+    {
+      "id": 1017,
+      "name": "勾陈守极",
+      "family_id": "directional_guardians",
+      "appearance": "背负斗柄星图，在军帐外巡夜。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 8
+      }
+    },
+    {
+      "id": 1018,
+      "name": "螣蛇乘雾",
+      "family_id": "directional_guardians",
+      "appearance": "自芦荡抬首，以绕身青雾载人。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 100
+      }
+    },
+    {
+      "id": 1019,
+      "name": "白泽辨兽",
+      "family_id": "directional_guardians",
+      "appearance": "眉心生目，能从湿泥辨认异兽足迹。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 12
+      }
+    },
+    {
+      "id": 1020,
+      "name": "獬豸听狱",
+      "family_id": "directional_guardians",
+      "appearance": "独角压低时，仪门铜铃相继作响。",
+      "release_batch": 1,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 96
+      }
+    },
+    {
+      "id": 1021,
+      "name": "穷奇裂阵",
+      "family_id": "fierce_beasts",
+      "appearance": "虎躯生翼，肩甲只受过三道驯缰。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 90
+      }
+    },
+    {
+      "id": 1022,
+      "name": "饕餮吞铜",
+      "family_id": "fierce_beasts",
+      "appearance": "面纹似鼎，咬住嚼环会留下火星。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 10
+      }
+    },
+    {
+      "id": 1023,
+      "name": "梼杌逆锋",
+      "family_id": "fierce_beasts",
+      "appearance": "鬣如铁刷，策骑须先安抚其双獠。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 125
+      }
+    },
+    {
+      "id": 1024,
+      "name": "混沌无目",
+      "family_id": "fierce_beasts",
+      "appearance": "六足触地辨声，黑绡覆面也可疾行。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 15
+      }
+    },
+    {
+      "id": 1025,
+      "name": "蛊雕啼涧",
+      "family_id": "fierce_beasts",
+      "appearance": "鹰喙金目，飞越深谷时啼声似婴。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 120
+      }
+    },
+    {
+      "id": 1026,
+      "name": "犼啸铜关",
+      "family_id": "fierce_beasts",
+      "appearance": "耳若长矛，昂首一啸震动关门铜钉。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 110
+      }
+    },
+    {
+      "id": 1027,
+      "name": "猰貐逐蹄",
+      "family_id": "fierce_beasts",
+      "appearance": "赤身人面，居阴谷，只随夜鼓出营。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 12
+      }
+    },
+    {
+      "id": 1028,
+      "name": "九婴噬潮",
+      "family_id": "fierce_beasts",
+      "appearance": "九首依次探水，渡江时共负一鞍。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 150
+      }
+    },
+    {
+      "id": 1029,
+      "name": "蜚疫青角",
+      "family_id": "fierce_beasts",
+      "appearance": "白首蛇尾，驯成后常戴青铜口衔。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 18
+      }
+    },
+    {
+      "id": 1030,
+      "name": "狰鸣石磬",
+      "family_id": "fierce_beasts",
+      "appearance": "五尾赤豹，落地声如击石。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 144
+      }
+    },
+    {
+      "id": 1031,
+      "name": "河伯白鼍",
+      "family_id": "river_spirits",
+      "appearance": "白甲宽背，可驮斥候平渡浅滩。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 130
+      }
+    },
+    {
+      "id": 1032,
+      "name": "洞庭玄蛟",
+      "family_id": "river_spirits",
+      "appearance": "漆鳞覆颈，喜从芦苇缝探头。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 14
+      }
+    },
+    {
+      "id": 1033,
+      "name": "江妃青鲤",
+      "family_id": "river_spirits",
+      "appearance": "逆濑跃浪，以水簇为鞍。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 175
+      }
+    },
+    {
+      "id": 1034,
+      "name": "彭蠡奔豚",
+      "family_id": "river_spirits",
+      "appearance": "背鳍挂一绺红绳，战船归港时追浪。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 21
+      }
+    },
+    {
+      "id": 1035,
+      "name": "沔水鳞驹",
+      "family_id": "river_spirits",
+      "appearance": "马形生鳞，能沿河面跑过残桥。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 168
+      }
+    },
+    {
+      "id": 1036,
+      "name": "赤壁火鳄",
+      "family_id": "river_spirits",
+      "appearance": "焦红脊甲映出江面烽光。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 150
+      }
+    },
+    {
+      "id": 1037,
+      "name": "濡须飞鳐",
+      "family_id": "river_spirits",
+      "appearance": "薄翼掠水而过，专熟水寨夹道。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 16
+      }
+    },
+    {
+      "id": 1038,
+      "name": "白帝云螭",
+      "family_id": "river_spirits",
+      "appearance": "无角苍白，盘绕峡口雾柱。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 200
+      }
+    },
+    {
+      "id": 1039,
+      "name": "夔门鼓鳄",
+      "family_id": "river_spirits",
+      "appearance": "喉囊鼓动，可与两岸军鼓对鸣。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 24
+      }
+    },
+    {
+      "id": 1040,
+      "name": "洛浦灵龟",
+      "family_id": "river_spirits",
+      "appearance": "甲纹如九曲，沿古渡引领夜骑。",
+      "release_batch": 2,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 192
+      }
+    },
+    {
+      "id": 1041,
+      "name": "嵩山玉鹿",
+      "family_id": "mountain_spirits",
+      "appearance": "玉角生苔，沿石阶从容登顶。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 170
+      }
+    },
+    {
+      "id": 1042,
+      "name": "泰山青兕",
+      "family_id": "mountain_spirits",
+      "appearance": "单角抵雾，肩背宽过山道石栏。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 18
+      }
+    },
+    {
+      "id": 1043,
+      "name": "衡岳丹犀",
+      "family_id": "mountain_spirits",
+      "appearance": "角上朱纹似霞，喜南岭湿热。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 225
+      }
+    },
+    {
+      "id": 1044,
+      "name": "华阴石豹",
+      "family_id": "mountain_spirits",
+      "appearance": "伏在岩石上几乎与青灰石纹合一。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 27
+      }
+    },
+    {
+      "id": 1045,
+      "name": "恒山雪猞",
+      "family_id": "mountain_spirits",
+      "appearance": "耳尖黑缨，轻踏冻土无印。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 216
+      }
+    },
+    {
+      "id": 1046,
+      "name": "岷山竹熊",
+      "family_id": "mountain_spirits",
+      "appearance": "肩宽足稳，背上绑着竹编马具。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 190
+      }
+    },
+    {
+      "id": 1047,
+      "name": "秦岭金羚",
+      "family_id": "mountain_spirits",
+      "appearance": "蹄缘如钩，在山崖间换步。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 20
+      }
+    },
+    {
+      "id": 1048,
+      "name": "荆山璧羊",
+      "family_id": "mountain_spirits",
+      "appearance": "额角似璞玉，夜里照亮窄径。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 250
+      }
+    },
+    {
+      "id": 1049,
+      "name": "会稽赤麂",
+      "family_id": "mountain_spirits",
+      "appearance": "鬃毛贴水，最善穿低枝湿林。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 30
+      }
+    },
+    {
+      "id": 1050,
+      "name": "太行铜麋",
+      "family_id": "mountain_spirits",
+      "appearance": "巨大掌角绕铜铃，下山时先闻声。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 240
+      }
+    },
+    {
+      "id": 1051,
+      "name": "天驷房星",
+      "family_id": "star_beasts",
+      "appearance": "四星顺脊排开，步伐总合更鼓。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 210
+      }
+    },
+    {
+      "id": 1052,
+      "name": "参宿白狻",
+      "family_id": "star_beasts",
+      "appearance": "七星布于胸前，巡西天猎场。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 22
+      }
+    },
+    {
+      "id": 1053,
+      "name": "北斗玄驼",
+      "family_id": "star_beasts",
+      "appearance": "双峰映出斗柄，北境商队循其定向。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 275
+      }
+    },
+    {
+      "id": 1054,
+      "name": "奎木星狼",
+      "family_id": "star_beasts",
+      "appearance": "斑纹如刻尺，穿营线毫不偏离。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 33
+      }
+    },
+    {
+      "id": 1055,
+      "name": "毕月灵乌",
+      "family_id": "star_beasts",
+      "appearance": "清光沿翼尖垂落，长羽可遮军旗。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 264
+      }
+    },
+    {
+      "id": 1056,
+      "name": "井宿苍犴",
+      "family_id": "star_beasts",
+      "appearance": "低头窥井，井中能照出天河。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 230
+      }
+    },
+    {
+      "id": 1057,
+      "name": "觜火赤猿",
+      "family_id": "star_beasts",
+      "appearance": "手掌蕴热，攀援时留下温痕。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 24
+      }
+    },
+    {
+      "id": 1058,
+      "name": "翼宿锦蛇",
+      "family_id": "star_beasts",
+      "appearance": "彩翼从腰侧舒展，凌空似长幡。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 300
+      }
+    },
+    {
+      "id": 1059,
+      "name": "昴日金鸡",
+      "family_id": "star_beasts",
+      "appearance": "一声长啼可应营中五更鼓。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 36
+      }
+    },
+    {
+      "id": 1060,
+      "name": "轸水天蚓",
+      "family_id": "star_beasts",
+      "appearance": "青玉节甲曲伸，越过泥淖仍洁净。",
+      "release_batch": 3,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 288
+      }
+    },
+    {
+      "id": 1061,
+      "name": "阴山白貘",
+      "family_id": "northern_riders",
+      "appearance": "白鬃厚长，蜷身即可替骑者挡风。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 250
+      }
+    },
+    {
+      "id": 1062,
+      "name": "燕然霜隼",
+      "family_id": "northern_riders",
+      "appearance": "翅宽能托一骑，循崖上石刻盘飞。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 26
+      }
+    },
+    {
+      "id": 1063,
+      "name": "瀚海双峰",
+      "family_id": "northern_riders",
+      "appearance": "金色双峰，嚼雪长行不倦。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 325
+      }
+    },
+    {
+      "id": 1064,
+      "name": "居延沙蜥",
+      "family_id": "northern_riders",
+      "appearance": "腹甲贴沙，拖尾如人书简。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 39
+      }
+    },
+    {
+      "id": 1065,
+      "name": "乌桓银狼",
+      "family_id": "northern_riders",
+      "appearance": "耳边系短羽，可听出疾驰马队方位。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 312
+      }
+    },
+    {
+      "id": 1066,
+      "name": "祁连冰獒",
+      "family_id": "northern_riders",
+      "appearance": "银毛结霜，爪垫在碎冰上生热。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 270
+      }
+    },
+    {
+      "id": 1067,
+      "name": "河套月驯鹿",
+      "family_id": "northern_riders",
+      "appearance": "角尖挂有弯月形骨牌。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 28
+      }
+    },
+    {
+      "id": 1068,
+      "name": "白登铜角牛",
+      "family_id": "northern_riders",
+      "appearance": "短角泛铜光，能踏过没膝厚雪。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 350
+      }
+    },
+    {
+      "id": 1069,
+      "name": "辽水玄貂",
+      "family_id": "northern_riders",
+      "appearance": "足带水蹼，可从浮冰裂隙穿过。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 42
+      }
+    },
+    {
+      "id": 1070,
+      "name": "朔方风驼鸟",
+      "family_id": "northern_riders",
+      "appearance": "长腿撕开沙尘，歇下时高过马车。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 336
+      }
+    },
+    {
+      "id": 1071,
+      "name": "青城石骡",
+      "family_id": "shu_spirits",
+      "appearance": "石皮覆背，行于雨栈也无滑声。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 290
+      }
+    },
+    {
+      "id": 1072,
+      "name": "夔州雷夔",
+      "family_id": "shu_spirits",
+      "appearance": "独足击地作雷，峡中回声三重。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 30
+      }
+    },
+    {
+      "id": 1073,
+      "name": "板楯白虎",
+      "family_id": "shu_spirits",
+      "appearance": "额纹如木盾，随巴地鼓点换步。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 375
+      }
+    },
+    {
+      "id": 1074,
+      "name": "锦官织锦貘",
+      "family_id": "shu_spirits",
+      "appearance": "皮毛有经纬细纹，映出蜀锦颜色。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 45
+      }
+    },
+    {
+      "id": 1075,
+      "name": "剑阁云豹",
+      "family_id": "shu_spirits",
+      "appearance": "云斑横腰，跃过断栈时收紧长尾。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 360
+      }
+    },
+    {
+      "id": 1076,
+      "name": "蚕丛青蚕",
+      "family_id": "shu_spirits",
+      "appearance": "节背可坐，吐丝牵住陡坡石柱。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 310
+      }
+    },
+    {
+      "id": 1077,
+      "name": "鱼凫青鸬",
+      "family_id": "shu_spirits",
+      "appearance": "长颈晾羽，入水时骑者仍可见倒影。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 32
+      }
+    },
+    {
+      "id": 1078,
+      "name": "金沙玄象",
+      "family_id": "shu_spirits",
+      "appearance": "额披金箔纹，过浅滩如履平地。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 400
+      }
+    },
+    {
+      "id": 1079,
+      "name": "都江堰竹龙",
+      "family_id": "shu_spirits",
+      "appearance": "竹节形脊甲随分水鱼嘴转向。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 48
+      }
+    },
+    {
+      "id": 1080,
+      "name": "五溪斑貘",
+      "family_id": "shu_spirits",
+      "appearance": "肩上五道花纹和溪石同色。",
+      "release_batch": 4,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 384
+      }
+    },
+    {
+      "id": 1081,
+      "name": "木牛运星",
+      "family_id": "mechanical_rides",
+      "appearance": "木腹有仓，步伐合于蜀道辎车。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 330
+      }
+    },
+    {
+      "id": 1082,
+      "name": "流马踏栈",
+      "family_id": "mechanical_rides",
+      "appearance": "竹楔联蹄，转弯时后足会自行收短。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 34
+      }
+    },
+    {
+      "id": 1083,
+      "name": "连弩青鸢",
+      "family_id": "mechanical_rides",
+      "appearance": "双翼叠起如机匣，飞行只闻绞盘响。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 425
+      }
+    },
+    {
+      "id": 1084,
+      "name": "指南铜鹿",
+      "family_id": "mechanical_rides",
+      "appearance": "鹿角永指南方，背鞍刻二十四向。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 51
+      }
+    },
+    {
+      "id": 1085,
+      "name": "日晷金乌",
+      "family_id": "mechanical_rides",
+      "appearance": "太阳照在肩盘时，影针随翼转动。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 408
+      }
+    },
+    {
+      "id": 1086,
+      "name": "浑天玄鲸",
+      "family_id": "mechanical_rides",
+      "appearance": "腹侧铜环缓转，悬游如鱼入星河。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 350
+      }
+    },
+    {
+      "id": 1087,
+      "name": "漏刻鸣鹤",
+      "family_id": "mechanical_rides",
+      "appearance": "颈中水刻滴答，到更点即鸣。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 36
+      }
+    },
+    {
+      "id": 1088,
+      "name": "云梯竹猿",
+      "family_id": "mechanical_rides",
+      "appearance": "四臂交替攀援，背负折叠梯架。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 450
+      }
+    },
+    {
+      "id": 1089,
+      "name": "飞轮朱犀",
+      "family_id": "mechanical_rides",
+      "appearance": "铜皮下传动轮相咬，转身无须倒蹄。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 54
+      }
+    },
+    {
+      "id": 1090,
+      "name": "牵星铁骊",
+      "family_id": "mechanical_rides",
+      "appearance": "嚼环连星尺，行过山道便记下一程。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 432
+      }
+    },
+    {
+      "id": 1091,
+      "name": "洛书龙马",
+      "family_id": "han_omens",
+      "appearance": "背生河图，踏水时浮出点阵。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "HP_bp": 50
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 370
+      }
+    },
+    {
+      "id": 1092,
+      "name": "建章金麟",
+      "family_id": "han_omens",
+      "appearance": "甲缝贴金，行过宫门落下细屑。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "ATK_bp": 40
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 38
+      }
+    },
+    {
+      "id": 1093,
+      "name": "甘泉丹凤",
+      "family_id": "han_omens",
+      "appearance": "尾翎垂至池边，饮水时旋起丹霞。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "DEF_bp": 40
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 475
+      }
+    },
+    {
+      "id": 1094,
+      "name": "未央素驳",
+      "family_id": "han_omens",
+      "appearance": "白马黑尾，入暮才显出额上细角。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "CritRate_bp": 12
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 57
+      }
+    },
+    {
+      "id": 1095,
+      "name": "铜雀飞鸾",
+      "family_id": "han_omens",
+      "appearance": "铜色长羽拂过台檐，常逐月而下。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "HitRate_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 456
+      }
+    },
+    {
+      "id": 1096,
+      "name": "长乐玄鹤",
+      "family_id": "han_omens",
+      "appearance": "羽如墨漆，落红柱前分外醒目。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "CritRes_bp": 15
+      },
+      "source": {
+        "route": "campaign_boss_clear",
+        "target": 390
+      }
+    },
+    {
+      "id": 1097,
+      "name": "昭阳九色鹿",
+      "family_id": "han_omens",
+      "appearance": "转身依次显出九层毛色。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "DodgeRate_bp": 10
+      },
+      "source": {
+        "route": "elite_boss_clear",
+        "target": 40
+      }
+    },
+    {
+      "id": 1098,
+      "name": "赤城天禄",
+      "family_id": "han_omens",
+      "appearance": "肩生双翼，胸前悬一枚无字汉钱。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "ArmorPen_bp": 12
+      },
+      "source": {
+        "route": "tower_milestone",
+        "target": 500
+      }
+    },
+    {
+      "id": 1099,
+      "name": "渭桥辟邪",
+      "family_id": "han_omens",
+      "appearance": "双角有环，长尾护住背后渡桥。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "EffectHit_bp": 15
+      },
+      "source": {
+        "route": "pasture_victories",
+        "target": 60
+      }
+    },
+    {
+      "id": 1100,
+      "name": "九州乘黄",
+      "family_id": "han_omens",
+      "appearance": "背上生两角，越过旌门时满营金光。",
+      "release_batch": 5,
+      "permanent_stats": {
+        "EffectRes_bp": 15
+      },
+      "source": {
+        "route": "sheji_holding",
+        "target": 480
+      }
+    }
+  ],
+  "legacy": {
+    "source_module_id": 17,
+    "legacy_trait_selection": "主公账号从已得的八种旧名驹中选择一个常驻骑乘特性，单独选择外观。效果强度 min(1,账号常规阶/20) × 满值，低于效果起用阶为0。属性范围仍按下表 scope；需要骑手的效果作用于每队阵容指定的先锋方阵（不指定时用首个有效部署位）。",
+    "trait_activation": "同一账号只有一份已选特性。全军攻击、行军速度分别按本编队一次计算，先锋专属效果仅在该方阵触发。特殊收藏永久属性继续独立按账号去重。",
+    "famous_rides": [
+      {
+        "special_id": 1001,
+        "legacy_name": "赤兔",
+        "legacy_item_id": "mount_chitu",
+        "effects": [
+          {
+            "stat": "SPD_flat",
+            "max": 280,
+            "min_normal_rank": 2
+          },
+          {
+            "stat": "first_hit",
+            "max": 0.45,
+            "min_normal_rank": 10
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1002,
+        "legacy_name": "的卢",
+        "legacy_item_id": "mount_2",
+        "effects": [
+          {
+            "stat": "DodgeRate",
+            "max": 0.18,
+            "min_normal_rank": 2
+          },
+          {
+            "stat": "lethal_shield_hp",
+            "max": 0.2,
+            "min_normal_rank": 10
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1003,
+        "legacy_name": "绝影",
+        "legacy_item_id": "mount_3",
+        "effects": [
+          {
+            "stat": "CritRes",
+            "max": 0.22,
+            "min_normal_rank": 2
+          },
+          {
+            "stat": "move_speed",
+            "max": 0.3,
+            "min_normal_rank": 10
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1004,
+        "legacy_name": "爪黄飞电",
+        "legacy_item_id": "mount_4",
+        "effects": [
+          {
+            "stat": "team_ATK",
+            "max": 0.12,
+            "min_normal_rank": 2
+          }
+        ],
+        "scope": "allied_battle_formation_once_highest"
+      },
+      {
+        "special_id": 1005,
+        "legacy_name": "照夜玉狮子",
+        "legacy_item_id": "mount_5",
+        "effects": [
+          {
+            "stat": "follow_up_chance",
+            "max": 0.2,
+            "min_normal_rank": 2
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1006,
+        "legacy_name": "乌骓",
+        "legacy_item_id": "mount_6",
+        "effects": [
+          {
+            "stat": "ArmorPen",
+            "max": 0.22,
+            "min_normal_rank": 2
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1007,
+        "legacy_name": "燎原火",
+        "legacy_item_id": "mount_7",
+        "effects": [
+          {
+            "stat": "fire_damage",
+            "max": 0.25,
+            "min_normal_rank": 2
+          }
+        ],
+        "scope": "formation_designated_vanguard_only"
+      },
+      {
+        "special_id": 1008,
+        "legacy_name": "惊帆",
+        "legacy_item_id": "mount_8",
+        "effects": [
+          {
+            "stat": "march_speed",
+            "max": 0.35,
+            "min_normal_rank": 2
+          }
+        ],
+        "scope": "marching_formation_once_highest"
+      }
+    ],
+    "old_choice_item": "mount_choice",
+    "old_rank_to_normal": [
+      {
+        "old_rank": 0,
+        "normal_rank": 1,
+        "total_xp": 0
+      },
+      {
+        "old_rank": 1,
+        "normal_rank": 2,
+        "total_xp": 40
+      },
+      {
+        "old_rank": 2,
+        "normal_rank": 4,
+        "total_xp": 160
+      },
+      {
+        "old_rank": 3,
+        "normal_rank": 6,
+        "total_xp": 400
+      },
+      {
+        "old_rank": 4,
+        "normal_rank": 8,
+        "total_xp": 800
+      },
+      {
+        "old_rank": 5,
+        "normal_rank": 10,
+        "total_xp": 1400
+      },
+      {
+        "old_rank": 6,
+        "normal_rank": 12,
+        "total_xp": 2240
+      },
+      {
+        "old_rank": 7,
+        "normal_rank": 14,
+        "total_xp": 3360
+      },
+      {
+        "old_rank": 8,
+        "normal_rank": 16,
+        "total_xp": 4800
+      },
+      {
+        "old_rank": 9,
+        "normal_rank": 18,
+        "total_xp": 6600
+      },
+      {
+        "old_rank": 10,
+        "normal_rank": 20,
+        "total_xp": 8800
+      }
+    ],
+    "migration": "按账号执行一次双版本迁移，聚合实际投入经验，不按英雄取最大而丢失其他投资。old_rank_to_normal 供旧十阶折算。特性回收仅改变展示与选用关系，历史已拥有者全部进永久图鉴，不发重复信物补偿。不使用特性保底凭证重复增加账号经验。",
+    "gear": {
+      "track": "account_mount_four_slots",
+      "source_ref": "growth_details.mount_tack",
+      "slot_item_ids": [
+        "mount_saddle",
+        "mount_stirrup",
+        "mount_reins",
+        "mount_barding"
+      ],
+      "chest_item_id": "mount_gear_chest",
+      "carryover": "主公共用四槽。按原每件唯一实例 ID 登记。每槽优先旧已装备且强化等级最高的同部件，等阶按原实例 ID 排序，保留原强化等级。其余有等级的实物、未装备件均原样归还来源背包，默认为未装备。主动换件先退旧物品再穿新物品。只有四槽现装备属性进入全军属性汇总一次。"
+    },
+    "d6_rank_metric": "主公账号常规阶取 min(10,floor(rank/2))，加活动所属角色的四个兵营等级之和。",
+    "account_migration": {
+      "version": "mount_account_v34",
+      "xp_aggregation": "sum_distinct_unreimbursed_investments",
+      "overflow_item_id": "horse_grass",
+      "overflow_item_per_xp": 1,
+      "tack_selection": [
+        "previously_equipped_first",
+        "level_desc",
+        "instance_id_asc"
+      ],
+      "collection_policy": "union_by_special_id_no_duplicate_refund",
+      "once_key": [
+        "account_id",
+        "migration_version"
+      ],
+      "included_sources": [
+        "v33_regular_general_tracks",
+        "unconverted_v32_named_mount_instances",
+        "unredeemed_legacy_floor_credit"
+      ],
+      "source_identity": "原区服+玩家+历史养成实例；若v3.2账本已迁入v3.3训练线，前身仅作审计，后继总经验为准。读取原表累计实际入账的total_xp；不得将各档累计阈值相加。未折算旧实例取old_rank_to_normal对应值。",
+      "credits": "未履行的旧凭证仅折算该旧实例尚未计入的正差额；同源已并入新线、退还、兑付的额度先剔除。原始投入经各代 provenance_id 去重。",
+      "merge": "现有账号坐骑有效XP + 去重后所有武将旧线有效XP。actual_xp=min(max_total_xp,total)；overflow=total-actual_xp，按1点=1马草随迁移事务一次退还来源汇总的账号收件箱。未消费相马令和马草不折算。",
+      "scope": "同账号的各区服训练线先封存快照再汇总。旧账号收藏按账号+special_id作并集。旧激活特性优先保留原指定主将，其余按原实例战力降序和实例ID升序选一个；全部历史可用特性仍可改选。",
+      "guarantees": "写入单一全军经验、追回/返还余量、保留四槽件及备件、收藏并集、选择态和迁移标记为同一事务，按原物品与投入逐笔登记。重试仅回读，已开战快照不变。"
+    }
+  }
+}

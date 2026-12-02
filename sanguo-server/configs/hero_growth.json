@@ -1,0 +1,2364 @@
+{
+  "version": "3.4",
+  "identity": {
+    "key": "(owner_id,general_id)",
+    "base_table": "generals.json",
+    "frozen_fields": [
+      "id",
+      "name",
+      "quality",
+      "aptitude",
+      "troop",
+      "base_hp",
+      "base_atk",
+      "base_def",
+      "base_spd"
+    ],
+    "existing_cards": 280,
+    "immutable_quality": true
+  },
+  "qualities": {
+    "white": {
+      "native_aptitude": 6,
+      "first_level_step": {
+        "HP": 146,
+        "ATK": 29,
+        "DEF": 15,
+        "SPD": 0.55
+      },
+      "awakening_multipliers": [
+        1,
+        1.01034,
+        1.02635,
+        1.04555,
+        1.06716,
+        1.09077,
+        1.1161,
+        1.14296,
+        1.1712,
+        1.20071,
+        1.23139,
+        1.26316,
+        1.29596,
+        1.32973,
+        1.36443,
+        1.4
+      ]
+    },
+    "green": {
+      "native_aptitude": 10,
+      "first_level_step": {
+        "HP": 270,
+        "ATK": 54,
+        "DEF": 27,
+        "SPD": 0.72
+      },
+      "awakening_multipliers": [
+        1,
+        1.04134,
+        1.10539,
+        1.18218,
+        1.26864,
+        1.36308,
+        1.46441,
+        1.57185,
+        1.68481,
+        1.80283,
+        1.92554,
+        2.05263,
+        2.18384,
+        2.31893,
+        2.4577,
+        2.6
+      ]
+    },
+    "blue": {
+      "native_aptitude": 12,
+      "first_level_step": {
+        "HP": 413,
+        "ATK": 83,
+        "DEF": 41,
+        "SPD": 1
+      },
+      "awakening_multipliers": [
+        1,
+        1.09044,
+        1.23053,
+        1.39853,
+        1.58766,
+        1.79424,
+        2.0159,
+        2.25091,
+        2.49802,
+        2.75619,
+        3.02463,
+        3.30263,
+        3.58964,
+        3.88515,
+        4.18873,
+        4.5
+      ]
+    },
+    "purple": {
+      "native_aptitude": 15,
+      "first_level_step": {
+        "HP": 912,
+        "ATK": 182,
+        "DEF": 91,
+        "SPD": 1.18
+      },
+      "awakening_multipliers": [
+        1,
+        1.25839,
+        1.65867,
+        2.13865,
+        2.67903,
+        3.26927,
+        3.90256,
+        4.57404,
+        5.28004,
+        6.01769,
+        6.78465,
+        7.57896,
+        8.39897,
+        9.24329,
+        10.11066,
+        11
+      ]
+    },
+    "red": {
+      "native_aptitude": 18,
+      "first_level_step": {
+        "HP": 1744,
+        "ATK": 349,
+        "DEF": 174,
+        "SPD": 1.36
+      },
+      "awakening_multipliers": [
+        1,
+        1.5943,
+        2.51494,
+        3.6189,
+        4.86176,
+        6.21932,
+        7.67588,
+        9.22029,
+        10.8441,
+        12.5407,
+        14.30469,
+        16.1316,
+        18.01764,
+        19.95956,
+        21.95451,
+        24
+      ]
+    },
+    "gold": {
+      "native_aptitude": 22,
+      "first_level_step": {
+        "HP": 3528,
+        "ATK": 706,
+        "DEF": 353,
+        "SPD": 1.56
+      },
+      "awakening_multipliers": [
+        1,
+        2.5245,
+        4.88615,
+        7.71804,
+        10.90626,
+        14.3887,
+        18.1251,
+        22.08682,
+        26.25226,
+        30.6044,
+        35.12941,
+        39.81584,
+        44.65394,
+        49.63538,
+        54.75287,
+        60
+      ]
+    }
+  },
+  "troop_level_factors": {
+    "spear": {
+      "HP": 1.05,
+      "ATK": 1.02,
+      "DEF": 1,
+      "SPD": 1
+    },
+    "cav": {
+      "HP": 0.95,
+      "ATK": 1.18,
+      "DEF": 0.85,
+      "SPD": 1.08
+    },
+    "archer": {
+      "HP": 0.85,
+      "ATK": 1.22,
+      "DEF": 0.8,
+      "SPD": 1
+    },
+    "shield": {
+      "HP": 1.3,
+      "ATK": 0.78,
+      "DEF": 1.35,
+      "SPD": 0.9
+    }
+  },
+  "level": {
+    "module_id": 1,
+    "minimum": 1,
+    "maximum": 200,
+    "account_cap": true,
+    "cost_ref": "growth_upgrades.json.modules[module_id=1].costs",
+    "stat_keys": {
+      "HP": "base_hp",
+      "ATK": "base_atk",
+      "DEF": "base_def",
+      "SPD": "base_spd"
+    },
+    "base_panel": "一级直接取武将底表四维，已经含品阶与兵种。一级先天面板不再乘永久资质系数、兵种倾向或任何等级成长系数。",
+    "ordinary_stats": [
+      "HP",
+      "ATK",
+      "DEF"
+    ],
+    "curve_scale": 1000000,
+    "level_curve_millionths": [
+      0,
+      1000000,
+      2104830,
+      3323645,
+      4666332,
+      6143566,
+      7766870,
+      9548678,
+      11502403,
+      13642516,
+      15984618,
+      18545528,
+      21343377,
+      24397699,
+      27729544,
+      31361583,
+      35318232,
+      39625781,
+      44312534,
+      49408952,
+      54947819,
+      60964407,
+      67496663,
+      74585402,
+      82274516,
+      90611205,
+      99646210,
+      109434076,
+      120033428,
+      131507264,
+      143923278,
+      157354194,
+      171878132,
+      187578999,
+      204546903,
+      222878605,
+      242677989,
+      264056581,
+      287134094,
+      312039016,
+      338909235,
+      367892712,
+      399148204,
+      432846027,
+      469168885,
+      508312747,
+      550487792,
+      595919419,
+      644849323,
+      697536650,
+      754259235,
+      815314920,
+      881022968,
+      951725572,
+      1027789478,
+      1109607704,
+      1197601398,
+      1292221808,
+      1393952399,
+      1503311113,
+      1620852784,
+      1747171725,
+      1882904486,
+      2028732811,
+      2185386794,
+      2353648252,
+      2534354334,
+      2728401376,
+      2936749023,
+      3160424633,
+      3400527986,
+      3658236313,
+      3934809672,
+      4231596698,
+      4550040736,
+      4891686408,
+      5258186616,
+      5651310037,
+      6072949124,
+      6525128651,
+      7010014853,
+      7529925180,
+      8087338720,
+      8684907337,
+      9325467562,
+      10012053302,
+      10747909405,
+      11536506163,
+      12381554785,
+      13287023936,
+      14257157396,
+      15296492914,
+      16409882354,
+      17602513196,
+      18879931504,
+      20248066452,
+      21713256506,
+      23282277390,
+      24962371936,
+      26761281961,
+      28687282301,
+      30749217145,
+      32956538828,
+      35319349238,
+      37848444033,
+      40555359835,
+      43452424607,
+      46552811438,
+      49870595946,
+      53420817556,
+      57219544904,
+      61283945651,
+      65632360990,
+      70284385174,
+      75260950391,
+      80584417348,
+      86278671945,
+      92369228441,
+      98883339558,
+      105850113970,
+      113300641681,
+      121268127821,
+      129788035405,
+      138898237676,
+      148639180650,
+      159054056558,
+      170188988898,
+      182093229885,
+      194819371111,
+      208423568304,
+      222965781115,
+      238510028949,
+      255124663881,
+      272882661824,
+      291861933134,
+      312145653964,
+      333822619736,
+      356987622200,
+      381741851649,
+      408193325960,
+      436457348238,
+      466656994964,
+      498923636667,
+      533397493282,
+      570228226489,
+      609575571479,
+      651610010775,
+      696513492876,
+      744480198708,
+      795717359025,
+      850446126168,
+      908902503739,
+      971338338050,
+      1038022375421,
+      1109241389684,
+      1185301384535,
+      1266528875676,
+      1353272258025,
+      1445903263618,
+      1544818516175,
+      1650441188734,
+      1763222771143,
+      1883644954672,
+      2012221641456,
+      2149501087026,
+      2296068184686,
+      2452546901108,
+      2619602873094,
+      2797946176149,
+      2988334276168,
+      3191575176319,
+      3408530771961,
+      3640120427314,
+      3887324788474,
+      4151189848325,
+      4432831279941,
+      4733439056130,
+      5054282373957,
+      5396714904293,
+      5762180387774,
+      6152218599945,
+      6568471709845,
+      7012691057904,
+      7486744380700,
+      7992623511926,
+      8532452590854,
+      9108496811620,
+      9723171748832,
+      10379053297344,
+      11078888266499,
+      11825605671784,
+      12622328769658,
+      13472387884296,
+      14379334078189,
+      15346953721927,
+      16379284022122,
+      17480629570264,
+      18655579979425,
+      19909028680084,
+      21246192951014
+    ],
+    "curve_meaning": "下标L-1。1到2级净增为每级起步值；随后成长曲线按 ((1+0.15L)/1.15 × 1.062^(L−1)−1) 除以其2级值，制表到百万分之一。实际结算读本表整数。",
+    "raw_formula": "base + first_level_step[stat] × troop_level_factors[troop][stat] × level_curve_millionths[L-1]/1000000 × effective_aptitude/native_aptitude",
+    "speed_formula": "base_spd + first_level_step.SPD × troop_level_factors[troop].SPD × (L-1) × effective_aptitude/native_aptitude；速度不使用攻防血指数曲线。",
+    "rounding": "内部用有足够精度的十进制或宽整数；仅预览面板与战前最终基础数值时四舍五入，不以已显示的上一级整数滚算。速度最终限制100～2500。",
+    "examples": [
+      {
+        "general_id": 1101,
+        "level_from": 1,
+        "level_to": 2,
+        "potential_rank": 0,
+        "before": [
+          735,
+          143,
+          70,
+          110
+        ],
+        "after": [
+          888,
+          173,
+          85,
+          111
+        ]
+      },
+      {
+        "general_id": 6202,
+        "level_from": 1,
+        "level_to": 2,
+        "potential_rank": 0,
+        "before": [
+          12600,
+          2580,
+          1200,
+          182
+        ],
+        "after": [
+          16304,
+          3300,
+          1553,
+          184
+        ]
+      }
+    ]
+  },
+  "potential": {
+    "module_id": 25,
+    "start": 0,
+    "cap": 20,
+    "unit_tenths": 1,
+    "formula": "effective_aptitude = (10*native_aptitude + rank)/10",
+    "applies_to": [
+      "increment_HP",
+      "increment_ATK",
+      "increment_DEF",
+      "increment_SPD"
+    ],
+    "unlock": "已拥有本将，无星级或付费要求。与原生资质分别展示；每级加0.1有效资质，重算已升等级的成长增量，品质和已投碎片不变。",
+    "rank_rows": [
+      {
+        "rank": 1,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 6
+          },
+          {
+            "item_id": "copper",
+            "quantity": 1000
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 9
+          },
+          {
+            "item_id": "copper",
+            "quantity": 2000
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 12
+          },
+          {
+            "item_id": "copper",
+            "quantity": 3000
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 15
+          },
+          {
+            "item_id": "copper",
+            "quantity": 4000
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 18
+          },
+          {
+            "item_id": "copper",
+            "quantity": 5000
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 21
+          },
+          {
+            "item_id": "copper",
+            "quantity": 6000
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 24
+          },
+          {
+            "item_id": "copper",
+            "quantity": 7000
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 27
+          },
+          {
+            "item_id": "copper",
+            "quantity": 8000
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 30
+          },
+          {
+            "item_id": "copper",
+            "quantity": 9000
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 33
+          },
+          {
+            "item_id": "copper",
+            "quantity": 10000
+          }
+        ]
+      },
+      {
+        "rank": 11,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 36
+          },
+          {
+            "item_id": "copper",
+            "quantity": 11000
+          }
+        ]
+      },
+      {
+        "rank": 12,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 39
+          },
+          {
+            "item_id": "copper",
+            "quantity": 12000
+          }
+        ]
+      },
+      {
+        "rank": 13,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 42
+          },
+          {
+            "item_id": "copper",
+            "quantity": 13000
+          }
+        ]
+      },
+      {
+        "rank": 14,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 45
+          },
+          {
+            "item_id": "copper",
+            "quantity": 14000
+          }
+        ]
+      },
+      {
+        "rank": 15,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 48
+          },
+          {
+            "item_id": "copper",
+            "quantity": 15000
+          }
+        ]
+      },
+      {
+        "rank": 16,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 51
+          },
+          {
+            "item_id": "copper",
+            "quantity": 16000
+          }
+        ]
+      },
+      {
+        "rank": 17,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 54
+          },
+          {
+            "item_id": "copper",
+            "quantity": 17000
+          }
+        ]
+      },
+      {
+        "rank": 18,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 57
+          },
+          {
+            "item_id": "copper",
+            "quantity": 18000
+          }
+        ]
+      },
+      {
+        "rank": 19,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 60
+          },
+          {
+            "item_id": "copper",
+            "quantity": 19000
+          }
+        ]
+      },
+      {
+        "rank": 20,
+        "cost": [
+          {
+            "item_id": "training_order",
+            "quantity": 63
+          },
+          {
+            "item_id": "copper",
+            "quantity": 20000
+          }
+        ]
+      }
+    ]
+  },
+  "stars": {
+    "module_id": 26,
+    "ownership_stars": 1,
+    "max_stars": 5,
+    "unlock_same_hero_shards": 100,
+    "duplicate_full_card_shards": 100,
+    "shard_item_pattern": "general_shard_<general_id>",
+    "first_full_card": "原子地转入100份同ID碎片并消费同一100份用于1星解锁，净增加持有角色一名、背包碎片0。已有该ID时原子增加100份碎片。禁止同时得到完整卡与碎片。",
+    "rank_rows": [
+      {
+        "star": 1,
+        "cost": 100,
+        "cumulative": 100,
+        "personal_base_bp": 0,
+        "skill_damage_bp": 0
+      },
+      {
+        "star": 2,
+        "cost": 40,
+        "cumulative": 140,
+        "personal_base_bp": 250,
+        "skill_damage_bp": 0
+      },
+      {
+        "star": 3,
+        "cost": 80,
+        "cumulative": 220,
+        "personal_base_bp": 550,
+        "skill_damage_bp": 100
+      },
+      {
+        "star": 4,
+        "cost": 120,
+        "cumulative": 340,
+        "personal_base_bp": 900,
+        "skill_damage_bp": 200
+      },
+      {
+        "star": 5,
+        "cost": 180,
+        "cumulative": 520,
+        "personal_base_bp": 1400,
+        "skill_damage_bp": 400
+      }
+    ],
+    "bonus": "每行写累计奖励；只采用当前星级一行。personal_base_bp 加入本将HP/ATK/DEF个人基础百分比；skill_damage_bp 加入本将大招/锦囊技伤。只用本精确卡ID碎片，不使用阵营碎片或另一品阶同名将。满星后新获取碎片进入背包，可由玩家另行选取炼魂。"
+  },
+  "divine": {
+    "module_id": 2,
+    "legacy_key": "break",
+    "name": "神将进阶",
+    "range": [
+      0,
+      18
+    ],
+    "item_ids": [
+      "break_pill"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "hero_level_min": 10,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 50
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {}
+      },
+      {
+        "rank": 2,
+        "hero_level_min": 20,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 74
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {}
+      },
+      {
+        "rank": 3,
+        "hero_level_min": 30,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 110
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {
+          "RageInit": 50
+        }
+      },
+      {
+        "rank": 4,
+        "hero_level_min": 40,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 162
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {}
+      },
+      {
+        "rank": 5,
+        "hero_level_min": 50,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 240
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {}
+      },
+      {
+        "rank": 6,
+        "hero_level_min": 60,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 355
+          }
+        ],
+        "added_stat_bp": 600,
+        "milestone": {
+          "RageInit": 100
+        }
+      },
+      {
+        "rank": 7,
+        "hero_level_min": 70,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 525
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {}
+      },
+      {
+        "rank": 8,
+        "hero_level_min": 80,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 778
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {}
+      },
+      {
+        "rank": 9,
+        "hero_level_min": 90,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 1151
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {
+          "FinalDmgUp": 0.04
+        }
+      },
+      {
+        "rank": 10,
+        "hero_level_min": 100,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 1703
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {}
+      },
+      {
+        "rank": 11,
+        "hero_level_min": 110,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 2521
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {}
+      },
+      {
+        "rank": 12,
+        "hero_level_min": 120,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 3731
+          }
+        ],
+        "added_stat_bp": 900,
+        "milestone": {
+          "FinalDmgDown": 0.06
+        }
+      },
+      {
+        "rank": 13,
+        "hero_level_min": 130,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 5522
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {}
+      },
+      {
+        "rank": 14,
+        "hero_level_min": 140,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 8173
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {}
+      },
+      {
+        "rank": 15,
+        "hero_level_min": 150,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 12096
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {
+          "CritRate": 0.08,
+          "ArmorPen": 0.08
+        }
+      },
+      {
+        "rank": 16,
+        "hero_level_min": 160,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 17902
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {}
+      },
+      {
+        "rank": 17,
+        "hero_level_min": 170,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 26495
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {}
+      },
+      {
+        "rank": 18,
+        "hero_level_min": 180,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 39212
+          }
+        ],
+        "added_stat_bp": 1400,
+        "milestone": {
+          "CritRes": 0.08,
+          "ArmorPenRes": 0.08
+        }
+      }
+    ],
+    "effect": "每阶表内added_stat_bp加入神将阶段的累计四维增幅，一次乘以1+累计bp/10000。里程碑每条只在达成后登记一次；RageInit为点数，其他字段为小数比例。各品阶均可花突破丹升至18阶。"
+  },
+  "awakening": {
+    "module_id": 3,
+    "legacy_key": "cultivation",
+    "name": "武将觉醒",
+    "range": [
+      0,
+      15
+    ],
+    "multiplier_ref": "qualities[quality].awakening_multipliers[rank]",
+    "applies_to": [
+      "HP",
+      "ATK",
+      "DEF"
+    ],
+    "speed": "沿用速度独立成长，觉醒不放大速度。",
+    "rows": [
+      {
+        "rank": 1,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 5
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 1
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 8
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 12
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 3
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 18
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 25
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 35
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 48
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 65
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 85
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 110
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 11,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 140
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 12,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 180
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 55
+          }
+        ]
+      },
+      {
+        "rank": 13,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 230
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 75
+          }
+        ]
+      },
+      {
+        "rank": 14,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 290
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 100
+          }
+        ]
+      },
+      {
+        "rank": 15,
+        "cost": [
+          {
+            "item_id": "break_pill",
+            "quantity": 360
+          },
+          {
+            "item_id": "wushuang_stone",
+            "quantity": 126
+          }
+        ]
+      }
+    ],
+    "gate": "任选已招募武将逐阶投入，全部品阶用同一费用。觉醒不消耗本体、同名碎片或其他武将。觉醒和神将可单独操作，均不要求升星。",
+    "free_exchange": {
+      "input": {
+        "item_id": "break_pill",
+        "quantity": 10
+      },
+      "output": {
+        "item_id": "wushuang_stone",
+        "quantity": 1
+      },
+      "daily_limit": null,
+      "direction": "one_way",
+      "unlock": "持有首位武将即可在觉醒界面按整数份兑换，单号事务扣付并入账，活动与VIP不作为条件。"
+    },
+    "sources": [
+      "主线/精英及商城常驻铜钱入口获取突破丹",
+      "通过本表永久兑换或常设军功商店取得无双石，六个品质均可使用原同一物品ID。"
+    ]
+  },
+  "artifacts": {
+    "module_id": 11,
+    "slot_per_hero": 1,
+    "track_owner": "general_id",
+    "allowed_quality": [
+      "white",
+      "green",
+      "blue",
+      "purple",
+      "red",
+      "gold"
+    ],
+    "generic_cap": 15,
+    "exclusive_caps": {
+      "red": 15,
+      "gold": 30
+    },
+    "generic_shapes": [
+      {
+        "id": "jian",
+        "name": "青锋汉剑",
+        "trigger": "direct",
+        "max_unique": {
+          "ArmorPen": 0.1
+        }
+      },
+      {
+        "id": "ding",
+        "name": "玄纹方鼎",
+        "trigger": "defense",
+        "max_unique": {
+          "BlockRate": 0.1
+        }
+      },
+      {
+        "id": "gu",
+        "name": "建鼓军符",
+        "trigger": "opening",
+        "max_unique": {
+          "RageInit": 120
+        }
+      },
+      {
+        "id": "jing",
+        "name": "鉴心铜镜",
+        "trigger": "resist",
+        "max_unique": {
+          "EffectRes": 0.12
+        }
+      }
+    ],
+    "generic_forge": {
+      "source": "神器工坊常驻",
+      "create": [
+        {
+          "item_id": "forge_stone",
+          "quantity": 12
+        }
+      ],
+      "target": "任选四种通用器形锻为一件0阶独立物品实例。实例同时只由一名武将持有，可拆下换人。",
+      "cap_by_shape": true
+    },
+    "personal_forms": "红/彩金武将首次获得时登记与该general_id绑定的原命名器形（每ID一次）；旧存档使用原专武实例，保留对应名与特性。所有品阶均可装备任意通用器形，命名器形仅由本尊装备。",
+    "rank_costs": [
+      {
+        "rank": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 50
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 25
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 60
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 70
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 80
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 90
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 100
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 50
+          }
+        ]
+      },
+      {
+        "rank": 11,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 110
+          }
+        ]
+      },
+      {
+        "rank": 12,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 120
+          }
+        ]
+      },
+      {
+        "rank": 13,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 130
+          }
+        ]
+      },
+      {
+        "rank": 14,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 140
+          }
+        ]
+      },
+      {
+        "rank": 15,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 150
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 75
+          }
+        ]
+      },
+      {
+        "rank": 16,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 160
+          }
+        ]
+      },
+      {
+        "rank": 17,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 170
+          }
+        ]
+      },
+      {
+        "rank": 18,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 180
+          }
+        ]
+      },
+      {
+        "rank": 19,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 190
+          }
+        ]
+      },
+      {
+        "rank": 20,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 200
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 100
+          }
+        ]
+      },
+      {
+        "rank": 21,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 210
+          }
+        ]
+      },
+      {
+        "rank": 22,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 220
+          }
+        ]
+      },
+      {
+        "rank": 23,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 230
+          }
+        ]
+      },
+      {
+        "rank": 24,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 240
+          }
+        ]
+      },
+      {
+        "rank": 25,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 250
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 125
+          }
+        ]
+      },
+      {
+        "rank": 26,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 260
+          }
+        ]
+      },
+      {
+        "rank": 27,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 270
+          }
+        ]
+      },
+      {
+        "rank": 28,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 280
+          }
+        ]
+      },
+      {
+        "rank": 29,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 290
+          }
+        ]
+      },
+      {
+        "rank": 30,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 300
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 150
+          }
+        ]
+      }
+    ],
+    "level_application": "强化由武将持有，一套精炼阶在换器形时保留，只有当前器形一件生效。有效阶=min(角色持有阶,器形上限)；任职通用器形时不得购买超过15阶，彩金换回专武恢复已持有的更高有效阶。",
+    "common_effect": "有效每阶该武将攻防血+2%；每整5阶技伤+1.5%；通用器形自身 max_unique × 有效阶/15（RageInit整数四舍五入）；效果均在战前写入，direct/defense等标签描述用途，不增加触发条件。",
+    "cap_hook": "仅对应命名器形在红+15/彩金+30时读取general_skills.bindings.weapon。不在通用形上触发该专属被动。",
+    "legacy_weapon_upgrade": "按原模块11实际消耗和原阶建立/沿用个人精炼账；不可同时在器物实例与武将保存两份可退强化。已有旧投资保留，迁移不自动拆器。"
+  },
+  "bonds": {
+    "module_id": 27,
+    "activation": "owned_stars",
+    "min_stars": 1,
+    "max_stars": 5,
+    "active_relation_limit": null,
+    "profiles_bp": {
+      "护卫": {
+        "HP": [
+          80,
+          140,
+          220,
+          320,
+          440
+        ],
+        "FinalDmgDown": [
+          8,
+          16,
+          30,
+          50,
+          80
+        ]
+      },
+      "奇袭": {
+        "CritRate": [
+          50,
+          90,
+          140,
+          200,
+          270
+        ],
+        "ArmorPen": [
+          40,
+          70,
+          110,
+          160,
+          220
+        ]
+      },
+      "振旅": {
+        "ATK": [
+          60,
+          110,
+          175,
+          260,
+          350
+        ],
+        "HP": [
+          45,
+          80,
+          125,
+          180,
+          250
+        ]
+      },
+      "军略": {
+        "SkillDmgUp": [
+          50,
+          90,
+          140,
+          205,
+          280
+        ],
+        "EffectHit": [
+          35,
+          65,
+          100,
+          145,
+          200
+        ]
+      },
+      "北伐": {
+        "ATK": [
+          55,
+          105,
+          160,
+          235,
+          320
+        ],
+        "ArmorPen": [
+          40,
+          70,
+          105,
+          150,
+          200
+        ]
+      },
+      "破阵": {
+        "ArmorPen": [
+          60,
+          105,
+          160,
+          225,
+          310
+        ],
+        "SkillDmgUp": [
+          25,
+          50,
+          80,
+          115,
+          160
+        ]
+      },
+      "戍守": {
+        "DEF": [
+          85,
+          155,
+          235,
+          335,
+          455
+        ],
+        "BlockRate": [
+          25,
+          55,
+          90,
+          135,
+          190
+        ]
+      },
+      "勇武": {
+        "CritDmg": [
+          80,
+          145,
+          225,
+          320,
+          440
+        ],
+        "ATK": [
+          35,
+          65,
+          105,
+          155,
+          210
+        ]
+      },
+      "奔袭": {
+        "HitRate": [
+          55,
+          95,
+          145,
+          205,
+          280
+        ],
+        "ATK": [
+          45,
+          85,
+          135,
+          200,
+          270
+        ]
+      },
+      "医护": {
+        "HealBonus": [
+          85,
+          150,
+          230,
+          330,
+          450
+        ],
+        "HP": [
+          45,
+          80,
+          125,
+          180,
+          250
+        ]
+      }
+    },
+    "personal_cap_bp": {
+      "HP": 2200,
+      "ATK": 1800,
+      "DEF": 2400,
+      "ArmorPen": 800,
+      "SkillDmgUp": 1000,
+      "CritRate": 800,
+      "CritDmg": 1600,
+      "BlockRate": 750,
+      "FinalDmgDown": 550,
+      "EffectHit": 900,
+      "HitRate": 950,
+      "HealBonus": 1300
+    },
+    "select": "每种不同关系全部自动检查，无装备槽。每端只选一张已持有的该原型卡。优先本阵上阵卡，同优先级按星级降序、原生资质降序、general_id升序。未上阵端也可激活；双方均未上阵时不写入该战斗的任何实体。",
+    "scale": "本条关系等级=min(两位实际选中卡的星级)。效果按profile中的第(等级−1)项，加入两位各自属性；若只有一位上阵，快照仅写入其自身。所有不同关系先在每将每属性独立求和，再按personal_cap_bp限制。仍只有这两个具体卡能从本条关系受益。",
+    "global_bonds_ref": "growth_details.json.bonds 仍按已收集的全局列传规则单独结算；双将羁绊绝不写入全队列传乘区。",
+    "example": {
+      "owned_stars": {
+        "3201": 3,
+        "3203": 4,
+        "3204": 4,
+        "3403": 1
+      },
+      "formation": [
+        3201,
+        3203,
+        3403,
+        3204
+      ],
+      "actor": 3201,
+      "relations": [
+        "长坂护主",
+        "月下白马",
+        "当阳会师"
+      ],
+      "expected_bp": {
+        "HP": 440,
+        "FinalDmgDown": 60,
+        "CritRate": 50,
+        "ArmorPen": 40
+      },
+      "explanation": "仅列赵云在此四人池中的三条关系。刘备、张飞的其他相互关系只对各自受益端计算。"
+    },
+    "subject_variants": {
+      "李典":[1101],
+      "曹洪":[1102],
+      "朱灵":[1103],
+      "路招":[1104],
+      "韩浩":[1105],
+      "史涣":[1106],
+      "夏侯尚":[1107],
+      "牛金":[1108],
+      "吕虔":[1109],
+      "廖化":[1201],
+      "糜芳":[1202],
+      "简雍":[1203],
+      "孙乾":[1204],
+      "陈到":[1205],
+      "刘封":[1206],
+      "孟达":[1207],
+      "张苞":[1208],
+      "关兴":[1209],
+      "潘璋":[1301,2304],
+      "朱然":[1302],
+      "朱治":[1303],
+      "吕范":[1304],
+      "全琮":[1305],
+      "贺齐":[1306],
+      "徐盛":[1307,5312],
+      "朱桓":[1308],
+      "陈武":[1309],
+      "潘凤":[1401],
+      "邢道荣":[1402],
+      "刘岱":[1403],
+      "孔融":[1404],
+      "韩馥":[1405],
+      "陶谦":[1406],
+      "张梁":[1407],
+      "张宝":[1408],
+      "波才":[1409],
+      "于禁":[2101],
+      "满宠":[2102],
+      "文聘":[2103],
+      "臧霸":[2104],
+      "曹真":[2105],
+      "曹休":[2106],
+      "郝昭":[2107],
+      "郭淮":[2108],
+      "王双":[2109],
+      "蔡瑁":[2110],
+      "张允":[2111],
+      "关平":[2201,5210],
+      "周仓":[2202],
+      "严颜":[2203],
+      "马岱":[2204],
+      "王平":[2205],
+      "张翼":[2206],
+      "张嶷":[2207],
+      "李严":[2208],
+      "吴懿":[2209],
+      "马良":[2210],
+      "伊籍":[2211],
+      "蒋钦":[2301],
+      "丁奉":[2302],
+      "韩当":[2303],
+      "董袭":[2305],
+      "祖茂":[2306],
+      "陆抗":[2307],
+      "诸葛恪":[2308],
+      "张昭":[2309],
+      "顾雍":[2310],
+      "虞翻":[2311],
+      "纪灵":[2401],
+      "高顺":[2402,3413,4413,5406],
+      "张绣":[2403],
+      "李傕":[2404],
+      "郭汜":[2405],
+      "张鲁":[2406],
+      "刘表":[2407],
+      "马腾":[2408],
+      "审配":[2409],
+      "田丰":[2410],
+      "沮授":[2411],
+      "曹操":[3101,4101,5104,6101],
+      "乐进":[3102],
+      "夏侯惇":[3103,4102,5106],
+      "夏侯渊":[3104,4103,5105],
+      "张辽":[3105,4104,4117,6105],
+      "徐晃":[3106,4105,5103],
+      "张郃":[3107,4106,5102],
+      "许褚":[3108,3115,4107,6106],
+      "典韦":[3109,4108,6104],
+      "曹仁":[3110,4109,5101],
+      "郭嘉":[3111,4110,6103],
+      "司马懿":[3112,4111,6102],
+      "荀彧":[3113,4112,5107],
+      "贾诩":[3114,4113,5109],
+      "赵云":[3201,4201,5204,6202],
+      "关羽":[3202,4204,4216,6203],
+      "刘备":[3203,4203,5205],
+      "张飞":[3204,3215,4205,6204],
+      "马超":[3205,4206,6205],
+      "黄忠":[3206,4207,4217,5201],
+      "诸葛亮":[3207,4202,6201],
+      "庞统":[3208,4208,6206],
+      "魏延":[3209,4209,5202],
+      "姜维":[3210,4210,5203],
+      "法正":[3211,4211,5206],
+      "徐庶":[3212,4212,5207],
+      "黄月英":[3213,4213,5208],
+      "关银屏":[3214,4215],
+      "周瑜":[3301,4301,5304,6301],
+      "凌统":[3302,5311],
+      "孙权":[3303,4303,6302],
+      "孙策":[3304,4304,6305],
+      "陆逊":[3305,4305,6303],
+      "吕蒙":[3306,4306,6304],
+      "甘宁":[3307,4307,6306],
+      "太史慈":[3308,4308,5301],
+      "黄盖":[3309,4309,4317,5303],
+      "周泰":[3310,4310,5305],
+      "程普":[3311,4311,5302],
+      "鲁肃":[3312,4312,5306],
+      "孙尚香":[3313,4314,5308],
+      "小乔":[3314,4315,5310],
+      "孙坚":[3315,4313,5307],
+      "吕布":[3401,4401,4402,5404,6401],
+      "华雄":[3402,3415,4414,5408],
+      "貂蝉":[3403,4403,6402],
+      "董卓":[3404,4404,6406],
+      "张角":[3405,4405,6404],
+      "华佗":[3406,4406,6405],
+      "左慈":[3407,4407,6403],
+      "袁绍":[3408,4408,5401],
+      "颜良":[3409,4409,5402],
+      "文丑":[3410,4410,5403],
+      "公孙瓒":[3411,4411,5405],
+      "陈宫":[3412,4412,5407],
+      "袁术":[3414,4415,5409],
+      "荀攸":[4114,5108],
+      "程昱":[4115],
+      "甄宓":[4116],
+      "马云禄":[4214],
+      "大乔":[4302,5309],
+      "步练师":[4316],
+      "祝融":[4416,5411],
+      "孟获":[4417,5410],
+      "邓艾":[5110],
+      "钟会":[5111],
+      "曹丕":[5112],
+      "马谡":[5209],
+      "星彩":[5211,5212],
+      "于吉":[5412]
+    },
+    "relations": [
+      {"id":"bond_001","name":"长坂护主","kind":"史实","basis":"《三国志·蜀书·赵云传》载赵云随刘备，并于当阳护其家属。","profile":"护卫","subjects":["赵云","刘备"]},
+      {"id":"bond_002","name":"月下白马","kind":"架空","basis":"本作设想赵云护送貂蝉过关，史籍与演义均无此结伴。","profile":"奇袭","subjects":["赵云","貂蝉"]},
+      {"id":"bond_003","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","关羽"]},
+      {"id":"bond_004","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","张飞"]},
+      {"id":"bond_005","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","廖化"]},
+      {"id":"bond_006","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","简雍"]},
+      {"id":"bond_007","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","孙乾"]},
+      {"id":"bond_008","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","刘封"]},
+      {"id":"bond_009","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","陈到"]},
+      {"id":"bond_010","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","黄忠"]},
+      {"id":"bond_011","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","魏延"]},
+      {"id":"bond_012","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","诸葛亮"]},
+      {"id":"bond_013","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","庞统"]},
+      {"id":"bond_014","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","马良"]},
+      {"id":"bond_015","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","伊籍"]},
+      {"id":"bond_016","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","法正"]},
+      {"id":"bond_017","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","徐庶"]},
+      {"id":"bond_018","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","马超"]},
+      {"id":"bond_019","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","糜芳"]},
+      {"id":"bond_020","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","孟达"]},
+      {"id":"bond_021","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","李严"]},
+      {"id":"bond_022","name":"帐下长随","kind":"史实","basis":"《三国志·蜀书》各本传记刘备部属的任事。各卡表达主从关系。","profile":"振旅","subjects":["刘备","吴懿"]},
+      {"id":"bond_023","name":"当阳会师","kind":"史实","basis":"《三国志·蜀书》赵云传、张飞传均见刘备当阳撤军，各人分任护卫。","profile":"护卫","subjects":["赵云","张飞"]},
+      {"id":"bond_024","name":"箕谷疑兵","kind":"史实","basis":"《三国志·蜀书·赵云传》记赵云、邓芝驻箕谷；此组取同次北伐的总帅与领军。","profile":"军略","subjects":["诸葛亮","赵云"]},
+      {"id":"bond_025","name":"南郡同盟","kind":"史实","basis":"《三国志》周瑜、刘备本传载孙刘联盟。","profile":"军略","subjects":["刘备","周瑜"]},
+      {"id":"bond_026","name":"南郡同盟","kind":"史实","basis":"《三国志》周瑜、刘备本传载孙刘联盟。","profile":"军略","subjects":["刘备","鲁肃"]},
+      {"id":"bond_027","name":"南郡同盟","kind":"史实","basis":"《三国志》周瑜、刘备本传载孙刘联盟。","profile":"军略","subjects":["刘备","孙权"]},
+      {"id":"bond_028","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","魏延"]},
+      {"id":"bond_029","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","马谡"]},
+      {"id":"bond_030","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","姜维"]},
+      {"id":"bond_031","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","王平"]},
+      {"id":"bond_032","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","张翼"]},
+      {"id":"bond_033","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","吴懿"]},
+      {"id":"bond_034","name":"水陆同征","kind":"史实","basis":"《三国志·蜀书》记蜀汉将领在诸葛亮政权/北伐时期的职务，羁绊据同一阵营设置。","profile":"北伐","subjects":["诸葛亮","李严"]},
+      {"id":"bond_035","name":"守汉中","kind":"史实","basis":"《三国志·蜀书》魏延、王平等传载先后督汉中，以共同防区为据。","profile":"戍守","subjects":["魏延","王平"]},
+      {"id":"bond_036","name":"蜀汉后军","kind":"史实","basis":"《三国志·蜀书》张翼、张嶷、姜维事迹，取蜀汉中后期共同军籍。","profile":"北伐","subjects":["姜维","张翼"]},
+      {"id":"bond_037","name":"蜀汉后军","kind":"史实","basis":"《三国志·蜀书》张翼、张嶷、姜维事迹，取蜀汉中后期共同军籍。","profile":"北伐","subjects":["姜维","张嶷"]},
+      {"id":"bond_038","name":"蜀汉后军","kind":"史实","basis":"《三国志·蜀书》张翼、张嶷、姜维事迹，取蜀汉中后期共同军籍。","profile":"北伐","subjects":["姜维","王平"]},
+      {"id":"bond_039","name":"襄阳旧学","kind":"史实","basis":"《三国志·蜀书·诸葛亮传》记徐庶与诸葛亮交游；裴注引《襄阳记》载黄承彦嫁女。","profile":"军略","subjects":["诸葛亮","徐庶"]},
+      {"id":"bond_040","name":"襄阳旧学","kind":"史实","basis":"《三国志·蜀书·诸葛亮传》记徐庶与诸葛亮交游；裴注引《襄阳记》载黄承彦嫁女。","profile":"军略","subjects":["诸葛亮","黄月英"]},
+      {"id":"bond_041","name":"汉中献策","kind":"史实","basis":"《三国志·蜀书·法正传》法正劝先主决取汉中，黄忠临阵破夏侯渊。","profile":"破阵","subjects":["法正","黄忠"]},
+      {"id":"bond_042","name":"定军对阵","kind":"史实","basis":"《三国志》黄忠与夏侯渊本传，定军山交锋。","profile":"破阵","subjects":["黄忠","夏侯渊"]},
+      {"id":"bond_043","name":"汉水降将","kind":"史实","basis":"《三国志》于禁、关羽本传，樊城之役于禁被俘。","profile":"破阵","subjects":["关羽","于禁"]},
+      {"id":"bond_044","name":"樊襄交锋","kind":"史实","basis":"《三国志》关羽、曹仁、徐晃本传。","profile":"戍守","subjects":["关羽","曹仁"]},
+      {"id":"bond_045","name":"樊襄交锋","kind":"史实","basis":"《三国志》关羽、曹仁、徐晃本传。","profile":"戍守","subjects":["关羽","徐晃"]},
+      {"id":"bond_046","name":"荆州易手","kind":"史实","basis":"《三国志·吴书·吕蒙传》记整军袭取南郡与关羽败走。","profile":"奇袭","subjects":["吕蒙","关羽"]},
+      {"id":"bond_047","name":"荆州易手","kind":"史实","basis":"《三国志·吴书·吕蒙传》记整军袭取南郡与关羽败走。","profile":"奇袭","subjects":["吕蒙","糜芳"]},
+      {"id":"bond_048","name":"父子同戎","kind":"史实","basis":"《三国志》关羽与马超本传，关平为关羽子、马超为马腾子。","profile":"护卫","subjects":["关羽","关平"]},
+      {"id":"bond_049","name":"扶风父子","kind":"史实","basis":"《三国志·蜀书·马超传》。","profile":"奔袭","subjects":["马腾","马超"]},
+      {"id":"bond_050","name":"同族入蜀","kind":"史实","basis":"《三国志·蜀书·马超传》表述马岱与马超宗族关系。","profile":"奔袭","subjects":["马超","马岱"]},
+      {"id":"bond_051","name":"定军敕斩","kind":"史实","basis":"《三国志·蜀书·魏延传》记马岱受命追斩魏延。","profile":"奇袭","subjects":["马岱","魏延"]},
+      {"id":"bond_052","name":"上庸进退","kind":"史实","basis":"《三国志·蜀书·刘封传》记刘封与孟达同驻上庸。","profile":"戍守","subjects":["刘封","孟达"]},
+      {"id":"bond_053","name":"汉中受降","kind":"史实","basis":"《三国志·蜀书·张飞传》载严颜为张飞所获、以壮烈得释。","profile":"勇武","subjects":["张飞","严颜"]},
+      {"id":"bond_054","name":"乡党父子","kind":"史实","basis":"《三国志·蜀书·张飞传》载张苞为子早夭；少年出阵故事另属演义。","profile":"护卫","subjects":["张飞","张苞"]},
+      {"id":"bond_055","name":"荆州父子","kind":"史实","basis":"《三国志·蜀书·关羽传》记羽子关兴。","profile":"振旅","subjects":["关羽","关兴"]},
+      {"id":"bond_056","name":"夷陵并锋","kind":"演义","basis":"《三国演义》伐吴故事描写张苞、关兴两名少年并肩出阵。","profile":"勇武","subjects":["张苞","关兴"]},
+      {"id":"bond_057","name":"青龙随侍","kind":"演义","basis":"《三国演义》千里走单骑及荆州故事中的周仓。","profile":"护卫","subjects":["周仓","关羽"]},
+      {"id":"bond_058","name":"青龙随侍","kind":"演义","basis":"《三国演义》千里走单骑及荆州故事中的周仓。","profile":"护卫","subjects":["周仓","关平"]},
+      {"id":"bond_059","name":"蜀中后辈","kind":"演义","basis":"依据《三国演义》蜀军后辈角色设置同军之缘；此组不作家谱考证。","profile":"勇武","subjects":["关兴","刘备"]},
+      {"id":"bond_060","name":"关氏习武","kind":"架空","basis":"本作取后世“关三小姐”形象设计父女与兄妹切磋。","profile":"勇武","subjects":["关银屏","关羽"]},
+      {"id":"bond_061","name":"关氏习武","kind":"架空","basis":"本作取后世“关三小姐”形象设计父女与兄妹切磋。","profile":"勇武","subjects":["关银屏","关平"]},
+      {"id":"bond_062","name":"关氏习武","kind":"架空","basis":"本作取后世“关三小姐”形象设计父女与兄妹切磋。","profile":"勇武","subjects":["关银屏","关兴"]},
+      {"id":"bond_063","name":"蜀宫护卫","kind":"架空","basis":"本作以星彩作为张飞之女的游戏化身，与蜀中后辈同修枪盾。","profile":"护卫","subjects":["星彩","张飞"]},
+      {"id":"bond_064","name":"蜀宫护卫","kind":"架空","basis":"本作以星彩作为张飞之女的游戏化身，与蜀中后辈同修枪盾。","profile":"护卫","subjects":["星彩","张苞"]},
+      {"id":"bond_065","name":"蜀宫护卫","kind":"架空","basis":"本作以星彩作为张飞之女的游戏化身，与蜀中后辈同修枪盾。","profile":"护卫","subjects":["星彩","关银屏"]},
+      {"id":"bond_066","name":"西凉归骑","kind":"架空","basis":"马云禄为后世小说人物，此组为游戏化同门与整军。","profile":"奔袭","subjects":["马云禄","马超"]},
+      {"id":"bond_067","name":"西凉归骑","kind":"架空","basis":"马云禄为后世小说人物，此组为游戏化同门与整军。","profile":"奔袭","subjects":["马云禄","赵云"]},
+      {"id":"bond_068","name":"襄阳交游","kind":"史实","basis":"《三国志·蜀书·庞统法正传》记庞统与诸葛亮同为军师中郎将。","profile":"军略","subjects":["庞统","诸葛亮"]},
+      {"id":"bond_069","name":"帐前辅佐","kind":"史实","basis":"《三国志·蜀书·马良传》记马良称诸葛亮尊兄；伊籍、马良等参与蜀汉政务。","profile":"军略","subjects":["马良","诸葛亮"]},
+      {"id":"bond_070","name":"共定蜀科","kind":"史实","basis":"《三国志·蜀书·伊籍传》载伊籍与诸葛亮、法正等共造蜀科。","profile":"军略","subjects":["伊籍","法正"]},
+      {"id":"bond_071","name":"共定蜀科","kind":"史实","basis":"《三国志·蜀书·伊籍传》载伊籍与诸葛亮、法正等共造蜀科。","profile":"军略","subjects":["伊籍","诸葛亮"]},
+      {"id":"bond_072","name":"涿郡故交","kind":"史实","basis":"《三国志·蜀书》简雍与先主相关记述；同属刘备早期幕府。","profile":"振旅","subjects":["简雍","孙乾"]},
+      {"id":"bond_073","name":"白毦宿卫","kind":"史实","basis":"《三国志·蜀书·杨戏传》相关注记陈到随先主；与赵云同为宿卫。","profile":"护卫","subjects":["陈到","赵云"]},
+      {"id":"bond_074","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","李典"]},
+      {"id":"bond_075","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","曹洪"]},
+      {"id":"bond_076","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","朱灵"]},
+      {"id":"bond_077","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","路招"]},
+      {"id":"bond_078","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","韩浩"]},
+      {"id":"bond_079","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","史涣"]},
+      {"id":"bond_080","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","吕虔"]},
+      {"id":"bond_081","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","于禁"]},
+      {"id":"bond_082","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","满宠"]},
+      {"id":"bond_083","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","文聘"]},
+      {"id":"bond_084","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","臧霸"]},
+      {"id":"bond_085","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","夏侯惇"]},
+      {"id":"bond_086","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","夏侯渊"]},
+      {"id":"bond_087","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","乐进"]},
+      {"id":"bond_088","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","张辽"]},
+      {"id":"bond_089","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","徐晃"]},
+      {"id":"bond_090","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","张郃"]},
+      {"id":"bond_091","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","许褚"]},
+      {"id":"bond_092","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","典韦"]},
+      {"id":"bond_093","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","曹仁"]},
+      {"id":"bond_094","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","郭嘉"]},
+      {"id":"bond_095","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","荀彧"]},
+      {"id":"bond_096","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","贾诩"]},
+      {"id":"bond_097","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","荀攸"]},
+      {"id":"bond_098","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","程昱"]},
+      {"id":"bond_099","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","曹休"]},
+      {"id":"bond_100","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","曹真"]},
+      {"id":"bond_101","name":"魏武麾下","kind":"史实","basis":"《三国志·魏书》武帝纪及魏国诸将本传，关系取自曾在曹操麾下任职。","profile":"振旅","subjects":["曹操","郭淮"]},
+      {"id":"bond_102","name":"合肥守军","kind":"史实","basis":"《三国志·魏书·张辽传》记张辽、乐进、李典屯合肥。","profile":"戍守","subjects":["张辽","乐进"]},
+      {"id":"bond_103","name":"合肥守军","kind":"史实","basis":"《三国志·魏书·张辽传》记张辽、乐进、李典屯合肥。","profile":"戍守","subjects":["张辽","李典"]},
+      {"id":"bond_104","name":"寿春扬州","kind":"史实","basis":"《三国志·魏书》相关本传，满宠与张辽先后防守淮南与合肥。","profile":"戍守","subjects":["满宠","张辽"]},
+      {"id":"bond_105","name":"宗室并将","kind":"史实","basis":"《三国志·魏书·诸夏侯曹传》，以曹魏宗亲军事集团为据。","profile":"护卫","subjects":["曹仁","曹洪"]},
+      {"id":"bond_106","name":"宗室并将","kind":"史实","basis":"《三国志·魏书·诸夏侯曹传》，以曹魏宗亲军事集团为据。","profile":"护卫","subjects":["曹仁","曹真"]},
+      {"id":"bond_107","name":"宗室并将","kind":"史实","basis":"《三国志·魏书·诸夏侯曹传》，以曹魏宗亲军事集团为据。","profile":"护卫","subjects":["曹仁","夏侯尚"]},
+      {"id":"bond_108","name":"官渡从战","kind":"史实","basis":"《三国志·魏书·武帝纪》记史涣、徐晃等击袁绍转运军。","profile":"奇袭","subjects":["史涣","徐晃"]},
+      {"id":"bond_109","name":"屯田与军屯","kind":"史实","basis":"《三国志·魏书》相关传记，曹魏军屯及守备事务。","profile":"戍守","subjects":["韩浩","夏侯惇"]},
+      {"id":"bond_110","name":"截击袁术","kind":"史实","basis":"《三国志·蜀书·先主传》载朱灵、路招随刘备邀击袁术。","profile":"奔袭","subjects":["朱灵","路招"]},
+      {"id":"bond_111","name":"南郡解围","kind":"史实","basis":"《三国志·魏书·曹仁传》载曹仁引兵突围救牛金。","profile":"护卫","subjects":["曹仁","牛金"]},
+      {"id":"bond_112","name":"淮南将士","kind":"史实","basis":"《三国志·魏书》曹休、夏侯尚等曹魏将领同一军事集团。","profile":"振旅","subjects":["曹休","夏侯尚"]},
+      {"id":"bond_113","name":"淮南将士","kind":"史实","basis":"《三国志·魏书》曹休、夏侯尚等曹魏将领同一军事集团。","profile":"振旅","subjects":["曹休","曹真"]},
+      {"id":"bond_114","name":"西部军政","kind":"史实","basis":"《三国志·魏书》曹真、郭淮等参与陇右对蜀防务。","profile":"戍守","subjects":["曹真","郭淮"]},
+      {"id":"bond_115","name":"护卫帐前","kind":"史实","basis":"《三国志·魏书·二李臧文吕许典二庞阎传》记许褚与典韦宿卫曹操。","profile":"护卫","subjects":["许褚","典韦"]},
+      {"id":"bond_116","name":"颍川同僚","kind":"史实","basis":"《三国志·魏书》荀彧、荀攸、郭嘉诸传与荐举关系。","profile":"军略","subjects":["荀彧","郭嘉"]},
+      {"id":"bond_117","name":"颍川同僚","kind":"史实","basis":"《三国志·魏书》荀彧、荀攸、郭嘉诸传与荐举关系。","profile":"军略","subjects":["荀彧","荀攸"]},
+      {"id":"bond_118","name":"颍川同僚","kind":"史实","basis":"《三国志·魏书》荀彧、荀攸、郭嘉诸传与荐举关系。","profile":"军略","subjects":["荀彧","程昱"]},
+      {"id":"bond_119","name":"陈仓攻守","kind":"史实","basis":"《三国志·魏书·明帝纪》注记郝昭守陈仓，诸葛亮围攻。","profile":"戍守","subjects":["郝昭","诸葛亮"]},
+      {"id":"bond_120","name":"陇右交兵","kind":"史实","basis":"《三国志·魏书·郭淮传》及蜀书姜维传载两军交锋。","profile":"北伐","subjects":["郭淮","姜维"]},
+      {"id":"bond_121","name":"陈仓退兵","kind":"演义","basis":"《三国演义》陈仓、斩王双故事中的魏蜀对阵。","profile":"奔袭","subjects":["王双","魏延"]},
+      {"id":"bond_122","name":"陈仓退兵","kind":"演义","basis":"《三国演义》陈仓、斩王双故事中的魏蜀对阵。","profile":"奔袭","subjects":["王双","郝昭"]},
+      {"id":"bond_123","name":"张绣归曹","kind":"史实","basis":"《三国志·魏书·贾诩传》记贾诩为张绣谋划归附曹操。","profile":"军略","subjects":["张绣","贾诩"]},
+      {"id":"bond_124","name":"张绣归曹","kind":"史实","basis":"《三国志·魏书·贾诩传》记贾诩为张绣谋划归附曹操。","profile":"军略","subjects":["张绣","曹操"]},
+      {"id":"bond_125","name":"宛城殿军","kind":"史实","basis":"《三国志·魏书·典韦传》载典韦在张绣袭营时战死。","profile":"护卫","subjects":["张绣","典韦"]},
+      {"id":"bond_126","name":"凉州交兵","kind":"史实","basis":"《三国志·魏书·董卓传》与注记，李傕、郭汜同出董卓军，后交兵。","profile":"勇武","subjects":["李傕","郭汜"]},
+      {"id":"bond_127","name":"凉州交兵","kind":"史实","basis":"《三国志·魏书·董卓传》与注记，李傕、郭汜同出董卓军，后交兵。","profile":"勇武","subjects":["李傕","董卓"]},
+      {"id":"bond_128","name":"凉州旧部","kind":"史实","basis":"《三国志·魏书·董卓传》及注，郭汜为卓旧部。","profile":"勇武","subjects":["郭汜","董卓"]},
+      {"id":"bond_129","name":"汉中归附","kind":"史实","basis":"《三国志·魏书·张鲁传》记张鲁降曹。","profile":"戍守","subjects":["张鲁","曹操"]},
+      {"id":"bond_130","name":"马超入汉中","kind":"史实","basis":"《三国志·蜀书·马超传》载马超败后投张鲁，再归刘备。","profile":"奔袭","subjects":["张鲁","马超"]},
+      {"id":"bond_131","name":"荆州江夏","kind":"史实","basis":"《三国志·魏书·刘表传》及文聘传，文聘原为刘表将。","profile":"戍守","subjects":["刘表","文聘"]},
+      {"id":"bond_132","name":"云南太守","kind":"史实","basis":"《三国志·蜀书·张嶷传》记平越巂、安南征；以蜀汉南方治理为同事背景。","profile":"戍守","subjects":["张嶷","诸葛亮"]},
+      {"id":"bond_133","name":"据徐相让","kind":"史实","basis":"《三国志·蜀书·先主传》记陶谦接纳刘备。","profile":"振旅","subjects":["陶谦","刘备"]},
+      {"id":"bond_134","name":"援徐之役","kind":"史实","basis":"《三国志·魏书》武帝纪及陶谦传载曹操攻徐州。","profile":"破阵","subjects":["陶谦","曹操"]},
+      {"id":"bond_135","name":"北海求援","kind":"史实","basis":"《三国志·吴书·太史慈传》载太史慈为孔融向刘备求救。","profile":"护卫","subjects":["孔融","太史慈"]},
+      {"id":"bond_136","name":"北海求援","kind":"史实","basis":"《三国志·吴书·太史慈传》载太史慈为孔融向刘备求救。","profile":"护卫","subjects":["孔融","刘备"]},
+      {"id":"bond_137","name":"河北凉骑","kind":"史实","basis":"《三国志·魏书·武帝纪》载韩馥让冀州与袁绍，公孙瓒为当时河北强邻。","profile":"军略","subjects":["韩馥","袁绍"]},
+      {"id":"bond_138","name":"河北凉骑","kind":"史实","basis":"《三国志·魏书·武帝纪》载韩馥让冀州与袁绍，公孙瓒为当时河北强邻。","profile":"军略","subjects":["韩馥","公孙瓒"]},
+      {"id":"bond_139","name":"关东起兵","kind":"史实","basis":"《三国志·魏书·武帝纪》初平元年关东兵起，参与诸侯同盟。","profile":"振旅","subjects":["刘岱","袁绍"]},
+      {"id":"bond_140","name":"关东起兵","kind":"史实","basis":"《三国志·魏书·武帝纪》初平元年关东兵起，参与诸侯同盟。","profile":"振旅","subjects":["刘岱","曹操"]},
+      {"id":"bond_141","name":"汜水请战","kind":"演义","basis":"《三国演义》第五回潘凤奉韩馥命出阵，为华雄所杀。","profile":"勇武","subjects":["潘凤","华雄"]},
+      {"id":"bond_142","name":"汜水请战","kind":"演义","basis":"《三国演义》第五回潘凤奉韩馥命出阵，为华雄所杀。","profile":"勇武","subjects":["潘凤","韩馥"]},
+      {"id":"bond_143","name":"零陵遇将","kind":"演义","basis":"《三国演义》取零陵故事中邢道荣与张飞、赵云对阵。","profile":"勇武","subjects":["邢道荣","张飞"]},
+      {"id":"bond_144","name":"零陵遇将","kind":"演义","basis":"《三国演义》取零陵故事中邢道荣与张飞、赵云对阵。","profile":"勇武","subjects":["邢道荣","赵云"]},
+      {"id":"bond_145","name":"黄巾兄弟","kind":"史实","basis":"《后汉书·皇甫嵩传》记张角与弟张宝、张梁起兵。","profile":"振旅","subjects":["张角","张宝"]},
+      {"id":"bond_146","name":"黄巾兄弟","kind":"史实","basis":"《后汉书·皇甫嵩传》记张角与弟张宝、张梁起兵。","profile":"振旅","subjects":["张角","张梁"]},
+      {"id":"bond_147","name":"黄巾渠帅","kind":"史实","basis":"《后汉书·皇甫嵩传》记颍川波才与黄巾起事，关系仅指同属黄巾。","profile":"振旅","subjects":["波才","张角"]},
+      {"id":"bond_148","name":"黄巾渠帅","kind":"史实","basis":"《后汉书·皇甫嵩传》记颍川波才与黄巾起事，关系仅指同属黄巾。","profile":"振旅","subjects":["波才","张梁"]},
+      {"id":"bond_149","name":"兄弟并起","kind":"史实","basis":"《后汉书·皇甫嵩传》张宝、张梁为兄弟。","profile":"军略","subjects":["张宝","张梁"]},
+      {"id":"bond_150","name":"冀州幕府","kind":"史实","basis":"《三国志·魏书·袁绍传》记审配、田丰、沮授为绍谋臣。","profile":"军略","subjects":["袁绍","审配"]},
+      {"id":"bond_151","name":"冀州幕府","kind":"史实","basis":"《三国志·魏书·袁绍传》记审配、田丰、沮授为绍谋臣。","profile":"军略","subjects":["袁绍","田丰"]},
+      {"id":"bond_152","name":"冀州幕府","kind":"史实","basis":"《三国志·魏书·袁绍传》记审配、田丰、沮授为绍谋臣。","profile":"军略","subjects":["袁绍","沮授"]},
+      {"id":"bond_153","name":"河北持论","kind":"史实","basis":"《三国志·魏书·袁绍传》及注记其幕府群谋，取官渡前后同僚身份。","profile":"军略","subjects":["田丰","沮授"]},
+      {"id":"bond_154","name":"河北持论","kind":"史实","basis":"《三国志·魏书·袁绍传》及注记其幕府群谋，取官渡前后同僚身份。","profile":"军略","subjects":["田丰","审配"]},
+      {"id":"bond_155","name":"白马延津","kind":"史实","basis":"《三国志·魏书·袁绍传》载袁绍麾下颜良、文丑战事。","profile":"奔袭","subjects":["袁绍","颜良"]},
+      {"id":"bond_156","name":"白马延津","kind":"史实","basis":"《三国志·魏书·袁绍传》载袁绍麾下颜良、文丑战事。","profile":"奔袭","subjects":["袁绍","文丑"]},
+      {"id":"bond_157","name":"河北双将","kind":"史实","basis":"《三国志·魏书》袁绍本传，同为河北前锋。","profile":"勇武","subjects":["颜良","文丑"]},
+      {"id":"bond_158","name":"易京相争","kind":"史实","basis":"《三国志·魏书》袁绍、公孙瓒本传载河北相争。","profile":"破阵","subjects":["袁绍","公孙瓒"]},
+      {"id":"bond_159","name":"涿郡从军","kind":"史实","basis":"《三国志·蜀书·先主传》刘备与公孙瓒旧交。","profile":"奔袭","subjects":["公孙瓒","刘备"]},
+      {"id":"bond_160","name":"策书废立","kind":"史实","basis":"《三国志·魏书·吕布传》记吕布依董卓，后杀卓。","profile":"奇袭","subjects":["吕布","董卓"]},
+      {"id":"bond_161","name":"下邳同营","kind":"史实","basis":"《三国志·魏书·吕布传》记陈宫、高顺辅吕布。","profile":"振旅","subjects":["吕布","陈宫"]},
+      {"id":"bond_162","name":"下邳同营","kind":"史实","basis":"《三国志·魏书·吕布传》记陈宫、高顺辅吕布。","profile":"振旅","subjects":["吕布","高顺"]},
+      {"id":"bond_163","name":"下邳守将","kind":"史实","basis":"《三国志·魏书·吕布传》载陈宫、高顺同为吕布部下。","profile":"戍守","subjects":["陈宫","高顺"]},
+      {"id":"bond_164","name":"连环计","kind":"演义","basis":"《三国演义》王允献貂蝉的连环计故事。","profile":"奇袭","subjects":["貂蝉","吕布"]},
+      {"id":"bond_165","name":"连环计","kind":"演义","basis":"《三国演义》王允献貂蝉的连环计故事。","profile":"奇袭","subjects":["貂蝉","董卓"]},
+      {"id":"bond_166","name":"辕门射戟","kind":"演义","basis":"《三国演义》吕布射戟使纪灵与刘备罢兵。","profile":"勇武","subjects":["纪灵","吕布"]},
+      {"id":"bond_167","name":"辕门射戟","kind":"演义","basis":"《三国演义》吕布射戟使纪灵与刘备罢兵。","profile":"勇武","subjects":["纪灵","刘备"]},
+      {"id":"bond_168","name":"淮南授命","kind":"史实","basis":"《三国志·魏书·吕布传》记袁术遣纪灵攻刘备。","profile":"振旅","subjects":["袁术","纪灵"]},
+      {"id":"bond_169","name":"江东借兵","kind":"史实","basis":"《三国志·吴书·孙策传》记孙策向袁术请旧部渡江。","profile":"奔袭","subjects":["袁术","孙策"]},
+      {"id":"bond_170","name":"乌程战东军","kind":"史实","basis":"《三国志·吴书·孙破虏讨逆传》记孙坚阳人战斩董卓军都督华雄。","profile":"破阵","subjects":["华雄","孙坚"]},
+      {"id":"bond_171","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","潘璋"]},
+      {"id":"bond_172","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","朱然"]},
+      {"id":"bond_173","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","朱治"]},
+      {"id":"bond_174","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","吕范"]},
+      {"id":"bond_175","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","全琮"]},
+      {"id":"bond_176","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","贺齐"]},
+      {"id":"bond_177","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","徐盛"]},
+      {"id":"bond_178","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","朱桓"]},
+      {"id":"bond_179","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","陈武"]},
+      {"id":"bond_180","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","蒋钦"]},
+      {"id":"bond_181","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","丁奉"]},
+      {"id":"bond_182","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","韩当"]},
+      {"id":"bond_183","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","董袭"]},
+      {"id":"bond_184","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","凌统"]},
+      {"id":"bond_185","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","甘宁"]},
+      {"id":"bond_186","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","程普"]},
+      {"id":"bond_187","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","黄盖"]},
+      {"id":"bond_188","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","周泰"]},
+      {"id":"bond_189","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","陆逊"]},
+      {"id":"bond_190","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","鲁肃"]},
+      {"id":"bond_191","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","吕蒙"]},
+      {"id":"bond_192","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","周瑜"]},
+      {"id":"bond_193","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","张昭"]},
+      {"id":"bond_194","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","顾雍"]},
+      {"id":"bond_195","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","虞翻"]},
+      {"id":"bond_196","name":"江东建业","kind":"史实","basis":"《三国志·吴书》诸将传记孙策或孙权任用的将领，取孙权时期共同事吴。","profile":"振旅","subjects":["孙权","诸葛恪"]},
+      {"id":"bond_197","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","朱治"]},
+      {"id":"bond_198","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","吕范"]},
+      {"id":"bond_199","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","陈武"]},
+      {"id":"bond_200","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","蒋钦"]},
+      {"id":"bond_201","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","韩当"]},
+      {"id":"bond_202","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","程普"]},
+      {"id":"bond_203","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","黄盖"]},
+      {"id":"bond_204","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","周瑜"]},
+      {"id":"bond_205","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","张昭"]},
+      {"id":"bond_206","name":"讨逆旧将","kind":"史实","basis":"《三国志·吴书》孙策与江东旧将诸传，取创业时曾从战/辅佐。","profile":"奔袭","subjects":["孙策","太史慈"]},
+      {"id":"bond_207","name":"孙氏兄弟","kind":"史实","basis":"《三国志·吴书·吴主传》孙权承兄孙策基业。","profile":"护卫","subjects":["孙权","孙策"]},
+      {"id":"bond_208","name":"江东父子","kind":"史实","basis":"《三国志·吴书·孙破虏讨逆传》。","profile":"勇武","subjects":["孙坚","孙策"]},
+      {"id":"bond_209","name":"江东父子","kind":"史实","basis":"《三国志·吴书·孙破虏讨逆传》。","profile":"勇武","subjects":["孙坚","孙权"]},
+      {"id":"bond_210","name":"红巾引骑","kind":"演义","basis":"《三国演义》祖茂换帻引开追兵，跟随孙坚军。","profile":"护卫","subjects":["祖茂","孙坚"]},
+      {"id":"bond_211","name":"红巾引骑","kind":"演义","basis":"《三国演义》祖茂换帻引开追兵，跟随孙坚军。","profile":"护卫","subjects":["祖茂","华雄"]},
+      {"id":"bond_212","name":"江陵围军","kind":"史实","basis":"《三国志·吴书·朱然传》记朱然守江陵、夏侯尚等攻城。","profile":"戍守","subjects":["朱然","夏侯尚"]},
+      {"id":"bond_213","name":"取江陵","kind":"史实","basis":"《三国志·吴书》潘璋与吕蒙本传，以协同夺取荆州为据。","profile":"奇袭","subjects":["潘璋","吕蒙"]},
+      {"id":"bond_214","name":"濡须防线","kind":"史实","basis":"《三国志·吴书》朱桓、全琮等吴将先后防守江淮要冲。","profile":"戍守","subjects":["朱桓","全琮"]},
+      {"id":"bond_215","name":"洞口共战","kind":"史实","basis":"《三国志·吴书》吕范、全琮等传记洞口抗曹休。","profile":"戍守","subjects":["全琮","吕范"]},
+      {"id":"bond_216","name":"江防统军","kind":"史实","basis":"《三国志·吴书》贺齐、徐盛等传，取江淮水军同阵营。","profile":"奔袭","subjects":["贺齐","徐盛"]},
+      {"id":"bond_217","name":"东兴一战","kind":"史实","basis":"《三国志·吴书》诸葛恪、丁奉传，东兴之役。","profile":"破阵","subjects":["诸葛恪","丁奉"]},
+      {"id":"bond_218","name":"江夏破舟","kind":"史实","basis":"《三国志·吴书·董袭传》记董袭、凌统率敢死士攻黄祖船。","profile":"破阵","subjects":["董袭","凌统"]},
+      {"id":"bond_219","name":"水军同列","kind":"史实","basis":"《三国志·吴书》甘宁、凌统本传，夷陵以外亦有同军旧怨。","profile":"奔袭","subjects":["甘宁","凌统"]},
+      {"id":"bond_220","name":"西陵父子","kind":"史实","basis":"《三国志·吴书·陆逊传》附陆抗传。","profile":"戍守","subjects":["陆逊","陆抗"]},
+      {"id":"bond_221","name":"吴末名将","kind":"史实","basis":"《三国志·吴书》陆抗、丁奉各传，取吴后期共同军籍。","profile":"戍守","subjects":["丁奉","陆抗"]},
+      {"id":"bond_222","name":"吴郡同僚","kind":"史实","basis":"《三国志·吴书》张昭、顾雍、虞翻诸传，取孙氏幕府任事。","profile":"军略","subjects":["张昭","顾雍"]},
+      {"id":"bond_223","name":"吴郡同僚","kind":"史实","basis":"《三国志·吴书》张昭、顾雍、虞翻诸传，取孙氏幕府任事。","profile":"军略","subjects":["张昭","虞翻"]},
+      {"id":"bond_224","name":"赤壁共议","kind":"史实","basis":"《三国志·吴书》周瑜、鲁肃与吕蒙本传。","profile":"军略","subjects":["鲁肃","吕蒙"]},
+      {"id":"bond_225","name":"赤壁共议","kind":"史实","basis":"《三国志·吴书》周瑜、鲁肃与吕蒙本传。","profile":"军略","subjects":["鲁肃","周瑜"]},
+      {"id":"bond_226","name":"江东纳二乔","kind":"史实","basis":"《三国志·吴书·周瑜传》载孙策纳大桥、周瑜纳小桥。","profile":"护卫","subjects":["小乔","周瑜"]},
+      {"id":"bond_227","name":"江东纳二乔","kind":"史实","basis":"《三国志·吴书·周瑜传》载孙策纳大桥、周瑜纳小桥。","profile":"护卫","subjects":["小乔","大乔"]},
+      {"id":"bond_228","name":"皖城姻缘","kind":"史实","basis":"《三国志·吴书·周瑜传》记孙策纳大桥。","profile":"护卫","subjects":["大乔","孙策"]},
+      {"id":"bond_229","name":"孙刘婚盟","kind":"史实","basis":"《三国志·蜀书·先主传》及法正传载孙权以妹嫁刘备。","profile":"护卫","subjects":["孙尚香","刘备"]},
+      {"id":"bond_230","name":"孙刘婚盟","kind":"史实","basis":"《三国志·蜀书·先主传》及法正传载孙权以妹嫁刘备。","profile":"护卫","subjects":["孙尚香","孙权"]},
+      {"id":"bond_231","name":"吴宫内辅","kind":"史实","basis":"《三国志·吴书·妃嫔传》步夫人为孙权妃。","profile":"护卫","subjects":["步练师","孙权"]},
+      {"id":"bond_232","name":"江东女眷","kind":"架空","basis":"本作取江东亲族出身，设计府邸合议及出阵联动。","profile":"护卫","subjects":["步练师","孙尚香"]},
+      {"id":"bond_233","name":"魏宫夫妇","kind":"史实","basis":"《三国志·魏书·后妃传》甄氏为曹丕妻。","profile":"护卫","subjects":["甄宓","曹丕"]},
+      {"id":"bond_234","name":"魏室父子","kind":"史实","basis":"《三国志·魏书·文帝纪》曹丕为曹操子。","profile":"振旅","subjects":["曹丕","曹操"]},
+      {"id":"bond_235","name":"邺中宴议","kind":"架空","basis":"本作虚构文会，角色同场不作史料。","profile":"军略","subjects":["甄宓","荀彧"]},
+      {"id":"bond_236","name":"三分归晋","kind":"史实","basis":"《三国志·魏书·邓艾钟会传》载邓艾、钟会分别伐蜀，姜维为蜀方主将。","profile":"北伐","subjects":["钟会","邓艾"]},
+      {"id":"bond_237","name":"三分归晋","kind":"史实","basis":"《三国志·魏书·邓艾钟会传》载邓艾、钟会分别伐蜀，姜维为蜀方主将。","profile":"北伐","subjects":["钟会","姜维"]},
+      {"id":"bond_238","name":"洮西争锋","kind":"史实","basis":"《三国志·魏书·邓艾传》与蜀书姜维传，记陇右两军攻守。","profile":"北伐","subjects":["邓艾","姜维"]},
+      {"id":"bond_239","name":"魏臣历仕","kind":"史实","basis":"《晋书·宣帝纪》载司马懿仕曹操、曹丕。","profile":"军略","subjects":["司马懿","曹操"]},
+      {"id":"bond_240","name":"魏臣历仕","kind":"史实","basis":"《晋书·宣帝纪》载司马懿仕曹操、曹丕。","profile":"军略","subjects":["司马懿","曹丕"]},
+      {"id":"bond_241","name":"医治风疾","kind":"史实","basis":"《三国志·魏书·方技传》记华佗为曹操诊治。","profile":"医护","subjects":["华佗","曹操"]},
+      {"id":"bond_242","name":"刮骨疗毒","kind":"演义","basis":"《三国演义》中为关羽疗伤者是华佗；史载此段未记医师姓名。","profile":"医护","subjects":["华佗","关羽"]},
+      {"id":"bond_243","name":"左慈幻戏","kind":"演义","basis":"《三国演义》左慈戏曹操。","profile":"奇袭","subjects":["左慈","曹操"]},
+      {"id":"bond_244","name":"于吉冲突","kind":"演义","basis":"《三国演义》孙策怒斩于吉故事。","profile":"奇袭","subjects":["于吉","孙策"]},
+      {"id":"bond_245","name":"方外辨术","kind":"架空","basis":"本作虚构两位方士讨论幻术。","profile":"军略","subjects":["左慈","于吉"]},
+      {"id":"bond_246","name":"南中兵戎","kind":"演义","basis":"《三国演义》七擒孟获叙事，祝融夫人为小说人物。","profile":"勇武","subjects":["孟获","祝融"]},
+      {"id":"bond_247","name":"南中兵戎","kind":"演义","basis":"《三国演义》七擒孟获叙事，祝融夫人为小说人物。","profile":"勇武","subjects":["孟获","诸葛亮"]},
+      {"id":"bond_248","name":"飞刀对阵","kind":"演义","basis":"《三国演义》南征叙事，祝融与蜀军交锋。","profile":"奇袭","subjects":["祝融","张嶷"]},
+      {"id":"bond_249","name":"赤壁水师","kind":"演义","basis":"《三国演义》蔡瑁、张允一同掌水军，周瑜反间。","profile":"军略","subjects":["蔡瑁","张允"]},
+      {"id":"bond_250","name":"赤壁水师","kind":"演义","basis":"《三国演义》蔡瑁、张允一同掌水军，周瑜反间。","profile":"军略","subjects":["蔡瑁","周瑜"]},
+      {"id":"bond_251","name":"反间江东","kind":"演义","basis":"《三国演义》赤壁前周瑜设反间，蔡瑁张允受诛。","profile":"奇袭","subjects":["张允","周瑜"]},
+      {"id":"bond_252","name":"辽东出师","kind":"史实","basis":"《晋书·宣帝纪》述司马懿辽东征军，牛金为其麾下将领。","profile":"奔袭","subjects":["牛金","司马懿"]},
+      {"id":"bond_253","name":"泰山军政","kind":"史实","basis":"《三国志·魏书·臧霸传》《吕虔传》分别记泰山出身、守泰山等事，此组取同一区域任事。","profile":"戍守","subjects":["吕虔","臧霸"]},
+      {"id":"bond_254","name":"北伐殿军","kind":"史实","basis":"《三国志·蜀书》姜维本传、宗预传附廖化事，取后期蜀汉军籍。","profile":"北伐","subjects":["廖化","姜维"]},
+      {"id":"bond_255","name":"老将同锋","kind":"演义","basis":"《三国演义》葭萌、汉中故事安排黄忠与严颜搭档出征。","profile":"勇武","subjects":["严颜","黄忠"]},
+      {"id":"bond_256","name":"荆州寄寓","kind":"史实","basis":"《三国志·蜀书·先主传》记刘表使刘备屯新野。","profile":"戍守","subjects":["刘表","刘备"]},
+      {"id":"bond_257","name":"关中入朝","kind":"史实","basis":"《三国志·蜀书·马超传》及注载马腾入朝与曹氏政权的关系。","profile":"军略","subjects":["马腾","曹操"]},
+      {"id":"bond_258","name":"木门对阵","kind":"史实","basis":"《三国志·魏书·张郃传》载张郃追击诸葛亮军时遇伏。","profile":"破阵","subjects":["张郃","诸葛亮"]},
+      {"id":"bond_259","name":"工坊护运","kind":"架空","basis":"黄氏与赵云的协作运输为本作虚构故事。","profile":"护卫","subjects":["黄月英","赵云"]},
+      {"id":"bond_260","name":"江上从骑","kind":"史实","basis":"《三国志·吴书·周泰传》记周泰与蒋钦俱随孙策。","profile":"奔袭","subjects":["周泰","蒋钦"]},
+      {"id":"bond_261","name":"街亭异议","kind":"史实","basis":"《三国志·蜀书·王平传》记王平与马谡在街亭的分歧。","profile":"戍守","subjects":["马谡","王平"]}
+    ]
+  },
+  "migration": {
+    "version": "3.3->3.4",
+    "scope": "origin_server+account+general_id+old_instance_or_lot_id+source_version",
+    "asset_owners": {
+      "old_unspent_shards": "经济物品迁移权威，按白5/绿10/蓝20/紫30/红50/金80旧片换一整本体的100新片。按原ID与绑定组归集，一次向上取整；同批邮件/奖励/自选按原授予规则只折算一次。",
+      "owned_general": "保持一个主武将实例，同ID原已招募武将得到1星状态，不另发100片。若已存在真正支付过的新星级记录，原样保留。",
+      "idle_copies": "复用items.general_asset_migration.old_whole_cards的物件回执。未拥有同ID时用第一份旧闲置整卡自动解锁1星、净发0碎片，剩余每份100片；已拥有时所有未消耗余份每份100片。不含已计入主实例、已吞卡或已回收本体。",
+      "spent_copies": "旧修为和已消耗卡对应到同阶觉醒，不重新把消耗过的本体或狗粮发成碎片；旧已用本体不是新的可退通用物料账。旧通用材料实际扣付仍可退。",
+      "multiple_invested_instances": "若旧数据有相同卡ID多个已育成实例，按旧主实例标志、有锁或阵位、培养总阶降序、旧实例ID升序选保留对象。对其余实例先解装回包并按支出流水退还实际可退通用投入，逐份注销后各换100片；相同投资流水及装备实例不可处理两次。若旧资源有冲突或缺审计凭据，记录待核对，不擅自按当前价格回填。"
+    },
+    "legacy_rank_map": {
+      "old_cultivation_to": "awakening_rank",
+      "old_break_to": "divine_rank",
+      "same_numeric_rank": true
+    },
+    "preserve": [
+      "general_id",
+      "hero_level",
+      "unspent_xp",
+      "skill_levels",
+      "talent_levels",
+      "personal_weapon_rank",
+      "equipment_instance_ids",
+      "jade_instance_ids",
+      "mirror_assignments",
+      "collection_history"
+    ],
+    "initialize": {
+      "new_star_if_unrecorded": 1,
+      "potential_rank": 0
+    },
+    "idle_copy_examples": [{"owned":false,"copies":1,"new_star":1,"issued_shards":0},{"owned":false,"copies":3,"new_star":1,"issued_shards":200},{"owned":true,"copies":3,"new_star":0,"issued_shards":300}],
+    "whole_card_receipt_ref": "items.json.general_asset_migration.old_whole_cards",
+    "atomic": "迁移时先按事务冻结同ID库存读取，生成旧账至新账的唯一映射、资产变化和审计回执后一起提交；遇到已迁移批次返回原回执。所有已消耗或待确认旧物件使用不重叠的状态集合；新抽奖按新版本路径，旧收件按经济迁移，禁止双路收件。"
+  },
+  "rebirth": {
+    "price": 0,
+    "retain": [
+      "general_id",
+      "permanent_quality",
+      "native_aptitude",
+      "stars",
+      "paid_star_history",
+      "unspent_general_shards",
+      "collection_history",
+      "pair_bond_eligibility",
+      "account_global_progress",
+      "account_mounts_and_four_tack_slots"
+    ],
+    "reset_to": {
+      "level": 1,
+      "current_unspent_xp": 0,
+      "divine_rank": 0,
+      "awakening_rank": 0,
+      "potential_rank": 0,
+      "passive_level": 1,
+      "ultimate_level": 1,
+      "talent_nodes": 0,
+      "artifact_rank": 0
+    },
+    "remove_to_bag": [
+      "four_equipment_instance_ids",
+      "hero_jade_instance_ids",
+      "equipped_artifact_form_id",
+      "equipped_stratagem_instance_id",
+      "hero_seal_instance_id"
+    ],
+    "refund": "按被重置项目未冲销的真实支出流水分物品与货币返还，含经验书、通用经验余额、突破丹、无双石、练兵令、武将秘籍、天赋石、锻造石、兵魂、实际支付铜钱等。经验书已在该流水返还时不再给等值裸经验；直接投用的通用经验按原经验单位返，还原未消费经验到原池一次。装备/灵玉/可转移道具以原实例逐件卸下并保留它们自己的强化/宝石，未重置其投入便不退其材料。神器个人强化归零、退其账本，器形以未计个人强化的原实例回包，锻造器形的购置费不退。",
+    "never_refund": [
+      "star_shards",
+      "spent_general_copies",
+      "consumed_fodder",
+      "account_permanent_costs",
+      "gear_costs_if_upgrade_retained",
+      "soul_refining_spend",
+      "purchase_price_of_retained_items"
+    ],
+    "unused_shards": "库存已拥有的剩余碎片维持原数量。曾用于星级的碎片不发回，避免下一次升星以同一批碎片重复获益。",
+    "ledger": {"unique_spend":"owner+general_instance+spend_id","refund_receipt":"owner+operation_id","amount_from":"actual_debit","consume_each_spend_once":true,"retain_account_mount_and_tack":true,"legacy_mount_conversion_ref":"mount_catalog.json.legacy","refundable_tracks":["level","divine","awakening","potential","passive","ultimate","talent","personal_artifact_rank"],"retained_tracks":["unlock","stars","equipment_enhancement","jade_level","account_mount","account_tack","soul_refining","artifact_base_shape"]},
+    "example": {"before_star":3,"unspent_shards":20,"debits":[{"id":"a","track":"potential","asset":"training_order","quantity":6},{"id":"b","track":"potential","asset":"copper","quantity":1000},{"id":"c","track":"level","asset":"expbook","quantity":150},{"id":"d","track":"personal_artifact_rank","asset":"forge_stone","quantity":10},{"id":"e","track":"stars","asset":"general_shard_3201","quantity":120},{"id":"f","track":"account_tack","asset":"horse_grass","quantity":25},{"id":"g","track":"equipment_enhancement","asset":"equip_stone","quantity":10}],"refund":{"training_order":6,"copper":1000,"expbook":150,"forge_stone":10},"after_star":3,"after_shards":20,"after_artifact_rank":0,"second_fresh_refund":{}},
+    "order": [
+      "校验owner、同一general_id以及预览读到的版本，预览列出非返项、各货币/材料/经验精确数量与拆下的实例",
+      "以业务号查回执；相同业务号与载荷返回原回执，不同载荷拒绝；以角色版本原子检查防止两单并发返还",
+      "服务端冻结该将的未冲销投入及穿戴关系，生成返还行；背包超容量时同号按邮寄余量规则发送",
+      "原子关联旧流水，归零被重置阶段、退还通用投入、解除穿戴并清理未来快照缓存、写交易回执，任何一环失败可原子回滚",
+      "已经出征/开战的旧快照保留，新入场应用新面板；第二次不同业务号如无新投入，返还0"
+    ]
+  },
+  "bookkeeping": {
+    "schema_units": "普通成长增益按万分点或明示的小数比例。神器、神将里程碑仍沿用原属性字段的数值单位。1bp=0.01%。",
+    "stat_pipeline": [
+      "读一级HP/ATK/DEF/SPD与兵种",
+      "用资质培养和品阶成长曲线加上等级净增量",
+      "对HP/ATK/DEF应用当前觉醒累计倍率，四维再乘1+神将累计增幅",
+      "加已装备器物/灵玉等固定值，合并个人百分比（含当前星级、个人神器、当事双将羁绊对应属性）",
+      "叠兵营军阵及账号图鉴列传等既有乘区，暴击抗性等特殊属性按各属性规则加点",
+      "最终应用战斗上限并四舍五入；回放保留快照配置版本"
+    ],
+    "old_bonus_disambiguation": "装备、科技、图鉴的其他既有加成仍按所属系统，旧修为换觉醒与突破换神将均只有一个生效位置。"
+  }
+}
