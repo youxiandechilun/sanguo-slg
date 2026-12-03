@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"maps"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -20,15 +21,17 @@ type refundCoverage struct {
 }
 
 type refundableFingerprint struct {
-	Level, Potential, Divine, Awakening, Passive, Ultimate, Weapon int
-	Talents                                                        []string
+	Level, Potential, Divine, Awakening, Passive, Ultimate, Weapon, Seal int
+	Talents                                                              []string
+	Equipment                                                            []string
+	Gems                                                                 []string
 }
 
 func refundableState(h Hero) refundableFingerprint {
 	out := refundableFingerprint{
 		Level: max(0, h.Level-1), Potential: h.Potential, Divine: h.Divine,
 		Awakening: h.Awakening, Passive: max(0, h.PassiveLevel-1),
-		Ultimate: max(0, h.UltimateLevel-1), Weapon: h.WeaponRank,
+		Ultimate: max(0, h.UltimateLevel-1), Weapon: h.WeaponRank, Seal: h.SealRank,
 	}
 	for _, branch := range sorted(h.Talents) {
 		for node, rank := range h.Talents[branch] {
@@ -37,27 +40,48 @@ func refundableState(h Hero) refundableFingerprint {
 			}
 		}
 	}
+	for _, slot := range sorted(h.Equipment) {
+		p := h.Equipment[slot]
+		if p.Enhance > 0 || p.Refine > 0 || (p.Quality != "" && p.Quality != "white") {
+			out.Equipment = append(out.Equipment, slot, p.Quality, strconv.Itoa(p.Enhance), strconv.Itoa(p.Refine))
+		}
+	}
+	gemSlots := slices.Clone(h.GemSlots)
+	slices.SortFunc(gemSlots, func(a, b GemSlot) int { return a.Slot - b.Slot })
+	for _, gs := range gemSlots {
+		if gs.ItemID != "" && !strings.HasSuffix(gs.ItemID, "_1") {
+			out.Gems = append(out.Gems, strconv.Itoa(gs.Slot), gs.ItemID)
+		}
+	}
 	return out
 }
 
 func (s refundableFingerprint) hasSpend() bool {
 	return s.Level != 0 || s.Potential != 0 || s.Divine != 0 || s.Awakening != 0 ||
-		s.Passive != 0 || s.Ultimate != 0 || s.Weapon != 0 || len(s.Talents) != 0
+		s.Passive != 0 || s.Ultimate != 0 || s.Weapon != 0 || s.Seal != 0 ||
+		len(s.Talents) != 0 || len(s.Equipment) != 0 || len(s.Gems) != 0
 }
 
 func (s refundableFingerprint) signature() string {
-	values := []int{s.Level, s.Potential, s.Divine, s.Awakening, s.Passive, s.Ultimate, s.Weapon}
+	values := []int{s.Level, s.Potential, s.Divine, s.Awakening, s.Passive, s.Ultimate, s.Weapon, s.Seal}
 	var payload strings.Builder
 	for _, value := range values {
 		payload.WriteString(strconv.Itoa(value))
 		payload.WriteByte(0)
 	}
-	for _, point := range s.Talents {
-		payload.WriteString(strconv.Itoa(len(point)))
-		payload.WriteByte(':')
-		payload.WriteString(point)
+	writeList := func(tag string, list []string) {
+		payload.WriteString(tag)
 		payload.WriteByte(0)
+		for _, point := range list {
+			payload.WriteString(strconv.Itoa(len(point)))
+			payload.WriteByte(':')
+			payload.WriteString(point)
+			payload.WriteByte(0)
+		}
 	}
+	writeList("T", s.Talents)
+	writeList("E", s.Equipment)
+	writeList("G", s.Gems)
 	sum := sha256.Sum256([]byte(payload.String()))
 	return hex.EncodeToString(sum[:])
 }

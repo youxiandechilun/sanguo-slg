@@ -24,7 +24,11 @@ namespace Sanguo.Editor.UI
     public static class SanguoUiBuilder
     {
         public const string SourceFontPath = "Assets/GameRes/Map/Resources/CampaignMap/CityLabelsFont.ttf";
+        public const string RareFallbackFontPath = "Assets/UI/Theme/SanguoRareGlyphsFallback.ttf";
+        public const string TroopCalligraphyFontPath = "Assets/UI/Theme/SanguoTroopCalligraphy.ttf";
         public const string FontAssetPath = "Assets/UI/Theme/SanguoUiFontAsset.asset";
+        public const string RareFallbackFontAssetPath = "Assets/UI/Theme/SanguoRareGlyphsFontAsset.asset";
+        public const string TroopCalligraphyFontAssetPath = "Assets/UI/Theme/SanguoTroopCalligraphyFontAsset.asset";
         public const string TextSettingsPath = "Assets/UI/Theme/SanguoTextSettings.asset";
         public const string PanelSettingsPath = "Assets/UI/SanguoPanelSettings.asset";
         public const string ThemeUssPath = "Assets/UI/Theme/SanguoTheme.uss";
@@ -107,8 +111,79 @@ namespace Sanguo.Editor.UI
                 AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
             }
 
+            // 挂载三国生僻字（郃/惇/彧/傕/毦/釭/槃等）极简回退字体，彻底杜绝名将缺字方框
+            var rareFont = AssetDatabase.LoadAssetAtPath<Font>(RareFallbackFontPath);
+            if (rareFont != null)
+            {
+                var oldRare = AssetDatabase.LoadAssetAtPath<FontAsset>(RareFallbackFontAssetPath);
+                if (oldRare != null) AssetDatabase.DeleteAsset(RareFallbackFontAssetPath);
+
+                FontAsset rareAsset = FontAsset.CreateFontAsset(
+                    rareFont, 48, 6, GlyphRenderMode.SDFAA, 256, 256, AtlasPopulationMode.Dynamic, true);
+                rareAsset.name = "SanguoRareGlyphsFontAsset";
+                AssetDatabase.CreateAsset(rareAsset, RareFallbackFontAssetPath);
+                if (rareAsset.atlasTextures != null)
+                {
+                    for (int i = 0; i < rareAsset.atlasTextures.Length; i++)
+                    {
+                        var tex = rareAsset.atlasTextures[i];
+                        if (tex == null) continue;
+                        tex.name = $"SanguoRareFontAtlas_{i}";
+                        AssetDatabase.AddObjectToAsset(tex, rareAsset);
+                    }
+                }
+                if (rareAsset.material != null)
+                {
+                    rareAsset.material.name = "SanguoRareFontMaterial";
+                    AssetDatabase.AddObjectToAsset(rareAsset.material, rareAsset);
+                }
+                EditorUtility.SetDirty(rareAsset);
+
+                if (fontAsset.fallbackFontAssetTable == null)
+                {
+                    fontAsset.fallbackFontAssetTable = new System.Collections.Generic.List<FontAsset>();
+                }
+                fontAsset.fallbackFontAssetTable.Clear();
+                fontAsset.fallbackFontAssetTable.Add(rareAsset);
+            }
+
             EditorUtility.SetDirty(fontAsset);
+            EnsureTroopCalligraphyFontAsset();
             return fontAsset;
+        }
+
+        [MenuItem("Sanguo/UI/Rebuild Troop Calligraphy Font Asset")]
+        public static void EnsureTroopCalligraphyFontAsset()
+        {
+            var calFont = AssetDatabase.LoadAssetAtPath<Font>(TroopCalligraphyFontPath);
+            if (calFont == null) return;
+
+            var oldAsset = AssetDatabase.LoadAssetAtPath<FontAsset>(TroopCalligraphyFontAssetPath);
+            if (oldAsset != null) AssetDatabase.DeleteAsset(TroopCalligraphyFontAssetPath);
+
+            FontAsset calAsset = FontAsset.CreateFontAsset(
+                calFont, 64, 6, GlyphRenderMode.SDFAA, 512, 512, AtlasPopulationMode.Dynamic, true);
+            calAsset.name = "SanguoTroopCalligraphyFontAsset";
+            AssetDatabase.CreateAsset(calAsset, TroopCalligraphyFontAssetPath);
+            if (calAsset.atlasTextures != null)
+            {
+                for (int i = 0; i < calAsset.atlasTextures.Length; i++)
+                {
+                    var tex = calAsset.atlasTextures[i];
+                    if (tex == null) continue;
+                    tex.name = $"SanguoTroopCalligraphyAtlas_{i}";
+                    AssetDatabase.AddObjectToAsset(tex, calAsset);
+                }
+            }
+            if (calAsset.material != null)
+            {
+                calAsset.material.name = "SanguoTroopCalligraphyMaterial";
+                AssetDatabase.AddObjectToAsset(calAsset.material, calAsset);
+            }
+            EditorUtility.SetDirty(calAsset);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.ImportAsset("Assets/UI/Generals/GeneralsUi.uss", ImportAssetOptions.ForceUpdate);
+            AssetDatabase.Refresh();
         }
 
         private static PanelTextSettings EnsurePanelTextSettings(FontAsset fontAsset)

@@ -38,22 +38,12 @@ func (r *OperationRules) Plan(state *OperationState, req OperationRequest) (Oper
 }
 
 func wanderingItemOperation(req OperationRequest) bool {
-	switch req.ModuleID {
-	case 6:
+	// v3.6: 仅自由锦囊（模块 6）允许玩家收集并独立于武将进行合成/物化/升级；
+	// 武将四件套装备（7/8/9）、灵玉（10）、本命神器（11）与将印（12）均由武将天生自带。
+	if req.ModuleID == 6 {
 		return req.Action == "synthesize" || req.Action == "materialize" || req.Action == "upgrade" && req.GeneralID == 0
-	case 7:
-		return req.Action == "forge" || req.Action == "upgrade" && req.GeneralID == 0
-	case 8:
-		return req.GeneralID == 0
-	case 10:
-		return req.Action == "synthesize"
-	case 11:
-		return req.Action == "forge" || req.Action == "upgrade" && req.GeneralID == 0
-	case 12:
-		return req.Action == "forge" || req.Action == "materialize" || req.Action == "upgrade" && req.GeneralID == 0
-	default:
-		return false
 	}
+	return false
 }
 
 func derived(_ *OperationState, req OperationRequest, _ opModule) (OperationPlan, error) {

@@ -41,12 +41,12 @@ func TestAllConfiguredModulesExposeAuthoritativeOperations(t *testing.T) {
 		{OperationRequest{ModuleID: 4, GeneralID: 3401, Key: "passive"}, inventory.Delta{Asset: "skill_book", Amount: -15}, false},
 		{OperationRequest{ModuleID: 5, GeneralID: 3401, Key: "pojun", Slot: "1"}, inventory.Delta{Asset: "talent_stone", Amount: -10}, false},
 		{OperationRequest{ModuleID: 6, Action: "synthesize", Key: "101"}, inventory.Delta{Asset: "stratagem_shard_101", Amount: -40}, false},
-		{OperationRequest{ModuleID: 7, Action: "forge", Slot: "weapon"}, inventory.Delta{Asset: "equip_stone", Amount: -10}, false},
+		{OperationRequest{ModuleID: 7, GeneralID: 3401, Action: "upgrade", Slot: "weapon"}, inventory.Delta{Asset: "equip_stone", Amount: -15}, false},
 		{OperationRequest{ModuleID: 8, GeneralID: 3401, Slot: "helm"}, inventory.Delta{Asset: "refine_iron", Amount: -8}, false},
 		{OperationRequest{ModuleID: 9, GeneralID: 3401, Action: "wash", Slot: "helm"}, inventory.Delta{Asset: "wash_stone", Amount: -10}, false},
-		{OperationRequest{ModuleID: 10, Action: "synthesize", ItemID: "gem_ruby_12"}, inventory.Delta{Asset: "gem_polish_dust", Amount: -8}, false},
-		{OperationRequest{ModuleID: 11, Action: "forge", Key: "jian"}, inventory.Delta{Asset: "forge_stone", Amount: -12}, false},
-		{OperationRequest{ModuleID: 12, Action: "forge", Key: "vajra"}, inventory.Delta{Asset: "seal_shard", Amount: -20}, false},
+		{OperationRequest{ModuleID: 10, GeneralID: 3401, Action: "upgrade", Slot: "1"}, inventory.Delta{Asset: "gem_polish_dust", Amount: -2}, false},
+		{OperationRequest{ModuleID: 11, GeneralID: 3401, Action: "upgrade"}, inventory.Delta{Asset: "forge_stone", Amount: -10}, false},
+		{OperationRequest{ModuleID: 12, GeneralID: 3401, Action: "upgrade"}, inventory.Delta{Asset: "seal_shard", Amount: -20}, false},
 		{OperationRequest{ModuleID: 13, Key: "spear"}, inventory.Delta{Asset: "training_order", Amount: -1}, false},
 		{OperationRequest{ModuleID: 14, Key: r.detail.Elites[0].Name}, inventory.Delta{Asset: "tiger_tally", Amount: -8}, false},
 		{OperationRequest{ModuleID: 15, Key: "ram"}, inventory.Delta{Asset: "siege_blueprint", Amount: -10}, false},
@@ -120,16 +120,15 @@ func TestGrowthCapsAndAffixPity(t *testing.T) {
 			t.Fatalf("invalid target accepted: %+v", req)
 		}
 	}
-	s.Hero.Equipment = map[string]Piece{"helm": {InstanceID: "mine", Quality: "purple"}}
-	s.Items = map[string]PhysicalItem{"mine": {ID: "mine", Kind: "equipment", ItemID: "purple_equip_helm", GeneralID: 3401, Slot: "helm",
-		Piece: Piece{InstanceID: "mine", Quality: "purple", Affixes: []Affix{{Stat: "HP", Tier: 1}}}}}
-	s.Ranks[idKey(9, "mine")] = 99
+	affixID := innateEquipmentAffixKey(3401, "helm")
+	s.Hero.Equipment = map[string]Piece{"helm": {Quality: "purple", Affixes: []Affix{{Stat: "HP", Tier: 1}}}}
+	s.Ranks[idKey(9, affixID)] = 99
 	plan, err := r.Plan(&s, OperationRequest{ModuleID: 9, GeneralID: 3401, Action: "wash", Slot: "helm", KeepSlots: []int{1}})
 	if err != nil || !containsCost(plan.Costs, inventory.Delta{Asset: "wash_stone", Amount: -15}) {
 		t.Fatalf("wash = %+v, %v", plan, err)
 	}
-	pending := s.PendingAffixes["mine"]
-	if len(pending) != 4 || pending[0].Stat != "HP" || pending[1].Tier != 5 || s.Ranks[idKey(9, "mine")] != 0 {
+	pending := s.PendingAffixes[affixID]
+	if len(pending) != 4 || pending[0].Stat != "HP" || pending[1].Tier != 5 || s.Ranks[idKey(9, affixID)] != 0 {
 		t.Fatalf("pity roll = %+v", pending)
 	}
 	if _, err := r.Plan(&s, OperationRequest{ModuleID: 9, GeneralID: 3401, Action: "accept", Slot: "helm"}); err != nil {
@@ -179,74 +178,64 @@ func TestGrowthSoulQuoteAndAcademyInstallments(t *testing.T) {
 	}
 }
 
-func TestNamedArtifactCanOnlyBeIssuedOnceAndHeroKeepsItsRank(t *testing.T) {
+func TestInnateGearGemsWeaponSealUpgradeAndEvolveAppearanceWithoutCollectibles(t *testing.T) {
 	r := productionOperationRules(t)
 	s := testOperationState()
-	s.Hero.GeneralID = 6401
-	s.NewInstanceID = "named"
-	load := OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "equip", Key: "exclusive"}
-	if _, err := r.Plan(&s, load); err != nil {
-		t.Fatal(err)
-	}
-	if s.Items["named"].BoundGeneralID != 6401 {
-		t.Fatal("named artifact was not bound")
-	}
-	upgrade := OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "upgrade", TargetRank: 30}
-	if _, err := r.Plan(&s, upgrade); err != nil {
-		t.Fatal(err)
-	}
-	s.Items["generic"] = PhysicalItem{ID: "generic", Kind: "hero_artifact", ItemID: "jian"}
-	if _, err := r.Plan(&s, OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "switch", InstanceID: "generic"}); err != nil {
-		t.Fatal(err)
-	}
-	if s.Hero.WeaponRank != 30 || s.Hero.WeaponForm != "jian" || s.Items["named"].GeneralID != 0 {
-		t.Fatalf("switch lost the hero rank or old artifact: %+v, %+v", s.Hero, s.Items)
-	}
-	if _, err := r.Plan(&s, OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "unequip"}); err != nil {
-		t.Fatal(err)
-	}
-	bagItem := s.Items["named"]
-	delete(s.Items, "named")
-	s.NewInstanceID = "second-mint"
-	if _, err := r.Plan(&s, load); !errors.Is(err, ErrOperationConflict) {
-		t.Fatalf("unloaded named artifact was reissued: %v", err)
-	}
-	s.Items["named"] = bagItem
-	if _, err := r.Plan(&s, load); err != nil {
-		t.Fatal(err)
-	}
-	if s.Hero.WeaponInstanceID != "named" || s.Hero.WeaponRank != 30 || s.Items["second-mint"].ID != "" {
-		t.Fatalf("expected exact recovered named item and retained hero rank: %+v, %+v", s.Hero, s.Items)
-	}
-}
+	s.Hero.GeneralID = 6401 // 彩金武将：自带专属专武（上限+30）
 
-func TestSealBoxStackBecomesOwnedInstanceAndRespectsSameRankFodder(t *testing.T) {
-	r := productionOperationRules(t)
-	s := testOperationState()
-	s.NewInstanceID = "main"
-	equip := OperationRequest{ModuleID: 12, GeneralID: 3401, Action: "equip", ItemID: "seal_vajra"}
-	plan, err := r.Plan(&s, equip)
-	if err != nil || !containsCost(plan.Costs, inventory.Delta{Asset: "seal_vajra", Amount: -1}) ||
-		s.Items["main"].Rank != 1 || s.Hero.SealInstanceID != "main" {
-		t.Fatalf("stack equip: %+v, %+v, %v", plan, s.Hero, err)
+	// 1. 拒绝装备/灵玉/神器/将印的旧穿脱或锻造实体操作
+	for _, forbidden := range []OperationRequest{
+		{ModuleID: 7, GeneralID: 6401, Action: "forge", Slot: "weapon"},
+		{ModuleID: 7, GeneralID: 6401, Action: "equip", Slot: "weapon", ItemID: "white_equip_weapon"},
+		{ModuleID: 10, GeneralID: 6401, Action: "equip", Slot: "1", ItemID: "gem_ruby_1"},
+		{ModuleID: 10, GeneralID: 6401, Action: "synthesize", ItemID: "gem_ruby_1"},
+		{ModuleID: 11, GeneralID: 6401, Action: "equip", Key: "exclusive"},
+		{ModuleID: 12, GeneralID: 6401, Action: "equip", ItemID: "seal_vajra"},
+	} {
+		if _, err := r.Plan(&s, forbidden); err == nil {
+			t.Fatalf("forbidden collectible equip action accepted: %+v", forbidden)
+		}
 	}
-	upgrade := OperationRequest{ModuleID: 12, GeneralID: 3401, Action: "upgrade", ItemID: "seal_vajra"}
-	plan, err = r.Plan(&s, upgrade)
-	if err != nil || !containsCost(plan.Costs, inventory.Delta{Asset: "seal_vajra", Amount: -1}) ||
-		!containsCost(plan.Costs, inventory.Delta{Asset: "jade_powder", Amount: -20}) || s.Hero.SealRank != 2 {
-		t.Fatalf("rank one stack fodder: %+v, %+v, %v", plan, s.Hero, err)
+
+	// 2. 自带四件套直接强化/精炼/升品，外观同步从白品(1阶)演进至绿品(2阶)
+	beforeApp := r.ResolveHeroAppearance(s.Account.Level, *s.Hero)
+	if beforeApp.Equipment["weapon"].Tier != 1 || beforeApp.Weapon.Tier != 1 || beforeApp.Gems[1].Tier != 1 || beforeApp.Seal.Tier != 1 {
+		t.Fatalf("unexpected initial appearance tiers: %+v", beforeApp)
 	}
-	if _, err = r.Plan(&s, upgrade); !errors.Is(err, ErrOperationInvalid) {
-		t.Fatalf("rank two accepted rank one input: %v", err)
+	plan, err := r.Plan(&s, OperationRequest{ModuleID: 8, GeneralID: 6401, Action: "promote", Slot: "weapon"})
+	if err != nil || !plan.Refundable || s.Hero.Equipment["weapon"].Quality != "green" {
+		t.Fatalf("innate weapon promote: %+v, %+v, %v", plan, s.Hero.Equipment["weapon"], err)
 	}
-	s.Items["different"] = PhysicalItem{ID: "different", Kind: "seal", ItemID: "seal_tiger", Rank: 2}
-	upgrade.ItemID = "different"
-	if _, err = r.Plan(&s, upgrade); !errors.Is(err, ErrOperationInvalid) {
-		t.Fatalf("different template accepted: %v", err)
+
+	// 3. 自带灵玉槽直接消耗研磨砂+铜钱升至 Lv.16（外观从1阶璞玉演进至4阶玄纹神玉），且可免费切换流派
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 10, GeneralID: 6401, Action: "upgrade", Slot: "1", TargetRank: 16})
+	if err != nil || !plan.Refundable || !containsCost(plan.Costs, inventory.Delta{Asset: "gem_polish_dust", Amount: -193}) {
+		t.Fatalf("innate jade upgrade: %+v, %v", plan, err)
 	}
-	s.Items["same"] = PhysicalItem{ID: "same", Kind: "seal", ItemID: "seal_vajra", Rank: 2}
-	upgrade.ItemID = "same"
-	if _, err = r.Plan(&s, upgrade); err != nil || s.Hero.SealRank != 3 || s.Items["same"].ID != "" {
-		t.Fatalf("exact physical fodder did not settle: %+v, %v", s.Hero, err)
+	if _, err := r.Plan(&s, OperationRequest{ModuleID: 10, GeneralID: 6401, Action: "switch", Slot: "1", Key: "amber"}); err != nil {
+		t.Fatalf("innate jade switch failed: %v", err)
+	}
+	if s.Hero.GemSlots[0].ItemID != "gem_amber_16" {
+		t.Fatalf("switched jade lost level: %+v", s.Hero.GemSlots[0])
+	}
+
+	// 4. 自带本命专武直接升级至 +30（外观演进至5阶九霄神威）
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "upgrade", TargetRank: 30})
+	if err != nil || !plan.Refundable || s.Hero.WeaponForm != "exclusive" || s.Hero.WeaponRank != 30 {
+		t.Fatalf("innate weapon upgrade: %+v, %+v, %v", plan, s.Hero, err)
+	}
+
+	// 5. 自带将印直接逐品升级至 5 品（外观演进至5阶传国龙玺）并支持免费切换形态
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "upgrade", TargetRank: 5})
+	if err != nil || !plan.Refundable || s.Hero.SealRank != 5 || !containsCost(plan.Costs, inventory.Delta{Asset: "seal_shard", Amount: -500}) {
+		t.Fatalf("innate seal upgrade: %+v, %+v, %v", plan, s.Hero, err)
+	}
+	if _, err := r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "switch", Key: "jade"}); err != nil || s.Hero.SealID != "jade" || s.Hero.SealRank != 5 {
+		t.Fatalf("innate seal switch failed: %+v, %v", s.Hero, err)
+	}
+
+	afterApp := r.ResolveHeroAppearance(s.Account.Level, *s.Hero)
+	if afterApp.Equipment["weapon"].Tier != 2 || afterApp.Gems[1].Tier != 4 || afterApp.Weapon.Tier != 5 || afterApp.Seal.Tier != 5 {
+		t.Fatalf("appearance tiers did not evolve: %+v", afterApp)
 	}
 }

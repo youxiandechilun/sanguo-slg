@@ -1,0 +1,737 @@
+/* ==========================================================================
+   二级全屏功能页宿主：严格位于进一步加粗后的永久常驻顶部通栏（156px）正下方
+   ========================================================================== */
+.sg-subpage-host {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 156px;
+    bottom: 0;
+    background-color: rgb(22, 16, 11);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/generals_stage_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.sg-subpage-backdrop-veil {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 6, 4, 0.72);
+}
+
+.sg-subpage-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+}
+
+/* ==========================================================================
+   武将第 1 层：居中不占满左右 + 左侧 5 枚等高耳形书签 + 战损粗粝暗古铜双列卡片（无滚动条、无底部条）
+   ========================================================================== */
+.gen-roster-centered-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+.gen-roster-centered-shell {
+    width: 1684px;
+    height: 856px;
+    flex-direction: row;
+    align-items: stretch;
+    position: relative;
+}
+
+/* 左侧 5 个左圆右方 3D 金属台阶耳形兵种书签：高度严格撑满并与右侧大容器顶底 100% 齐平 */
+.gen-ear-tab-rail {
+    width: 282px;
+    height: 856px;
+    margin-right: -12px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gen-troop-btn {
+    position: relative;
+    width: 282px;
+    height: 164px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_tab_normal.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 22px;
+    padding-right: 16px;
+    transition-duration: 0.12s;
+}
+
+.gen-troop-btn:hover {
+    scale: 1.02 1.02;
+}
+
+.gen-troop-btn-active {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_tab_active.png");
+}
+
+.gen-troop-icon {
+    width: 106px;
+    height: 106px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gen-troop-ic-all { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_all.png"); }
+.gen-troop-ic-spear { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_spear.png"); }
+.gen-troop-ic-shield { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_shield.png"); }
+.gen-troop-ic-cav { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_cav.png"); }
+.gen-troop-ic-archer { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_archer.png"); }
+
+.gen-troop-label-col {
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.gen-troop-name {
+    -unity-font-definition: url("project://database/Assets/UI/Theme/SanguoTroopCalligraphyFontAsset.asset");
+    font-size: 48px;
+    color: rgb(186, 176, 158);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 2.2px;
+    -unity-text-outline-color: rgb(14, 10, 6);
+    text-shadow: 2px 3px 3px rgba(0, 0, 0, 0.96);
+    letter-spacing: 2px;
+    margin-bottom: 0;
+}
+
+.gen-troop-btn-active .gen-troop-name {
+    color: rgb(224, 206, 156);
+    -unity-text-outline-color: rgb(32, 18, 6);
+}
+
+.gen-troop-count {
+    display: none;
+}
+
+/* 右侧居中 3D 暖灰古铜大容器框（干净立体、与左侧 5 书签严格等高 856px） */
+.gen-roster-ornate-box {
+    flex-grow: 1;
+    height: 856px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/panel_rough_bronze_frame.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 0;
+    padding-left: 34px;
+    padding-right: 34px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    overflow: hidden;
+}
+
+/* 彻底隐藏滚动条（鼠标滚轮与触屏拖拽照常顺滑滚动） */
+.gen-roster-scroll {
+    flex-grow: 1;
+}
+
+.gen-roster-scroll .unity-scroller--vertical {
+    display: none;
+    width: 0;
+}
+
+.gen-roster-scroll .unity-scroller--horizontal {
+    display: none;
+    height: 0;
+}
+
+.gen-roster-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 12px;
+}
+
+/* 双列横向 3D 双区斜切卡片（暗调柔焦 + 左右加宽头像槽 + 露出第4行顶边直观引导上下滑动） */
+.gen-card {
+    position: relative;
+    width: 660px;
+    height: 242px;
+    margin-bottom: 16px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/card_rough_battle_bg.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 0;
+    padding-left: 278px;
+    padding-right: 34px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-direction: row;
+    align-items: center;
+    transition-duration: 0.12s;
+}
+
+.gen-card:hover {
+    scale: 1.015 1.015;
+}
+
+.gen-card:active {
+    scale: 0.985 0.985;
+}
+
+/* 卡片左区：左右拓宽放大占满暗槽（left:26 top:24 212x192），头像饱满撑满 + 底部暗金资质压印 */
+.gen-card-left {
+    position: absolute;
+    left: 26px;
+    top: 24px;
+    width: 212px;
+    height: 192px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(146, 122, 82, 0.36);
+}
+
+.gen-avatar-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.gen-avatar-placeholder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_hero_avatar_placeholder.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.gen-avatar-frame {
+    display: none;
+}
+
+.gen-avatar-lv-circle {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background-color: rgba(14, 10, 7, 0.92);
+    border-width: 2px;
+    border-color: rgb(146, 124, 86);
+    color: rgb(216, 198, 156);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.gen-card-aptitude {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34px;
+    background-color: rgba(10, 7, 4, 0.80);
+    border-top-width: 1px;
+    border-top-color: rgba(142, 118, 78, 0.32);
+    font-size: 21px;
+    color: rgb(208, 178, 104);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(10, 6, 3);
+}
+
+/* 斜切角兵种小浮雕图标：随暗槽拓宽右移，精准落在斜切腰部居中空白区 */
+.gen-card-notch-icon {
+    position: absolute;
+    left: 252px;
+    top: 84px;
+    width: 30px;
+    height: 30px;
+    opacity: 0.88;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* 卡片右区：已删除品质与本体碎片行，极简暗调铭牌 + 5 颗进阶星居中舒展 */
+.gen-card-right {
+    flex-grow: 1;
+    height: 184px;
+    justify-content: center;
+    padding-left: 14px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.gen-card-name-ribbon {
+    height: 50px;
+    margin-bottom: 22px;
+    background-color: rgba(36, 34, 30, 0.90);
+    border-width: 2px;
+    border-color: rgba(114, 104, 86, 0.82);
+    border-top-color: rgba(164, 152, 130, 0.85);
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.gen-ribbon-gold {
+    background-color: rgba(98, 66, 22, 0.88);
+    border-color: rgba(176, 144, 80, 0.84);
+    border-top-color: rgba(208, 180, 118, 0.86);
+}
+
+.gen-ribbon-red {
+    background-color: rgba(26, 62, 92, 0.88);
+    border-color: rgba(88, 128, 162, 0.82);
+    border-top-color: rgba(124, 162, 194, 0.85);
+}
+
+.gen-card-name {
+    font-size: 24px;
+    color: rgb(218, 212, 196);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(12, 9, 6);
+    overflow: hidden;
+}
+
+.gen-star-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+}
+
+.gen-star-icon {
+    width: 38px;
+    height: 38px;
+    margin-left: 5px;
+    margin-right: 5px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gen-star-on { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_star_on.png"); }
+.gen-star-off { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_star_off.png"); }
+
+.gen-card-info-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(28, 22, 16, 0.78);
+    border-width: 1px;
+    border-color: rgba(118, 102, 76, 0.72);
+    border-radius: 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.gen-card-quality-tag {
+    font-size: 19px;
+    color: rgb(242, 220, 162);
+    -unity-font-style: bold;
+}
+
+.gen-card-shard-text {
+    font-size: 18px;
+    color: rgb(228, 218, 198);
+}
+
+.gen-card-red-dot {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 24px;
+    height: 24px;
+    opacity: 0.78;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_red_dot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* ==========================================================================
+   武将第 2 层：左侧点将台大舞台 + 6 装备槽 + 右侧暖棕战国卷轴养成面板
+   ========================================================================== */
+.gen-detail-stage {
+    flex-grow: 1;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.gen-nav-arrow {
+    position: absolute;
+    top: 380px;
+    width: 62px;
+    height: 92px;
+    font-size: 28px;
+    background-color: rgba(28, 19, 12, 0.84);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 8px;
+    color: var(--sg-text-gold);
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.gen-nav-arrow:hover {
+    background-color: rgba(58, 38, 22, 0.96);
+    scale: 1.05 1.05;
+}
+
+.gen-nav-prev { left: 20px; }
+.gen-nav-next { right: 20px; }
+
+.gen-stage-hero-portrait {
+    position: absolute;
+    width: 480px;
+    height: 580px;
+    bottom: 162px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gen-portrait-spear { background-image: url("project://database/Assets/GameRes/UI/Panels/hero_portrait_spear.png"); }
+.gen-portrait-shield { background-image: url("project://database/Assets/GameRes/UI/Panels/hero_portrait_shield.png"); }
+.gen-portrait-cav { background-image: url("project://database/Assets/GameRes/UI/Panels/hero_portrait_cav.png"); }
+.gen-portrait-archer { background-image: url("project://database/Assets/GameRes/UI/Panels/hero_portrait_archer.png"); }
+
+.gen-equip-col {
+    position: absolute;
+    top: 108px;
+    flex-direction: column;
+}
+
+.gen-equip-col-left { left: 108px; }
+.gen-equip-col-right { right: 108px; }
+
+.gen-equip-slot {
+    width: 112px;
+    height: 118px;
+    margin-bottom: 24px;
+    background-color: rgba(24, 16, 10, 0.86);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 10px;
+    padding-left: 6px;
+    padding-right: 6px;
+    transition-duration: 0.12s;
+}
+
+.gen-equip-slot:hover {
+    border-color: rgb(255, 228, 134);
+    scale: 1.04 1.04;
+}
+
+.gen-equip-slot-weapon {
+    border-color: rgb(252, 196, 78);
+    background-color: rgba(58, 28, 14, 0.88);
+}
+
+.gen-equip-slot-tag {
+    font-size: 16px;
+    color: var(--sg-text-muted);
+}
+
+.gen-equip-slot-glyph {
+    font-size: 28px;
+}
+
+.gen-equip-slot-name {
+    font-size: 14px;
+    color: var(--sg-text-gold);
+    -unity-text-align: middle-center;
+    overflow: hidden;
+}
+
+.gen-stage-nameplate {
+    position: absolute;
+    bottom: 24px;
+    min-width: 580px;
+    background-color: rgba(20, 14, 9, 0.88);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 12px;
+    padding-left: 26px;
+    padding-right: 26px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    align-items: center;
+}
+
+.gen-stage-name-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.gen-stage-quality {
+    background-color: rgb(148, 28, 20);
+    border-width: 2px;
+    border-color: rgb(252, 214, 124);
+    border-radius: 6px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 20px;
+    color: rgb(255, 236, 174);
+    -unity-font-style: bold;
+    margin-right: 14px;
+}
+
+.gen-stage-name {
+    font-size: 32px;
+    margin-right: 14px;
+}
+
+.gen-stage-chip {
+    background-color: rgba(48, 34, 22, 0.94);
+    border-width: 1px;
+    border-color: var(--sg-gold-line);
+    border-radius: 14px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 17px;
+    color: var(--sg-text-gold);
+    margin-right: 8px;
+}
+
+.gen-stage-power-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.gen-stage-power-text {
+    font-size: 24px;
+    color: rgb(255, 224, 114);
+    -unity-font-style: bold;
+    margin-right: 22px;
+}
+
+.gen-stage-cult-text {
+    font-size: 19px;
+    color: rgb(242, 226, 192);
+}
+
+/* 右侧暖棕战国卷轴养成区 + 最右外挂竖排页签 */
+.gen-detail-right-shell {
+    width: 710px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    padding-right: 18px;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.gen-detail-scroll-panel {
+    flex-grow: 1;
+    background-color: rgba(114, 80, 48, 0.24);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/chat_bg_warring_brown.png");
+    -unity-background-scale-mode: scale-and-crop;
+    border-width: 2px;
+    border-color: rgb(206, 166, 98);
+    border-radius: 10px;
+    padding: 22px;
+    justify-content: space-between;
+}
+
+.gen-detail-tab-rail {
+    width: 116px;
+    padding-left: 10px;
+    padding-top: 26px;
+    flex-direction: column;
+}
+
+.gen-detail-tab-btn {
+    width: 104px;
+    height: 74px;
+    margin-bottom: 14px;
+    font-size: 23px;
+    background-color: rgba(46, 34, 24, 0.94);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 8px;
+    color: var(--sg-text-light);
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.gen-detail-tab-btn:hover {
+    background-color: rgba(74, 54, 36, 0.96);
+}
+
+.gen-detail-tab-active {
+    background-color: rgb(156, 30, 22);
+    border-color: rgb(252, 214, 128);
+    color: var(--sg-text-gold);
+}
+
+.gen-tab-pane {
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.gen-pane-section {
+    background-color: rgba(28, 18, 11, 0.62);
+    border-width: 1px;
+    border-color: rgba(214, 174, 108, 0.45);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.gen-pane-title-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.gen-pane-title {
+    font-size: 24px;
+}
+
+.gen-pane-sub {
+    font-size: 18px;
+    color: rgb(246, 224, 178);
+}
+
+.gen-progress-track {
+    height: 14px;
+    background-color: rgba(14, 9, 5, 0.85);
+    border-width: 1px;
+    border-color: rgba(196, 156, 88, 0.6);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.gen-progress-fill {
+    height: 100%;
+    width: 60%;
+    background-color: rgb(232, 174, 62);
+}
+
+.gen-stats-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.gen-stat-card {
+    width: 48%;
+    background-color: rgba(24, 15, 9, 0.72);
+    border-width: 1px;
+    border-color: rgba(206, 166, 98, 0.42);
+    border-radius: 8px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gen-stat-label {
+    font-size: 19px;
+    color: rgb(234, 214, 178);
+}
+
+.gen-stat-val {
+    font-size: 23px;
+    color: rgb(255, 236, 168);
+    -unity-font-style: bold;
+}
+
+.gen-skill-card {
+    background-color: rgba(24, 15, 9, 0.72);
+    border-width: 1px;
+    border-color: rgba(206, 166, 98, 0.48);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.gen-skill-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.gen-skill-name {
+    font-size: 22px;
+}
+
+.gen-skill-type {
+    font-size: 15px;
+    color: rgb(255, 224, 134);
+    background-color: rgba(140, 32, 22, 0.84);
+    border-radius: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.gen-skill-desc {
+    font-size: 17px;
+    color: rgb(246, 236, 214);
+    white-space: normal;
+}
+
+.gen-cost-line {
+    font-size: 18px;
+    color: rgb(252, 232, 172);
+    margin-bottom: 10px;
+    -unity-text-align: middle-center;
+}
+
+.gen-action-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gen-action-btn {
+    flex-grow: 1;
+    height: 58px;
+    font-size: 22px;
+    margin-left: 6px;
+    margin-right: 6px;
+    border-width: 2px;
+}

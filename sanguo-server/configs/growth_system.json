@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.6",
   "scale_mode": "trillion_visual_burst",
   "account_level_system": {
     "min_level": 1,
@@ -146,7 +146,7 @@
     {
       "id": 6,
       "dim": "hero",
-      "name": "自由锦囊槽",
+      "name": "自由锦囊（唯一收集穿戴）",
       "weight_pct": 3.2,
       "unlock_day": 3,
       "whale_leverage": 2.0,
@@ -155,7 +155,7 @@
     {
       "id": 7,
       "dim": "hero",
-      "name": "四件套强化",
+      "name": "自带装备强化（四件套）",
       "weight_pct": 4.0,
       "unlock_day": 1,
       "whale_leverage": 1.4,
@@ -164,7 +164,7 @@
     {
       "id": 8,
       "dim": "hero",
-      "name": "装备精炼升品",
+      "name": "自带装备精炼升品（7阶外观）",
       "weight_pct": 3.2,
       "unlock_day": 3,
       "whale_leverage": 1.95,
@@ -173,7 +173,7 @@
     {
       "id": 9,
       "dim": "hero",
-      "name": "装备词条洗练",
+      "name": "自带装备词条洗练",
       "weight_pct": 3.6,
       "unlock_day": 16,
       "whale_leverage": 2.5,
@@ -182,7 +182,7 @@
     {
       "id": 10,
       "dim": "hero",
-      "name": "武将灵玉镶嵌",
+      "name": "自带灵玉升级（6阶外观）",
       "weight_pct": 2.8,
       "unlock_day": 4,
       "whale_leverage": 2.15,
@@ -192,7 +192,7 @@
     {
       "id": 11,
       "dim": "hero",
-      "name": "武将神器与专属器形",
+      "name": "自带本命神器（5阶外观）",
       "weight_pct": 4.8,
       "unlock_day": 11,
       "whale_leverage": 2.6,
@@ -202,7 +202,7 @@
     {
       "id": 12,
       "dim": "hero",
-      "name": "将印兵符",
+      "name": "自带将印兵符（5阶外观）",
       "weight_pct": 2.4,
       "unlock_day": 12,
       "whale_leverage": 2.0,
@@ -683,5 +683,20 @@
     "max_cultivation": "觉醒上限",
     "max_cultivation_mul": "觉醒满阶倍率，旧键仅用于兼容既有武将表和战报。"
   },
-  "weight_basis": "v3.4 设计占比合计100%，用于检查内容分配。原24行按旧占比的80%保留，新增8行合计20%，不作为运行时属性系数。"
+  "weight_basis": "v3.4 设计占比合计100%，用于检查内容分配。原24行按旧占比的80%保留，新增8行合计20%，不作为运行时属性系数。",
+  "innate_equipment_policy": {
+    "innate_modules": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "collectible_equip_modules": [
+      6
+    ],
+    "appearance_evolves_on_upgrade": true,
+    "summary": "武将四件套装备、灵玉、神器、将印均为天生自带，消耗道具直升并演进外观；仅自由锦囊（模块6）需收集并自由给武将装卸。"
+  }
 }

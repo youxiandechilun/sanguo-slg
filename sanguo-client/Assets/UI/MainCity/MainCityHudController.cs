@@ -64,6 +64,7 @@ namespace Sanguo.UI
         private VisualElement _root;
 
         private Label _lordNameLabel;
+        private VisualElement _accountExpFill;
         private Label _lordVipLabel;
         private Label _lordLevelBadge;
         private Label _lordPowerLabel;
@@ -103,6 +104,10 @@ namespace Sanguo.UI
         private VisualElement _powerTitleWrap;
         private VisualElement _powerTitleGlow;
         private VisualElement _powerTitleSheen;
+
+        private GeneralsPanelController _generalsPanel;
+        private long _displayCopper = 248000000L;
+        private long _displayTotalPower = 138070000L;
 
         private WorldMapCameraController _worldCameraController;
         private bool _boundToCityRenderer;
@@ -165,6 +170,8 @@ namespace Sanguo.UI
             };
 
         public HudSceneMode SceneMode => sceneMode;
+        public GeneralsPanelController Generals => _generalsPanel;
+        public bool IsSubPageOpen => _generalsPanel != null && _generalsPanel.CurrentLayer != GeneralsViewLayer.Closed;
         public bool IsDockCollapsed => _dockCollapsed;
         public bool IsEventsOpen => _eventsOpen;
         public bool IsChatOpen => _chatOpen;
@@ -270,6 +277,7 @@ namespace Sanguo.UI
             if (_root == null) return;
 
             _lordNameLabel = _root.Q<Label>("lordNameLabel");
+            _accountExpFill = _root.Q<VisualElement>("accountExpFill");
             _lordVipLabel = _root.Q<Label>("lordVipLabel");
             _lordLevelBadge = _root.Q<Label>("lordLevelBadge");
             _lordPowerLabel = _root.Q<Label>("lordPowerLabel");
@@ -330,7 +338,7 @@ namespace Sanguo.UI
             // 右下角 L 型菜单组 + 折叠圆钮
             BindButton("toggleDockBtn", ToggleDockCollapsed);
             BindButton("btnMinimap", OnMinimapButtonClicked);
-            BindButton("btnGenerals", () => FocusBuildingAndToast("generals", "打开【武将名册与养成】"));
+            BindButton("btnGenerals", OpenGeneralsRoster);
             BindButton("btnTasks", () => ShowToast("打开【日常活跃与主线任务】"));
             BindButton("btnBag", () => ShowToast("打开【主公背包】"));
             BindButton("btnLord", () => FocusBuildingAndToast("generals", "打开【主公养成】"));
@@ -338,6 +346,17 @@ namespace Sanguo.UI
             BindButton("btnShop", () => ShowToast("打开【常设商城】"));
             BindButton("btnLegion", () => FocusBuildingAndToast("legion", "打开【军团与洛阳皇城赛】"));
             BindButton("btnDungeons", () => FocusBuildingAndToast("training", "打开【校场副本与爬塔】"));
+
+            // 初始化二级页面：双层武将 UI（位于顶部永久常驻通栏正下方）
+            var repo = GeneralRosterRepository.LoadDefault();
+            _displayTotalPower = Math.Max(138070000L, repo.ComputeTotalRosterPower());
+            _generalsPanel = new GeneralsPanelController(
+                _root,
+                repo,
+                OnGeneralGrowthApplied,
+                ShowToast,
+                ApplySceneModeVisuals);
+            RefreshDisplayedPowerAndCopper();
 
             // 左下角聊天条与新版全高大聊天窗
             BindButton("chatOpenBtn", ToggleChatDrawer);
@@ -360,6 +379,14 @@ namespace Sanguo.UI
 
         private void ApplySceneModeVisuals()
         {
+            if (IsSubPageOpen)
+            {
+                if (_worldCharLeft != null) _worldCharLeft.text = "返";
+                if (_worldCharRight != null) _worldCharRight.text = "回";
+                SetVisible(_worldStageBadge, false);
+                return;
+            }
+
             bool isWorld = sceneMode == HudSceneMode.WorldMap;
             if (_worldCharLeft != null) _worldCharLeft.text = isWorld ? "回" : "世";
             if (_worldCharRight != null) _worldCharRight.text = isWorld ? "城" : "界";
@@ -368,6 +395,11 @@ namespace Sanguo.UI
 
         public void ToggleMainCityAndWorldMap()
         {
+            if (_generalsPanel != null && _generalsPanel.HandleBackNavigation())
+            {
+                return;
+            }
+
             if (sceneMode == HudSceneMode.WorldMap)
             {
                 OpenSceneOrToast(MainCitySceneName);
@@ -375,6 +407,45 @@ namespace Sanguo.UI
             else
             {
                 OpenSceneOrToast(WorldMapSceneName);
+            }
+        }
+
+        public void OpenGeneralsRoster()
+        {
+            SetEventsOpen(false);
+            SetChatOpen(false);
+            _generalsPanel?.OpenRosterLayer();
+        }
+
+        private void OnGeneralGrowthApplied(long copperSpent, long powerDelta, string message)
+        {
+            _displayCopper = Math.Max(0L, _displayCopper - copperSpent);
+            _displayTotalPower += powerDelta;
+            RefreshDisplayedPowerAndCopper();
+            ShowToast(message);
+        }
+
+        public void SetAccountExpProgress(float normalized01)
+        {
+            if (_accountExpFill == null) return;
+            float clamped = Mathf.Clamp01(normalized01) * 100f;
+            _accountExpFill.style.width = Length.Percent(clamped);
+        }
+
+        private void RefreshDisplayedPowerAndCopper()
+        {
+            if (_lordPowerLabel != null)
+            {
+                _lordPowerLabel.text = _displayTotalPower >= 10000L
+                    ? $"{_displayTotalPower / 10000L}万"
+                    : _displayTotalPower.ToString("N0");
+            }
+
+            if (_copperLabel != null && !_boundToApp)
+            {
+                _copperLabel.text = _displayCopper >= 100000000L
+                    ? $"{_displayCopper / 100000000.0:0.00}亿"
+                    : (_displayCopper >= 10000L ? $"{_displayCopper / 10000.0:0.0}万" : _displayCopper.ToString("N0"));
             }
         }
 
@@ -547,6 +618,11 @@ namespace Sanguo.UI
                 OpenWorldMap();
                 return;
             }
+            if (string.Equals(building.Id, "generals", StringComparison.OrdinalIgnoreCase))
+            {
+                OpenGeneralsRoster();
+                return;
+            }
             ShowToast($"进入主城建筑【{building.Name}】");
         }
 
@@ -622,6 +698,11 @@ namespace Sanguo.UI
             if (_lordLevelBadge != null) _lordLevelBadge.text = status.Level.ToString();
             if (_lordVipLabel != null) _lordVipLabel.text = status.VipLevel.ToString();
             if (_worldStageBadge != null) _worldStageBadge.text = Mathf.Max(1, status.MainClears).ToString();
+
+            float expProgress = status.NextLevelAt.HasValue && status.NextLevelAt.Value > 0
+                ? Mathf.Clamp01((float)status.AccountExperience / status.NextLevelAt.Value)
+                : 1f;
+            SetAccountExpProgress(expProgress);
 
             var stamina = app.Account.ReadStamina();
             if (_staminaLabel != null) _staminaLabel.text = $"{stamina.Points}/{stamina.Cap}";

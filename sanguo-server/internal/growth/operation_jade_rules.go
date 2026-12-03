@@ -1,7 +1,6 @@
 package growth
 
 import (
-	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -9,9 +8,42 @@ import (
 	"sanguo-server/internal/inventory"
 )
 
+func (r *OperationRules) gemSlotCapacity(accountLevel, legacyFloor int) int {
+	capacity := legacyFloor
+	for _, row := range r.gems.Sockets.Capacity {
+		if accountLevel >= row.Level {
+			capacity = max(capacity, row.Slots)
+		}
+	}
+	return capacity
+}
+
+func (r *OperationRules) defaultGemTypeForSlot(slot int) string {
+	if slot >= 1 && slot <= len(r.gems.Sockets.DefaultSlotTypes) {
+		return r.gems.Sockets.DefaultSlotTypes[slot-1]
+	}
+	if len(r.gems.Types) > 0 {
+		return r.gems.Types[(slot-1)%len(r.gems.Types)].ID
+	}
+	return "ruby"
+}
+
+func (r *OperationRules) gemItemID(typeID string, level int) (string, bool) {
+	for _, t := range r.gems.Types {
+		if t.ID == typeID {
+			id := strings.ReplaceAll(t.Pattern, "{level}", strconv.Itoa(level))
+			_, ok := r.gemIDs[id]
+			return id, ok
+		}
+	}
+	return "", false
+}
+
+// 模块 10：武将天生自带 8~18 个灵玉槽，无需收集实体宝石与三合一；
+// 仅支持 upgrade（直耗研磨砂与铜钱升至 Lv.30，每 5 级外观演进）与 switch（免费切换流派且同类最多 2 槽）。
 func (r *OperationRules) jade(s *OperationState, req OperationRequest, _ opModule) (OperationPlan, error) {
-	if req.Action == "synthesize" {
-		return r.synthesizeJade(req)
+	if s.Hero == nil {
+		return OperationPlan{}, ErrGrowthOwner
 	}
 	if len(s.Hero.Gems) != 0 {
 		return OperationPlan{}, ErrOperationConflict
@@ -20,115 +52,97 @@ func (r *OperationRules) jade(s *OperationState, req OperationRequest, _ opModul
 	if err != nil {
 		return OperationPlan{}, err
 	}
-	index := slices.IndexFunc(s.Hero.GemSlots, func(row GemSlot) bool { return row.Slot == slot })
-	if req.Action == "unequip" {
-		if index < 0 {
-			return OperationPlan{}, ErrGrowthOwner
-		}
-		if err := releaseItem(s, s.Hero.GemSlots[index].InstanceID); err != nil {
-			return OperationPlan{}, err
-		}
-		s.Hero.GemSlots = slices.Delete(s.Hero.GemSlots, index, index+1)
-		return OperationPlan{}, nil
-	}
-	if req.Action != "equip" || index >= 0 {
-		return OperationPlan{}, ErrOperationInvalid
-	}
-	capacity := s.Hero.LegacyGemFloor
-	for _, row := range r.gems.Sockets.Capacity {
-		if s.Account.Level >= row.Level {
-			capacity = max(capacity, row.Slots)
-		}
-	}
+	capacity := r.gemSlotCapacity(s.Account.Level, s.Hero.LegacyGemFloor)
 	if slot > capacity {
 		return OperationPlan{}, ErrOperationLocked
 	}
-	var item PhysicalItem
-	var cost []inventory.Delta
-	if req.InstanceID != "" {
-		item, err = locatePhysical(s, req.InstanceID, "gem")
+	index := slices.IndexFunc(s.Hero.GemSlots, func(row GemSlot) bool { return row.Slot == slot })
+	currentType := r.defaultGemTypeForSlot(slot)
+	currentLevel := 1
+	if index >= 0 {
+		info, ok := r.gemIDs[s.Hero.GemSlots[index].ItemID]
+		if !ok {
+			return OperationPlan{}, ErrOperationInvalid
+		}
+		currentType = info.Type
+		currentLevel = info.Level
+	}
+
+	switch req.Action {
+	case "switch":
+		targetType := req.Key
+		newID, ok := r.gemItemID(targetType, currentLevel)
+		if !ok || targetType == currentType {
+			return OperationPlan{}, ErrOperationInvalid
+		}
+		// 统计除当前槽外已激活/默认的同类槽数量，保证每类最多 2 槽
+		sameCount := 0
+		for otherSlot := 1; otherSlot <= capacity; otherSlot++ {
+			if otherSlot == slot {
+				continue
+			}
+			otherType := r.defaultGemTypeForSlot(otherSlot)
+			if oi := slices.IndexFunc(s.Hero.GemSlots, func(row GemSlot) bool { return row.Slot == otherSlot }); oi >= 0 {
+				if oiInfo, ok2 := r.gemIDs[s.Hero.GemSlots[oi].ItemID]; ok2 {
+					otherType = oiInfo.Type
+				}
+			}
+			if otherType == targetType {
+				sameCount++
+			}
+		}
+		if sameCount >= r.gems.Sockets.MaximumPerType {
+			return OperationPlan{}, ErrOperationLocked
+		}
+		if index >= 0 {
+			s.Hero.GemSlots[index] = GemSlot{Slot: slot, ItemID: newID}
+		} else {
+			s.Hero.GemSlots = append(s.Hero.GemSlots, GemSlot{Slot: slot, ItemID: newID})
+		}
+		return OperationPlan{}, nil
+
+	case "upgrade":
+		maxLevel := len(r.gems.Upgrades) + 1
+		target, err := upgradeRank(req, currentLevel, maxLevel)
 		if err != nil {
 			return OperationPlan{}, err
 		}
-		if item.GeneralID != 0 {
-			return OperationPlan{}, ErrOperationConflict
+		var costs []inventory.Delta
+		for lvl := currentLevel; lvl < target; lvl++ {
+			row := r.gems.Upgrades[lvl-1]
+			if row.Source != lvl || row.Target != lvl+1 {
+				return OperationPlan{}, ErrOperationInvalid
+			}
+			if row.Dust > 0 {
+				costs, err = accumulateDelta(costs, r.gems.UpgradeRules.Dust, -row.Dust)
+				if err != nil {
+					return OperationPlan{}, err
+				}
+			}
+			if row.Copper > 0 {
+				costs, err = accumulateDelta(costs, "copper", -row.Copper)
+				if err != nil {
+					return OperationPlan{}, err
+				}
+			}
 		}
-	} else {
-		item = PhysicalItem{Kind: "gem", ItemID: req.ItemID}
-		cost = []inventory.Delta{{Asset: req.ItemID, Amount: -1}}
-	}
-	info, ok := r.gemIDs[item.ItemID]
-	if !ok {
+		newID, ok := r.gemItemID(currentType, target)
+		if !ok {
+			return OperationPlan{}, ErrOperationInvalid
+		}
+		if index >= 0 {
+			s.Hero.GemSlots[index] = GemSlot{Slot: slot, ItemID: newID}
+		} else {
+			s.Hero.GemSlots = append(s.Hero.GemSlots, GemSlot{Slot: slot, ItemID: newID})
+		}
+		return OperationPlan{Costs: costs, Refundable: true}, nil
+
+	default:
 		return OperationPlan{}, ErrOperationInvalid
 	}
-	count := 0
-	for _, row := range s.Hero.GemSlots {
-		if r.gemIDs[row.ItemID].Type == info.Type {
-			count++
-		}
-	}
-	if count >= r.gems.Sockets.MaximumPerType {
-		return OperationPlan{}, ErrOperationLocked
-	}
-	item.GeneralID, item.Level, item.Slot = s.Hero.GeneralID, info.Level, req.Slot
-	if item.ID == "" {
-		item, err = createPhysical(s, item)
-		if err != nil {
-			return OperationPlan{}, err
-		}
-	}
-	saveItem(s, item)
-	s.Hero.GemSlots = append(s.Hero.GemSlots, GemSlot{Slot: slot, InstanceID: item.ID, ItemID: item.ItemID})
-	return OperationPlan{Costs: cost}, nil
 }
 
-func (r *OperationRules) synthesizeJade(req OperationRequest) (OperationPlan, error) {
-	source, ok := r.gemIDs[req.ItemID]
-	if !ok || source.Level >= len(r.gems.Upgrades)+1 {
-		return OperationPlan{}, ErrOperationInvalid
-	}
-	target := req.TargetRank
-	if target == 0 {
-		target = source.Level + 1
-	}
-	if target <= source.Level || target > len(r.gems.Upgrades)+1 {
-		return OperationPlan{}, ErrOperationInvalid
-	}
-	output := int64(1)
-	if len(req.Ingredients) > 0 {
-		if len(req.Ingredients) != 1 || req.Ingredients[0].Asset != req.ItemID ||
-			req.Ingredients[0].UseReserved || req.Ingredients[0].Quantity <= 0 {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		output = req.Ingredients[0].Quantity
-	}
-	needed := output
-	var dust int64
-	for level := target - 1; level >= source.Level; level-- {
-		row := r.gems.Upgrades[level-1]
-		if row.Source != level || row.Target != level+1 || row.Output <= 0 || needed%row.Output != 0 {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		batches := needed / row.Output
-		amount, err := opMultiply(batches, row.Dust)
-		if err != nil || amount > math.MaxInt64-dust {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		dust += amount
-		needed, err = opMultiply(batches, row.Input)
-		if err != nil {
-			return OperationPlan{}, err
-		}
-	}
-	itemID := strings.ReplaceAll(source.Pattern, "{level}", strconv.Itoa(target))
-	costs := []inventory.Delta{{Asset: req.ItemID, Amount: -needed}}
-	if dust > 0 {
-		costs = append(costs, inventory.Delta{Asset: r.gems.UpgradeRules.Dust, Amount: -dust})
-	}
-	costs = append(costs, inventory.Delta{Asset: itemID, Amount: output})
-	return OperationPlan{Costs: costs}, nil
-}
-
+// 模块 6：自由锦囊（全武将体系中唯一由玩家收集碎片合成、自由给单将装卸与升级的系统）。
 func (r *OperationRules) stratagem(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
 	switch req.Action {
 	case "synthesize":
@@ -245,35 +259,32 @@ func (r *OperationRules) upgradeStratagem(s *OperationState, req OperationReques
 	return plan, nil
 }
 
+func (r *OperationRules) innateWeaponForm(generalID int) string {
+	g := r.generals[generalID]
+	if r.hero.Artifacts.ExclusiveCaps[g.Quality] > 0 {
+		return "exclusive"
+	}
+	if shape := r.hero.Artifacts.DefaultShapeByTroop[g.Troop]; shape != "" {
+		return shape
+	}
+	if len(r.hero.Artifacts.Shapes) > 0 {
+		return r.hero.Artifacts.Shapes[0].ID
+	}
+	return "jian"
+}
+
+// 模块 11：武将天生自带本命神器/专武，仅支持 upgrade（消耗通用材料进阶并同步演进 5 阶外观）。
 func (r *OperationRules) weapon(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
-	switch req.Action {
-	case "forge":
-		if !slices.ContainsFunc(r.hero.Artifacts.Shapes, func(row struct{ ID string }) bool { return row.ID == req.Key }) {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		_, err := createPhysical(s, PhysicalItem{Kind: "hero_artifact", ItemID: req.Key})
-		if err != nil {
-			return OperationPlan{}, err
-		}
-		deltas := make([]inventory.Delta, 0, len(r.hero.Artifacts.Forge.Create))
-		for _, cost := range r.hero.Artifacts.Forge.Create {
-			deltas = append(deltas, inventory.Delta{Asset: cost.Asset, Amount: -cost.Amount})
-		}
-		return OperationPlan{Costs: deltas}, nil
-	case "equip", "switch":
-		return r.equipWeapon(s, req)
-	case "unequip":
-		if err := releaseWeapon(s); err != nil {
-			return OperationPlan{}, err
-		}
-		return OperationPlan{}, nil
-	case "upgrade":
-	default:
+	if req.Action != "upgrade" {
 		return OperationPlan{}, ErrOperationInvalid
 	}
-	if s.Hero == nil || s.Hero.WeaponForm == "" {
+	if s.Hero == nil {
 		return OperationPlan{}, ErrGrowthOwner
 	}
+	if s.Hero.WeaponForm == "" {
+		s.Hero.WeaponForm = r.innateWeaponForm(s.Hero.GeneralID)
+	}
+	s.Hero.WeaponInstanceID = ""
 	cap := r.hero.Artifacts.GenericCap
 	if s.Hero.WeaponForm == "exclusive" {
 		cap = r.hero.Artifacts.ExclusiveCaps[r.generals[s.Hero.GeneralID].Quality]
@@ -288,86 +299,4 @@ func (r *OperationRules) weapon(s *OperationState, req OperationRequest, m opMod
 	}
 	s.Hero.WeaponRank = target
 	return OperationPlan{Costs: costs, Refundable: true}, nil
-}
-
-func (r *OperationRules) equipWeapon(s *OperationState, req OperationRequest) (OperationPlan, error) {
-	h := s.Hero
-	switching := req.Action == "switch"
-	if switching != (h.WeaponForm != "") {
-		return OperationPlan{}, ErrOperationConflict
-	}
-	var item PhysicalItem
-	var err error
-	issuedKey := idKey(11, "exclusive:"+strconv.Itoa(h.GeneralID))
-	if req.InstanceID != "" {
-		item, err = locatePhysical(s, req.InstanceID, "hero_artifact")
-		if err != nil {
-			return OperationPlan{}, err
-		}
-		if item.ItemID == "exclusive" && item.BoundGeneralID != h.GeneralID || item.GeneralID != 0 {
-			return OperationPlan{}, ErrGrowthOwner
-		}
-	} else {
-		if req.Key != "exclusive" || r.hero.Artifacts.ExclusiveCaps[r.generals[h.GeneralID].Quality] <= 0 {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		for _, current := range s.Items {
-			if current.Kind == "hero_artifact" && current.ItemID == "exclusive" && current.BoundGeneralID == h.GeneralID {
-				if current.GeneralID != 0 || item.ID != "" {
-					return OperationPlan{}, ErrOperationConflict
-				}
-				item = current
-			}
-		}
-		if item.ID == "" {
-			if s.Ranks[issuedKey] != 0 || h.WeaponForm == "exclusive" {
-				return OperationPlan{}, ErrOperationConflict
-			}
-			item, err = createPhysical(s, PhysicalItem{Kind: "hero_artifact", ItemID: "exclusive", BoundGeneralID: h.GeneralID})
-			if err != nil {
-				return OperationPlan{}, err
-			}
-		}
-	}
-	if switching {
-		if err := releaseWeapon(s); err != nil {
-			return OperationPlan{}, err
-		}
-	}
-	item.GeneralID = h.GeneralID
-	saveItem(s, item)
-	if item.ItemID == "exclusive" {
-		opMap(&s.Ranks)[issuedKey] = 1
-	}
-	h.WeaponInstanceID, h.WeaponForm = item.ID, item.ItemID
-	return OperationPlan{}, nil
-}
-
-func releaseWeapon(s *OperationState) error {
-	h := s.Hero
-	if h.WeaponForm == "" {
-		return ErrGrowthOwner
-	}
-	if h.WeaponInstanceID == "" {
-		if h.UnitID == "" {
-			return ErrOperationConflict
-		}
-		id := "legacy:" + h.UnitID + ":artifact"
-		item := PhysicalItem{ID: id, Kind: "hero_artifact", ItemID: h.WeaponForm}
-		if prior, exists := s.Items[id]; exists {
-			item = prior
-		}
-		if h.WeaponForm == "exclusive" {
-			item.BoundGeneralID = h.GeneralID
-		}
-		item.GeneralID = 0
-		saveItem(s, item)
-	} else if err := releaseItem(s, h.WeaponInstanceID); err != nil {
-		return err
-	}
-	if h.WeaponForm == "exclusive" {
-		opMap(&s.Ranks)[idKey(11, "exclusive:"+strconv.Itoa(h.GeneralID))] = 1
-	}
-	h.WeaponInstanceID, h.WeaponForm = "", ""
-	return nil
 }

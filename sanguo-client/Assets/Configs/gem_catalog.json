@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.6",
   "module_id": 10,
   "socket_rules": {
     "owner": "hero_instance",
@@ -33,8 +33,8 @@
     "team_aura": false,
     "unequip_cost": [],
     "equip_requires_owned_nonloaned_hero": true,
-    "instance_consumption": "同一颗实体只属于一个背包栈或一个武将槽。五个镜像编队中复用同一武将时读取同一套镶嵌，不能把同一颗给两名将。",
-    "hero_or_gear_change": "换装或替换上阵对象时，原武将保留所镶灵玉。手动卸石或转移时，从源槽移出同一灵玉实例并在同笔事务写入背包或目标槽。武将重生按预览将全部将身灵玉原级退回一次，保留名册身份及星级。完整卡重复到达、碎片升星与炼魂只处理对应卡片权益或碎片库存，任何一项都不能注销已拥有武将或碰触其灵玉。旧版重复武将实例仅在一次性迁移注销时清算：与该将的迁移回执关联，已退回的灵玉不再发第二次。",
+    "instance_consumption": "v3.6 武将天生自带8~18个灵玉槽，无需收集实体灵玉、无需穿戴卸下；五个镜像编队复用同一武将自带灵玉进度。",
+    "hero_or_gear_change": "武将灵玉直接归属武将自带槽位，可免费切换槽位流派并保留等级；武将重生时灵玉等级复位回Lv.1并100%返还实际消耗的研磨砂与铜钱。",
     "owned_hero_action_checks": {
       "gear_or_lineup_change": "preserve_hero_socket_instances",
       "hero_rebirth": "return_original_instances_once_keep_hero_and_stars",
@@ -68,7 +68,30 @@
         "slots": 18
       }
     ],
-    "effective_slots_formula": "系统开放后取 max(当前主公等级对应容量, 本将首次迁移固化的旧容量)，上限18。使用前N个连续孔；无付费、品阶、修为、材料或装备前置。达到等级即扩容，已有孔位和物品编号保持。"
+    "effective_slots_formula": "系统开放后取 max(当前主公等级对应容量, 本将首次迁移固化的旧容量)，上限18。使用前N个连续孔；无付费、品阶、修为、材料或装备前置。达到等级即扩容，已有孔位和物品编号保持。",
+    "innate": true,
+    "collectible_instances": false,
+    "free_switch_type": true,
+    "default_slot_types": [
+      "ruby",
+      "emerald",
+      "sapphire",
+      "obsidian",
+      "frostiron",
+      "amethyst",
+      "amber",
+      "moonstone",
+      "garnet",
+      "crystal",
+      "onyx",
+      "turquoise",
+      "ruby",
+      "emerald",
+      "sapphire",
+      "obsidian",
+      "frostiron",
+      "amethyst"
+    ]
   },
   "types": [
     {
@@ -2994,209 +3017,238 @@
     {
       "source_level": 1,
       "target_level": 2,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 2,
+      "copper": 1000
     },
     {
       "source_level": 2,
       "target_level": 3,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 3,
+      "copper": 4000
     },
     {
       "source_level": 3,
       "target_level": 4,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 4,
+      "copper": 9000
     },
     {
       "source_level": 4,
       "target_level": 5,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 5,
+      "copper": 16000
     },
     {
       "source_level": 5,
       "target_level": 6,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 6,
+      "copper": 25000
     },
     {
       "source_level": 6,
       "target_level": 7,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 8,
+      "copper": 36000
     },
     {
       "source_level": 7,
       "target_level": 8,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 10,
+      "copper": 49000
     },
     {
       "source_level": 8,
       "target_level": 9,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 12,
+      "copper": 64000
     },
     {
       "source_level": 9,
       "target_level": 10,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 14,
+      "copper": 81000
     },
     {
       "source_level": 10,
       "target_level": 11,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 16,
+      "copper": 100000
     },
     {
       "source_level": 11,
       "target_level": 12,
-      "same_type_input_count": 3,
-      "dust": 0,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 18,
+      "copper": 121000
     },
     {
       "source_level": 12,
       "target_level": 13,
-      "same_type_input_count": 1,
-      "dust": 8,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 20,
+      "copper": 144000
     },
     {
       "source_level": 13,
       "target_level": 14,
-      "same_type_input_count": 1,
-      "dust": 10,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 22,
+      "copper": 169000
     },
     {
       "source_level": 14,
       "target_level": 15,
-      "same_type_input_count": 1,
-      "dust": 12,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 25,
+      "copper": 196000
     },
     {
       "source_level": 15,
       "target_level": 16,
-      "same_type_input_count": 1,
-      "dust": 14,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 28,
+      "copper": 225000
     },
     {
       "source_level": 16,
       "target_level": 17,
-      "same_type_input_count": 1,
-      "dust": 16,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 32,
+      "copper": 256000
     },
     {
       "source_level": 17,
       "target_level": 18,
-      "same_type_input_count": 1,
-      "dust": 18,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 36,
+      "copper": 289000
     },
     {
       "source_level": 18,
       "target_level": 19,
-      "same_type_input_count": 1,
-      "dust": 20,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 40,
+      "copper": 324000
     },
     {
       "source_level": 19,
       "target_level": 20,
-      "same_type_input_count": 1,
-      "dust": 22,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 45,
+      "copper": 361000
     },
     {
       "source_level": 20,
       "target_level": 21,
-      "same_type_input_count": 1,
-      "dust": 24,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 50,
+      "copper": 400000
     },
     {
       "source_level": 21,
       "target_level": 22,
-      "same_type_input_count": 1,
-      "dust": 26,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 56,
+      "copper": 441000
     },
     {
       "source_level": 22,
       "target_level": 23,
-      "same_type_input_count": 1,
-      "dust": 28,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 62,
+      "copper": 484000
     },
     {
       "source_level": 23,
       "target_level": 24,
-      "same_type_input_count": 1,
-      "dust": 30,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 68,
+      "copper": 529000
     },
     {
       "source_level": 24,
       "target_level": 25,
-      "same_type_input_count": 1,
-      "dust": 32,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 75,
+      "copper": 576000
     },
     {
       "source_level": 25,
       "target_level": 26,
-      "same_type_input_count": 1,
-      "dust": 34,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 82,
+      "copper": 625000
     },
     {
       "source_level": 26,
       "target_level": 27,
-      "same_type_input_count": 1,
-      "dust": 36,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 90,
+      "copper": 676000
     },
     {
       "source_level": 27,
       "target_level": 28,
-      "same_type_input_count": 1,
-      "dust": 38,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 100,
+      "copper": 729000
     },
     {
       "source_level": 28,
       "target_level": 29,
-      "same_type_input_count": 1,
-      "dust": 40,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 110,
+      "copper": 784000
     },
     {
       "source_level": 29,
       "target_level": 30,
-      "same_type_input_count": 1,
-      "dust": 42,
-      "output_same_type_count": 1
+      "same_type_input_count": 0,
+      "output_same_type_count": 0,
+      "dust": 125,
+      "copper": 841000
     }
   ],
   "upgrade_rules": {
-    "input": "背包指定同型同级宝石；取下操作免费。低阶3进1，后段1进1并消耗研磨砂。单次仅升一级，Lv30封顶。",
+    "input": "v3.6 直接针对武将已解锁的自带灵玉槽消耗研磨砂（gem_polish_dust）与铜钱逐级升至Lv.30，彻底取消实体宝石三合一合成与穿脱。",
     "bulk": "批量时先预演各级扣除数量、目标数量及砂，总资源满足时一次确认。拒绝混色、跨级、负数、溢出或锁定物品；相同请求号返回原结果。",
     "dust_item_id": "gem_polish_dust"
   },
@@ -3320,5 +3372,55 @@
     "recall": "运营召回按奖励流水的真实 item_id、物品实例/栈和当前宿主追溯；展示名或颜色别名不能用作扣回键。已合成的先预览原投入与产物差额，再核账。"
   },
   "display_name": "武将灵玉",
-  "compatibility": "沿用原武将宝石模板和宝石实体ID。主公十二件装备使用 lord_gem，武将重生仅卸还自己的灵玉。"
+  "compatibility": "沿用原武将宝石模板和宝石实体ID。主公十二件装备使用 lord_gem，武将重生仅卸还自己的灵玉。",
+  "appearance_tiers": [
+    {
+      "tier": 1,
+      "min_level": 1,
+      "max_level": 5,
+      "name": "璞玉原石",
+      "icon_suffix": "jade_t1",
+      "vfx_tier": 0
+    },
+    {
+      "tier": 2,
+      "min_level": 6,
+      "max_level": 10,
+      "name": "琢光灵玉",
+      "icon_suffix": "jade_t2",
+      "vfx_tier": 1
+    },
+    {
+      "tier": 3,
+      "min_level": 11,
+      "max_level": 15,
+      "name": "华彩宝玉",
+      "icon_suffix": "jade_t3",
+      "vfx_tier": 2
+    },
+    {
+      "tier": 4,
+      "min_level": 16,
+      "max_level": 20,
+      "name": "玄纹神玉",
+      "icon_suffix": "jade_t4",
+      "vfx_tier": 3
+    },
+    {
+      "tier": 5,
+      "min_level": 21,
+      "max_level": 25,
+      "name": "天曜圣玉",
+      "icon_suffix": "jade_t5",
+      "vfx_tier": 4
+    },
+    {
+      "tier": 6,
+      "min_level": 26,
+      "max_level": 30,
+      "name": "仙魄帝玉",
+      "icon_suffix": "jade_t6",
+      "vfx_tier": 5
+    }
+  ]
 }

@@ -12,12 +12,13 @@ type washPrivileges struct {
 	Batch           int   `json:"wash_batch"`
 }
 
+// 模块 9：武将自带四件套装备词条洗练（直接按 general_id + slot 运作，无需实体装备实例）。
 func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
-	item, err := selectedEquipment(s, req)
+	piece, err := r.ensureInnatePiece(s, req.Slot)
 	if err != nil {
 		return OperationPlan{}, err
 	}
-	id := item.ID
+	id := innateEquipmentAffixKey(s.Hero.GeneralID, req.Slot)
 	pending := s.PendingAffixes[id]
 	slots := r.detail.Affix.Slots
 	switch req.Action {
@@ -32,16 +33,16 @@ func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModu
 		if choice < 1 || choice > len(pending)/slots {
 			return OperationPlan{}, ErrOperationInvalid
 		}
-		item.Piece.Affixes = slices.Clone(pending[(choice-1)*slots : choice*slots])
+		piece.Affixes = slices.Clone(pending[(choice-1)*slots : choice*slots])
 		delete(s.PendingAffixes, id)
-		saveEquippedPiece(s, item)
+		saveInnatePiece(s, req.Slot, piece)
 		return OperationPlan{}, nil
 	case "discard":
 		if req.Count != 0 || req.Choice != 0 || len(pending) == 0 {
 			return OperationPlan{}, ErrOperationConflict
 		}
 		delete(s.PendingAffixes, id)
-		saveEquippedPiece(s, item)
+		saveInnatePiece(s, req.Slot, piece)
 		return OperationPlan{}, nil
 	case "wash":
 		if req.Choice != 0 {
@@ -64,7 +65,7 @@ func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModu
 	}
 	kept := make([]bool, slots)
 	for _, at := range req.KeepSlots {
-		if at <= 0 || at > len(item.Piece.Affixes) || at > len(kept) || kept[at-1] {
+		if at <= 0 || at > len(piece.Affixes) || at > len(kept) || kept[at-1] {
 			return OperationPlan{}, ErrOperationInvalid
 		}
 		kept[at-1] = true
@@ -91,7 +92,7 @@ func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModu
 				return OperationPlan{}, err
 			}
 		}
-		attained, err := r.rollWash(s, item, kept, list[i*slots:(i+1)*slots], pity+1 >= limit)
+		attained, err := r.rollWash(s, piece, kept, list[i*slots:(i+1)*slots], pity+1 >= limit)
 		if err != nil {
 			return OperationPlan{}, err
 		}
@@ -103,7 +104,7 @@ func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModu
 	}
 	opMap(&s.Ranks)[key] = pity
 	opMap(&s.PendingAffixes)[id] = list
-	saveEquippedPiece(s, item)
+	saveInnatePiece(s, req.Slot, piece)
 	return OperationPlan{Costs: costs}, nil
 }
 
@@ -124,7 +125,6 @@ func (r *OperationRules) washPrice(module opModule, pity, locks int, discount in
 		for i := range costs {
 			if costs[i].Asset == asset {
 				price := -costs[i].Amount
-				// Round the resulting debit up to the smallest whole stone.
 				reduction := price/10000*discount + price%10000*discount/10000
 				costs[i].Amount = -(price - reduction)
 			}
@@ -133,11 +133,11 @@ func (r *OperationRules) washPrice(module opModule, pity, locks int, discount in
 	return costs, nil
 }
 
-func (r *OperationRules) rollWash(s *OperationState, item PhysicalItem, kept []bool, into []Affix, forced bool) (bool, error) {
+func (r *OperationRules) rollWash(s *OperationState, piece Piece, kept []bool, into []Affix, forced bool) (bool, error) {
 	attained := false
 	for i := range into {
 		if kept[i] {
-			into[i] = item.Piece.Affixes[i]
+			into[i] = piece.Affixes[i]
 			continue
 		}
 		affix, err := r.rollAffix(s, forced)

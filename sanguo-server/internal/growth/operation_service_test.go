@@ -221,9 +221,9 @@ func TestGrowthRebirthReturnsOnlyPaidResetTracks(t *testing.T) {
 	if _, err := s.Execute(ctx, role, upgrade); err != nil {
 		t.Fatal(err)
 	}
-	m.data.Items["axe"] = PhysicalItem{ID: "axe", Kind: "equipment", ItemID: "blue_equip_weapon", Slot: "weapon", GeneralID: 3101, Piece: Piece{Enhance: 10}}
+	m.data.Items["scroll"] = PhysicalItem{ID: "scroll", Kind: "stratagem", ItemID: "stratagem_101", GeneralID: 3101, Level: 3}
 	preview, err := s.PreviewRebirth(ctx, role, 3101)
-	if err != nil || preview.Version != 1 || len(preview.Refunds) != 2 || !reflect.DeepEqual(preview.Detached, []string{"axe"}) {
+	if err != nil || preview.Version != 1 || len(preview.Refunds) != 2 || !reflect.DeepEqual(preview.Detached, []string{"scroll"}) {
 		t.Fatalf("preview %+v, %v", preview, err)
 	}
 	req := OperationRequest{RequestID: "rebirth", Action: "rebirth", GeneralID: 3101, ExpectedVersion: preview.Version}
@@ -231,7 +231,7 @@ func TestGrowthRebirthReturnsOnlyPaidResetTracks(t *testing.T) {
 	if err != nil || got.Hero.Level != 1 || got.Hero.Stars != 3 || got.Version != 2 {
 		t.Fatalf("rebirth %+v, %v", got, err)
 	}
-	if m.data.Balances["expbook"] != 150 || m.data.Balances["copper"] != 2200 || m.data.Balances["general_shard_3101"] != 20 || m.data.Items["axe"].Piece.Enhance != 10 || m.data.Items["axe"].GeneralID != 0 {
+	if m.data.Balances["expbook"] != 150 || m.data.Balances["copper"] != 2200 || m.data.Balances["general_shard_3101"] != 20 || m.data.Items["scroll"].Level != 3 || m.data.Items["scroll"].GeneralID != 0 {
 		t.Fatalf("wrong refund or original asset: %+v", m.data)
 	}
 	if retry, err := s.Execute(ctx, role, req); err != nil || !reflect.DeepEqual(got, retry) {

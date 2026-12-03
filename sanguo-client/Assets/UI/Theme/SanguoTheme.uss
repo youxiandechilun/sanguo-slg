@@ -1,16 +1,16 @@
 :root {
-    --sg-bar-bg: rgba(16, 11, 7, 0.89);
-    --sg-subbar-bg: rgba(12, 8, 5, 0.68);
-    --sg-panel-bg: rgba(18, 12, 8, 0.94);
-    --sg-slot-bg: rgba(14, 9, 6, 0.88);
-    --sg-gold-line: rgb(184, 144, 80);
-    --sg-bronze-line: rgb(124, 92, 50);
-    --sg-text-gold: rgb(252, 228, 162);
-    --sg-text-gold-deep: rgb(232, 186, 98);
-    --sg-text-light: rgb(238, 228, 206);
-    --sg-text-muted: rgb(184, 170, 146);
-    --sg-crimson: rgb(138, 30, 22);
-    --sg-crimson-hover: rgb(168, 42, 32);
+    --sg-bar-bg: rgba(14, 10, 7, 0.92);
+    --sg-subbar-bg: rgba(10, 7, 5, 0.84);
+    --sg-panel-bg: rgba(16, 12, 9, 0.94);
+    --sg-slot-bg: rgba(12, 9, 6, 0.90);
+    --sg-gold-line: rgb(116, 92, 58);
+    --sg-bronze-line: rgb(78, 60, 40);
+    --sg-text-gold: rgb(232, 206, 146);
+    --sg-text-gold-deep: rgb(196, 162, 96);
+    --sg-text-light: rgb(222, 212, 194);
+    --sg-text-muted: rgb(164, 150, 130);
+    --sg-crimson: rgb(108, 30, 24);
+    --sg-crimson-hover: rgb(132, 38, 30);
 }
 
 .sg-root {
@@ -89,8 +89,8 @@
 
 .sg-world-emblem-btn {
     position: relative;
-    width: 222px;
-    height: 82px;
+    width: 256px;
+    height: 96px;
     padding: 0;
     margin: 0;
     background-color: rgba(0, 0, 0, 0);
@@ -110,16 +110,16 @@
 
 .sg-world-char-left {
     position: absolute;
-    left: 56px;
-    top: 6px;
-    font-size: 38px;
+    left: 64px;
+    top: 8px;
+    font-size: 43px;
 }
 
 .sg-world-char-right {
     position: absolute;
-    left: 108px;
-    top: 20px;
-    font-size: 38px;
+    left: 122px;
+    top: 24px;
+    font-size: 43px;
 }
 
 .sg-world-stage-badge {

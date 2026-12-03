@@ -93,16 +93,15 @@ namespace Sanguo.Domains.Growth
         public static bool Supports(int moduleId, GrowthAction action) => moduleId switch
         {
             0 => action is GrowthAction.Rebirth or GrowthAction.Inherit,
-            1 or 2 or 4 or 5 or 13 or 15 or 16 or 25 or 26 or 29 => action == GrowthAction.Upgrade,
+            1 or 2 or 4 or 5 or 7 or 11 or 13 or 15 or 16 or 25 or 26 or 29 => action == GrowthAction.Upgrade,
             3 => action is GrowthAction.Upgrade or GrowthAction.Exchange,
+            // 仅自由锦囊（模块 6）为玩家收集碎片合成、自由给武将装备与卸下的系统
             6 => action is GrowthAction.Synthesize or GrowthAction.Equip or GrowthAction.Materialize
                 or GrowthAction.Unequip or GrowthAction.Upgrade,
-            7 => action is GrowthAction.Forge or GrowthAction.Equip or GrowthAction.Unequip or GrowthAction.Upgrade,
             8 => action is GrowthAction.Promote or GrowthAction.Upgrade,
             9 => action is GrowthAction.Wash or GrowthAction.Accept or GrowthAction.Discard,
-            10 => action is GrowthAction.Synthesize or GrowthAction.Equip or GrowthAction.Unequip,
-            11 => action is GrowthAction.Forge or GrowthAction.Equip or GrowthAction.Switch or GrowthAction.Unequip or GrowthAction.Upgrade,
-            12 => action is GrowthAction.Forge or GrowthAction.Equip or GrowthAction.Materialize or GrowthAction.Unequip or GrowthAction.Upgrade,
+            // 灵玉（模块 10）与将印（模块 12）由武将天生自带，仅消耗道具升级并可免费切换流派/形态
+            10 or 12 => action is GrowthAction.Upgrade or GrowthAction.Switch,
             14 => action is GrowthAction.Upgrade or GrowthAction.Equip or GrowthAction.Unequip,
             17 => action is GrowthAction.Feed or GrowthAction.Acquire or GrowthAction.Tack,
             18 => action is GrowthAction.Feed or GrowthAction.Acquire,

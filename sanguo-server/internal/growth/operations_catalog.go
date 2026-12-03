@@ -44,6 +44,26 @@ type opItem struct {
 	Tier string
 }
 
+type AppearanceTier struct {
+	Tier       int    `json:"tier"`
+	Quality    string `json:"quality,omitempty"`
+	MinLevel   int    `json:"min_level,omitempty"`
+	MaxLevel   int    `json:"max_level,omitempty"`
+	MinRank    int    `json:"min_rank,omitempty"`
+	MaxRank    int    `json:"max_rank,omitempty"`
+	Name       string `json:"name"`
+	IconSuffix string `json:"icon_suffix"`
+	FrameStyle string `json:"frame_style,omitempty"`
+	VfxTier    int    `json:"vfx_tier"`
+}
+
+type opEquipmentPromoteCost struct {
+	From      string   `json:"from"`
+	To        string   `json:"to"`
+	MinRefine int      `json:"min_refine"`
+	Cost      []opCost `json:"cost"`
+}
+
 type opHeroCatalog struct {
 	Potential struct {
 		Rows []opRank `json:"rank_rows"`
@@ -61,20 +81,24 @@ type opHeroCatalog struct {
 		Pattern string `json:"shard_item_pattern"`
 	}
 	Artifacts struct {
-		GenericCap    int                       `json:"generic_cap"`
-		ExclusiveCaps map[string]int            `json:"exclusive_caps"`
-		Shapes        []struct{ ID string }     `json:"generic_shapes"`
-		Forge         struct{ Create []opCost } `json:"generic_forge"`
-		Rows          []opRank                  `json:"rank_costs"`
+		GenericCap          int                `json:"generic_cap"`
+		ExclusiveCaps       map[string]int     `json:"exclusive_caps"`
+		DefaultShapeByTroop map[string]string  `json:"default_shape_by_troop"`
+		AppearanceTiers     []AppearanceTier   `json:"appearance_tiers"`
+		Shapes              []struct{ ID string } `json:"generic_shapes"`
+		Forge               struct{ Create []opCost } `json:"generic_forge"`
+		Rows                []opRank           `json:"rank_costs"`
 	}
 }
 
 type opDetailCatalog struct {
 	TalentEffects map[string][]values `json:"talent_effects"`
 	Equipment     struct {
-		Slots     map[string]values
-		Qualities []string
-		Forge     struct {
+		Slots           map[string]values
+		Qualities       []string
+		PromoteCosts    []opEquipmentPromoteCost `json:"promote_costs"`
+		AppearanceTiers []AppearanceTier         `json:"appearance_tiers"`
+		Forge           struct {
 			ItemID    string `json:"item_id"`
 			WhiteCost int64  `json:"white_cost"`
 		}
@@ -88,9 +112,13 @@ type opDetailCatalog struct {
 		Step    float64              `json:"range_step"`
 		Ranges  map[string][]float64 `json:"max_tier_ranges"`
 	} `json:"affix_roll"`
-	Elites []struct{ Base, Name string } `json:"elite_troops"`
-	Seals  []struct{ ID string }
-	Tack   struct {
+	Elites    []struct{ Base, Name string } `json:"elite_troops"`
+	Seals     []struct{ ID string }
+	SealRules struct {
+		DefaultByTroop  map[string]string `json:"default_by_troop"`
+		AppearanceTiers []AppearanceTier  `json:"appearance_tiers"`
+	} `json:"seal_rules"`
+	Tack struct {
 		Cap      int    `json:"max_level"`
 		Asset    string `json:"cost_item_id"`
 		Quantity int64  `json:"quantity_per_target_level"`
@@ -99,13 +127,15 @@ type opDetailCatalog struct {
 
 type opGemCatalog struct {
 	Sockets struct {
-		MaximumPerType int `json:"max_per_type"`
-		Capacity       []struct {
+		MaximumPerType   int      `json:"max_per_type"`
+		DefaultSlotTypes []string `json:"default_slot_types"`
+		Capacity         []struct {
 			Level int `json:"min_account_level"`
 			Slots int
 		} `json:"free_capacity_by_account_level"`
 	} `json:"socket_rules"`
-	Types []struct {
+	AppearanceTiers []AppearanceTier `json:"appearance_tiers"`
+	Types           []struct {
 		ID      string `json:"type_id"`
 		Pattern string `json:"item_template"`
 		Levels  []struct{ Level int }
@@ -116,6 +146,7 @@ type opGemCatalog struct {
 		Input  int64 `json:"same_type_input_count"`
 		Output int64 `json:"output_same_type_count"`
 		Dust   int64
+		Copper int64
 	}
 	UpgradeRules struct {
 		Dust string `json:"dust_item_id"`

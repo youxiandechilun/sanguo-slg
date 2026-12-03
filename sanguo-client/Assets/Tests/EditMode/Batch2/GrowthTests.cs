@@ -94,12 +94,16 @@ namespace Sanguo.Tests.Batch2
         [TestCase(GrowthAction.Equip, 6, "equip")]
         [TestCase(GrowthAction.Materialize, 6, "materialize")]
         [TestCase(GrowthAction.Unequip, 6, "unequip")]
-        [TestCase(GrowthAction.Forge, 7, "forge")]
+        [TestCase(GrowthAction.Upgrade, 7, "upgrade")]
         [TestCase(GrowthAction.Promote, 8, "promote")]
         [TestCase(GrowthAction.Wash, 9, "wash")]
         [TestCase(GrowthAction.Accept, 9, "accept")]
         [TestCase(GrowthAction.Discard, 9, "discard")]
-        [TestCase(GrowthAction.Switch, 11, "switch")]
+        [TestCase(GrowthAction.Upgrade, 10, "upgrade")]
+        [TestCase(GrowthAction.Switch, 10, "switch")]
+        [TestCase(GrowthAction.Upgrade, 11, "upgrade")]
+        [TestCase(GrowthAction.Upgrade, 12, "upgrade")]
+        [TestCase(GrowthAction.Switch, 12, "switch")]
         [TestCase(GrowthAction.Feed, 17, "feed")]
         [TestCase(GrowthAction.Acquire, 17, "acquire")]
         [TestCase(GrowthAction.Tack, 17, "tack")]
@@ -132,6 +136,30 @@ namespace Sanguo.Tests.Batch2
 
             Assert.That(receipt.Account.Level, Is.EqualTo(25));
             transport.VerifyComplete();
+        }
+
+        [Test]
+        public void InnateGearGemsWeaponSealRejectCollectibleEquipAndEvolveAppearance()
+        {
+            // 仅自由锦囊（模块 6）支持收集与装卸；四件套(7)、灵玉(10)、神器(11)、将印(12)均为武将自带直升
+            Assert.That(GrowthOperation.Supports(6, GrowthAction.Equip), Is.True);
+            Assert.That(GrowthOperation.Supports(6, GrowthAction.Unequip), Is.True);
+            Assert.That(GrowthOperation.Supports(7, GrowthAction.Equip), Is.False);
+            Assert.That(GrowthOperation.Supports(7, GrowthAction.Forge), Is.False);
+            Assert.That(GrowthOperation.Supports(10, GrowthAction.Equip), Is.False);
+            Assert.That(GrowthOperation.Supports(10, GrowthAction.Synthesize), Is.False);
+            Assert.That(GrowthOperation.Supports(11, GrowthAction.Equip), Is.False);
+            Assert.That(GrowthOperation.Supports(12, GrowthAction.Equip), Is.False);
+
+            // 升级/进阶驱动外观阶位演进
+            Assert.That(InnateAppearanceResolver.ResolveEquipment("white").Tier, Is.EqualTo(1));
+            Assert.That(InnateAppearanceResolver.ResolveEquipment("mythic").Tier, Is.EqualTo(7));
+            Assert.That(InnateAppearanceResolver.ResolveGem(1).Tier, Is.EqualTo(1));
+            Assert.That(InnateAppearanceResolver.ResolveGem(26).Tier, Is.EqualTo(6));
+            Assert.That(InnateAppearanceResolver.ResolveWeapon(0).Tier, Is.EqualTo(1));
+            Assert.That(InnateAppearanceResolver.ResolveWeapon(16).Tier, Is.EqualTo(5));
+            Assert.That(InnateAppearanceResolver.ResolveSeal(1).Tier, Is.EqualTo(1));
+            Assert.That(InnateAppearanceResolver.ResolveSeal(5).Tier, Is.EqualTo(5));
         }
     }
 }

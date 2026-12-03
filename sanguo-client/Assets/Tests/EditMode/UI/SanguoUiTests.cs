@@ -27,7 +27,7 @@ namespace Sanguo.Tests.UI
         public void HudIconsUseAstc6x6NoReadWriteNoMipmapAndSingleAtlas()
         {
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { SanguoUiImportOptimizer.HudIconsFolder });
-            Assert.AreEqual(26, guids.Length, "应完整导入 26 枚原创透明 HUD 切图");
+            Assert.AreEqual(36, guids.Length, "应完整导入 36 枚原创透明 HUD 切图");
 
             var atlas = AssetDatabase.LoadAssetAtPath<SpriteAtlas>(SanguoUiImportOptimizer.HudAtlasPath);
             Assert.IsNotNull(atlas, $"缺少单图集 {SanguoUiImportOptimizer.HudAtlasPath}");
@@ -56,17 +56,32 @@ namespace Sanguo.Tests.UI
                 Assert.IsTrue(atlas.CanBindTo(sprite), $"图标未打入 MainCityHudAtlas: {path}");
             }
 
-            // 校验聊天窗口浅暖棕战国底图也满足移动端压缩规范（无 Read/Write、无 Mipmap、ASTC 6x6、4px 对齐）
-            const string chatBgPath = "Assets/GameRes/UI/Panels/chat_bg_warring_brown.png";
-            var chatBgImp = AssetImporter.GetAtPath(chatBgPath) as TextureImporter;
-            Assert.IsNotNull(chatBgImp, $"缺少聊天战国暖棕底图: {chatBgPath}");
-            chatBgImp.GetSourceTextureWidthAndHeight(out int cw, out int ch);
-            Assert.AreEqual(0, cw % 4);
-            Assert.AreEqual(0, ch % 4);
-            Assert.IsFalse(chatBgImp.isReadable);
-            Assert.IsFalse(chatBgImp.mipmapEnabled);
-            Assert.AreEqual(TextureImporterFormat.ASTC_6x6, chatBgImp.GetPlatformTextureSettings("Android").format);
-            Assert.AreEqual(TextureImporterFormat.ASTC_6x6, chatBgImp.GetPlatformTextureSettings("iPhone").format);
+            // 校验聊天与武将界面的全部面板底图和兵种立绘均满足移动端压缩规范（无 Read/Write、无 Mipmap、ASTC 6x6、4px 对齐）
+            string[] panelTextures =
+            {
+                "Assets/GameRes/UI/Panels/topbar_warm_pattern_bg.png",
+                "Assets/GameRes/UI/Panels/panel_rough_bronze_frame.png",
+                "Assets/GameRes/UI/Panels/card_rough_battle_bg.png",
+                "Assets/GameRes/UI/Panels/maincity_battle_vignette.png",
+                "Assets/GameRes/UI/Panels/chat_bg_warring_brown.png",
+                "Assets/GameRes/UI/Panels/generals_stage_bg.png",
+                "Assets/GameRes/UI/Panels/hero_portrait_spear.png",
+                "Assets/GameRes/UI/Panels/hero_portrait_shield.png",
+                "Assets/GameRes/UI/Panels/hero_portrait_cav.png",
+                "Assets/GameRes/UI/Panels/hero_portrait_archer.png"
+            };
+            foreach (string pPath in panelTextures)
+            {
+                var pImp = AssetImporter.GetAtPath(pPath) as TextureImporter;
+                Assert.IsNotNull(pImp, $"缺少 UI 贴图: {pPath}");
+                pImp.GetSourceTextureWidthAndHeight(out int pw, out int ph);
+                Assert.AreEqual(0, pw % 4, pPath);
+                Assert.AreEqual(0, ph % 4, pPath);
+                Assert.IsFalse(pImp.isReadable, pPath);
+                Assert.IsFalse(pImp.mipmapEnabled, pPath);
+                Assert.AreEqual(TextureImporterFormat.ASTC_6x6, pImp.GetPlatformTextureSettings("Android").format, pPath);
+                Assert.AreEqual(TextureImporterFormat.ASTC_6x6, pImp.GetPlatformTextureSettings("iPhone").format, pPath);
+            }
         }
 
         [Test]
@@ -97,7 +112,7 @@ namespace Sanguo.Tests.UI
             var mainRoot = mainUxml.Instantiate();
             string[] requiredNodes =
             {
-                "portraitWrap", "lordNameLabel", "vipButton", "currencyGroup",
+                "portraitWrap", "accountExpTrack", "accountExpFill", "lordNameLabel", "vipButton", "currencyGroup",
                 "powerFlameBg", "powerTitleArt", "powerTitleGlow", "powerTitleSheen",
                 "worldEmblemBtn", "worldCharLeft", "worldCharRight",
                 "eventsTabBtn", "eventsDrawer", "mailBtn",
@@ -105,7 +120,11 @@ namespace Sanguo.Tests.UI
                 "bottomIconRow", "btnLord", "btnBeauties", "btnShop", "btnLegion", "btnDungeons",
                 "toggleDockBtn", "chatOpenBtn", "chatDrawer", "chatBackdropClose",
                 "chatTabWorld", "chatTabSystem", "chatTabLegion", "chatTabFriends",
-                "chatVoiceBtn", "chatInputField", "chatEmojiBtn", "chatSendBtn", "chatBlockListBtn"
+                "chatVoiceBtn", "chatInputField", "chatEmojiBtn", "chatSendBtn", "chatBlockListBtn",
+                "subPageHost", "generalsLayer1Roster", "generalsLayer2Detail",
+                "troopFilterAll", "troopFilterSpear", "troopFilterShield", "troopFilterCav", "troopFilterArcher",
+                "detailTabStats", "detailTabSkills", "detailTabAwaken", "detailTabWeapon",
+                "btnGeneralLevelUp1", "btnGeneralLevelUp5", "btnGeneralAwaken", "btnGeneralForgeWeapon"
             };
             foreach (string id in requiredNodes)
             {
@@ -125,6 +144,39 @@ namespace Sanguo.Tests.UI
             string worldSceneYaml = File.ReadAllText(Path.GetFullPath(SanguoUiBuilder.WorldMapScenePath));
             Assert.IsTrue(mainSceneYaml.Contains(panelGuid) && mainSceneYaml.Contains(uxmlGuid), "MainCity.unity 未绑定统一 HUD");
             Assert.IsTrue(worldSceneYaml.Contains(panelGuid) && worldSceneYaml.Contains(uxmlGuid), "CampaignMap.unity 未绑定统一常驻 HUD");
+        }
+
+        [Test]
+        public void GeneralsRosterLoadsAll280HeroesSupportsTroopFilteringAndGrowth()
+        {
+            var repo = Sanguo.UI.GeneralRosterRepository.LoadDefault();
+            Assert.AreEqual(280, repo.Count, "应加载全部 280 位真实三国武将");
+
+            int sum = repo.CountByTroop(Sanguo.UI.GeneralTroopFilter.Spear)
+                    + repo.CountByTroop(Sanguo.UI.GeneralTroopFilter.Shield)
+                    + repo.CountByTroop(Sanguo.UI.GeneralTroopFilter.Cavalry)
+                    + repo.CountByTroop(Sanguo.UI.GeneralTroopFilter.Archer);
+            Assert.AreEqual(280, sum, "四大兵种筛选数量之和必须等于 280");
+
+            foreach (var g in repo.All)
+            {
+                Assert.IsFalse(g.DisplayName.Contains("·"), $"武将名称不应包含缺字间隔号: {g.DisplayName}");
+            }
+
+            var top = repo.All[0];
+            long p0 = top.CombatPower;
+            Assert.IsTrue(repo.TryLevelUp(top, 5, out long lvCost, out long lvDelta));
+            Assert.Greater(lvCost, 0);
+            Assert.Greater(lvDelta, 0);
+            Assert.AreEqual(p0 + lvDelta, top.CombatPower);
+
+            Assert.IsTrue(repo.TryAwaken(top, out long awCost, out long awDelta));
+            Assert.Greater(awCost, 0);
+            Assert.Greater(awDelta, 0);
+
+            Assert.IsTrue(repo.TryForgeWeapon(top, out long wpCost, out long wpDelta));
+            Assert.Greater(wpCost, 0);
+            Assert.Greater(wpDelta, 0);
         }
     }
 }

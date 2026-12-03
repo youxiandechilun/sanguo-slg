@@ -4,7 +4,6 @@ import (
 	"math"
 	"slices"
 	"strconv"
-	"strings"
 
 	"sanguo-server/internal/inventory"
 )
@@ -40,141 +39,93 @@ func releaseItem(s *OperationState, id string) error {
 	return nil
 }
 
+// ensureInnatePiece 返回武将天生自带的指定部位装备；首次培养时自动初始化为初始白品。
+func (r *OperationRules) ensureInnatePiece(s *OperationState, slot string) (Piece, error) {
+	if s.Hero == nil {
+		return Piece{}, ErrGrowthOwner
+	}
+	if _, ok := r.detail.Equipment.Slots[slot]; !ok || len(r.detail.Equipment.Qualities) == 0 {
+		return Piece{}, ErrOperationInvalid
+	}
+	piece, ok := s.Hero.Equipment[slot]
+	if !ok || piece.Quality == "" {
+		piece = Piece{Quality: r.detail.Equipment.Qualities[0]}
+	}
+	return piece, nil
+}
+
+func saveInnatePiece(s *OperationState, slot string, piece Piece) {
+	piece.InstanceID = ""
+	opMap(&s.Hero.Equipment)[slot] = piece
+}
+
+func innateEquipmentAffixKey(generalID int, slot string) string {
+	return "hero:" + strconv.Itoa(generalID) + ":equip:" + slot
+}
+
+// 模块 7：武将自带四件套装备强化（仅支持 upgrade，无需锻造/穿戴/卸下）。
 func (r *OperationRules) equipmentStrength(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
+	if req.Action != "upgrade" {
+		return OperationPlan{}, ErrOperationInvalid
+	}
+	piece, err := r.ensureInnatePiece(s, req.Slot)
+	if err != nil {
+		return OperationPlan{}, err
+	}
+	plan, err := rankFromTable(req, m, &piece.Enhance, s.Account.Level*3/2, true)
+	if err != nil {
+		return OperationPlan{}, err
+	}
+	adjustEquipmentCopper(s, r, &plan)
+	saveInnatePiece(s, req.Slot, piece)
+	return plan, nil
+}
+
+// 模块 8：武将自带四件套装备精炼（upgrade）与直耗道具升品（promote，升品后外观演进）。
+func (r *OperationRules) equipmentRefine(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
+	piece, err := r.ensureInnatePiece(s, req.Slot)
+	if err != nil {
+		return OperationPlan{}, err
+	}
 	switch req.Action {
-	case "forge":
-		if _, ok := r.detail.Equipment.Slots[req.Slot]; !ok || len(r.detail.Equipment.Qualities) == 0 {
+	case "promote":
+		index := slices.Index(r.detail.Equipment.Qualities, piece.Quality)
+		if index < 0 || index+1 >= len(r.detail.Equipment.Qualities) {
 			return OperationPlan{}, ErrOperationInvalid
 		}
-		q := r.detail.Equipment.Qualities[0]
-		id := q + "_equip_" + req.Slot
-		if r.items[id].Kind != "equipment" {
+		var step *opEquipmentPromoteCost
+		for i := range r.detail.Equipment.PromoteCosts {
+			if r.detail.Equipment.PromoteCosts[i].From == piece.Quality {
+				step = &r.detail.Equipment.PromoteCosts[i]
+				break
+			}
+		}
+		if step == nil {
 			return OperationPlan{}, ErrOperationInvalid
 		}
-		piece, err := createPhysical(s, PhysicalItem{Kind: "equipment", ItemID: id, Piece: Piece{Quality: q}})
-		if err != nil {
-			return OperationPlan{}, err
+		if piece.Refine < step.MinRefine {
+			return OperationPlan{}, ErrOperationLocked
 		}
-		piece.Piece.InstanceID = piece.ID
-		saveItem(s, piece)
-		return OperationPlan{Costs: []inventory.Delta{{Asset: r.detail.Equipment.Forge.ItemID, Amount: -r.detail.Equipment.Forge.WhiteCost}}}, nil
-	case "equip":
-		return r.equipEquipment(s, req)
-	case "unequip":
-		piece := s.Hero.Equipment[req.Slot]
-		if err := releaseItem(s, piece.InstanceID); err != nil {
-			return OperationPlan{}, err
+		costs := make([]inventory.Delta, 0, len(step.Cost))
+		for _, c := range step.Cost {
+			costs, err = accumulateDelta(costs, c.Asset, -c.Amount)
+			if err != nil {
+				return OperationPlan{}, err
+			}
 		}
-		delete(s.Hero.Equipment, req.Slot)
-		return OperationPlan{}, nil
+		piece.Quality = step.To
+		saveInnatePiece(s, req.Slot, piece)
+		return OperationPlan{Costs: costs, Refundable: true}, nil
 	case "upgrade":
-		item, err := selectedEquipment(s, req)
+		plan, err := rankFromTable(req, m, &piece.Refine, m.Cap, true)
 		if err != nil {
 			return OperationPlan{}, err
 		}
-		plan, err := rankFromTable(req, m, &item.Piece.Enhance, s.Account.Level*3/2, false)
-		if err != nil {
-			return OperationPlan{}, err
-		}
-		adjustEquipmentCopper(s, r, &plan)
-		saveEquippedPiece(s, item)
+		saveInnatePiece(s, req.Slot, piece)
 		return plan, nil
 	default:
 		return OperationPlan{}, ErrOperationInvalid
 	}
-}
-
-func (r *OperationRules) equipEquipment(s *OperationState, req OperationRequest) (OperationPlan, error) {
-	if _, ok := r.detail.Equipment.Slots[req.Slot]; !ok || s.Hero.Equipment[req.Slot].Quality != "" {
-		return OperationPlan{}, ErrOperationInvalid
-	}
-	var plan OperationPlan
-	var item PhysicalItem
-	var err error
-	if req.InstanceID == "" {
-		entry := r.items[req.ItemID]
-		if entry.Kind != "equipment" || entry.Slot != req.Slot {
-			return plan, ErrOperationInvalid
-		}
-		item, err = createPhysical(s, PhysicalItem{Kind: "equipment", ItemID: req.ItemID, Piece: Piece{Quality: entry.Tier}})
-		plan.Costs = []inventory.Delta{{Asset: req.ItemID, Amount: -1}}
-	} else {
-		item, err = locatePhysical(s, req.InstanceID, "equipment")
-		if err == nil && (item.GeneralID != 0 || r.items[item.ItemID].Slot != req.Slot) {
-			return plan, ErrOperationConflict
-		}
-	}
-	if err != nil {
-		return plan, err
-	}
-	item.GeneralID, item.Slot = s.Hero.GeneralID, req.Slot
-	item.Piece.InstanceID = item.ID
-	saveEquippedPiece(s, item)
-	return plan, nil
-}
-
-func selectedEquipment(s *OperationState, req OperationRequest) (PhysicalItem, error) {
-	if s.Hero != nil {
-		piece, ok := s.Hero.Equipment[req.Slot]
-		if !ok || req.InstanceID != "" && req.InstanceID != piece.InstanceID {
-			return PhysicalItem{}, ErrGrowthOwner
-		}
-		if piece.InstanceID == "" {
-			// Legacy gear predates physical rows, so carry its exact stats forward when first edited.
-			item, err := createPhysical(s, PhysicalItem{Kind: "equipment", ItemID: piece.Quality + "_equip_" + req.Slot,
-				Slot: req.Slot, GeneralID: s.Hero.GeneralID, Piece: piece})
-			if err != nil {
-				return PhysicalItem{}, err
-			}
-			item.Piece.InstanceID = item.ID
-			return item, nil
-		}
-		return locatePhysical(s, piece.InstanceID, "equipment")
-	}
-	item, err := locatePhysical(s, req.InstanceID, "equipment")
-	if err == nil && item.GeneralID != 0 {
-		return PhysicalItem{}, ErrGrowthOwner
-	}
-	return item, err
-}
-
-func saveEquippedPiece(s *OperationState, item PhysicalItem) {
-	saveItem(s, item)
-	if s.Hero != nil && item.GeneralID == s.Hero.GeneralID && item.Slot != "" {
-		opMap(&s.Hero.Equipment)[item.Slot] = item.Piece
-	}
-}
-
-func (r *OperationRules) equipmentRefine(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
-	item, err := selectedEquipment(s, req)
-	if err != nil {
-		return OperationPlan{}, err
-	}
-	if req.Action == "promote" {
-		index := slices.Index(r.detail.Equipment.Qualities, item.Piece.Quality)
-		if index < 0 || index+1 >= len(r.detail.Equipment.Qualities) {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		if item.Piece.Refine < index*5 {
-			return OperationPlan{}, ErrOperationLocked
-		}
-		target := r.detail.Equipment.Qualities[index+1]
-		slot := r.items[item.ItemID].Slot
-		newID := target + "_equip_" + slot
-		if r.items[newID].Kind != "equipment" {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		debit := inventory.Delta{Asset: item.ItemID, Amount: -2}
-		item.Piece.Quality, item.ItemID = target, newID
-		saveEquippedPiece(s, item)
-		return OperationPlan{Costs: []inventory.Delta{debit}}, nil
-	}
-	plan, err := rankFromTable(req, m, &item.Piece.Refine, m.Cap, false)
-	if err != nil {
-		return OperationPlan{}, err
-	}
-	saveEquippedPiece(s, item)
-	return plan, nil
 }
 
 func (r *OperationRules) rollAffix(s *OperationState, forced bool) (Affix, error) {
@@ -210,103 +161,46 @@ func (r *OperationRules) rollAffix(s *OperationState, forced bool) (Affix, error
 	return Affix{Stat: stat, Tier: tier, Roll: roll}, nil
 }
 
+func (r *OperationRules) defaultSealID(generalID int) string {
+	troop := r.generals[generalID].Troop
+	if id := r.detail.SealRules.DefaultByTroop[troop]; id != "" {
+		return id
+	}
+	if len(r.detail.Seals) > 0 {
+		return r.detail.Seals[0].ID
+	}
+	return "vajra"
+}
+
+// 模块 12：武将自带本命将印兵符，支持直耗道具逐品升阶（upgrade，1~5 品外观演进）与免费切换三印形态（switch）。
 func (r *OperationRules) seal(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
+	if s.Hero == nil {
+		return OperationPlan{}, ErrGrowthOwner
+	}
 	switch req.Action {
-	case "forge":
+	case "switch":
 		if !slices.ContainsFunc(r.detail.Seals, func(item struct{ ID string }) bool { return item.ID == req.Key }) {
 			return OperationPlan{}, ErrOperationInvalid
 		}
-		costs, err := tableCost(m, 0, 1)
-		if err != nil {
-			return OperationPlan{}, err
+		s.Hero.SealInstanceID = ""
+		s.Hero.SealID = req.Key
+		if s.Hero.SealRank == 0 {
+			s.Hero.SealRank = 1
 		}
-		_, err = createPhysical(s, PhysicalItem{Kind: "seal", ItemID: "seal_" + req.Key, Rank: 1})
-		if err != nil {
-			return OperationPlan{}, err
-		}
-		return OperationPlan{Costs: costs}, nil
-	case "equip", "materialize":
-		return r.useSeal(s, req)
-	case "unequip":
-		if err := releaseItem(s, s.Hero.SealInstanceID); err != nil {
-			return OperationPlan{}, err
-		}
-		s.Hero.SealInstanceID, s.Hero.SealID, s.Hero.SealRank = "", "", 0
 		return OperationPlan{}, nil
 	case "upgrade":
+		if s.Hero.SealID == "" {
+			s.Hero.SealID = r.defaultSealID(s.Hero.GeneralID)
+		}
+		s.Hero.SealInstanceID = ""
+		plan, err := rankFromTable(req, m, &s.Hero.SealRank, m.Cap, true)
+		if err != nil {
+			return OperationPlan{}, err
+		}
+		return plan, nil
 	default:
 		return OperationPlan{}, ErrOperationInvalid
 	}
-	id := req.InstanceID
-	if s.Hero != nil {
-		id = s.Hero.SealInstanceID
-	}
-	item, err := locatePhysical(s, id, "seal")
-	if err != nil {
-		return OperationPlan{}, err
-	}
-	if s.Hero == nil && item.GeneralID != 0 || s.Hero != nil && item.GeneralID != s.Hero.GeneralID {
-		return OperationPlan{}, ErrGrowthOwner
-	}
-	if req.ItemID == "" || req.TargetRank != 0 && req.TargetRank != item.Rank+1 {
-		return OperationPlan{}, ErrOperationInvalid
-	}
-	fromStack := req.ItemID == item.ItemID
-	if fromStack {
-		if item.Rank != 1 || r.items[req.ItemID].Kind != "seal" {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-	} else {
-		other, err := locatePhysical(s, req.ItemID, "seal")
-		if err != nil || other.GeneralID != 0 || other.Rank != item.Rank || item.ID == other.ID || item.ItemID != other.ItemID {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-	}
-	plan, err := rankFromTable(req, m, &item.Rank, m.Cap, false)
-	if err != nil {
-		return OperationPlan{}, err
-	}
-	if fromStack {
-		plan.Costs = append(plan.Costs, inventory.Delta{Asset: req.ItemID, Amount: -1})
-	} else {
-		delete(s.Items, req.ItemID)
-	}
-	saveItem(s, item)
-	if s.Hero != nil {
-		s.Hero.SealRank = item.Rank
-	}
-	return plan, nil
-}
-
-func (r *OperationRules) useSeal(s *OperationState, req OperationRequest) (OperationPlan, error) {
-	equip := req.Action == "equip"
-	if equip && s.Hero.SealID != "" || !equip && req.InstanceID != "" {
-		return OperationPlan{}, ErrOperationConflict
-	}
-	var plan OperationPlan
-	var item PhysicalItem
-	var err error
-	if req.InstanceID != "" {
-		item, err = locatePhysical(s, req.InstanceID, "seal")
-	} else {
-		if r.items[req.ItemID].Kind != "seal" {
-			return OperationPlan{}, ErrOperationInvalid
-		}
-		item, err = createPhysical(s, PhysicalItem{Kind: "seal", ItemID: req.ItemID, Rank: 1})
-		plan.Costs = []inventory.Delta{{Asset: req.ItemID, Amount: -1}}
-	}
-	if err != nil {
-		return OperationPlan{}, err
-	}
-	if item.GeneralID != 0 || r.items[item.ItemID].Kind != "seal" {
-		return OperationPlan{}, ErrOperationConflict
-	}
-	if equip {
-		item.GeneralID = s.Hero.GeneralID
-		saveItem(s, item)
-		s.Hero.SealInstanceID, s.Hero.SealID, s.Hero.SealRank = item.ID, strings.TrimPrefix(item.ItemID, "seal_"), item.Rank
-	}
-	return plan, nil
 }
 
 func spellItem(id int) string { return "stratagem_" + strconv.Itoa(id) }

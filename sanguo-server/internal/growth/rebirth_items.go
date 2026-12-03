@@ -2,41 +2,24 @@ package growth
 
 import "strconv"
 
-// Old battle snapshots already recorded equipped templates before materialized items had their own table.
+// v3.6: 仅自由锦囊（模块 6）为可拆回背包的物理穿戴实体；
+// 四件套装备、灵玉、本命神器与将印均由武将天生自带，重生时复位并按真实消耗返还全部养成材料。
 func resolveLegacyAttachments(state *OperationState, hero *Hero) {
-	keyPrefix := "legacy:" + hero.UnitID + ":"
-	register := func(item PhysicalItem, field string) {
-		if item.ID == "" {
-			item.ID = keyPrefix + field
+	if hero.StratagemID <= 0 {
+		return
+	}
+	id := hero.StratagemInstanceID
+	if id == "" {
+		id = "legacy:" + hero.UnitID + ":stratagem"
+	}
+	if _, found := state.Items[id]; !found {
+		opMap(&state.Items)[id] = PhysicalItem{
+			ID:        id,
+			Kind:      "stratagem",
+			ItemID:    "stratagem_" + strconv.Itoa(hero.StratagemID),
+			GeneralID: hero.GeneralID,
+			Level:     max(1, hero.StratagemLevel),
 		}
-		if _, found := state.Items[item.ID]; !found {
-			item.GeneralID = hero.GeneralID
-			state.Items[item.ID] = item
-		}
-	}
-	for slot, piece := range hero.Equipment {
-		register(PhysicalItem{ID: piece.InstanceID, Kind: "equipment", ItemID: piece.Quality + "_equip_" + slot, Piece: piece}, "equipment:"+slot)
-	}
-	for _, gem := range hero.GemSlots {
-		register(PhysicalItem{ID: gem.InstanceID, Kind: "gem", ItemID: gem.ItemID}, "gem:"+strconv.Itoa(gem.Slot))
-	}
-	if len(hero.GemSlots) == 0 {
-		for i, itemID := range hero.Gems {
-			register(PhysicalItem{Kind: "gem", ItemID: itemID}, "gem:"+strconv.Itoa(i+1))
-		}
-	}
-	if hero.WeaponForm != "" {
-		item := PhysicalItem{ID: hero.WeaponInstanceID, Kind: "hero_artifact", ItemID: hero.WeaponForm}
-		if hero.WeaponForm == "exclusive" {
-			item.BoundGeneralID = hero.GeneralID
-		}
-		register(item, "artifact")
-	}
-	if hero.SealID != "" {
-		register(PhysicalItem{ID: hero.SealInstanceID, Kind: "seal", ItemID: "seal_" + hero.SealID, Rank: hero.SealRank}, "seal")
-	}
-	if hero.StratagemID > 0 {
-		register(PhysicalItem{ID: hero.StratagemInstanceID, Kind: "stratagem", ItemID: "stratagem_" + strconv.Itoa(hero.StratagemID), Level: max(1, hero.StratagemLevel)}, "stratagem")
 	}
 }
 
@@ -45,13 +28,10 @@ func detachHero(state *OperationState) []string {
 	ids := make(map[string]bool)
 	resolveLegacyAttachments(state, h)
 	for id, item := range state.Items {
-		if item.GeneralID != h.GeneralID {
+		if item.GeneralID != h.GeneralID || item.Kind != "stratagem" {
 			continue
 		}
 		item.GeneralID, item.Slot = 0, ""
-		if item.Kind == "hero_artifact" {
-			item.Rank = 0
-		}
 		state.Items[id] = item
 		ids[id] = true
 	}
@@ -65,16 +45,16 @@ func inheritHero(state *OperationState) error {
 	if source == nil || target == nil || source.GeneralID == target.GeneralID || source.Level > min(200, state.Account.Level) {
 		return ErrOperationLocked
 	}
-	if target.Level > 1 || target.Divine != 0 || target.Awakening != 0 || target.Potential != 0 || target.PassiveLevel > 1 || target.UltimateLevel > 1 || len(target.Talents) != 0 || len(target.Equipment) != 0 || len(target.GemSlots) != 0 || len(target.Gems) != 0 || target.StratagemID != 0 || target.WeaponForm != "" || target.SealID != "" {
+	if target.Level > 1 || target.Divine != 0 || target.Awakening != 0 || target.Potential != 0 || target.PassiveLevel > 1 || target.UltimateLevel > 1 || len(target.Talents) != 0 || len(target.Equipment) != 0 || len(target.GemSlots) != 0 || len(target.Gems) != 0 || target.StratagemID != 0 || target.WeaponRank != 0 || target.SealRank != 0 {
 		return ErrOperationConflict
 	}
-	if source.WeaponForm == "exclusive" {
+	if source.WeaponForm == "exclusive" && source.WeaponRank > 0 {
 		return ErrOperationLocked
 	}
 	keepPeak(&state.Account, source)
 	original := *source
 	for id, item := range state.Items {
-		if item.GeneralID == source.GeneralID {
+		if item.GeneralID == source.GeneralID && item.Kind == "stratagem" {
 			item.GeneralID = target.GeneralID
 			state.Items[id] = item
 		}

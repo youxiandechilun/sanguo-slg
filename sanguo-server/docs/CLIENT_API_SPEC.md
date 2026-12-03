@@ -587,10 +587,10 @@ HTTP 错误信封示例
 | 1 等级、2 神性、25 资质、26 星级 | `upgrade`，指定武将与可选目标档。模块名称以 `growth_system.json` 模块配置为准 |
 | 3 觉醒 | `upgrade`；`exchange` 用配置允许的单条 `ingredients`，仍走模块武将校验 |
 | 4 技能、5 天赋 | `upgrade`。4 用 `key=passive/ultimate`；5 用 `key` 选天赋支系、`slot` 选节点字符串 |
-| 6 锦囊 | `synthesize`、`equip`、`materialize`、`unequip`、`upgrade`；材料、配置 ID 和实例按动作填写。合成、物化、未装配升阶可走独立物品 |
-| 7 武将装备、8 精炼 | 7 `forge`、`equip`、`unequip`、`upgrade`。8 `promote`、`upgrade`。装备 `slot` 和 `instance_id` 依动作与归属填写 |
-| 9 洗练 | `wash`、`accept`、`discard`；装备位置与保留词条由 `slot`、`keep_slots` 等决定 |
-| 10 宝石、11 神兵、12 将印 | 10 `synthesize`、`equip`、`unequip`；11 `forge`、`equip`、`switch`、`unequip`、`upgrade`；12 `forge`、`equip`、`materialize`、`unequip`、`upgrade` |
+| 6 锦囊 | **唯一收集穿戴位**：`synthesize`、`equip`、`materialize`、`unequip`、`upgrade`；材料、配置 ID 和实例按动作填写。合成、物化、未装配升阶可走独立物品 |
+| 7 武将自带装备、8 精炼升品 | 武将天生自带武器/头盔/铠甲/战靴四件套，无需锻造与穿脱。7 `upgrade`（按 `slot` 直接强化）；8 `upgrade`（精炼）与 `promote`（直耗通用材料升品并同步进化装备外观） |
+| 9 洗练 | `wash`、`accept`、`discard`；按 `general_id` + `slot` 对武将自带装备洗练，保留词条由 `keep_slots` 决定 |
+| 10 自带灵玉、11 自带神兵、12 自带将印 | 均由武将天生自带，无需收集穿脱，升阶后外观同步演进：10 `upgrade`（按 `slot` 直耗研磨砂升至 Lv.30）与 `switch`（免费切换灵玉流派）；11 `upgrade`（直耗道具进阶）；12 `upgrade`（直耗将印碎片与铸魂粉逐品升至 5 品）与 `switch`（免费切换三印形态） |
 | 13 兵营、14 特种兵、15 军械、16 阵法 | 13 `upgrade`，`key` 为 `spear/cav/archer/shield`；14 `upgrade`、`equip`、`unequip`，`key` 为兵种配置 ID；15、16 `upgrade`，`key` 为军械或阵法配置 ID |
 | 17 战马、18 珍宝、23 爵位 | 17 `feed`、`acquire`、`tack`；18 `feed`、`acquire`；23 `feed`。`feed` 传配置允许的 `ingredients`，`acquire` 按配置选 `item_id`，`tack` 用 `key` 选马具 |
 | 19 军师、20 府邸 | 19 `consult`、`unlock`、`acquire`、`appoint`、`upgrade`，`key` 是军师 ID 字符串。20 `visit`、`visit_bonus`、`unlock`、`synthesize`、`upgrade`、`commission_start`、`commission_claim`；`key` 多数是府邸角色 ID，领委派时为实例 ID |

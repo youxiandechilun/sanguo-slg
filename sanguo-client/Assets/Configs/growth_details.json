@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.6",
   "talent_branches": [
     {
       "branch": "pojun",
@@ -474,7 +474,7 @@
     "forge": {
       "item_id": "equip_stone",
       "white_cost": 10,
-      "upgrade": "同部位同品质三合一，消耗另外两件未穿戴且未强化副件；主件强化精炼保留，神话封顶。"
+      "upgrade": "已升级为武将天生自带装备直耗道具进阶升品，不再需要收集实体装备三合一。"
     },
     "salvage": "按 items.equipment_salvage 发基础回收及已投入材料。未列出的装备品级没有额外基础回收。",
     "refine_milestones": [
@@ -504,7 +504,161 @@
       ]
     ],
     "refine_applies_to": "仅装备基值及强化产出；不放大词条、套装、宝石",
-    "refinement_promotion": "锻高一品要求主件精炼级≥当前品级序号×5（白0至红5）。"
+    "refinement_promotion": "锻高一品要求主件精炼级≥当前品级序号×5（白0至红5）。",
+    "innate": true,
+    "collectible_instances": false,
+    "default_quality": "white",
+    "promote_rule": "武将天生自带武器/头盔/铠甲/战靴四件套（初始白品），无需收集穿脱。精炼达前置档位后直接消耗通用强化石与精炼铁进阶升品，每次升品同步进化装备外观与流光。",
+    "promote_costs": [
+      {
+        "from": "white",
+        "to": "green",
+        "min_refine": 0,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 30
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "from": "green",
+        "to": "blue",
+        "min_refine": 5,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 80
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 25
+          }
+        ]
+      },
+      {
+        "from": "blue",
+        "to": "purple",
+        "min_refine": 10,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 180
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 55
+          }
+        ]
+      },
+      {
+        "from": "purple",
+        "to": "orange",
+        "min_refine": 15,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 360
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 110
+          }
+        ]
+      },
+      {
+        "from": "orange",
+        "to": "red",
+        "min_refine": 20,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 720
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 220
+          }
+        ]
+      },
+      {
+        "from": "red",
+        "to": "mythic",
+        "min_refine": 25,
+        "cost": [
+          {
+            "item_id": "equip_stone",
+            "quantity": 1400
+          },
+          {
+            "item_id": "refine_iron",
+            "quantity": 420
+          }
+        ]
+      }
+    ],
+    "appearance_tiers": [
+      {
+        "tier": 1,
+        "quality": "white",
+        "name": "凡铁素装",
+        "icon_suffix": "t1_white",
+        "frame_style": "iron",
+        "vfx_tier": 0
+      },
+      {
+        "tier": 2,
+        "quality": "green",
+        "name": "精钢军备",
+        "icon_suffix": "t2_green",
+        "frame_style": "jade",
+        "vfx_tier": 0
+      },
+      {
+        "tier": 3,
+        "quality": "blue",
+        "name": "玄铁虎贲",
+        "icon_suffix": "t3_blue",
+        "frame_style": "azure",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 4,
+        "quality": "purple",
+        "name": "紫金流云",
+        "icon_suffix": "t4_purple",
+        "frame_style": "violet",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 5,
+        "quality": "orange",
+        "name": "炎阳龙鳞",
+        "icon_suffix": "t5_orange",
+        "frame_style": "amber",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 6,
+        "quality": "red",
+        "name": "赤霄无双",
+        "icon_suffix": "t6_red",
+        "frame_style": "crimson",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 7,
+        "quality": "mythic",
+        "name": "乾坤神话",
+        "icon_suffix": "t7_mythic",
+        "frame_style": "mythic",
+        "vfx_tier": 4
+      }
+    ]
   },
   "affix_roll": {
     "slots": 4,
@@ -579,13 +733,9 @@
     }
   },
   "gem_rules": {
-    "source": "gem_catalog.json",
-    "owner": "hero_instance",
-    "initial_slots": 8,
-    "max_slots": 18,
-    "color_count": 12,
-    "max_level": 30,
-    "display_name": "武将灵玉"
+    "innate": true,
+    "collectible_instances": false,
+    "summary": "武将天生自带8~18个灵玉槽（随主公等级免费扩容），无需收集实体宝石与三合一，直接消耗研磨砂升级至Lv.30并可免费切换流派（同类最多2槽），每5级外观进阶。"
   },
   "techs": [
     {
@@ -1185,5 +1335,53 @@
     "32": "lord_collections.json"
   },
   "legacy_lookup_note": "mounts、mount_max_effects、mount_tack、treasures、treasure_max_effects、advisors、beauties、techs、official_ranks 是 v3.2 迁移与对账所需的旧值。新增、培养、属性结算均从 active_catalogs 指定的现行专题表读取，旧数组不二次加成。",
-  "elite_troop_effects": "每基础兵种的四分支独立培养，每支队伍只生效一个。按己方编队地形与位置判定，对应场景不存在时条件特性不触发。追击含沙盘撤退截击；额外伤害在原兵种克制之后进入场景修正。"
+  "elite_troop_effects": "每基础兵种的四分支独立培养，每支队伍只生效一个。按己方编队地形与位置判定，对应场景不存在时条件特性不触发。追击含沙盘撤退截击；额外伤害在原兵种克制之后进入场景修正。",
+  "seal_rules": {
+    "innate": true,
+    "collectible_instances": false,
+    "default_by_troop": {
+      "shield": "vajra",
+      "spear": "tiger",
+      "cav": "tiger",
+      "archer": "jade"
+    },
+    "free_switch_shape": true,
+    "appearance_tiers": [
+      {
+        "tier": 1,
+        "min_rank": 1,
+        "name": "玄铁兵符",
+        "icon_suffix": "seal_t1",
+        "vfx_tier": 0
+      },
+      {
+        "tier": 2,
+        "min_rank": 2,
+        "name": "青铜虎符",
+        "icon_suffix": "seal_t2",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 3,
+        "min_rank": 3,
+        "name": "鎏银将印",
+        "icon_suffix": "seal_t3",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 4,
+        "min_rank": 4,
+        "name": "赤金帅印",
+        "icon_suffix": "seal_t4",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 5,
+        "min_rank": 5,
+        "name": "传国龙玺",
+        "icon_suffix": "seal_t5",
+        "vfx_tier": 4
+      }
+    ]
+  }
 }
