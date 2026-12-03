@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Sanguo.WorldMap
@@ -14,6 +15,8 @@ namespace Sanguo.WorldMap
         private int _previousTouchCount;
         private bool _mouseDragging;
         private Vector2 _previousMouse;
+
+        public Func<Vector2, bool> IsPointerBlockedByUi;
 
         public void Initialize(Camera target, WorldMapCoord coord)
         {
@@ -104,7 +107,8 @@ namespace Sanguo.WorldMap
             Vector2 firstPrevious = first.position - first.deltaPosition;
             if (count == 1)
             {
-                if (first.deltaPosition != Vector2.zero && _viewport.Contains(firstPrevious))
+                if (first.deltaPosition != Vector2.zero && _viewport.Contains(firstPrevious)
+                    && (IsPointerBlockedByUi == null || !IsPointerBlockedByUi(firstPrevious)))
                     ApplyGesture(firstPrevious, first.position, 1f);
                 return;
             }
@@ -128,7 +132,8 @@ namespace Sanguo.WorldMap
         private void ApplyMouse()
         {
             Vector2 position = Input.mousePosition;
-            if (Input.GetMouseButtonDown(0)) _mouseDragging = _viewport.Contains(position);
+            if (Input.GetMouseButtonDown(0))
+                _mouseDragging = _viewport.Contains(position) && (IsPointerBlockedByUi == null || !IsPointerBlockedByUi(position));
             if (_mouseDragging && Input.GetMouseButton(0) && !Input.GetMouseButtonDown(0) && position != _previousMouse)
                 ApplyGesture(_previousMouse, position, 1f);
             if (!Input.GetMouseButton(0)) _mouseDragging = false;

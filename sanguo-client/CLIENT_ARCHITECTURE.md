@@ -50,7 +50,7 @@ Presenter 从 Store 读取当前 `Snapshot`，在启用时订阅 `Changed`，在
 
 `ConfigRepository` 一次加载全部 35 张表，构建武将、物品、锦囊、养成、关卡、城池与地图的只读索引。各表的 SHA-256 和包摘要可用于核对部署版本。任意表读取返回独立副本。编辑器使用磁盘源，移动构建使用打包的 StreamingAssets，可以通过 `IConfigSource` 注入其他来源。配置源仍使用 `Assets/Configs` 的同步文件。
 
-依赖从 `Sanguo.Core`、`Sanguo.Config`、`Sanguo.Network` 向业务域及 `Sanguo.App` 单向流动。`Sanguo.App.Unity` 负责 Unity 生命周期和屏幕采样。客户端核心保留内置渲染设置。Unity 6000.3.29f1 配套的 URP 17.3.0 会传递引入 uGUI，当前包清单遵守禁止引入 uGUI 的约束。
+依赖从 `Sanguo.Core`、`Sanguo.Config`、`Sanguo.Network` 向业务域及 `Sanguo.App` 单向流动。`Sanguo.App.Unity` 负责 Unity 生命周期和屏幕采样。客户端核心保留内置渲染设置。Unity 6000.3.29f1 配套的 URP 17.3.0 会传递引入 uGUI，当前包清单遵守禁止引入 uGUI 的约束，UI 框架已启用 Unity 6 原生 UI Toolkit (`com.unity.modules.uielements`)。
 
 协议依据为 `E:\cangku\games\sanguo-slg\sanguo-server\docs\CLIENT_API_SPEC.md` 和 `E:\cangku\games\sanguo-slg\sanguo-server\docs\BATTLE_REPLAY_PROTOCOL.md`。养成动作以文档动作矩阵为准，通用活动包含 `check_in`。
 

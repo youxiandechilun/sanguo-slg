@@ -157,6 +157,26 @@ namespace Sanguo.Tests.MainCity
                 // 单栋建筑无缝运行时替换
                 Assert.IsTrue(renderer.ReplaceBuildingSprite("recruit", customSprite));
                 Assert.AreSame(customSprite, renderer.GetBuildingSprite("recruit"));
+
+                // 悬停/高亮：方案 D 暖阳聚光 + 亮金内边 + 弹出放大上浮平滑过渡
+                var highlightShader = Resources.Load<Shader>("MainCity/MainCityBuildingHighlight");
+                Assert.IsNotNull(highlightShader, "必须存在主城建筑外发光 Shader");
+                var recruitTf = renderer.transform.Find("Building_recruit");
+                Assert.IsNotNull(recruitTf);
+                float baseY = recruitTf.localPosition.y;
+                float baseScaleX = recruitTf.localScale.x;
+
+                renderer.SetBuildingHighlighted("recruit", true);
+                renderer.StepVisualEffects(0.25f);
+                Assert.Greater(renderer.GetBuildingHighlightAmount("recruit"), 0.85f, "高亮状态应快速点亮");
+                Assert.Greater(recruitTf.localPosition.y, baseY + 0.08f, "高亮状态应有明显上浮弹出位移");
+                Assert.Greater(recruitTf.localScale.x, baseScaleX * 1.045f, "高亮状态应有明显弹出放大效果");
+
+                renderer.SetBuildingHighlighted("recruit", false);
+                for (int step = 0; step < 12; step++) renderer.StepVisualEffects(0.1f);
+                Assert.AreEqual(0f, renderer.GetBuildingHighlightAmount("recruit"), 0.01f, "取消高亮后应平滑回落归零");
+                Assert.AreEqual(baseY, recruitTf.localPosition.y, 0.002f, "取消高亮后位置应复原");
+                Assert.AreEqual(baseScaleX, recruitTf.localScale.x, 0.002f, "取消高亮后缩放应复原");
             }
             finally
             {

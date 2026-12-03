@@ -27,6 +27,7 @@ namespace Sanguo.MainCity
 
         private bool _pointerDown;
         private bool _isDragging;
+        private bool _isHovering;
         private int _activeFingerId = -1;
         private Vector2 _pointerDownScreen;
         private Vector2 _lastPointerScreen;
@@ -36,6 +37,11 @@ namespace Sanguo.MainCity
         private Vector3 _focusTargetWorld;
 
         public event Action<Vector2> MapTapped;
+        public event Action<Vector2> PointerHoverMoved;
+        public event Action PointerHoverCleared;
+        public event Action<Vector2> PointerPressed;
+        public event Action PointerReleased;
+        public Func<Vector2, bool> IsPointerBlockedByUi;
 
         public float MinX { get; private set; }
         public float MaxX { get; private set; }
@@ -159,7 +165,7 @@ namespace Sanguo.MainCity
 
             if (touch.phase == TouchPhase.Began)
             {
-                if (_viewport.Contains(touch.position))
+                if (_viewport.Contains(touch.position) && !IsBlocked(touch.position))
                 {
                     _activeFingerId = touch.fingerId;
                     BeginPointer(touch.position);
@@ -187,7 +193,7 @@ namespace Sanguo.MainCity
 
             if (Input.GetMouseButtonDown(0))
             {
-                if (_viewport.Contains(pos)) BeginPointer(pos);
+                if (_viewport.Contains(pos) && !IsBlocked(pos)) BeginPointer(pos);
             }
             else if (_pointerDown && Input.GetMouseButton(0))
             {
@@ -201,7 +207,26 @@ namespace Sanguo.MainCity
             {
                 _pointerDown = false;
                 _isDragging = false;
+                PointerReleased?.Invoke();
             }
+            else if (!_pointerDown)
+            {
+                if (_viewport.Contains(pos) && !IsBlocked(pos))
+                {
+                    _isHovering = true;
+                    PointerHoverMoved?.Invoke(pos);
+                }
+                else if (_isHovering)
+                {
+                    _isHovering = false;
+                    PointerHoverCleared?.Invoke();
+                }
+            }
+        }
+
+        private bool IsBlocked(Vector2 screenPos)
+        {
+            return IsPointerBlockedByUi != null && IsPointerBlockedByUi(screenPos);
         }
 
         private void BeginPointer(Vector2 screenPos)
@@ -212,6 +237,7 @@ namespace Sanguo.MainCity
             _lastPointerScreen = screenPos;
             _velocityWorld = Vector2.zero;
             _hasFocusTarget = false;
+            PointerPressed?.Invoke(screenPos);
         }
 
         private void MovePointer(Vector2 screenPos, float dt)
@@ -220,6 +246,7 @@ namespace Sanguo.MainCity
             if (!_isDragging && Vector2.Distance(_pointerDownScreen, screenPos) >= TapMaxTravelPixels)
             {
                 _isDragging = true;
+                PointerReleased?.Invoke();
             }
 
             if (_isDragging)
@@ -241,6 +268,7 @@ namespace Sanguo.MainCity
             bool wasTap = allowTap && !_isDragging && Vector2.Distance(_pointerDownScreen, screenPos) < TapMaxTravelPixels;
             _pointerDown = false;
             _isDragging = false;
+            PointerReleased?.Invoke();
             if (wasTap)
             {
                 _velocityWorld = Vector2.zero;

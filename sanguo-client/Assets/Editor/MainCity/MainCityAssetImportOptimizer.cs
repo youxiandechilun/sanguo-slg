@@ -150,7 +150,7 @@ namespace Sanguo.Editor.MainCity
                 blockOffset = 1,
                 enableRotation = false,
                 enableTightPacking = false,
-                padding = 4
+                padding = 8
             });
 
             atlas.SetTextureSettings(new SpriteAtlasTextureSettings
