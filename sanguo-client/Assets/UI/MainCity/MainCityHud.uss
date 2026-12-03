@@ -1,0 +1,844 @@
+.mc-top-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 74px;
+    background-color: var(--sg-bar-bg);
+    border-bottom-width: 2px;
+    border-bottom-color: var(--sg-gold-line);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 132px;
+    padding-right: 12px;
+}
+
+.mc-sub-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 74px;
+    height: 40px;
+    background-color: var(--sg-subbar-bg);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(140, 106, 58, 0.55);
+    flex-direction: row;
+    align-items: center;
+    padding-left: 124px;
+    padding-right: 24px;
+}
+
+.mc-portrait-wrap {
+    position: absolute;
+    left: 14px;
+    top: 6px;
+    width: 102px;
+    height: 102px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mc-portrait-inner {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 90px;
+    height: 90px;
+    background-color: rgb(60, 26, 18);
+    align-items: center;
+    justify-content: center;
+}
+
+.mc-portrait-glyph {
+    font-size: 46px;
+}
+
+.mc-portrait-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 102px;
+    height: 102px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_portrait_frame.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-level-badge {
+    position: absolute;
+    right: -8px;
+    top: -4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background-color: rgb(32, 20, 12);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    color: var(--sg-text-gold);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mc-lord-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-lord-name {
+    font-size: 23px;
+    margin-right: 12px;
+}
+
+.mc-vip-btn {
+    position: relative;
+    width: 204px;
+    height: 74px;
+    margin-top: -2px;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_vip_ribbon.png");
+    -unity-background-scale-mode: scale-to-fit;
+    border-width: 0;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.12s;
+}
+
+.mc-vip-btn:hover {
+    scale: 1.05 1.05;
+}
+
+.mc-vip-text-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.mc-vip-title {
+    font-size: 21px;
+    color: rgb(255, 240, 170);
+    -unity-font-style: bold-and-italic;
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(88, 18, 6);
+    text-shadow: 0px 0px 6px rgba(255, 198, 64, 0.95);
+    margin-right: 6px;
+}
+
+.mc-vip-num {
+    font-size: 28px;
+    color: rgb(255, 224, 92);
+    -unity-font-style: bold-and-italic;
+    -unity-text-outline-width: 1.8px;
+    -unity-text-outline-color: rgb(78, 14, 4);
+    text-shadow: 0px 1px 6px rgba(255, 178, 36, 0.98);
+}
+
+.mc-power-badge {
+    position: relative;
+    height: 40px;
+    min-width: 296px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 14px;
+    padding-right: 34px;
+    margin-right: 10px;
+}
+
+.mc-power-flame-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1px;
+    bottom: 1px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_power_flame_bg.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mc-power-title-wrap {
+    position: relative;
+    width: 112px;
+    height: 34px;
+    overflow: hidden;
+    margin-right: 2px;
+}
+
+.mc-power-title-art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_power_title_art.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-power-title-glow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_power_title_glow.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.65;
+}
+
+.mc-power-title-sheen {
+    display: none;
+}
+
+.mc-power-colon {
+    height: 34px;
+    font-size: 25px;
+    padding: 0;
+    margin: 0;
+    margin-right: 4px;
+    color: rgb(255, 224, 108);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgb(56, 16, 2);
+    text-shadow: 0px 1px 4px rgba(255, 152, 20, 0.9);
+}
+
+.mc-power-val {
+    height: 34px;
+    font-size: 26px;
+    padding: 0;
+    margin: 0;
+    color: rgb(255, 232, 132);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(48, 14, 2);
+    text-shadow: 0px 1px 5px rgba(255, 152, 20, 0.92);
+}
+
+.mc-marquee-text {
+    font-size: 16px;
+    color: var(--sg-text-light);
+    overflow: hidden;
+}
+
+.mc-top-right-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-currency-group {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 64px;
+}
+
+.mc-currency-item {
+    position: relative;
+    width: 220px;
+    height: 46px;
+    margin-left: 16px;
+    justify-content: center;
+}
+
+.mc-currency-slot {
+    position: absolute;
+    left: 26px;
+    right: 36px;
+    top: 5px;
+    height: 36px;
+    background-color: rgba(12, 9, 6, 0.94);
+    border-width: 1px;
+    border-color: rgba(148, 124, 86, 0.72);
+    border-radius: 3px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-left: 24px;
+    padding-right: 8px;
+}
+
+.mc-currency-icon {
+    position: absolute;
+    left: -2px;
+    top: -4px;
+    width: 54px;
+    height: 54px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-icon-coin {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png");
+}
+
+.mc-icon-stamina {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_stamina.png");
+}
+
+.mc-icon-ingot {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png");
+}
+
+.mc-currency-val {
+    flex-grow: 1;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    font-size: 23px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(14, 8, 4);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.96);
+}
+
+.mc-currency-val-hot {
+    color: rgb(248, 240, 224);
+}
+
+.mc-currency-val-jade {
+    color: rgb(255, 226, 108);
+}
+
+.mc-res-plus-btn {
+    position: absolute;
+    right: 0;
+    top: 2px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_res_plus.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-duration: 0.12s;
+}
+
+.mc-res-plus-btn:hover {
+    scale: 1.08 1.08;
+}
+
+.mc-res-plus-btn:active {
+    scale: 0.92 0.92;
+}
+
+/* 左侧展开活动：极轻薄微透背景，去掉厚重黑框阴影 */
+.mc-events-anchor {
+    position: absolute;
+    left: 6px;
+    top: 132px;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.mc-events-tab-wrap {
+    align-items: center;
+}
+
+.mc-events-tab-btn {
+    position: relative;
+    width: 54px;
+    height: 108px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_tab_events.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-duration: 0.14s;
+}
+
+.mc-events-tab-btn:hover {
+    scale: 1.05 1.05;
+}
+
+.mc-events-tab-label {
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.mc-events-drawer {
+    margin-left: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    background-color: rgba(14, 10, 6, 0.28);
+    border-width: 1px;
+    border-color: rgba(184, 144, 80, 0.24);
+    border-radius: 12px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-drawer-item-wrap {
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
+.mc-event-icon-btn {
+    position: relative;
+    width: 112px;
+    height: 116px;
+    padding: 0;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    transition-duration: 0.14s;
+}
+
+.mc-event-icon-btn:hover {
+    scale: 1.07 1.07;
+}
+
+.mc-event-icon-btn:active {
+    scale: 0.95 0.95;
+}
+
+.mc-event-icon-ink {
+    position: absolute;
+    left: -6px;
+    top: -4px;
+    width: 124px;
+    height: 124px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ink_backdrop.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.34;
+}
+
+.mc-event-icon-art {
+    width: 86px;
+    height: 86px;
+    margin-top: 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-event-icon-label {
+    font-size: 21px;
+    margin-top: -10px;
+    -unity-text-align: middle-center;
+}
+
+.mc-event-red-dot {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_red_dot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* 右下角紧凑 L 型功能菜单组（再次放大 22%） */
+.mc-right-col {
+    position: absolute;
+    right: 4px;
+    bottom: 144px;
+    align-items: center;
+}
+
+.mc-right-item {
+    margin-bottom: -10px;
+}
+
+.mc-bottom-row {
+    position: absolute;
+    right: 140px;
+    bottom: 2px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-bottom-item {
+    margin-left: -2px;
+}
+
+.mc-toggle-wrap {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    width: 118px;
+    height: 118px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mc-toggle-ink {
+    position: absolute;
+    left: -16px;
+    top: -16px;
+    width: 150px;
+    height: 150px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ink_backdrop.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-toggle-btn {
+    width: 114px;
+    height: 114px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_btn_minus.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-duration: 0.14s;
+}
+
+.mc-toggle-btn:hover {
+    scale: 1.07 1.07;
+}
+
+.mc-toggle-btn:active {
+    scale: 0.94 0.94;
+}
+
+.mc-toggle-btn-collapsed {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_btn_plus.png");
+}
+
+/* 左下角常驻聊天预览条 */
+.mc-chat-bar {
+    position: absolute;
+    left: 16px;
+    bottom: 18px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-chat-preview-strip {
+    position: absolute;
+    left: 112px;
+    top: 8px;
+    width: 452px;
+    height: 44px;
+    background-color: rgba(14, 10, 6, 0.78);
+    border-width: 1px;
+    border-color: rgba(160, 124, 70, 0.72);
+    border-radius: 14px;
+    justify-content: center;
+    padding-left: 44px;
+    padding-right: 14px;
+}
+
+.mc-chat-preview-text {
+    font-size: 16px;
+    color: var(--sg-text-light);
+    overflow: hidden;
+}
+
+.mc-chat-btn {
+    width: 148px;
+    height: 60px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_btn_chat.png");
+    -unity-background-scale-mode: scale-to-fit;
+    align-items: center;
+    justify-content: center;
+    transition-duration: 0.12s;
+}
+
+.mc-chat-btn:hover {
+    scale: 1.05 1.05;
+}
+
+.mc-chat-btn:active {
+    scale: 0.95 0.95;
+}
+
+.mc-chat-btn-label {
+    font-size: 24px;
+}
+
+/* 新版大聊天窗口：左侧全高大面板 + 右侧外挂竖排频道页签 + 底部屏蔽列表 */
+.mc-chat-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.mc-chat-backdrop-close {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0.22);
+}
+
+.mc-chat-shell {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.mc-chat-main-panel {
+    width: 820px;
+    background-color: rgba(114, 80, 48, 0.24);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/chat_bg_warring_brown.png");
+    -unity-background-scale-mode: scale-and-crop;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+    border-left-width: 0;
+    border-color: rgb(206, 166, 98);
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 16px;
+    padding-bottom: 14px;
+    justify-content: space-between;
+}
+
+.mc-chat-list {
+    flex-grow: 1;
+    margin-bottom: 12px;
+}
+
+.mc-chat-msg-row {
+    flex-direction: row;
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: 14px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(214, 174, 108, 0.45);
+}
+
+.mc-chat-avatar-box {
+    position: relative;
+    width: 82px;
+    height: 82px;
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.mc-chat-avatar-inner {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 72px;
+    height: 72px;
+    background-color: rgb(62, 30, 20);
+    align-items: center;
+    justify-content: center;
+}
+
+.mc-chat-avatar-glyph {
+    font-size: 30px;
+}
+
+.mc-chat-avatar-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 82px;
+    height: 82px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_portrait_frame.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mc-chat-nation-tag {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(32, 92, 42);
+    border-width: 1px;
+    border-color: var(--sg-gold-line);
+    border-radius: 4px;
+    color: var(--sg-text-gold);
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mc-chat-msg-body {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.mc-chat-msg-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.mc-chat-sender-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.mc-chat-sender-name {
+    font-size: 21px;
+    color: rgb(255, 236, 178);
+    -unity-font-style: bold;
+    text-shadow: 1px 1px 2px rgba(28, 14, 4, 0.92);
+    margin-right: 12px;
+}
+
+.mc-chat-sender-vip {
+    font-size: 18px;
+    color: rgb(255, 206, 96);
+    -unity-font-style: bold;
+    text-shadow: 1px 1px 2px rgba(28, 14, 4, 0.92);
+}
+
+.mc-chat-time {
+    font-size: 17px;
+    color: rgb(232, 214, 184);
+    text-shadow: 1px 1px 2px rgba(28, 14, 4, 0.88);
+}
+
+.mc-chat-msg-text {
+    font-size: 20px;
+    color: rgb(252, 245, 230);
+    text-shadow: 1px 1px 2px rgba(26, 12, 4, 0.92);
+    white-space: normal;
+}
+
+.mc-chat-input-bar {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-top-color: rgba(214, 174, 108, 0.45);
+}
+
+.mc-chat-tool-btn {
+    width: 82px;
+    height: 52px;
+    margin-right: 10px;
+    font-size: 18px;
+    padding: 0;
+}
+
+.mc-chat-input {
+    flex-grow: 1;
+    height: 52px;
+    margin-right: 10px;
+}
+
+.mc-chat-input > .unity-base-text-field__input {
+    background-color: rgba(44, 28, 16, 0.84);
+    border-width: 2px;
+    border-color: rgb(188, 148, 86);
+    border-radius: 6px;
+    color: rgb(252, 244, 228);
+    font-size: 20px;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.mc-chat-emoji-btn {
+    width: 68px;
+    height: 52px;
+    margin-right: 10px;
+    font-size: 18px;
+    padding: 0;
+    background-color: rgba(94, 72, 34, 0.94);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 6px;
+    color: var(--sg-text-gold);
+    -unity-font-style: bold;
+}
+
+.mc-chat-send-btn {
+    width: 132px;
+    height: 52px;
+    font-size: 22px;
+    padding: 0;
+    border-width: 2px;
+}
+
+/* 右侧外挂竖排频道页签栏 */
+.mc-chat-side-rail {
+    width: 156px;
+    padding-left: 10px;
+    padding-top: 38px;
+    padding-bottom: 14px;
+    justify-content: space-between;
+}
+
+.mc-chat-tab-stack {
+    flex-direction: column;
+}
+
+.mc-chat-side-tab {
+    width: 138px;
+    height: 68px;
+    margin-bottom: 14px;
+    font-size: 25px;
+    background-color: rgba(48, 38, 30, 0.94);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 6px;
+    color: var(--sg-text-light);
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.mc-chat-side-tab:hover {
+    background-color: rgba(74, 56, 40, 0.96);
+}
+
+.mc-chat-tab-active {
+    background-color: rgb(156, 30, 22);
+    border-color: rgb(250, 212, 134);
+    color: var(--sg-text-gold);
+}
+
+.mc-chat-tab-active:hover {
+    background-color: rgb(176, 38, 28);
+}
+
+.mc-chat-side-bottom {
+    flex-direction: column;
+}
+
+.mc-chat-side-action-btn {
+    width: 138px;
+    height: 52px;
+    margin-top: 10px;
+    font-size: 20px;
+    padding: 0;
+    border-width: 2px;
+}
+
+/* 轻提示横幅 */
+.mc-toast {
+    position: absolute;
+    align-self: center;
+    top: 122px;
+    background-color: var(--sg-panel-bg);
+    border-width: 1px;
+    border-color: var(--sg-gold-line);
+    border-radius: 16px;
+    padding-left: 22px;
+    padding-right: 22px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.mc-toast-text {
+    font-size: 17px;
+}
+
+.mc-icon-minimap { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_minimap.png"); }
+.mc-icon-generals { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_generals.png"); }
+.mc-icon-tasks { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_tasks.png"); }
+.mc-icon-bag { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_bag.png"); }
+.mc-icon-lord { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_lord.png"); }
+.mc-icon-beauties { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_beauties.png"); }
+.mc-icon-shop { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_shop.png"); }
+.mc-icon-legion { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_legion.png"); }
+.mc-icon-dungeons { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_dungeons.png"); }
+.mc-icon-mail { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_mail.png"); }

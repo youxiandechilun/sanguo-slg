@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MainCityHudAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 4
+      m_BuildTarget: iOS
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 37d0013e1e8420e42b3a8fa9f5d27046, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 6189e77038c2ad043a5a35baa5b1de6b: 21300000
+    - 44c4eaa0a789d234a85a445b17282e10: 21300000
+    - 103a10d005519b14199affc58efbcf3f: 21300000
+    - b3739741598c0bc4cabcbd452bbcd2fa: 21300000
+    - 6fded8d1bc51c534caedb4ad4d0416cd: 21300000
+    - c77ab4926de51c7408ec6590c660ac18: 21300000
+    - f2eaac924d75c5b47a4f25688423be55: 21300000
+    - 3f72a0432e121ae45af5cd49279a06c7: 21300000
+    - 039c62d3b4709744c920bbb7849769e9: 21300000
+    - d155b5749d1837946bb50d0976b830b8: 21300000
+    - a68a9cb478b24ea46b6098857900636f: 21300000
+    - 5023500555de22149978639b50129695: 21300000
+    - 86a18b4531397644390f0aa5abd3c0c3: 21300000
+    - f29929a557dad114ca36d40084304f99: 21300000
+    - 264f1aa5789c37b46b2a3ee6618ff3c3: 21300000
+    - e1f046c5571787d43a5313d93ac550ee: 21300000
+    - b5c29226b941b1b47a780429297be593: 21300000
+    - 5db73886c8a94cf4c887ec2de1d56d9f: 21300000
+    - f1f002670fec3b14684025bbc99aaaf2: 21300000
+    - f5be40b8c0f36d544b3987b78eb9a9c8: 21300000
+    - e232b6f9e3cddf045a6e8d5f16c3a2e3: 21300000
+    - fb4a4baa325d3cd448f85a27e441b906: 21300000
+    - 28b9ce4bbde57e346980f56a8fe733e0: 21300000
+    - b05bd6abaf1ac78469c721b8436212d3: 21300000
+    - 3b90d59c4079d2147ae45a4500408f6d: 21300000
+    - 5b98299e1ea474b469bf5a24d93db0b6: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 6189e77038c2ad043a5a35baa5b1de6b, type: 3}
+  - {fileID: 21300000, guid: 44c4eaa0a789d234a85a445b17282e10, type: 3}
+  - {fileID: 21300000, guid: 103a10d005519b14199affc58efbcf3f, type: 3}
+  - {fileID: 21300000, guid: b3739741598c0bc4cabcbd452bbcd2fa, type: 3}
+  - {fileID: 21300000, guid: 6fded8d1bc51c534caedb4ad4d0416cd, type: 3}
+  - {fileID: 21300000, guid: c77ab4926de51c7408ec6590c660ac18, type: 3}
+  - {fileID: 21300000, guid: f2eaac924d75c5b47a4f25688423be55, type: 3}
+  - {fileID: 21300000, guid: 3f72a0432e121ae45af5cd49279a06c7, type: 3}
+  - {fileID: 21300000, guid: 039c62d3b4709744c920bbb7849769e9, type: 3}
+  - {fileID: 21300000, guid: d155b5749d1837946bb50d0976b830b8, type: 3}
+  - {fileID: 21300000, guid: a68a9cb478b24ea46b6098857900636f, type: 3}
+  - {fileID: 21300000, guid: 5023500555de22149978639b50129695, type: 3}
+  - {fileID: 21300000, guid: 86a18b4531397644390f0aa5abd3c0c3, type: 3}
+  - {fileID: 21300000, guid: f29929a557dad114ca36d40084304f99, type: 3}
+  - {fileID: 21300000, guid: 264f1aa5789c37b46b2a3ee6618ff3c3, type: 3}
+  - {fileID: 21300000, guid: e1f046c5571787d43a5313d93ac550ee, type: 3}
+  - {fileID: 21300000, guid: b5c29226b941b1b47a780429297be593, type: 3}
+  - {fileID: 21300000, guid: 5db73886c8a94cf4c887ec2de1d56d9f, type: 3}
+  - {fileID: 21300000, guid: f1f002670fec3b14684025bbc99aaaf2, type: 3}
+  - {fileID: 21300000, guid: f5be40b8c0f36d544b3987b78eb9a9c8, type: 3}
+  - {fileID: 21300000, guid: e232b6f9e3cddf045a6e8d5f16c3a2e3, type: 3}
+  - {fileID: 21300000, guid: fb4a4baa325d3cd448f85a27e441b906, type: 3}
+  - {fileID: 21300000, guid: 28b9ce4bbde57e346980f56a8fe733e0, type: 3}
+  - {fileID: 21300000, guid: b05bd6abaf1ac78469c721b8436212d3, type: 3}
+  - {fileID: 21300000, guid: 3b90d59c4079d2147ae45a4500408f6d, type: 3}
+  - {fileID: 21300000, guid: 5b98299e1ea474b469bf5a24d93db0b6, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - kit_power_flame_bg
+  - kit_btn_minus
+  - kit_stamina
+  - kit_power_title_glow
+  - icon_generals
+  - kit_btn_chat
+  - icon_shop
+  - kit_btn_plus
+  - kit_portrait_frame
+  - kit_power_title_art
+  - kit_res_plus
+  - icon_bag
+  - icon_legion
+  - kit_btn_world_base
+  - icon_lord
+  - kit_ingot
+  - kit_vip_ribbon
+  - icon_dungeons
+  - kit_coin
+  - icon_minimap
+  - kit_mail
+  - kit_tab_events
+  - kit_red_dot
+  - icon_beauties
+  - kit_ink_backdrop
+  - icon_tasks
+  m_RenderDataMap: {}
+  m_Tag: MainCityHudAtlas
+  m_IsVariant: 0

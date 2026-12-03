@@ -1,0 +1,192 @@
+:root {
+    --sg-bar-bg: rgba(16, 11, 7, 0.89);
+    --sg-subbar-bg: rgba(12, 8, 5, 0.68);
+    --sg-panel-bg: rgba(18, 12, 8, 0.94);
+    --sg-slot-bg: rgba(14, 9, 6, 0.88);
+    --sg-gold-line: rgb(184, 144, 80);
+    --sg-bronze-line: rgb(124, 92, 50);
+    --sg-text-gold: rgb(252, 228, 162);
+    --sg-text-gold-deep: rgb(232, 186, 98);
+    --sg-text-light: rgb(238, 228, 206);
+    --sg-text-muted: rgb(184, 170, 146);
+    --sg-crimson: rgb(138, 30, 22);
+    --sg-crimson-hover: rgb(168, 42, 32);
+}
+
+.sg-root {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    -unity-font-definition: url("project://database/Assets/UI/Theme/SanguoUiFontAsset.asset");
+    color: var(--sg-text-light);
+}
+
+.sg-hidden {
+    display: none;
+}
+
+.sg-gold-calligraphy {
+    color: var(--sg-text-gold);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgb(16, 8, 2);
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.92);
+}
+
+.sg-hud-icon-btn {
+    position: relative;
+    width: 156px;
+    height: 158px;
+    padding: 0;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    transition-duration: 0.14s;
+}
+
+.sg-hud-icon-btn:hover {
+    scale: 1.07 1.07;
+}
+
+.sg-hud-icon-btn:active {
+    scale: 0.95 0.95;
+}
+
+.sg-icon-ink {
+    position: absolute;
+    left: -11px;
+    top: -10px;
+    width: 178px;
+    height: 178px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ink_backdrop.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sg-icon-art {
+    width: 124px;
+    height: 124px;
+    margin-top: 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sg-icon-label {
+    font-size: 29px;
+    margin-top: -15px;
+    -unity-text-align: middle-center;
+}
+
+.sg-red-dot-img {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_red_dot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.sg-world-emblem-btn {
+    position: relative;
+    width: 222px;
+    height: 82px;
+    padding: 0;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_btn_world_base.png");
+    -unity-background-scale-mode: scale-to-fit;
+    border-width: 0;
+    transition-duration: 0.14s;
+}
+
+.sg-world-emblem-btn:hover {
+    scale: 1.05 1.05;
+}
+
+.sg-world-emblem-btn:active {
+    scale: 0.95 0.95;
+}
+
+.sg-world-char-left {
+    position: absolute;
+    left: 56px;
+    top: 6px;
+    font-size: 38px;
+}
+
+.sg-world-char-right {
+    position: absolute;
+    left: 108px;
+    top: 20px;
+    font-size: 38px;
+}
+
+.sg-world-stage-badge {
+    position: absolute;
+    right: 6px;
+    top: 2px;
+    min-width: 34px;
+    height: 24px;
+    background-color: rgba(16, 22, 32, 0.88);
+    border-width: 1px;
+    border-color: rgb(118, 178, 220);
+    border-radius: 6px;
+    color: rgb(88, 206, 255);
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.sg-drawer-panel {
+    background-color: var(--sg-panel-bg);
+    border-width: 2px;
+    border-color: var(--sg-gold-line);
+    border-radius: 10px;
+}
+
+.sg-btn-bronze {
+    background-color: rgba(38, 26, 16, 0.92);
+    border-width: 1px;
+    border-color: var(--sg-gold-line);
+    border-radius: 6px;
+    color: var(--sg-text-gold);
+    -unity-font-style: bold;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    transition-duration: 0.12s;
+}
+
+.sg-btn-bronze:hover {
+    background-color: rgba(58, 40, 24, 0.96);
+}
+
+.sg-btn-bronze:active {
+    scale: 0.96 0.96;
+}
+
+.sg-btn-crimson {
+    background-color: var(--sg-crimson);
+    border-width: 1px;
+    border-color: var(--sg-gold-line);
+    border-radius: 6px;
+    color: var(--sg-text-gold);
+    -unity-font-style: bold;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    transition-duration: 0.12s;
+}
+
+.sg-btn-crimson:hover {
+    background-color: var(--sg-crimson-hover);
+}
+
+.sg-btn-crimson:active {
+    scale: 0.96 0.96;
+}

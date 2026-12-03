@@ -1,0 +1,233 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using Sanguo.MainCity;
+using Sanguo.UI;
+using Sanguo.WorldMap;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.TextCore.LowLevel;
+using UnityEngine.TextCore.Text;
+using UnityEngine.UIElements;
+
+namespace Sanguo.Editor.UI
+{
+    /// <summary>
+    /// 一键装配主城与世界地图统一常驻原创三国 UI Toolkit 资产与场景：
+    /// 1. 压缩全部 23 枚 HUD 图标并打包单张 1024x1024 ASTC 6x6 MainCityHudAtlas.spriteatlas；
+    /// 2. 基于随包中文字体生成动态 SDF FontAsset、PanelTextSettings 与 SanguoPanelSettings（1920x1080 自适应）；
+    /// 3. 重新导入 SanguoTheme.uss 消除字体引用警告；
+    /// 4. 装配 MainCity.unity（MainCity 模式，右上显示「世界」）与 CampaignMap.unity（WorldMap 模式，完整保留同套 HUD，右上显示「回城」）；
+    /// 5. 确保 YAML 中 m_PanelSettings GUID 正确落盘，并配置 EditorBuildSettings 为 [MainCity.unity, CampaignMap.unity]。
+    /// </summary>
+    public static class SanguoUiBuilder
+    {
+        public const string SourceFontPath = "Assets/GameRes/Map/Resources/CampaignMap/CityLabelsFont.ttf";
+        public const string FontAssetPath = "Assets/UI/Theme/SanguoUiFontAsset.asset";
+        public const string TextSettingsPath = "Assets/UI/Theme/SanguoTextSettings.asset";
+        public const string PanelSettingsPath = "Assets/UI/SanguoPanelSettings.asset";
+        public const string ThemeUssPath = "Assets/UI/Theme/SanguoTheme.uss";
+        public const string MainCityUxmlPath = "Assets/UI/MainCity/MainCityHud.uxml";
+        public const string MainCityScenePath = "Assets/Scenes/MainCity.unity";
+        public const string WorldMapScenePath = "Assets/Scenes/CampaignMap.unity";
+
+        [MenuItem("Sanguo/UI/Setup UI Toolkit HUD And Scenes")]
+        public static void SetupUiToolkitAndScenes()
+        {
+            SanguoUiImportOptimizer.OptimizeAllHudIconsAndAtlas();
+
+            FontAsset fontAsset = EnsureChineseFontAsset();
+            PanelTextSettings textSettings = EnsurePanelTextSettings(fontAsset);
+            PanelSettings panelSettings = EnsurePanelSettings(textSettings);
+
+            AssetDatabase.SaveAssets();
+            AssetDatabase.ImportAsset(ThemeUssPath, ImportAssetOptions.ForceUpdate);
+            AssetDatabase.Refresh();
+
+            string panelSettingsGuid = AssetDatabase.AssetPathToGUID(PanelSettingsPath);
+            if (string.IsNullOrEmpty(panelSettingsGuid))
+            {
+                throw new InvalidOperationException($"Failed to resolve GUID for {PanelSettingsPath}");
+            }
+
+            SetupSceneWithUnifiedHud(MainCityScenePath, "MainCityHud", HudSceneMode.MainCity, panelSettings);
+            SetupSceneWithUnifiedHud(WorldMapScenePath, "WorldMapHud", HudSceneMode.WorldMap, panelSettings);
+            ConfigureBuildSettings();
+
+            AssetDatabase.SaveAssets();
+            EnsureScenePanelSettingsGuid(MainCityScenePath, panelSettingsGuid);
+            EnsureScenePanelSettingsGuid(WorldMapScenePath, panelSettingsGuid);
+            AssetDatabase.Refresh();
+
+            Debug.Log($"[SanguoUiBuilder] Completed unified HUD setup for MainCity & CampaignMap. PanelSettings GUID={panelSettingsGuid}");
+        }
+
+        private static FontAsset EnsureChineseFontAsset()
+        {
+            var sourceFont = AssetDatabase.LoadAssetAtPath<Font>(SourceFontPath);
+            if (sourceFont == null)
+            {
+                throw new FileNotFoundException($"Source TTF not found at {SourceFontPath}");
+            }
+
+            var existing = AssetDatabase.LoadAssetAtPath<FontAsset>(FontAssetPath);
+            if (existing != null)
+            {
+                AssetDatabase.DeleteAsset(FontAssetPath);
+            }
+
+            FontAsset fontAsset = FontAsset.CreateFontAsset(
+                sourceFont,
+                48,
+                6,
+                GlyphRenderMode.SDFAA,
+                1024,
+                1024,
+                AtlasPopulationMode.Dynamic,
+                true);
+
+            fontAsset.name = "SanguoUiFontAsset";
+            AssetDatabase.CreateAsset(fontAsset, FontAssetPath);
+
+            if (fontAsset.atlasTextures != null)
+            {
+                for (int i = 0; i < fontAsset.atlasTextures.Length; i++)
+                {
+                    var tex = fontAsset.atlasTextures[i];
+                    if (tex == null) continue;
+                    tex.name = $"SanguoUiFontAtlas_{i}";
+                    AssetDatabase.AddObjectToAsset(tex, fontAsset);
+                }
+            }
+
+            if (fontAsset.material != null)
+            {
+                fontAsset.material.name = "SanguoUiFontMaterial";
+                AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
+            }
+
+            EditorUtility.SetDirty(fontAsset);
+            return fontAsset;
+        }
+
+        private static PanelTextSettings EnsurePanelTextSettings(FontAsset fontAsset)
+        {
+            var textSettings = AssetDatabase.LoadAssetAtPath<PanelTextSettings>(TextSettingsPath);
+            if (textSettings == null)
+            {
+                textSettings = ScriptableObject.CreateInstance<PanelTextSettings>();
+                AssetDatabase.CreateAsset(textSettings, TextSettingsPath);
+            }
+
+            textSettings.defaultFontAsset = fontAsset;
+            EditorUtility.SetDirty(textSettings);
+            return textSettings;
+        }
+
+        private static PanelSettings EnsurePanelSettings(PanelTextSettings textSettings)
+        {
+            var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            if (panelSettings == null)
+            {
+                panelSettings = ScriptableObject.CreateInstance<PanelSettings>();
+                AssetDatabase.CreateAsset(panelSettings, PanelSettingsPath);
+            }
+
+            panelSettings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            panelSettings.referenceResolution = new Vector2Int(1920, 1080);
+            panelSettings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+            panelSettings.match = 0.5f;
+            panelSettings.sortingOrder = 200f;
+            panelSettings.textSettings = textSettings;
+            panelSettings.clearColor = false;
+            panelSettings.clearDepthStencil = true;
+
+            EditorUtility.SetDirty(panelSettings);
+            return panelSettings;
+        }
+
+        private static void SetupSceneWithUnifiedHud(string scenePath, string hudObjectName, HudSceneMode mode, PanelSettings panelSettings)
+        {
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(MainCityUxmlPath);
+            if (uxml == null) throw new FileNotFoundException($"Missing {MainCityUxmlPath}");
+
+            GameObject hudGo = GameObject.Find(hudObjectName);
+            if (hudGo == null)
+            {
+                hudGo = new GameObject(hudObjectName);
+            }
+
+            // 清理旧世界地图独立控制器（如有），统一使用常驻 MainCityHudController
+            var oldWorldCtrl = hudGo.GetComponent("WorldMapHudController");
+            if (oldWorldCtrl != null)
+            {
+                UnityEngine.Object.DestroyImmediate(oldWorldCtrl);
+            }
+
+            var doc = hudGo.GetComponent<UIDocument>();
+            if (doc == null) doc = hudGo.AddComponent<UIDocument>();
+            AssignUiDocument(doc, panelSettings, uxml, 200f);
+
+            var controller = hudGo.GetComponent<MainCityHudController>();
+            if (controller == null) controller = hudGo.AddComponent<MainCityHudController>();
+
+            var so = new SerializedObject(controller);
+            so.FindProperty("sceneMode").enumValueIndex = (int)mode;
+            so.FindProperty("cityRenderer").objectReferenceValue =
+                mode == HudSceneMode.MainCity ? UnityEngine.Object.FindFirstObjectByType<MainCitySceneRenderer>() : null;
+            so.FindProperty("worldMapRenderer").objectReferenceValue =
+                mode == HudSceneMode.WorldMap ? UnityEngine.Object.FindFirstObjectByType<WorldMapStreamRenderer>() : null;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorUtility.SetDirty(hudGo);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, scenePath);
+        }
+
+        private static void AssignUiDocument(UIDocument doc, PanelSettings panelSettings, VisualTreeAsset uxml, float sortingOrder)
+        {
+            doc.panelSettings = panelSettings;
+            doc.visualTreeAsset = uxml;
+            doc.sortingOrder = sortingOrder;
+
+            var so = new SerializedObject(doc);
+            var psProp = so.FindProperty("m_PanelSettings");
+            if (psProp != null) psProp.objectReferenceValue = panelSettings;
+            var srcProp = so.FindProperty("sourceAsset");
+            if (srcProp != null) srcProp.objectReferenceValue = uxml;
+            var sortProp = so.FindProperty("m_SortingOrder");
+            if (sortProp != null) sortProp.floatValue = sortingOrder;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(doc);
+        }
+
+        private static void ConfigureBuildSettings()
+        {
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(MainCityScenePath, true),
+                new EditorBuildSettingsScene(WorldMapScenePath, true)
+            };
+        }
+
+        private static void EnsureScenePanelSettingsGuid(string sceneAssetPath, string panelSettingsGuid)
+        {
+            string fullPath = Path.GetFullPath(sceneAssetPath);
+            if (!File.Exists(fullPath)) return;
+
+            string yaml = File.ReadAllText(fullPath);
+            string replacement = $"m_PanelSettings: {{fileID: 11400000, guid: {panelSettingsGuid}, type: 2}}";
+            if (yaml.Contains("m_PanelSettings: {fileID: 0}"))
+            {
+                string patched = Regex.Replace(
+                    yaml,
+                    @"m_PanelSettings:\s*\{fileID:\s*0\}",
+                    replacement);
+                File.WriteAllText(fullPath, patched);
+                Debug.Log($"[SanguoUiBuilder] Patched m_PanelSettings GUID in {sceneAssetPath}");
+            }
+        }
+    }
+}

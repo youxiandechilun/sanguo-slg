@@ -1,0 +1,16 @@
+{
+  "name": "Sanguo.UI",
+  "rootNamespace": "Sanguo.UI",
+  "references": [
+    "Sanguo.Core",
+    "Sanguo.Config",
+    "Sanguo.App",
+    "Sanguo.App.Unity",
+    "Sanguo.Domains.Account",
+    "Sanguo.Domains.Inventory",
+    "Sanguo.LiveOps.Chat",
+    "Sanguo.LiveOps.Tasks",
+    "Sanguo.MainCity",
+    "Sanguo.WorldMap"
+  ]
+}

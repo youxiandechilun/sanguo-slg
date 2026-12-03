@@ -1,0 +1,217 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="../Theme/SanguoTheme.uss" />
+    <ui:Style src="MainCityHud.uss" />
+
+    <ui:VisualElement name="mainCityHudRoot" class="sg-root" picking-mode="Ignore">
+        <!-- 顶部黑金通栏（主城与世界地图常驻共享） -->
+        <ui:VisualElement name="topBar" class="mc-top-bar" picking-mode="Position">
+            <ui:VisualElement class="mc-lord-left" picking-mode="Ignore">
+                <ui:Label name="lordNameLabel" text="汉室主公" class="sg-gold-calligraphy mc-lord-name" picking-mode="Ignore" />
+                <ui:Button name="vipButton" class="mc-vip-btn">
+                    <ui:VisualElement class="mc-vip-text-row" picking-mode="Ignore">
+                        <ui:Label text="贵族" class="mc-vip-title" picking-mode="Ignore" />
+                        <ui:Label name="lordVipLabel" text="5" class="mc-vip-num" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="vipRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="mc-top-right-group" picking-mode="Ignore">
+                <ui:VisualElement name="currencyGroup" class="mc-currency-group" picking-mode="Ignore">
+                    <ui:VisualElement class="mc-currency-item" picking-mode="Ignore">
+                        <ui:VisualElement class="mc-currency-slot" picking-mode="Position">
+                            <ui:Label name="copperValueLabel" text="2.48亿" class="mc-currency-val mc-currency-val-hot" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mc-currency-icon mc-icon-coin" picking-mode="Ignore" />
+                        <ui:Button name="addCopperBtn" class="mc-res-plus-btn" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="mc-currency-item" picking-mode="Ignore">
+                        <ui:VisualElement class="mc-currency-slot" picking-mode="Position">
+                            <ui:Label name="staminaValueLabel" text="120/120" class="mc-currency-val mc-currency-val-hot" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mc-currency-icon mc-icon-stamina" picking-mode="Ignore" />
+                        <ui:Button name="addStaminaBtn" class="mc-res-plus-btn" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="mc-currency-item" picking-mode="Ignore">
+                        <ui:VisualElement class="mc-currency-slot" picking-mode="Position">
+                            <ui:Label name="jadeValueLabel" text="31.5万" class="mc-currency-val mc-currency-val-jade" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="mc-currency-icon mc-icon-ingot" picking-mode="Ignore" />
+                        <ui:Button name="addJadeBtn" class="mc-res-plus-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- 最右上角：原创古铜祥云大钮（主城显示「世界」，世界地图显示「回城」） -->
+                <ui:Button name="worldEmblemBtn" class="sg-world-emblem-btn">
+                    <ui:Label name="worldCharLeft" text="世" class="sg-gold-calligraphy sg-world-char-left" picking-mode="Ignore" />
+                    <ui:Label name="worldCharRight" text="界" class="sg-gold-calligraphy sg-world-char-right" picking-mode="Ignore" />
+                    <ui:Label name="worldStageBadge" text="40" class="sg-world-stage-badge" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 顶部细副栏：动态闪烁江湖行楷战斗力（与数值严格水平齐平）与公告跑马灯 -->
+        <ui:VisualElement name="subBar" class="mc-sub-bar" picking-mode="Ignore">
+            <ui:VisualElement name="powerBadge" class="mc-power-badge" picking-mode="Ignore">
+                <ui:VisualElement name="powerFlameBg" class="mc-power-flame-bg" picking-mode="Ignore" />
+                <ui:VisualElement name="powerTitleWrap" class="mc-power-title-wrap" picking-mode="Ignore">
+                    <ui:VisualElement name="powerTitleArt" class="mc-power-title-art" picking-mode="Ignore" />
+                    <ui:VisualElement name="powerTitleGlow" class="mc-power-title-glow" picking-mode="Ignore" />
+                    <ui:VisualElement name="powerTitleSheen" class="mc-power-title-sheen" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="powerColon" text=":" class="mc-power-colon" picking-mode="Ignore" />
+                <ui:Label name="lordPowerLabel" text="13807万" class="mc-power-val" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="marqueeLabel" text="更多精彩玩法与城战活动请点击左侧展开活动或右上世界按钮查看" class="mc-marquee-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 左上 1:1 正方形龙纹空心头像框 -->
+        <ui:VisualElement name="portraitWrap" class="mc-portrait-wrap" picking-mode="Position">
+            <ui:VisualElement name="portraitInner" class="mc-portrait-inner" picking-mode="Ignore">
+                <ui:Label name="portraitGlyph" text="将" class="sg-gold-calligraphy mc-portrait-glyph" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="mc-portrait-frame" picking-mode="Ignore" />
+            <ui:Label name="lordLevelBadge" text="25" class="mc-level-badge" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- 左侧贴边「展开活动」抽屉（轻薄微透底，无重黑阴影框，内置邮件） -->
+        <ui:VisualElement name="eventsAnchor" class="mc-events-anchor" picking-mode="Ignore">
+            <ui:VisualElement class="mc-events-tab-wrap" picking-mode="Ignore">
+                <ui:Button name="eventsTabBtn" class="mc-events-tab-btn">
+                    <ui:VisualElement name="eventsRedDot" class="sg-red-dot-img" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Label name="eventsTabLabel" text="展开活动" class="sg-gold-calligraphy mc-events-tab-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="eventsDrawer" class="mc-events-drawer sg-hidden" picking-mode="Position">
+                <ui:Button name="mailBtn" class="mc-event-icon-btn mc-drawer-item-wrap">
+                    <ui:VisualElement class="mc-event-icon-ink" picking-mode="Ignore" />
+                    <ui:VisualElement class="mc-event-icon-art mc-icon-mail" picking-mode="Ignore" />
+                    <ui:Label text="邮件" class="sg-gold-calligraphy mc-event-icon-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="mailRedDot" class="mc-event-red-dot" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="welfareBtn" class="mc-event-icon-btn mc-drawer-item-wrap">
+                    <ui:VisualElement class="mc-event-icon-ink" picking-mode="Ignore" />
+                    <ui:VisualElement class="mc-event-icon-art mc-icon-tasks" picking-mode="Ignore" />
+                    <ui:Label text="狂欢活动" class="sg-gold-calligraphy mc-event-icon-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="welfareRedDot" class="mc-event-red-dot" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 右下角竖列（紧贴右下折叠圆钮上方）：小地图、武将、任务、背包 -->
+        <ui:VisualElement name="rightIconCol" class="mc-right-col" picking-mode="Ignore">
+            <ui:Button name="btnMinimap" class="sg-hud-icon-btn mc-right-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-minimap" picking-mode="Ignore" />
+                <ui:Label text="小地图" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnGenerals" class="sg-hud-icon-btn mc-right-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-generals" picking-mode="Ignore" />
+                <ui:Label text="武将" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="generalsRedDot" class="sg-red-dot-img" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnTasks" class="sg-hud-icon-btn mc-right-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-tasks" picking-mode="Ignore" />
+                <ui:Label text="任务" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="tasksRedDot" class="sg-red-dot-img" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnBag" class="sg-hud-icon-btn mc-right-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-bag" picking-mode="Ignore" />
+                <ui:Label text="背包" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="bagRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- 底部横排（紧贴右下折叠圆钮左侧）：主公、红颜、商城、军团、副本 -->
+        <ui:VisualElement name="bottomIconRow" class="mc-bottom-row" picking-mode="Ignore">
+            <ui:Button name="btnLord" class="sg-hud-icon-btn mc-bottom-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-lord" picking-mode="Ignore" />
+                <ui:Label text="主公" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="lordRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnBeauties" class="sg-hud-icon-btn mc-bottom-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-beauties" picking-mode="Ignore" />
+                <ui:Label text="红颜" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="beautiesRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnShop" class="sg-hud-icon-btn mc-bottom-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-shop" picking-mode="Ignore" />
+                <ui:Label text="商城" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnLegion" class="sg-hud-icon-btn mc-bottom-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-legion" picking-mode="Ignore" />
+                <ui:Label text="军团" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="legionRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btnDungeons" class="sg-hud-icon-btn mc-bottom-item">
+                <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
+                <ui:VisualElement class="sg-icon-art mc-icon-dungeons" picking-mode="Ignore" />
+                <ui:Label text="副本" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="dungeonsRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- 右下角「- / +」一键折叠展开圆钮 -->
+        <ui:VisualElement name="toggleDockWrap" class="mc-toggle-wrap" picking-mode="Ignore">
+            <ui:VisualElement class="mc-toggle-ink" picking-mode="Ignore" />
+            <ui:Button name="toggleDockBtn" class="mc-toggle-btn" />
+        </ui:VisualElement>
+
+        <!-- 左下角「聊天」预览条 -->
+        <ui:VisualElement name="chatBar" class="mc-chat-bar" picking-mode="Ignore">
+            <ui:VisualElement name="chatPreviewStrip" class="mc-chat-preview-strip" picking-mode="Position">
+                <ui:Label name="chatPreviewLabel" text="[世界] 汉室主公: 晚上 8 点洛阳皇城赛集合!" class="mc-chat-preview-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="chatOpenBtn" class="mc-chat-btn">
+                <ui:Label text="聊天" class="sg-gold-calligraphy mc-chat-btn-label" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- 新版左侧大聊天窗（左大面板 + 头像/阵营/贵族/时间消息条 + 底栏输入 + 右侧竖排频道与屏蔽列表） -->
+        <ui:VisualElement name="chatDrawer" class="mc-chat-overlay sg-hidden" picking-mode="Ignore">
+            <ui:VisualElement name="chatBackdropClose" class="mc-chat-backdrop-close" picking-mode="Position" />
+
+            <ui:VisualElement class="mc-chat-shell" picking-mode="Ignore">
+                <ui:VisualElement class="mc-chat-main-panel" picking-mode="Position">
+                    <ui:ScrollView name="chatMessageList" class="mc-chat-list" />
+
+                    <ui:VisualElement class="mc-chat-input-bar" picking-mode="Ignore">
+                        <ui:Button name="chatVoiceBtn" text="快捷" class="sg-btn-bronze mc-chat-tool-btn" />
+                        <ui:TextField name="chatInputField" class="mc-chat-input" />
+                        <ui:Button name="chatEmojiBtn" text="表情" class="mc-chat-emoji-btn" />
+                        <ui:Button name="chatSendBtn" text="发送" class="sg-btn-crimson mc-chat-send-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="mc-chat-side-rail" picking-mode="Ignore">
+                    <ui:VisualElement class="mc-chat-tab-stack" picking-mode="Ignore">
+                        <ui:Button name="chatTabWorld" text="世界" class="mc-chat-side-tab mc-chat-tab-active" />
+                        <ui:Button name="chatTabSystem" text="系统" class="mc-chat-side-tab" />
+                        <ui:Button name="chatTabLegion" text="军团" class="mc-chat-side-tab" />
+                        <ui:Button name="chatTabFriends" text="好友" class="mc-chat-side-tab" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="mc-chat-side-bottom" picking-mode="Ignore">
+                        <ui:Button name="chatCloseBtn" text="收起聊天" class="sg-btn-bronze mc-chat-side-action-btn" />
+                        <ui:Button name="chatBlockListBtn" text="屏蔽列表" class="sg-btn-bronze mc-chat-side-action-btn" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 轻提示横幅 -->
+        <ui:VisualElement name="toastBanner" class="mc-toast sg-hidden" picking-mode="Ignore">
+            <ui:Label name="toastText" text="" class="sg-gold-calligraphy mc-toast-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
