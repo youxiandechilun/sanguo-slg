@@ -48,11 +48,13 @@ namespace Sanguo.App
             Growth = new GrowthService(_http);
             Formation = new FormationService(_http, ReadFormationIds(formation));
             Pve = new PveService(_http);
+            CompetitiveHistory = new CompetitiveBattleHistoryService(_http);
             Arena = new ArenaService(_http, Clock);
             Sheji = new ShejiService(_http, Clock, Config);
             Sandtable = new SandtableService(_http, Clock, Config);
             Imperial = new ImperialService(_http, Clock, Config);
             Commercial = new CommercialService(_http);
+            Leaderboards = new LeaderboardService(_http);
             Tasks = new TasksService(_http);
             Chat = new ChatService(_http);
             Activity = new ActivityService(_http, Clock, Config);
@@ -70,7 +72,7 @@ namespace Sanguo.App
             Chat.BindStream(Stream);
             Stream.NoticeReceived += Marquee.Enqueue;
             Activity.Store.ClaimableCountChanged += RedPoints.SetActivityClaimable;
-            Pve.ReplayReady += SetReplay;
+            Pve.ReplayPresented += SetPresentedReplay;
             Arena.ReplayReady += SetReplay;
             Account.RoleChanged += OnRoleChanged;
             _http.TokenExpired += OnTokenExpired;
@@ -88,11 +90,13 @@ namespace Sanguo.App
         public GrowthService Growth { get; }
         public FormationService Formation { get; }
         public PveService Pve { get; }
+        public CompetitiveBattleHistoryService CompetitiveHistory { get; }
         public ArenaService Arena { get; }
         public ShejiService Sheji { get; }
         public SandtableService Sandtable { get; }
         public ImperialService Imperial { get; }
         public CommercialService Commercial { get; }
+        public LeaderboardService Leaderboards { get; }
         public TasksService Tasks { get; }
         public RedPointStore RedPoints => Tasks.RedPoints;
         public ChatService Chat { get; }
@@ -157,11 +161,13 @@ namespace Sanguo.App
             Growth.ResetRole();
             Formation.ResetRole();
             Pve.Reset();
+            CompetitiveHistory.Reset();
             Arena.Reset();
             Sheji.Reset();
             Sandtable.Reset();
             Imperial.Reset();
             Commercial.Reset();
+            Leaderboards.Reset();
             Tasks.Reset();
             Activity.Reset();
             Chat.Reset(session?.Role.RoleId ?? 0);
@@ -193,6 +199,8 @@ namespace Sanguo.App
         }
 
         private void SetReplay(BattleReplay replay) => Replay.Load(replay);
+        private void SetPresentedReplay(BattleReplay replay, BattlePresentation presentation) =>
+            Replay.Load(replay, presentation?.CreateInitialUnits(replay));
 
         private static IEnumerable<int> ReadFormationIds(JToken table)
         {
@@ -210,7 +218,7 @@ namespace Sanguo.App
             Account.ResetRole();
             Account.RoleChanged -= OnRoleChanged;
             _http.TokenExpired -= OnTokenExpired;
-            Pve.ReplayReady -= SetReplay;
+            Pve.ReplayPresented -= SetPresentedReplay;
             Arena.ReplayReady -= SetReplay;
             Activity.Store.ClaimableCountChanged -= RedPoints.SetActivityClaimable;
             Chat.UnbindStream(Stream);

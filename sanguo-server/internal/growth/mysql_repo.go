@@ -216,7 +216,10 @@ func (r *MySQLRepo) FindReceipt(ctx context.Context, role model.Role, key string
 }
 
 func (r *MySQLRepo) SaveReceipt(ctx context.Context, role model.Role, key string, receipt growthReceipt) error {
-	data, err := json.Marshal(receipt.Result)
+	data, err := json.Marshal(struct {
+		OperationResult
+		Upgrade *growthUpgradeFact `json:"bi_upgrade,omitempty"`
+	}{receipt.Result, receipt.Upgrade})
 	if err != nil {
 		return fmt.Errorf("encode growth receipt: %w", err)
 	}

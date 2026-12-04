@@ -44,6 +44,7 @@ type mailMemory struct {
 	balances              map[mailBalance]int64
 	events                []memoryLedgerEvent
 	failLedger, failClaim bool
+	full                  bool
 }
 
 var errMailInjected = errors.New("mail fixture failure")
@@ -52,38 +53,50 @@ func mailOwner(role model.Role) mailOrigin { return mailOrigin{role.OriginServer
 
 func (m *mailMemory) Next() (int64, error) { return m.ids.Add(1), nil }
 
-func (m *mailMemory) UnreadCount(_ context.Context, role model.Role, ranked bool) (int, error) {
+func (m *mailMemory) UnreadCount(_ context.Context, role model.Role, now time.Time, ranked bool) (int, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	count := 0
 	for _, row := range m.rows {
-		if row.owner == mailOwner(role) && row.letter.ClaimedAt == nil && row.letter.Ranked == ranked {
+		if row.owner == mailOwner(role) && row.letter.ClaimedAt == nil && row.letter.Ranked == ranked && testActive(row.letter, now) {
 			count++
 		}
 	}
 	return count, nil
 }
 
-func (m *mailMemory) Enqueue(_ context.Context, role model.Role, id int64, key string, fingerprint [32]byte, subject string, raw []byte, at time.Time, ranked bool) error {
+func testActive(letter Letter, now time.Time) bool {
+	return letter.ExpiresAt == nil || letter.ExpiresAt.After(now) || letter.pendingProtected()
+}
+
+func (m *mailMemory) Enqueue(_ context.Context, role model.Role, incoming delivery) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	owner := mailOwner(role)
-	request := mailRequest{owner, key}
+	request := mailRequest{owner, incoming.Key}
+	ranked := incoming.Category == CategoryRankReward
 	if past := m.requests[request]; past != 0 {
 		row := m.rows[past]
-		if row.fingerprint != fingerprint {
+		if row.fingerprint != incoming.Hash {
 			return ErrConflict
 		}
-		row.letter.Ranked = row.letter.Ranked || ranked
-		m.rows[past] = row
+		update, err := refineCategory(row.letter.Category, row.letter.Ranked, incoming.Category)
+		if err != nil {
+			return err
+		}
+		if update {
+			row.letter.Category, row.letter.Ranked = incoming.Category, ranked
+			m.rows[past] = row
+		}
 		return nil
 	}
-	letter := Letter{ID: id, Subject: subject, CreatedAt: at, Ranked: ranked}
-	if err := json.Unmarshal(raw, &letter.Grants); err != nil {
+	letter := Letter{ID: incoming.ID, Subject: incoming.Subject, CreatedAt: incoming.Created,
+		Category: incoming.Category, ExpiresAt: &incoming.Expiry, Ranked: ranked}
+	if err := json.Unmarshal(incoming.Payload, &letter.Grants); err != nil {
 		return err
 	}
-	m.requests[request] = id
-	m.rows[id] = memoryLetter{owner, fingerprint, letter}
+	m.requests[request] = incoming.ID
+	m.rows[incoming.ID] = memoryLetter{owner, incoming.Hash, letter}
 	return nil
 }
 
@@ -101,12 +114,12 @@ func (m *mailMemory) Within(ctx context.Context, role model.Role, fn func(contex
 	return nil
 }
 
-func (m *mailMemory) List(_ context.Context, role model.Role, before int64, count int) ([]Letter, error) {
+func (m *mailMemory) List(_ context.Context, role model.Role, now time.Time, before int64, count int) ([]Letter, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	var found []Letter
 	for id, row := range m.rows {
-		if row.owner == mailOwner(role) && (before == 0 || id < before) {
+		if row.owner == mailOwner(role) && (before == 0 || id < before) && testActive(row.letter, now) {
 			found = append(found, row.letter)
 		}
 	}
@@ -114,12 +127,12 @@ func (m *mailMemory) List(_ context.Context, role model.Role, before int64, coun
 	return found[:min(len(found), count)], nil
 }
 
-func (m *mailMemory) Lock(ctx context.Context, role model.Role, id int64) (Letter, error) {
+func (m *mailMemory) Lock(ctx context.Context, role model.Role, now time.Time, id int64) (Letter, error) {
 	if ctx.Value(mailTxKey{}) != m {
 		return Letter{}, errMailInjected
 	}
 	row, exists := m.rows[id]
-	if !exists || row.owner != mailOwner(role) {
+	if !exists || row.owner != mailOwner(role) || !testActive(row.letter, now) {
 		return Letter{}, ErrNotFound
 	}
 	return row.letter, nil
@@ -129,7 +142,7 @@ func (m *mailMemory) SetClaimed(ctx context.Context, role model.Role, id int64, 
 	if m.failClaim {
 		return errMailInjected
 	}
-	letter, err := m.Lock(ctx, role, id)
+	letter, err := m.Lock(ctx, role, at, id)
 	if err != nil {
 		return err
 	}
@@ -156,6 +169,13 @@ func (m *mailMemory) ApplyWithReason(ctx context.Context, role model.Role, reque
 		return errMailInjected
 	}
 	return nil
+}
+
+func (m *mailMemory) ApplyWithoutOverflow(ctx context.Context, role model.Role, requestID, reason string, grants []inventory.Delta) error {
+	if m.full {
+		return inventory.ErrOverflow
+	}
+	return m.ApplyWithReason(ctx, role, requestID, reason, grants)
 }
 
 func newMailTest() (*Service, *mailMemory, model.Role) {

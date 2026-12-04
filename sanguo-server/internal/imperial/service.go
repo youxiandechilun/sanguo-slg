@@ -17,16 +17,20 @@ import (
 )
 
 type Service struct {
-	rules    *Rules
-	repo     Repository
-	teams    TeamSnapshots
-	accounts AccountProgress
-	assets   Ledger
-	mail     Mailbox
-	ids      IDGenerator
-	source   func() (string, *battle.RuleSet)
-	now      func() time.Time
-	events   model.EventRecorder
+	rules              *Rules
+	repo               Repository
+	teams              TeamSnapshots
+	accounts           AccountProgress
+	assets             Ledger
+	mail               Mailbox
+	ids                IDGenerator
+	source             func() (string, *battle.RuleSet)
+	now                func() time.Time
+	events             model.EventRecorder
+	worldAnalytics     model.WorldFactSink
+	applicationChanged func(context.Context, model.Role)
+	reportRetention    time.Duration
+	reportLimit        int
 }
 
 func NewService(rules *Rules, repo Repository, formations TeamSnapshots, accounts AccountProgress, assets Ledger, mailbox Mailbox,
@@ -36,6 +40,11 @@ func NewService(rules *Rules, repo Repository, formations TeamSnapshots, account
 
 func (s *Service) WithGameEvents(recorder model.EventRecorder) *Service {
 	s.events = recorder
+	return s
+}
+
+func (s *Service) WithWorldAnalytics(recorder model.WorldFactSink) *Service {
+	s.worldAnalytics = recorder
 	return s
 }
 
@@ -108,13 +117,13 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Re
 		}
 		return resultData(rows)
 	}
-	if cmd.Action == "status" || cmd.Action == "event" {
+	if cmd.Action == "status" || cmd.Action == "applications" {
+		return s.readLegion(ctx, role, cmd)
+	}
+	if cmd.Action == "event" {
 		a, err := s.accounts.Progress(ctx, role)
 		if err != nil {
 			return Result{}, err
-		}
-		if cmd.Action == "status" {
-			return s.legionStatus(ctx, a)
 		}
 		return s.eventStatus(ctx, a, s.now())
 	}
@@ -222,12 +231,6 @@ func (s *Service) IsOpen(ctx context.Context, role model.Role, now time.Time) (b
 	return ok && hasParticipant(entry, role.RoleID), nil
 }
 
-type clanView struct {
-	Legion  Legion     `json:"legion"`
-	Members []Member   `json:"members"`
-	Info    legionInfo `json:"info"`
-}
-
 func (s *Service) clan(ctx context.Context, p account.State) (Legion, []Member, error) {
 	if p.LegionID <= 0 {
 		return Legion{}, nil, ErrPermission
@@ -244,23 +247,6 @@ func (s *Service) clan(ctx context.Context, p account.State) (Legion, []Member, 
 		return l, nil, ErrConflict
 	}
 	return l, roster, nil
-}
-
-func (s *Service) legionStatus(ctx context.Context, p account.State) (Result, error) {
-	if p.LegionID <= 0 {
-		return resultData(struct {
-			Legion int64 `json:"legion_id"`
-		}{})
-	}
-	l, roster, err := s.clan(ctx, p)
-	if err != nil {
-		return Result{}, err
-	}
-	info, err := load[legionInfo](ctx, s.repo, l.ServerID, l.ID, "info")
-	if err != nil {
-		return Result{}, err
-	}
-	return resultData(clanView{l, roster, info})
 }
 
 func findMember(roster []Member, id int64) (Member, bool) {

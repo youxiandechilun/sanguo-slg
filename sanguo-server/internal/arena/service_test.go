@@ -2,10 +2,15 @@ package arena
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"sort"
+	"strings"
 	"testing"
 	"time"
 
@@ -15,17 +20,20 @@ import (
 	"sanguo-server/internal/growth"
 	"sanguo-server/internal/inventory"
 	"sanguo-server/internal/model"
+	"sanguo-server/internal/pkg/gamehttp"
 )
 
 type memoryArena struct {
-	seats     map[int64]Seat
-	receipts  map[string]testReceipt
-	days      map[int]DayRow
-	delivered map[int]bool
-	post      map[string]int64
-	ladder    Ladder
-	gold      int64
-	changed   func()
+	seats         map[int64]Seat
+	receipts      map[string]testReceipt
+	days          map[int]DayRow
+	delivered     map[int]bool
+	post          map[string]int64
+	ladder        Ladder
+	gold          int64
+	changed       func()
+	captureErrors map[formation.Mode]error
+	captures      []formation.Mode
 }
 
 type testReceipt struct {
@@ -121,7 +129,11 @@ func (m *memoryArena) EnqueueRanked(_ context.Context, r model.Role, id, _ strin
 	m.post[fmt.Sprintf("%d:%s", r.RoleID, id)] = d[0].Amount
 	return nil
 }
-func (m *memoryArena) Capture(_ context.Context, r model.Role, _ formation.Mode) (formation.Snapshot, error) {
+func (m *memoryArena) Capture(_ context.Context, r model.Role, mode formation.Mode) (formation.Snapshot, error) {
+	m.captures = append(m.captures, mode)
+	if err := m.captureErrors[mode]; err != nil {
+		return formation.Snapshot{}, err
+	}
 	if m.changed != nil {
 		m.changed()
 		m.changed = nil
@@ -172,6 +184,49 @@ func TestArenaCandidateRangesHistoryAndRules(t *testing.T) {
 	}
 }
 
+func TestArenaPracticeFallsBackToCampaignFormation(t *testing.T) {
+	storageError := errors.New("formation storage unavailable")
+	tests := []struct {
+		name        string
+		arenaErr    error
+		campaignErr error
+		status      int
+		code        int
+		captures    []formation.Mode
+	}{
+		{"arena preset missing", formation.ErrNotFound, nil, http.StatusOK, 0, []formation.Mode{formation.Arena, formation.PVE}},
+		{"arena preset not ready", formation.ErrNotReady, nil, http.StatusOK, 0, []formation.Mode{formation.Arena, formation.PVE}},
+		{"both presets missing", formation.ErrNotFound, formation.ErrNotFound, http.StatusConflict, 40961, []formation.Mode{formation.Arena, formation.PVE}},
+		{"campaign preset not ready", formation.ErrNotFound, formation.ErrNotReady, http.StatusConflict, 40961, []formation.Mode{formation.Arena, formation.PVE}},
+		{"arena storage failure", storageError, nil, http.StatusInternalServerError, 50061, []formation.Mode{formation.Arena}},
+		{"campaign storage failure", formation.ErrNotFound, storageError, http.StatusInternalServerError, 50061, []formation.Mode{formation.Arena, formation.PVE}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			s, m, _, role := arenaFixture(t)
+			m.captureErrors = map[formation.Mode]error{formation.Arena: tc.arenaErr, formation.PVE: tc.campaignErr}
+			mux := http.NewServeMux()
+			NewHandler(s).Register(mux, func(next http.HandlerFunc) http.HandlerFunc { return next })
+			request := httptest.NewRequest(http.MethodPost, "/api/game/v1/arena.practice", strings.NewReader(`{"request_id":"practice-fallback"}`))
+			response := httptest.NewRecorder()
+			mux.ServeHTTP(response, request.WithContext(gamehttp.WithRole(request.Context(), role)))
+			var envelope struct {
+				Code int    `json:"code"`
+				Data Result `json:"data"`
+			}
+			if err := json.Unmarshal(response.Body.Bytes(), &envelope); err != nil || response.Code != tc.status || envelope.Code != tc.code {
+				t.Fatalf("status=%d body=%s decode error=%v, want %d/%d", response.Code, response.Body, err, tc.status, tc.code)
+			}
+			if !slices.Equal(m.captures, tc.captures) {
+				t.Fatalf("captured %v, want %v", m.captures, tc.captures)
+			}
+			if tc.status == http.StatusOK && (!envelope.Data.Practice || envelope.Data.Replay == nil || len(m.seats) != 0) {
+				t.Fatal("practice did not return a replay without modifying the ranked ladder")
+			}
+		})
+	}
+}
+
 func TestArenaPracticeRankSwapRefreshAndFrozenMail(t *testing.T) {
 	ctx := context.Background()
 	s, m, now, actor := arenaFixture(t)
@@ -180,7 +235,7 @@ func TestArenaPracticeRankSwapRefreshAndFrozenMail(t *testing.T) {
 	defender := actor
 	defender.RoleID = 2
 	practice, err := s.Execute(ctx, actor, Command{Action: "practice", RequestID: "practice"})
-	if err != nil || !practice.Practice || practice.Replay == nil || len(m.seats) != 0 || m.gold != 0 {
+	if err != nil || !practice.Practice || practice.Replay == nil || practice.Presentation == nil || len(m.seats) != 0 || m.gold != 0 {
 		t.Fatalf("practice mutated ladder: %+v %v", practice, err)
 	}
 	m.ladder = Ladder{Tail: 2, StartedMS: now.Add(-time.Hour).UnixMilli()}
@@ -195,12 +250,12 @@ func TestArenaPracticeRankSwapRefreshAndFrozenMail(t *testing.T) {
 	}
 	m.changed = func() { other := m.seats[2]; other.Revision++; m.seats[2] = other }
 	stale, err := s.Execute(ctx, actor, Command{Action: "challenge", RequestID: "stale", Target: 2})
-	if err != nil || !stale.Stale || stale.Remaining != 5 {
+	if err != nil || !stale.Stale || stale.Remaining != 5 || stale.Presentation == nil {
 		t.Fatalf("stale battle %+v %v", stale, err)
 	}
 	request := Command{Action: "challenge", RequestID: "swap", Target: 2}
 	won, err := s.Execute(ctx, actor, request)
-	if err != nil || won.Replay == nil || won.Replay.WinnerSide != 0 || won.Seat.Rank != 1 || won.Remaining != 4 ||
+	if err != nil || won.Replay == nil || won.Presentation == nil || won.Replay.WinnerSide != 0 || won.Seat.Rank != 1 || won.Remaining != 4 ||
 		m.seats[2].Rank != 2 || m.gold != 100 {
 		t.Fatalf("rank swap %+v def %+v gold=%d err=%v", won, m.seats[2], m.gold, err)
 	}

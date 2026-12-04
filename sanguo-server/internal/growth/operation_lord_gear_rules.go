@@ -70,7 +70,7 @@ func (r *OperationRules) lordEquipment(s *OperationState, req OperationRequest, 
 	}
 	*path = target
 	opMap(&s.Account.LordEquipment)[req.Slot] = piece
-	plan := OperationPlan{Costs: costs}
+	plan := OperationPlan{Costs: costs, TargetRank: target}
 	adjustEquipmentCopper(s, r, &plan)
 	return plan, nil
 }
@@ -130,7 +130,7 @@ func (r *OperationRules) banner(s *OperationState, req OperationRequest, _ opMod
 		return OperationPlan{}, err
 	}
 	s.Account.BannerStars = target
-	return OperationPlan{Costs: costs}, nil
+	return OperationPlan{Costs: costs, TargetRank: target}, nil
 }
 
 func (r *OperationRules) soul(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {

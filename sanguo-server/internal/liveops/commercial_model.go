@@ -33,7 +33,7 @@ type CommercialRoster interface {
 	GrantGenerals(context.Context, model.Role, string, int, int64) error
 }
 type CommercialMail interface {
-	Enqueue(context.Context, model.Role, string, string, []inventory.Delta) error
+	EnqueuePurchase(context.Context, model.Role, string, string, []inventory.Delta) error
 	EnqueueRanked(context.Context, model.Role, string, string, []inventory.Delta) error
 }
 
@@ -135,6 +135,7 @@ type CommercialRepository interface {
 	InsertOrder(context.Context, paymentRow) error
 	RefundOrder(context.Context, paymentRow) error
 	CardOrders(context.Context, model.Role) ([]paymentRow, error)
+	PaidEntitlements(context.Context, model.Role, time.Time, time.Time) (map[string]bool, error)
 	RecentPaidDays(context.Context, model.Role, time.Time, time.Time) (map[string]int64, error)
 	FirstRechargeFollowups(context.Context, int64, int64, int) ([]model.Role, error)
 	Bucket(context.Context, model.Role, string, string) (int64, error)

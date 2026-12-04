@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using Sanguo.BattlePlayer;
 using Sanguo.Domains.Shared;
 using Sanguo.Network;
+using Sanguo.Pve;
 
 namespace Sanguo.Arena
 {
@@ -29,8 +30,10 @@ namespace Sanguo.Arena
         [JsonProperty("next_refresh_at")] public DateTimeOffset? NextRefreshAt { get; private set; }
         [JsonProperty("history_gold")] public long HistoryGold { get; private set; }
         [JsonProperty("practice")] public bool Practice { get; private set; }
+        [JsonProperty("spar_request_id")] public string SparRequestId { get; private set; }
         [JsonProperty("stale")] public bool Stale { get; private set; }
         [JsonProperty("replay")] public BattleReplay Replay { get; private set; }
+        [JsonProperty("presentation")] public BattlePresentation Presentation { get; private set; }
 
         [JsonProperty("candidates")]
         public IReadOnlyList<ArenaSeat> Candidates

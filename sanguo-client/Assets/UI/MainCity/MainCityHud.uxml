@@ -2,6 +2,7 @@
     <ui:Style src="../Theme/SanguoTheme.uss" />
     <ui:Style src="MainCityHud.uss" />
     <ui:Style src="../Generals/GeneralsUi.uss" />
+    <ui:Style src="../PlayerHub/Profile/Resources/SanguoProfileFrameArt.uss" />
 
     <ui:VisualElement name="mainCityHudRoot" class="sg-root" picking-mode="Ignore">
         <!-- 主城战场粗粝烟熏暗角氛围罩（不阻挡地图点击） -->
@@ -78,6 +79,7 @@
                 <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
                 <ui:VisualElement class="sg-icon-art mc-icon-shop" picking-mode="Ignore" />
                 <ui:Label text="商城" class="sg-gold-calligraphy sg-icon-label" picking-mode="Ignore" />
+                <ui:VisualElement name="shopRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
             </ui:Button>
             <ui:Button name="btnLegion" class="sg-hud-icon-btn mc-bottom-item">
                 <ui:VisualElement class="sg-icon-ink" picking-mode="Ignore" />
@@ -106,6 +108,7 @@
             </ui:VisualElement>
             <ui:Button name="chatOpenBtn" class="mc-chat-btn">
                 <ui:Label text="聊天" class="sg-gold-calligraphy mc-chat-btn-label" picking-mode="Ignore" />
+                <ui:VisualElement name="chatRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
             </ui:Button>
         </ui:VisualElement>
 
@@ -164,177 +167,304 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- 武将第 2 层：具体武将养成详情（点将大舞台 + 6 装备槽 + 右侧暖棕战国卷轴养成面板） -->
-            <ui:VisualElement name="generalsLayer2Detail" class="sg-subpage-layer sg-hidden" picking-mode="Position">
-                <ui:VisualElement class="gen-detail-stage" picking-mode="Ignore">
-                    <ui:Button name="detailPrevHeroBtn" text="&lt;" class="gen-nav-arrow gen-nav-prev" />
-                    <ui:Button name="detailNextHeroBtn" text="&gt;" class="gen-nav-arrow gen-nav-next" />
+            <!-- 武将第 2 层：居中双栏 3D 暗古铜大框 + 左右对称 6+6 双翼书签 + 左右切将箭头 -->
+            <ui:VisualElement name="generalsLayer2Detail" class="gen-d2-layer sg-hidden" picking-mode="Position">
+                <ui:VisualElement class="gen-d2-shell" picking-mode="Ignore">
+                    <!-- 最左侧切换上一位武将箭头 -->
+                    <ui:Button name="detailPrevHeroBtn" text="&lt;" class="gen-d2-nav-arrow gen-d2-nav-prev" />
 
-                    <ui:VisualElement name="detailHeroPortrait" class="gen-stage-hero-portrait gen-portrait-spear" picking-mode="Ignore" />
-
-                    <!-- 左侧 3 装备槽 -->
-                    <ui:VisualElement class="gen-equip-col gen-equip-col-left" picking-mode="Ignore">
-                        <ui:Button name="equipHelmSlotBtn" class="gen-equip-slot">
-                            <ui:Label text="头盔" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="盔" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label text="龙鳞战盔" class="gen-equip-slot-name" picking-mode="Ignore" />
+                    <!-- 左翼 5 枚深度养成与重生书签（与右翼 5 枚严格对称） -->
+                    <ui:VisualElement class="gen-d2-wing-col gen-d2-wing-left" picking-mode="Ignore">
+                        <ui:Button name="detailTabAwaken" text="进阶" class="gen-d2-wing-btn gen-d2-wing-btn-left" />
+                        <ui:Button name="detailTabJade" text="灵玉" class="gen-d2-wing-btn gen-d2-wing-btn-left">
+                            <ui:VisualElement name="detailJadeRedDot" class="gen-d2-wing-reddot" picking-mode="Ignore" />
                         </ui:Button>
-                        <ui:Button name="equipArmorSlotBtn" class="gen-equip-slot">
-                            <ui:Label text="战甲" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="甲" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label text="玄铁明光铠" class="gen-equip-slot-name" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button name="equipBootsSlotBtn" class="gen-equip-slot">
-                            <ui:Label text="战靴" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="靴" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label text="踏云铁靴" class="gen-equip-slot-name" picking-mode="Ignore" />
-                        </ui:Button>
+                        <ui:Button name="detailTabWeapon" text="神器" class="gen-d2-wing-btn gen-d2-wing-btn-left" />
+                        <ui:Button name="detailTabSeal" text="将印" class="gen-d2-wing-btn gen-d2-wing-btn-left" />
+                        <ui:Button name="detailTabRebirth" text="重生" class="gen-d2-wing-btn gen-d2-wing-btn-left" />
                     </ui:VisualElement>
 
-                    <!-- 右侧 3 神兵/坐骑/兵法槽 -->
-                    <ui:VisualElement class="gen-equip-col gen-equip-col-right" picking-mode="Ignore">
-                        <ui:Button name="equipWeaponSlotBtn" class="gen-equip-slot gen-equip-slot-weapon">
-                            <ui:Label text="专属神兵" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="兵" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label name="equipWeaponSlotName" text="龙胆亮银枪" class="gen-equip-slot-name" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button name="equipHorseSlotBtn" class="gen-equip-slot">
-                            <ui:Label text="坐骑" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="驹" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label text="照夜玉狮子" class="gen-equip-slot-name" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Button name="equipSealSlotBtn" class="gen-equip-slot">
-                            <ui:Label text="兵法" class="gen-equip-slot-tag" picking-mode="Ignore" />
-                            <ui:Label text="印" class="sg-gold-calligraphy gen-equip-slot-glyph" picking-mode="Ignore" />
-                            <ui:Label text="孙子兵法" class="gen-equip-slot-name" picking-mode="Ignore" />
-                        </ui:Button>
-                    </ui:VisualElement>
+                    <!-- 居中双栏 3D 暗古铜大外框 -->
+                    <ui:VisualElement class="gen-d2-center-frame" picking-mode="Position">
+                        <!-- 居中左栏：固定名将档案卡（动态立绘占位 + 点击直出全属性档案 + 阵营/5竖星 + 竖排铭牌/资质 + 战力四维 + 已上阵印章） -->
+                        <ui:VisualElement class="gen-d2-hero-card" picking-mode="Position">
+                            <!-- 封面点击热区（点击任意封面位置立刻打开武将介绍与全属性档案弹窗；后续无缝替换为 Live2D / Spine 动态立绘） -->
+                            <ui:Button name="btnHeroPortraitInspect" class="gen-d2-portrait-hit">
+                                <ui:VisualElement name="detailHeroPortrait" class="gen-d2-hero-portrait gen-d2-hero-placeholder" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-placeholder-center" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-placeholder-emblem" picking-mode="Ignore" />
+                                        <ui:Label text="动态立绘占位" class="gen-d2-placeholder-title" picking-mode="Ignore" />
+                                        <ui:Label text="后续替换为动态武将形象" class="gen-d2-placeholder-sub" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement class="gen-d2-hero-vignette" picking-mode="Ignore" />
+                                <ui:VisualElement class="gen-d2-inspect-bar" picking-mode="Ignore">
+                                    <ui:Label text="点击封面查看武将介绍与全部属性" class="gen-d2-inspect-bar-text" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:Button>
 
-                    <!-- 名将脚下信息座 -->
-                    <ui:VisualElement class="gen-stage-nameplate" picking-mode="Ignore">
-                        <ui:VisualElement class="gen-stage-name-row" picking-mode="Ignore">
-                            <ui:Label name="detailQualityBadge" text="至尊" class="gen-stage-quality" picking-mode="Ignore" />
-                            <ui:Label name="detailNameLabel" text="龙胆-赵云" class="sg-gold-calligraphy gen-stage-name" picking-mode="Ignore" />
-                            <ui:Label name="detailTroopChip" text="枪兵" class="gen-stage-chip" picking-mode="Ignore" />
-                            <ui:Label name="detailFactionChip" text="蜀阵营" class="gen-stage-chip" picking-mode="Ignore" />
+                            <!-- 左上：阵营圆徽 + 5 颗竖排暗金星 -->
+                            <ui:VisualElement class="gen-d2-left-overlay" picking-mode="Ignore">
+                                <ui:Label name="detailFactionBadge" text="魏" class="gen-d2-faction-badge" picking-mode="Ignore" />
+                                <ui:VisualElement name="detailStarCol" class="gen-d2-star-col" picking-mode="Ignore" />
+                            </ui:VisualElement>
+
+                            <!-- 右上：竖排资质 + 竖排武将名称与进阶铭牌 -->
+                            <ui:VisualElement class="gen-d2-right-overlay" picking-mode="Ignore">
+                                <ui:VisualElement class="gen-d2-apt-col" picking-mode="Ignore">
+                                    <ui:Label text="资&#10;质" class="gen-d2-apt-title" picking-mode="Ignore" />
+                                    <ui:Label name="detailAptNum" text="22" class="gen-d2-apt-val" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="gen-d2-name-plaque" picking-mode="Ignore">
+                                    <ui:Label name="detailNameVertical" text="魏&#10;武&#10;吞&#10;天&#10;-&#10;曹&#10;操&#10;+6" class="gen-d2-name-vert-text" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- 底部信息区：战力 + 2x2 四维属性 + 右下圆形已上阵印章 -->
+                            <ui:VisualElement class="gen-d2-card-footer" picking-mode="Ignore">
+                                <ui:Label name="detailPowerLabel" text="战斗力: 3494万" class="gen-d2-card-power" picking-mode="Ignore" />
+                                <ui:VisualElement class="gen-d2-card-divider" picking-mode="Ignore" />
+                                <ui:VisualElement class="gen-d2-card-bottom-row" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-stats-2x2" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-stat-pair" picking-mode="Ignore">
+                                            <ui:Label name="cardStatAtk" text="攻: 46.1万" class="gen-d2-stat-item" picking-mode="Ignore" />
+                                            <ui:Label name="cardStatDef" text="防: 30.2万" class="gen-d2-stat-item" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="gen-d2-stat-pair" picking-mode="Ignore">
+                                            <ui:Label name="cardStatHp" text="血: 268万" class="gen-d2-stat-item" picking-mode="Ignore" />
+                                            <ui:Label name="cardStatSpd" text="速: 185" class="gen-d2-stat-item" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:Button name="btnGeneralDeploy" text="已上阵" class="gen-d2-deploy-seal" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
                         </ui:VisualElement>
-                        <ui:VisualElement class="gen-stage-power-row" picking-mode="Ignore">
-                            <ui:Label name="detailPowerLabel" text="单将战力: 186.4万" class="gen-stage-power-text" picking-mode="Ignore" />
-                            <ui:Label name="detailCultLabel" text="觉醒 6/15阶  神兵 +4" class="gen-stage-cult-text" picking-mode="Ignore" />
+
+                        <!-- 居中右栏：动态养成内容主区 -->
+                        <ui:VisualElement class="gen-d2-right-pane" picking-mode="Position">
+                            <!-- 顶部六边形标题铭牌 + 右上帮助按钮 -->
+                            <ui:VisualElement class="gen-d2-pane-header" picking-mode="Ignore">
+                                <ui:VisualElement class="gen-d2-hex-title-bg" picking-mode="Ignore">
+                                    <ui:Label name="detailPaneTitle" text="武将养成" class="gen-d2-hex-title-text" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:Button name="detailHelpBtn" text="?" class="gen-d2-help-btn" />
+                            </ui:VisualElement>
+
+                            <!-- 页签 1（默认）：武将养成（升级 + 技能升级 + 升星 三合一首页！） -->
+                            <ui:VisualElement name="detailPaneStats" class="gen-d2-tab-content" picking-mode="Ignore">
+                                <!-- 区块 1：等级升级（单按钮直显经验书消耗，一键爽点升级） -->
+                                <ui:VisualElement class="gen-d2-recess-box gen-d2-box-compact gen-d2-lv-row" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-box-left" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-title-line" picking-mode="Ignore">
+                                            <ui:Label text="等级" class="gen-d2-box-title" picking-mode="Ignore" />
+                                            <ui:Label name="statsNextPowerHint" text="消耗经验书直接升级" class="gen-d2-lv-hint" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="gen-d2-lv-bar-track" picking-mode="Ignore">
+                                            <ui:VisualElement name="statsLvBarFill" class="gen-d2-lv-bar-fill" picking-mode="Ignore" />
+                                            <ui:Label name="statsLvLabel" text="Lv.100 / 200" class="gen-d2-lv-bar-text" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:Button name="btnGeneralLevelUp1" class="gen-d2-gold-btn gen-d2-lv-single-btn">
+                                        <ui:VisualElement class="gen-d2-btn-cost-line" picking-mode="Ignore">
+                                            <ui:VisualElement class="gen-d2-btn-cost-ic gen-d2-ic-expbook" picking-mode="Ignore" />
+                                            <ui:Label name="statsExpBookCost" text="x180" class="gen-d2-btn-cost-val" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:Label name="statsLevelUpBtnText" text="升级" class="gen-d2-btn-main-txt" picking-mode="Ignore" />
+                                    </ui:Button>
+                                </ui:VisualElement>
+
+                                <!-- 区块 2：技能升级区（被动 + 大招直接带等级圆徽与绿色+号，底部配一键升级） -->
+                                <ui:VisualElement class="gen-d2-skill-panel" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-mini-header" picking-mode="Ignore">
+                                        <ui:Label text="技能" class="gen-d2-mini-header-text" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-skill-cards-row" picking-mode="Ignore">
+                                        <ui:Button name="btnUpgradePassiveSkill" class="gen-d2-skill-slot-card">
+                                            <ui:VisualElement class="gen-d2-skill-icon-wrap" picking-mode="Ignore">
+                                                <ui:VisualElement class="gen-d2-skill-icon gen-d2-ic-skill1" picking-mode="Ignore" />
+                                                <ui:Label name="skillPassiveLvBadge" text="8" class="gen-d2-skill-lv-circle" picking-mode="Ignore" />
+                                                <ui:Label name="skillPassivePlusBadge" text="+" class="gen-d2-skill-plus-badge" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="gen-d2-skill-meta" picking-mode="Ignore">
+                                                <ui:Label name="skillPassiveTitle" text="被动: 军阵守护" class="gen-d2-skill-name-sm" picking-mode="Ignore" />
+                                                <ui:Label name="skillPassiveSub" text="点击图标升级 (Lv.8/15)" class="gen-d2-skill-desc-sm" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:Button>
+                                        <ui:Button name="btnUpgradeUltSkill" class="gen-d2-skill-slot-card">
+                                            <ui:VisualElement class="gen-d2-skill-icon-wrap" picking-mode="Ignore">
+                                                <ui:VisualElement class="gen-d2-skill-icon gen-d2-ic-skill2" picking-mode="Ignore" />
+                                                <ui:Label name="skillUltLvBadge" text="8" class="gen-d2-skill-lv-circle" picking-mode="Ignore" />
+                                                <ui:Label name="skillUltPlusBadge" text="+" class="gen-d2-skill-plus-badge" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                            <ui:VisualElement class="gen-d2-skill-meta" picking-mode="Ignore">
+                                                <ui:Label name="skillUltTitle" text="大招: 破阵一击" class="gen-d2-skill-name-sm" picking-mode="Ignore" />
+                                                <ui:Label name="skillUltSub" text="点击图标升级 (Lv.8/15)" class="gen-d2-skill-desc-sm" picking-mode="Ignore" />
+                                            </ui:VisualElement>
+                                        </ui:Button>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-skill-footer" picking-mode="Ignore">
+                                        <ui:Button name="btnOneKeySkillUpgrade" text="一键升级" class="gen-d2-gold-btn gen-d2-skill-act-btn" />
+                                        <ui:Label name="skillCostHint" text="升级消耗武将秘籍与铜钱，上限 Lv.15" class="gen-d2-skill-hint-right" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+
+                                <!-- 区块 3：底栏本体碎片升星条（完全契合参考图底条节奏） -->
+                                <ui:VisualElement class="gen-d2-star-bar-row" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-star-progress-pill" picking-mode="Ignore">
+                                        <ui:VisualElement name="starBarFill" class="gen-d2-star-pill-fill" picking-mode="Ignore" />
+                                        <ui:Label name="starBarStatusText" text="本体碎片: 160 / 150 (可升至 5星)" class="gen-d2-star-pill-text" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:Button name="btnGeneralStarUp" text="升星" class="gen-d2-gold-btn gen-d2-star-btn" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- 页签（左翼 1）：武将觉醒左右对比卡（参考图 6） + 神将突破 -->
+                            <ui:VisualElement name="detailPaneAwaken" class="gen-d2-tab-content sg-hidden" picking-mode="Ignore">
+                                <ui:VisualElement class="gen-d2-awaken-panel" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-awaken-compare-row" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-awaken-box" picking-mode="Ignore">
+                                            <ui:Label name="awakenStageLabel" text="当前等级: 0" class="gen-d2-awaken-lv-cur" picking-mode="Ignore" />
+                                            <ui:Label name="awakenCurBonusLabel" text="兵力 +0%&#10;攻击 +0&#10;防御 +0&#10;全属性倍率 x1.00" class="gen-d2-awaken-stat-cur" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:Label text="&gt;" class="gen-d2-awaken-arrow" picking-mode="Ignore" />
+                                        <ui:VisualElement class="gen-d2-awaken-box gen-d2-awaken-box-next" picking-mode="Ignore">
+                                            <ui:Label name="awakenNextStageLabel" text="觉醒等级: 1" class="gen-d2-awaken-lv-next" picking-mode="Ignore" />
+                                            <ui:Label name="awakenNextBonusLabel" text="兵力 +25%&#10;攻击 +1500&#10;防御 +750&#10;全属性倍率 x1.25" class="gen-d2-awaken-stat-next" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-bar-track gen-d2-awaken-bar" picking-mode="Ignore">
+                                        <ui:VisualElement name="awakenBarFill" class="gen-d2-bar-fill" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-awaken-foot-row" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-awaken-foot-left" picking-mode="Ignore">
+                                            <ui:Label name="awakenCostLabel" text="消耗无双石与铜钱，放大全属性倍率。" class="gen-d2-sub-hint" picking-mode="Ignore" />
+                                            <ui:Label name="awakenStoneExchangeQuote" text="" class="gen-d2-sub-hint sg-hidden" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="gen-d2-box-actions" picking-mode="Ignore">
+                                            <ui:Button name="btnGeneralAwaken" text="觉醒晋级" class="gen-d2-gold-btn" />
+                                            <ui:Button name="btnAwakenStoneExchange" text="兑换无双石" class="gen-d2-bronze-btn gen-d2-btn-gap sg-hidden" />
+                                            <ui:Button name="btnConfirmAwakenStoneExchange" text="确认兑换" class="gen-d2-gold-btn gen-d2-btn-gap sg-hidden" />
+                                            <ui:Button name="btnCancelAwakenStoneExchange" text="取消" class="gen-d2-bronze-btn gen-d2-btn-gap sg-hidden" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+
+                                <ui:VisualElement class="gen-d2-recess-box gen-d2-box-compact" picking-mode="Ignore">
+                                    <ui:VisualElement class="gen-d2-box-left" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-title-line" picking-mode="Ignore">
+                                            <ui:Label text="晋升等级" class="gen-d2-box-title" picking-mode="Ignore" />
+                                            <ui:Label name="divineStageLabel" text="0 / 18 阶" class="gen-d2-box-val-gold" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="gen-d2-bar-track" picking-mode="Ignore">
+                                            <ui:VisualElement name="divineBarFill" class="gen-d2-bar-fill" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:Label name="divineBonusDesc" text="属性加成已并入觉醒属性中，消耗突破丹晋升。" class="gen-d2-sub-hint" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-box-actions" picking-mode="Ignore">
+                                        <ui:Button name="btnGeneralDivine" text="神将突破" class="gen-d2-bronze-btn" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- 页签（左翼 3）：自带本命神器（36 阶 x 10 级外观演进） -->
+                            <ui:VisualElement name="detailPaneWeapon" class="gen-d2-tab-content sg-hidden" picking-mode="Ignore">
+                                <ui:VisualElement class="gen-d2-evo-card" picking-mode="Ignore">
+                                    <ui:Label name="weaponNameLabel" text="本命神兵" class="gen-d2-evo-title" picking-mode="Ignore" />
+                                    <ui:VisualElement class="gen-d2-evo-compare" picking-mode="Ignore">
+                                        <ui:VisualElement class="gen-d2-evo-slot" picking-mode="Ignore">
+                                            <ui:VisualElement class="gen-d2-evo-img gen-d2-ic-evo-cur" picking-mode="Ignore" />
+                                            <ui:Label name="weaponCurStageText" text="18阶 8级" class="gen-d2-evo-caption" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                        <ui:Label text="&gt;&gt;" class="gen-d2-evo-arrow" picking-mode="Ignore" />
+                                        <ui:VisualElement class="gen-d2-evo-slot" picking-mode="Ignore">
+                                            <ui:VisualElement class="gen-d2-evo-img gen-d2-ic-evo-next" picking-mode="Ignore" />
+                                            <ui:Label name="weaponNextStageText" text="19阶外观进化" class="gen-d2-evo-caption-gold" picking-mode="Ignore" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                    <ui:VisualElement class="gen-d2-evo-bar-track" picking-mode="Ignore">
+                                        <ui:VisualElement name="weaponEvoBarFill" class="gen-d2-evo-bar-fill" picking-mode="Ignore" />
+                                        <ui:Label name="weaponLevelLabel" text="当前 18阶 8/10级 (满10级外观进化)" class="gen-d2-evo-bar-text" picking-mode="Ignore" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:Label name="weaponBonusDesc" text="武将天生自带本命神兵，无需收集穿脱，最高 36阶 10级。" class="gen-d2-sub-hint" picking-mode="Ignore" />
+                                <ui:Label name="weaponCostLabel" text="强化消耗: 锻造石 x30  铜钱 x18,500" class="gen-d2-sub-hint" picking-mode="Ignore" />
+                                <ui:VisualElement class="gen-d2-bottom-btn-row" picking-mode="Ignore">
+                                    <ui:Button name="btnGeneralForgeWeapon" text="强化1级" class="gen-d2-bronze-btn gen-d2-wide-btn" />
+                                    <ui:Button name="btnGeneralForgeWeaponStage" text="一键升阶" class="gen-d2-gold-btn gen-d2-wide-btn" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- 动态内容区（承接 升星 / 自带战装36阶 / 技能 / 自由锦囊换装 / 羁绊 / 自带灵玉36阶 / 自带将印36阶 / 天赋 / 重生继承） -->
+                            <ui:VisualElement name="detailPaneDynamic" class="gen-d2-tab-content sg-hidden" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- 右翼 5 枚高频核心养成书签（养成含升级/技能/升星，战装含四件套+锦囊） -->
+                    <ui:VisualElement class="gen-d2-wing-col gen-d2-wing-right" picking-mode="Ignore">
+                        <ui:Button name="detailTabStats" text="养成" class="gen-d2-wing-btn gen-d2-wing-btn-right gen-d2-wing-active-right" />
+                        <ui:Button name="detailTabGear" text="战装" class="gen-d2-wing-btn gen-d2-wing-btn-right" />
+                        <ui:Button name="detailTabPotential" text="潜力" class="gen-d2-wing-btn gen-d2-wing-btn-right" />
+                        <ui:Button name="detailTabTalent" text="天赋" class="gen-d2-wing-btn gen-d2-wing-btn-right" />
+                        <ui:Button name="detailTabBond" text="羁绊" class="gen-d2-wing-btn gen-d2-wing-btn-right" />
+                    </ui:VisualElement>
+
+                    <!-- 最右侧切换下一位武将箭头 -->
+                    <ui:Button name="detailNextHeroBtn" text="&gt;" class="gen-d2-nav-arrow gen-d2-nav-next" />
+                </ui:VisualElement>
+
+                <!-- 横屏自由锦囊选择弹窗（4 列宽幅网格，顶条标注已佩戴武将，支持无损顶替换装） -->
+                <ui:VisualElement name="detailStratagemModal" class="gen-d2-modal-overlay sg-hidden" picking-mode="Position">
+                    <ui:VisualElement class="gen-d2-modal-window gen-d2-stratagem-window" picking-mode="Position">
+                        <ui:VisualElement class="gen-d2-modal-header" picking-mode="Ignore">
+                            <ui:VisualElement class="gen-d2-hex-title-bg" picking-mode="Ignore">
+                                <ui:Label text="自由锦囊" class="gen-d2-hex-title-text" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button name="btnCloseStratagemModal" text="X" class="gen-d2-modal-close-btn" />
+                        </ui:VisualElement>
+                        <ui:ScrollView name="stratagemModalScroll" class="gen-d2-stratagem-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                            <ui:VisualElement name="stratagemModalGrid" class="gen-d2-stratagem-grid" picking-mode="Ignore" />
+                        </ui:ScrollView>
+                        <ui:VisualElement class="gen-d2-stratagem-footer" picking-mode="Ignore">
+                            <ui:VisualElement class="gen-d2-stratagem-footer-info" picking-mode="Ignore">
+                                <ui:Label name="stratagemPreviewTitle" text="请选择要佩戴的自由锦囊" class="gen-d2-stratagem-preview-title" picking-mode="Ignore" />
+                                <ui:Label name="stratagemPreviewDesc" text="全武将唯一收集装卸战术位，点击已被其他武将佩戴的锦囊可直接无损换装。" class="gen-d2-stratagem-preview-desc" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="gen-d2-stratagem-footer-acts" picking-mode="Ignore">
+                                <ui:Button name="btnStratagemUnequip" text="卸下" class="gen-d2-bronze-btn gen-d2-modal-act-btn sg-hidden" />
+                                <ui:Button name="btnStratagemConfirm" text="佩戴" class="gen-d2-gold-btn gen-d2-modal-act-btn" />
+                            </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
 
-                <!-- 右侧浅暖棕战国卷轴养成区 + 最右外挂竖排页签 -->
-                <ui:VisualElement class="gen-detail-right-shell" picking-mode="Ignore">
-                    <ui:VisualElement class="gen-detail-scroll-panel" picking-mode="Position">
-                        <!-- 页签 1：属性养成 -->
-                        <ui:VisualElement name="detailPaneStats" class="gen-tab-pane" picking-mode="Ignore">
-                            <ui:VisualElement picking-mode="Ignore">
-                                <ui:VisualElement class="gen-pane-section" picking-mode="Ignore">
-                                    <ui:VisualElement class="gen-pane-title-row" picking-mode="Ignore">
-                                        <ui:Label name="statsLvLabel" text="等级 Lv.120 / 200" class="sg-gold-calligraphy gen-pane-title" picking-mode="Ignore" />
-                                        <ui:Label name="statsAptLabel" text="资质 18" class="gen-pane-sub" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="gen-progress-track" picking-mode="Ignore">
-                                        <ui:VisualElement name="statsLvBarFill" class="gen-progress-fill" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-
-                                <ui:VisualElement class="gen-stats-grid" picking-mode="Ignore">
-                                    <ui:VisualElement class="gen-stat-card" picking-mode="Ignore">
-                                        <ui:Label text="生命" class="gen-stat-label" picking-mode="Ignore" />
-                                        <ui:Label name="statHpVal" text="184,520" class="gen-stat-val" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="gen-stat-card" picking-mode="Ignore">
-                                        <ui:Label text="攻击" class="gen-stat-label" picking-mode="Ignore" />
-                                        <ui:Label name="statAtkVal" text="32,860" class="gen-stat-val" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="gen-stat-card" picking-mode="Ignore">
-                                        <ui:Label text="防御" class="gen-stat-label" picking-mode="Ignore" />
-                                        <ui:Label name="statDefVal" text="16,420" class="gen-stat-val" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:VisualElement class="gen-stat-card" picking-mode="Ignore">
-                                        <ui:Label text="速度" class="gen-stat-label" picking-mode="Ignore" />
-                                        <ui:Label name="statSpdVal" text="452" class="gen-stat-val" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                </ui:VisualElement>
-
-                                <ui:VisualElement class="gen-pane-section" picking-mode="Ignore">
-                                    <ui:Label text="将领武技" class="sg-gold-calligraphy gen-pane-title" picking-mode="Ignore" />
-                                    <ui:Label name="statsPreviewPassive" text="被动技: 一身是胆" class="gen-skill-desc" picking-mode="Ignore" />
-                                    <ui:Label name="statsPreviewUlt" text="必杀技: 七进七出 (210% - 320%)" class="gen-skill-desc" picking-mode="Ignore" />
-                                </ui:VisualElement>
+                <!-- 横屏自带战装 36 阶外观演进 & 精炼/洗练详情浮层 -->
+                <ui:VisualElement name="detailGearEvoModal" class="gen-d2-modal-overlay sg-hidden" picking-mode="Position">
+                    <ui:VisualElement class="gen-d2-modal-window gen-d2-gearevo-window" picking-mode="Position">
+                        <ui:VisualElement class="gen-d2-modal-header" picking-mode="Ignore">
+                            <ui:VisualElement class="gen-d2-hex-title-bg" picking-mode="Ignore">
+                                <ui:Label name="gearEvoModalTitle" text="自带武器 - 36阶演进" class="gen-d2-hex-title-text" picking-mode="Ignore" />
                             </ui:VisualElement>
-
-                            <ui:VisualElement picking-mode="Ignore">
-                                <ui:Label name="statsUpgradeCost" text="下次升级消耗铜钱: 274,800" class="gen-cost-line" picking-mode="Ignore" />
-                                <ui:VisualElement class="gen-action-row" picking-mode="Ignore">
-                                    <ui:Button name="btnGeneralLevelUp1" text="升级" class="sg-btn-crimson gen-action-btn" />
-                                    <ui:Button name="btnGeneralLevelUp5" text="连升5级" class="sg-btn-crimson gen-action-btn" />
-                                    <ui:Button name="btnGeneralDeploy" text="撤下阵位" class="sg-btn-bronze gen-action-btn" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
+                            <ui:Button name="btnCloseGearEvoModal" text="X" class="gen-d2-modal-close-btn" />
                         </ui:VisualElement>
-
-                        <!-- 页签 2：武技详情 -->
-                        <ui:VisualElement name="detailPaneSkills" class="gen-tab-pane sg-hidden" picking-mode="Ignore">
-                            <ui:VisualElement picking-mode="Ignore">
-                                <ui:VisualElement class="gen-skill-card" picking-mode="Ignore">
-                                    <ui:VisualElement class="gen-skill-head" picking-mode="Ignore">
-                                        <ui:Label name="skillPassiveName" text="一身是胆" class="sg-gold-calligraphy gen-skill-name" picking-mode="Ignore" />
-                                        <ui:Label text="被动技" class="gen-skill-type" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:Label name="skillPassiveDesc" text="专属军阵被动。" class="gen-skill-desc" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:VisualElement class="gen-skill-card" picking-mode="Ignore">
-                                    <ui:VisualElement class="gen-skill-head" picking-mode="Ignore">
-                                        <ui:Label name="skillUltName" text="七进七出" class="sg-gold-calligraphy gen-skill-name" picking-mode="Ignore" />
-                                        <ui:Label text="必杀绝技" class="gen-skill-type" picking-mode="Ignore" />
-                                    </ui:VisualElement>
-                                    <ui:Label name="skillUltDesc" text="强力必杀技能。" class="gen-skill-desc" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:Label text="提示: 提升武将觉醒阶数可同步放大被动与必杀伤害倍率" class="gen-cost-line" picking-mode="Ignore" />
-                        </ui:VisualElement>
-
-                        <!-- 页签 3：觉醒突破 -->
-                        <ui:VisualElement name="detailPaneAwaken" class="gen-tab-pane sg-hidden" picking-mode="Ignore">
-                            <ui:VisualElement class="gen-pane-section" picking-mode="Ignore">
-                                <ui:Label name="awakenStageLabel" text="当前觉醒: 6 / 15 阶" class="sg-gold-calligraphy gen-pane-title" picking-mode="Ignore" />
-                                <ui:Label name="awakenBonusDesc" text="觉醒突破大幅放大生命、攻击、防御与技能威力。" class="gen-skill-desc" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore">
-                                <ui:Label name="awakenCostLabel" text="突破消耗铜钱: 560,000" class="gen-cost-line" picking-mode="Ignore" />
-                                <ui:VisualElement class="gen-action-row" picking-mode="Ignore">
-                                    <ui:Button name="btnGeneralAwaken" text="觉醒突破" class="sg-btn-crimson gen-action-btn" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                        </ui:VisualElement>
-
-                        <!-- 页签 4：专属神兵 -->
-                        <ui:VisualElement name="detailPaneWeapon" class="gen-tab-pane sg-hidden" picking-mode="Ignore">
-                            <ui:VisualElement class="gen-pane-section" picking-mode="Ignore">
-                                <ui:VisualElement class="gen-pane-title-row" picking-mode="Ignore">
-                                    <ui:Label name="weaponNameLabel" text="龙胆亮银枪" class="sg-gold-calligraphy gen-pane-title" picking-mode="Ignore" />
-                                    <ui:Label name="weaponLevelLabel" text="锻造阶级: +4 / 10" class="gen-pane-sub" picking-mode="Ignore" />
-                                </ui:VisualElement>
-                                <ui:Label name="weaponBonusDesc" text="专属神兵提供全基础四维百分比加成。" class="gen-skill-desc" picking-mode="Ignore" />
-                            </ui:VisualElement>
-                            <ui:VisualElement picking-mode="Ignore">
-                                <ui:Label name="weaponCostLabel" text="锻造消耗铜钱: 256,000" class="gen-cost-line" picking-mode="Ignore" />
-                                <ui:VisualElement class="gen-action-row" picking-mode="Ignore">
-                                    <ui:Button name="btnGeneralForgeWeapon" text="神兵锻造" class="sg-btn-crimson gen-action-btn" />
-                                </ui:VisualElement>
-                            </ui:VisualElement>
-                        </ui:VisualElement>
+                        <ui:VisualElement name="gearEvoModalBody" class="gen-d2-gearevo-body" picking-mode="Ignore" />
                     </ui:VisualElement>
+                </ui:VisualElement>
 
-                    <ui:VisualElement class="gen-detail-tab-rail" picking-mode="Ignore">
-                        <ui:Button name="detailTabStats" text="属性" class="gen-detail-tab-btn gen-detail-tab-active" />
-                        <ui:Button name="detailTabSkills" text="技能" class="gen-detail-tab-btn" />
-                        <ui:Button name="detailTabAwaken" text="觉醒" class="gen-detail-tab-btn" />
-                        <ui:Button name="detailTabWeapon" text="神兵" class="gen-detail-tab-btn" />
+                <!-- 横屏武将介绍与全属性档案弹窗（点击左侧动态立绘封面立刻呼出） -->
+                <ui:VisualElement name="detailHeroInfoModal" class="gen-d2-modal-overlay sg-hidden" picking-mode="Position">
+                    <ui:VisualElement class="gen-d2-modal-window gen-d2-heroinfo-window" picking-mode="Position">
+                        <ui:VisualElement class="gen-d2-modal-header" picking-mode="Ignore">
+                            <ui:VisualElement class="gen-d2-hex-title-bg" picking-mode="Ignore">
+                                <ui:Label name="heroInfoModalTitle" text="武将档案与属性" class="gen-d2-hex-title-text" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Button name="btnCloseHeroInfoModal" text="X" class="gen-d2-modal-close-btn" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="gen-d2-heroinfo-body" picking-mode="Ignore">
+                            <ui:VisualElement name="heroInfoLeftCol" class="gen-d2-heroinfo-left" picking-mode="Ignore" />
+                            <ui:ScrollView name="heroInfoRightScroll" class="gen-d2-heroinfo-right-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+                                <ui:VisualElement name="heroInfoRightCol" class="gen-d2-heroinfo-right" picking-mode="Ignore" />
+                            </ui:ScrollView>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -348,6 +478,7 @@
                         <ui:VisualElement name="accountExpFill" class="mc-exp-fill" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:Label name="lordNameLabel" text="汉室主公" class="sg-gold-calligraphy mc-lord-name" picking-mode="Ignore" />
+                    <ui:Label name="lordTitleLabel" text="" class="sg-hidden sg-gold-calligraphy mc-lord-title" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:Button name="vipButton" class="mc-vip-btn">
                     <ui:VisualElement class="mc-vip-text-row" picking-mode="Ignore">
@@ -373,7 +504,9 @@
                             <ui:Label name="staminaValueLabel" text="120/120" class="mc-currency-val mc-currency-val-hot" picking-mode="Ignore" />
                         </ui:VisualElement>
                         <ui:VisualElement class="mc-currency-icon mc-icon-stamina" picking-mode="Ignore" />
-                        <ui:Button name="addStaminaBtn" class="mc-res-plus-btn" />
+                        <ui:Button name="addStaminaBtn" class="mc-res-plus-btn">
+                            <ui:VisualElement name="staminaRedDot" class="sg-red-dot-img sg-hidden mc-stamina-red-dot" picking-mode="Ignore" />
+                        </ui:Button>
                     </ui:VisualElement>
 
                     <ui:VisualElement class="mc-currency-item" picking-mode="Ignore">
@@ -409,14 +542,14 @@
             <ui:Label name="marqueeLabel" text="更多精彩玩法与城战活动请点击左侧展开活动或右上世界按钮查看" class="mc-marquee-text" picking-mode="Ignore" />
         </ui:VisualElement>
 
-        <!-- 左上 1:1 极纤细正方形龙纹空心头像框 -->
-        <ui:VisualElement name="portraitWrap" class="mc-portrait-wrap" picking-mode="Position">
+        <!-- 左上 1:1 极纤细正方形龙纹空心头像框（点击打开主公档案与设置） -->
+        <ui:Button name="portraitWrap" class="mc-portrait-wrap">
             <ui:VisualElement name="portraitInner" class="mc-portrait-inner" picking-mode="Ignore">
                 <ui:Label name="portraitGlyph" text="将" class="sg-gold-calligraphy mc-portrait-glyph" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement class="mc-portrait-frame" picking-mode="Ignore" />
+            <ui:VisualElement name="portraitFrame" class="mc-portrait-frame profile-frame--bronze" picking-mode="Ignore" />
             <ui:Label name="lordLevelBadge" text="25" class="mc-level-badge" picking-mode="Ignore" />
-        </ui:VisualElement>
+        </ui:Button>
 
         <!-- 新版左侧大聊天窗（左大面板 + 头像/阵营/贵族/时间消息条 + 底栏输入 + 右侧竖排频道与屏蔽列表） -->
         <ui:VisualElement name="chatDrawer" class="mc-chat-overlay sg-hidden" picking-mode="Ignore">
@@ -439,7 +572,9 @@
                         <ui:Button name="chatTabWorld" text="世界" class="mc-chat-side-tab mc-chat-tab-active" />
                         <ui:Button name="chatTabSystem" text="系统" class="mc-chat-side-tab" />
                         <ui:Button name="chatTabLegion" text="军团" class="mc-chat-side-tab" />
-                        <ui:Button name="chatTabFriends" text="好友" class="mc-chat-side-tab" />
+                        <ui:Button name="chatTabFriends" text="好友" class="mc-chat-side-tab">
+                            <ui:VisualElement name="chatFriendsRedDot" class="sg-red-dot-img sg-hidden" picking-mode="Ignore" />
+                        </ui:Button>
                     </ui:VisualElement>
 
                     <ui:VisualElement class="mc-chat-side-bottom" picking-mode="Ignore">

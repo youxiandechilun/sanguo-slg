@@ -1,10 +1,10 @@
 package growth
 
 import (
-	"fmt"
 	"math"
-	"sanguo-server/internal/battle"
 	"slices"
+
+	"sanguo-server/internal/battle"
 )
 
 func (b *Baker) personal(a Account, h Hero, g general) (battle.StatBlock, panel, error) {
@@ -66,8 +66,8 @@ func (b *Baker) personal(a Account, h Hero, g general) (battle.StatBlock, panel,
 			}
 		}
 		effective := min(h.WeaponRank, cap)
-		p.base(.02 * float64(effective))
-		p.add("SkillDmgUp", .015*float64(effective/5))
+		p.base(.002 * float64(effective))
+		p.add("SkillDmgUp", .005*float64(effective/10))
 		for k, v := range unique {
 			n := v * float64(effective) / float64(b.hero.Artifacts.GenericCap)
 			if k == "RageInit" {
@@ -135,19 +135,21 @@ func (b *Baker) personal(a Account, h Hero, g general) (battle.StatBlock, panel,
 }
 func (b *Baker) pieces(a Account, h Hero, p *panel) error {
 	eq := b.detail.Equipment
-	grades := make([]int, 0, 4)
-	minRefine := 40
-	for _, slot := range sorted(h.Equipment) {
+	var equipmentSlots [4]string
+	var equipmentGrades [4]int
+	grades := equipmentGrades[:0]
+	minRefine := 360
+	for _, slot := range sortedInto(equipmentSlots[:0], h.Equipment) {
 		w := h.Equipment[slot]
 		grade := slices.Index(eq.Qualities, w.Quality)
 		base, ok := eq.Slots[slot]
-		if !ok || grade < 0 || !between(w.Enhance, 0, min(300, a.Level*3/2)) || !between(w.Refine, 0, 40) || len(w.Affixes) > 4 {
+		if !ok || grade < 0 || !between(w.Enhance, 0, min(360, max(10, a.Level*2))) || !between(w.Refine, 0, 360) || len(w.Affixes) > 4 {
 			return invalid("equipment", slot)
 		}
 		grades = append(grades, grade)
 		minRefine = min(minRefine, w.Refine)
 		for k, v := range base {
-			p.flat[index[k]] += v * eq.Factors[grade] * (1 + .10*float64(w.Enhance)) * (1 + .02*float64(w.Refine))
+			p.flat[index[k]] += v * eq.Factors[grade] * (1 + .10*float64(w.Enhance)) * (1 + .004*float64(w.Refine))
 		}
 		for _, af := range w.Affixes {
 			rng, ok := b.detail.Affix.Ranges[af.Stat]
@@ -156,10 +158,13 @@ func (b *Baker) pieces(a Account, h Hero, p *panel) error {
 			}
 			factor := b.detail.Affix.Factors[af.Tier-1]
 			step := b.detail.Affix.Step
-			lo := int(math.Ceil(rng[0]*factor/step - 1e-9))
-			hi := int(math.Floor(rng[1]*factor/step + 1e-9))
+			lo, hi := affixTierSteps(rng, factor, step)
 			if af.Roll > hi-lo {
-				return invalid("affix roll", af.Roll)
+				// Older washes drew from the full-strength range for every rarity.
+				if af.Roll > int(math.Round((rng[1]-rng[0])/step)) {
+					return invalid("affix roll", af.Roll)
+				}
+				af.Roll = hi - lo
 			}
 			p.add(af.Stat, float64(lo+af.Roll)*step)
 		}
@@ -186,46 +191,44 @@ func (b *Baker) pieces(a Account, h Hero, p *panel) error {
 	return nil
 }
 func (b *Baker) gemBonuses(a Account, h Hero, panel *PanelAccumulator) error {
-	if !between(h.LegacyGemFloor, 0, 16) || len(h.Gems) > max(h.LegacyGemFloor, min(18, 8+2*(a.Level/20))) {
+	capacity := b.gemSockets.capacity(a.Level, h.LegacyGemFloor)
+	if !between(h.LegacyGemFloor, 0, 16) || len(h.Gems) > capacity {
 		return invalid("hero gem sockets", len(h.Gems))
 	}
+	if len(h.Gems) == 0 && len(h.GemSlots) == 0 {
+		if a.ServerDay >= b.unlockDay[10] {
+			defaults := &b.defaultGemBonuses[capacity]
+			for stat, flat := range defaults.flat {
+				panel.AddSpecial(battle.StatIndex(stat), flat, defaults.basisPoints[stat])
+			}
+		}
+		return nil
+	}
 	gemIDs := h.Gems
-	var slots [18]string
-	if len(h.GemSlots) != 0 {
+	if len(gemIDs) == 0 {
+		var slots [maxGemSlots]string
+		if !hasPhysicalGemSlots(h.GemSlots) && a.ServerDay >= b.unlockDay[10] {
+			copy(slots[:capacity], b.defaultGemIDs[:capacity])
+		}
 		for _, gem := range h.GemSlots {
 			slots[gem.Slot-1] = gem.ItemID
 		}
-		gemIDs = slots[:]
+		gemIDs = slots[:capacity]
 	}
-	counts := map[string]int{}
+	var counts [maxGemSlots]int
 	for _, id := range gemIDs {
-		if id == "" && len(h.GemSlots) != 0 {
+		if id == "" && len(h.Gems) == 0 {
 			continue
 		}
 		gem, ok := b.gems[id]
 		if !ok {
 			return invalid("hero gem", id)
 		}
-		counts[gem.Type]++
-		if counts[gem.Type] > 2 {
+		counts[gem.TypeIndex]++
+		if counts[gem.TypeIndex] > b.gemSockets.MaximumPerType {
 			return invalid("gem type maximum", gem.Type)
 		}
-		for i, col := range gem.Columns {
-			idx, ok := index[col.Stat]
-			if !ok {
-				return fmt.Errorf("unknown gem stat %s", col.Stat)
-			}
-			switch col.Unit {
-			case "flat":
-				panel.AddSpecial(battle.StatIndex(idx), gem.Values[i], 0)
-			case "bp":
-				panel.AddSpecial(battle.StatIndex(idx), gem.Values[i]/10000, 0)
-			case "base_bp":
-				panel.AddSpecial(battle.StatIndex(idx), 0, gem.Values[i])
-			default:
-				return invalid("gem unit", col.Unit)
-			}
-		}
+		gem.addTo(panel)
 	}
 	return nil
 }

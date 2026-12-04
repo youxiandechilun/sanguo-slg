@@ -69,7 +69,8 @@ def validate_campaign(tables):
     bosses = campaign["elite"]
     check([c["id"] for c in chapters] == list(range(1, main["chapters"] + 1)), "主线章回")
     check(len(stages) == main["total_stages"] == len(chapters) * main["stages_per_chapter"], "主线总关数")
-    check(len(bosses) == elite["chapters"] * elite["bosses_per_chapter"], "精英总数")
+    check(elite["chapters"] == len(chapters) and elite["bosses_per_chapter"] == 1
+          and len(bosses) == len(chapters), "每章压轴大城应有一个精英关")
     check(len(encounters) == len(campaign["encounters"]), "遇敌编队ID重复")
     for team in campaign["encounters"]:
         ids, slots, troops = team["general_ids"], team["grid_slots"], team["troops"]
@@ -130,6 +131,29 @@ def validate_campaign(tables):
     check(sum(x["quantity"] for x in stages[2]["first_clear"] if x["item_id"] == "normal_recruit_token") == 10, "教学十连令")
 
 
+def validate_innate_growth(tables, rows):
+    details = tables["growth_details"]
+    caps = tables["growth_system"]["innate_equipment_policy"]
+    stages, levels = caps["max_stage"], caps["levels_per_stage"]
+    check((stages, levels, caps["max_level"]) == (36, 10, 360), "武将自带养成需覆盖36阶×10级")
+    for module_id in (7, 8, 10, 11, 12):
+        check(rows[module_id - 1]["max_rank"] == stages * levels, f"自带养成模块 {module_id} 的上限错误")
+    jade = tables["gem_catalog"]
+    artifacts = tables["hero_growth"]["artifacts"]
+    for name, rules, appearance, start in (
+        ("战装", details["equipment"], details["equipment"]["appearance_tiers"], 0),
+        ("灵玉", jade["socket_rules"], jade["appearance_tiers"], 1),
+        ("神器", artifacts, artifacts["appearance_tiers"], 0),
+        ("将印", details["seal_rules"], details["seal_rules"]["appearance_tiers"], 0),
+    ):
+        check((rules["max_stage"], rules["levels_per_stage"], rules["max_level"]) == (stages, levels, stages * levels),
+              f"{name}成长阶位或上限不一致")
+        expected = [(tier, start if tier == 1 else (tier - 1) * levels + 1, tier * levels)
+                    for tier in range(1, stages + 1)]
+        check([(r["tier"], r["min_level"], r["max_level"]) for r in appearance] == expected,
+              f"{name}外观阶位不连续或等级边界不符")
+
+
 def validate_growth(tables):
     metadata = tables["growth_system"]
     options = tables["growth_details"]
@@ -162,7 +186,8 @@ def validate_growth(tables):
         key = str(entry["module_id"])
         meta = metadata["modules"][entry["module_id"] - 1]
         check(entry.get("catalog_ref") == sources.get(key) == meta.get("catalog_ref"), f"专题入口不一致 {key}")
-    check(rows[9]["max_rank"] == 30 and all(rows[i-1]["max_rank"] == 200 for i in (17,18,23)), "宝石与进阶上限")
+    validate_innate_growth(tables, rows)
+    check(all(rows[i-1]["max_rank"] == 200 for i in (17,18,23)), "坐骑、珍宝、官爵进阶上限")
     home = tables["account_home"]
     ftue = home["ftue"]
     for i, step in enumerate(ftue):

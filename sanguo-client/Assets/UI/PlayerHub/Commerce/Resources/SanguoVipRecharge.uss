@@ -1,0 +1,607 @@
+/* ==========================================================================
+   贵族特权与元宝充值弹窗（严格对标图 2「充值」与图 3「贵族特权」）
+   左侧竖排菱形牌（充值 / 特权 / 月卡）+ 皇冠红绸标题 + 贵族经验条 + 横向元宝包 / 特权双礼包
+   ========================================================================== */
+
+.vip-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(8, 6, 4, 0.74);
+    padding: 24px 36px;
+}
+
+.vip-shell {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 92%;
+    max-width: 1460px;
+    height: 82%;
+    max-height: 820px;
+}
+
+/* 左侧竖排菱形挂饰标签栏（充值 / 特权 / 月卡） */
+.vip-nav-rail {
+    width: 132px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-right: -14px;
+    padding-top: 24px;
+}
+
+.vip-nav-diamond {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(54, 40, 28, 0.96);
+    border-width: 2.5px;
+    border-color: rgb(184, 146, 86);
+    border-radius: 18px;
+    color: rgb(236, 218, 178);
+    font-size: 26px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.92);
+    transition-duration: 0.14s;
+}
+
+.vip-nav-diamond:hover {
+    background-color: rgba(88, 62, 36, 0.98);
+    border-color: rgb(246, 206, 122);
+    scale: 1.05 1.05;
+}
+
+.vip-nav-diamond--active {
+    background-color: rgb(176, 86, 36);
+    border-width: 3px;
+    border-color: rgb(255, 224, 134);
+    color: rgb(255, 248, 222);
+    scale: 1.06 1.06;
+}
+
+/* 右侧古铜大主体弹窗 */
+.vip-window {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    background-color: rgba(44, 34, 24, 0.97);
+    border-width: 3px;
+    border-top-color: rgb(212, 168, 96);
+    border-left-color: rgb(164, 124, 68);
+    border-right-color: rgb(156, 116, 62);
+    border-bottom-color: rgb(118, 86, 44);
+    border-radius: 12px;
+    padding: 0 24px 18px 28px;
+}
+
+/* 顶部皇冠红绸标题栏 */
+.vip-header {
+    position: relative;
+    height: 76px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.vip-ribbon {
+    min-width: 360px;
+    height: 56px;
+    padding: 0 42px;
+    background-color: rgb(138, 30, 24);
+    border-width: 2px;
+    border-color: rgb(244, 200, 108);
+    border-radius: 28px;
+    align-items: center;
+    justify-content: center;
+}
+
+.vip-ribbon-title {
+    font-size: 32px;
+    color: rgb(255, 242, 198);
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(58, 12, 6);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.vip-close-btn {
+    position: absolute;
+    right: -12px;
+    top: 8px;
+    width: 58px;
+    height: 58px;
+    border-radius: 29px;
+    background-color: rgb(172, 54, 26);
+    border-width: 2.5px;
+    border-color: rgb(248, 206, 118);
+    color: rgb(255, 246, 218);
+    font-size: 30px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+}
+
+.vip-close-btn:hover {
+    background-color: rgb(206, 68, 34);
+    scale: 1.07 1.07;
+}
+
+/* 顶部贵族经验进度条 */
+.vip-progress-bar-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 10px 18px;
+    margin-bottom: 14px;
+    background-color: rgba(24, 18, 12, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(168, 130, 74, 0.62);
+    border-radius: 8px;
+}
+
+.vip-progress-left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.vip-progress-level {
+    font-size: 24px;
+    color: rgb(255, 218, 108);
+    -unity-font-style: bold;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.vip-exp-track {
+    position: relative;
+    width: 320px;
+    height: 30px;
+    background-color: rgba(12, 9, 6, 0.96);
+    border-width: 2px;
+    border-color: rgb(212, 170, 94);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-right: 16px;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vip-exp-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(198, 146, 46);
+}
+
+.vip-exp-text {
+    font-size: 18px;
+    color: rgb(255, 250, 232);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+.vip-progress-hint {
+    font-size: 19px;
+    color: rgb(228, 212, 180);
+    -unity-font-style: bold;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.vip-wallet-summary {
+    font-size: 19px;
+    color: rgb(255, 226, 132);
+    -unity-font-style: bold;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+/* 中间状态/回执条 */
+.vip-status-banner {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    margin-bottom: 10px;
+    background-color: rgba(34, 62, 28, 0.85);
+    border-width: 1px;
+    border-color: rgba(132, 218, 108, 0.72);
+    border-radius: 6px;
+    color: rgb(224, 255, 208);
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+
+/* ================= 内容区容器 ================= */
+.vip-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: column;
+    background-color: rgba(24, 17, 12, 0.88);
+    border-width: 2px;
+    border-color: rgba(164, 126, 70, 0.66);
+    border-radius: 8px;
+    padding: 16px 18px 12px 18px;
+}
+
+/* ----------------- 页签 1：充值（对标图 2 横向元宝包卡片） ----------------- */
+.vip-recharge-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.vip-recharge-row {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 4px 2px 8px 2px;
+}
+
+.vip-pack-card {
+    width: 256px;
+    min-height: 376px;
+    margin-right: 16px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(38, 28, 18, 0.96);
+    border-width: 2px;
+    border-color: rgba(186, 146, 82, 0.74);
+    border-radius: 10px;
+    padding: 0 0 12px 0;
+    transition-duration: 0.14s;
+}
+
+.vip-pack-card:hover {
+    border-color: rgb(255, 220, 122);
+    background-color: rgba(52, 38, 24, 0.98);
+    scale: 1.02 1.02;
+}
+
+.vip-pack-header {
+    width: 100%;
+    height: 46px;
+    background-color: rgb(124, 34, 34);
+    border-bottom-width: 1.5px;
+    border-bottom-color: rgb(222, 174, 94);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.vip-pack-title {
+    font-size: 22px;
+    color: rgb(255, 236, 190);
+    -unity-font-style: bold;
+}
+
+.vip-pack-bonus-box {
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+}
+
+.vip-pack-bonus-title {
+    font-size: 18px;
+    color: rgb(96, 198, 255);
+    -unity-font-style: bold;
+}
+
+.vip-pack-bonus-val {
+    font-size: 19px;
+    color: rgb(255, 224, 118);
+    -unity-font-style: bold;
+    margin-top: 2px;
+}
+
+.vip-pack-icon-wrap {
+    width: 156px;
+    height: 156px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 14, 9, 0.72);
+    border-width: 1.5px;
+    border-color: rgba(214, 172, 92, 0.48);
+    border-radius: 78px;
+}
+
+.vip-pack-icon {
+    width: 122px;
+    height: 122px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.vip-pack-price-btn {
+    width: 86%;
+    height: 48px;
+    background-color: rgb(62, 46, 26);
+    border-width: 2px;
+    border-color: rgb(228, 184, 96);
+    border-radius: 8px;
+    color: rgb(255, 222, 112);
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.vip-pack-price-btn:hover {
+    background-color: rgb(118, 78, 32);
+    border-color: rgb(255, 234, 152);
+}
+
+.vip-recharge-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top-width: 1px;
+    border-top-color: rgba(176, 138, 82, 0.34);
+}
+
+.vip-footer-note {
+    font-size: 19px;
+    color: rgb(246, 212, 132);
+    -unity-font-style: bold;
+}
+
+/* ----------------- 页签 2：特权（对标图 3 左右双栏 + 左右切换等级） ----------------- */
+.vip-priv-shell {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.vip-arrow-btn {
+    width: 44px;
+    height: 86px;
+    align-self: center;
+    flex-shrink: 0;
+    background-color: rgba(84, 58, 32, 0.94);
+    border-width: 2px;
+    border-color: rgb(218, 174, 94);
+    border-radius: 8px;
+    color: rgb(255, 236, 176);
+    font-size: 28px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.vip-arrow-btn:hover {
+    background-color: rgba(124, 84, 42, 0.98);
+    scale: 1.05 1.05;
+}
+
+.vip-priv-center {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: row;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.vip-priv-left {
+    width: 49%;
+    flex-shrink: 0;
+    flex-direction: column;
+    margin-right: 16px;
+    padding: 12px 16px;
+    background-color: rgba(34, 24, 17, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(174, 132, 76, 0.56);
+    border-radius: 8px;
+}
+
+.vip-priv-banner {
+    height: 44px;
+    margin-bottom: 12px;
+    background-color: rgba(108, 28, 96, 0.92);
+    border-width: 1.5px;
+    border-color: rgb(228, 178, 96);
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+}
+
+.vip-priv-banner-text {
+    font-size: 23px;
+    color: rgb(255, 228, 128);
+    -unity-font-style: bold;
+}
+
+.vip-priv-list-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.vip-priv-bullet {
+    font-size: 20px;
+    color: rgb(246, 234, 206);
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+    white-space: normal;
+}
+
+.vip-priv-right {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.vip-gift-card {
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    background-color: rgba(38, 28, 19, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(186, 146, 84, 0.62);
+    border-radius: 8px;
+}
+
+.vip-gift-title {
+    font-size: 22px;
+    color: rgb(255, 218, 122);
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.vip-gift-items-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.vip-gift-chip {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 12px;
+    margin-right: 10px;
+    margin-bottom: 6px;
+    background-color: rgba(18, 13, 9, 0.94);
+    border-width: 1.5px;
+    border-color: rgb(214, 168, 88);
+    border-radius: 6px;
+}
+
+.vip-gift-chip-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.vip-gift-chip-text {
+    font-size: 17px;
+    color: rgb(252, 238, 202);
+    -unity-font-style: bold;
+}
+
+.vip-gift-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vip-gift-prices {
+    flex-direction: column;
+}
+
+.vip-gift-orig {
+    font-size: 16px;
+    color: rgb(188, 168, 140);
+}
+
+.vip-gift-now {
+    font-size: 20px;
+    color: rgb(255, 224, 114);
+    -unity-font-style: bold;
+}
+
+.vip-gift-cta {
+    min-width: 144px;
+    height: 46px;
+    padding: 0 20px;
+    background-color: rgb(176, 86, 32);
+    border-width: 2px;
+    border-color: rgb(252, 210, 124);
+    border-radius: 8px;
+    color: rgb(255, 246, 218);
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.vip-gift-cta:hover {
+    background-color: rgb(206, 102, 38);
+    scale: 1.03 1.03;
+}
+
+.vip-gift-cta:disabled {
+    background-color: rgba(74, 70, 66, 0.9);
+    border-color: rgba(144, 138, 132, 0.65);
+    color: rgb(198, 192, 184);
+}
+
+/* ----------------- 页签 3：月卡 ----------------- */
+.vip-cards-row {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.vip-month-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 10px;
+    padding: 18px 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgba(38, 28, 19, 0.96);
+    border-width: 2px;
+    border-color: rgba(214, 172, 92, 0.76);
+    border-radius: 10px;
+}
+
+.vip-month-title {
+    font-size: 26px;
+    color: rgb(255, 224, 126);
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+}
+
+.vip-month-status {
+    font-size: 18px;
+    color: rgb(124, 226, 184);
+    -unity-font-style: bold;
+    margin-bottom: 12px;
+}
+
+.vip-month-desc {
+    font-size: 19px;
+    color: rgb(242, 228, 198);
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.vip-hidden {
+    display: none;
+}

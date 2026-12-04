@@ -1,0 +1,170 @@
+/* ==========================================================================
+   背包（府库行囊）古风精工样式表
+   - 顶栏古铜分类页签 + 筛选框 + 实例熔炼入口
+   - 左侧高精带品阶方框占位道具图标的虚拟化列表（彻底隐形滚动条）
+   - 右侧古铜大道具详情卡（大幅占位图标 + 品阶徽章 + 数量调节 + 鎏金主操作）
+   - 全部道具图标集中映射在底部 PLACEHOLDER ICONS 区块，方便后期统一替换
+   ========================================================================== */
+
+.inv-root {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    padding: 8px 12px 10px 12px;
+    background-color: rgb(24, 17, 13);
+    border-width: 2px;
+    border-color: rgb(156, 122, 74);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.inv-root .unity-scroller--vertical,
+.inv-root .unity-scroller--horizontal,
+.inv-root .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.inv-tabs-bar {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(164, 128, 76, 0.45);
+}
+
+.inv-tabs-bar .player-hub-tab {
+    min-width: 112px;
+    height: 38px;
+    margin-right: 8px;
+    background-color: rgba(44, 32, 22, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(146, 114, 70, 0.65);
+    border-radius: 6px;
+    color: rgb(232, 214, 178);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.inv-tabs-bar .player-hub-tab--active {
+    background-color: rgb(146, 86, 30);
+    border-width: 2px;
+    border-color: rgb(252, 214, 122);
+    color: rgb(255, 244, 210);
+}
+
+.inv-salvage-btn {
+    margin-left: auto;
+    min-width: 116px;
+    height: 36px;
+    background-color: rgba(112, 42, 24, 0.94);
+    border-width: 1.5px;
+    border-color: rgb(228, 168, 86);
+    border-radius: 5px;
+    color: rgb(255, 238, 198);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.inv-list-pane {
+    width: 56%;
+    margin-right: 12px;
+    padding: 8px 10px;
+    background-color: rgba(18, 13, 9, 0.86);
+    border-width: 1.5px;
+    border-color: rgba(146, 114, 70, 0.56);
+    border-radius: 7px;
+    flex-direction: column;
+}
+
+.inv-row-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    background-color: rgba(38, 28, 19, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(142, 110, 68, 0.58);
+    border-radius: 6px;
+}
+
+.inv-row-card:hover {
+    border-color: rgb(236, 192, 108);
+    background-color: rgba(62, 44, 26, 0.96);
+}
+
+.inv-item-icon-frame {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    background-color: rgba(20, 14, 10, 0.96);
+    border-width: 2px;
+    border-color: rgb(216, 172, 88);
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.inv-item-icon {
+    width: 40px;
+    height: 40px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.inv-detail-pane {
+    flex-grow: 1;
+    padding: 12px 14px;
+    background-color: rgba(18, 13, 9, 0.88);
+    border-width: 1.5px;
+    border-color: rgba(164, 128, 76, 0.62);
+    border-radius: 7px;
+    flex-direction: column;
+}
+
+.inv-detail-hero-row {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(164, 128, 76, 0.42);
+}
+
+.inv-detail-icon-frame {
+    width: 74px;
+    height: 74px;
+    margin-right: 12px;
+    background-color: rgba(24, 17, 11, 0.96);
+    border-width: 2px;
+    border-color: rgb(246, 206, 108);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.inv-detail-icon {
+    width: 58px;
+    height: 58px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* ==========================================================================
+   背包统一占位道具图映射区（PLACEHOLDER ICONS - 后期美术统一替换此处）
+   ========================================================================== */
+
+.inv-ic-default { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.inv-ic-coin    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.inv-ic-ingot   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.inv-ic-book    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+.inv-ic-gear    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_armor.png"); }
+.inv-ic-bag     { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_bag.png"); }

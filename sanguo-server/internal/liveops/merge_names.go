@@ -91,7 +91,7 @@ func (s *MergeService) renameEntry(ctx context.Context, plan MergePlan, row merg
 	if err != nil {
 		return err
 	}
-	return s.mail.Enqueue(ctx, role, fmt.Sprintf("merge:%d:%s:%d", plan.ID, category, row.ID), subject, []inventory.Delta{{Asset: asset, Amount: 1}})
+	return s.mail.EnqueueMerge(ctx, role, fmt.Sprintf("merge:%d:%s:%d", plan.ID, category, row.ID), subject, []inventory.Delta{{Asset: asset, Amount: 1}})
 }
 
 func (s *MergeService) nextMergeName(ctx context.Context, servers []int64, row mergeNameRow, guild bool) (string, string, error) {

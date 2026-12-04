@@ -117,8 +117,8 @@ func (b *Baker) available(a Account, f Formation) error {
 	return nil
 }
 
-// Older persisted rows only have resolved templates. New rows additionally identify each physical item.
-func validateInstances(a Account, f Formation) error {
+// Legacy physical items retain their identity. Innate slots are already unique within a hero.
+func (b *Baker) validateInstances(a Account, f Formation) error {
 	type identity struct{ kind, id string }
 	seen := map[identity]bool{}
 	check := func(kind, id string) error {
@@ -156,10 +156,10 @@ func validateInstances(a Account, f Formation) error {
 			return fmt.Errorf("both legacy gem templates and physical gem slots on %d", h.GeneralID)
 		}
 		var occupied uint32
-		limit := min(18, max(h.LegacyGemFloor, 8+2*(a.Level/20)))
+		limit := b.gemSockets.capacity(a.Level, h.LegacyGemFloor)
 		for _, g := range h.GemSlots {
-			if !between(g.Slot, 1, limit) || occupied&(1<<g.Slot) != 0 || g.InstanceID == "" || g.ItemID == "" {
-				return invalid("occupied/locked physical gem slot", g.Slot)
+			if !between(g.Slot, 1, limit) || occupied&(1<<g.Slot) != 0 || g.ItemID == "" {
+				return invalid("occupied/locked jade slot", g.Slot)
 			}
 			occupied |= 1 << g.Slot
 			if err := check("gem", g.InstanceID); err != nil {

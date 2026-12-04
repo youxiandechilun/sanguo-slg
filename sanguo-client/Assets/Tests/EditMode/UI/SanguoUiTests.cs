@@ -1,6 +1,10 @@
 using System.IO;
 using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using NUnit.Framework;
+using Sanguo.Config;
 using Sanguo.Editor.UI;
 using UnityEditor;
 using UnityEditor.U2D;
@@ -65,10 +69,33 @@ namespace Sanguo.Tests.UI
                 "Assets/GameRes/UI/Panels/maincity_battle_vignette.png",
                 "Assets/GameRes/UI/Panels/chat_bg_warring_brown.png",
                 "Assets/GameRes/UI/Panels/generals_stage_bg.png",
+                "Assets/GameRes/UI/Panels/generals_detail_bg.png",
                 "Assets/GameRes/UI/Panels/hero_portrait_spear.png",
                 "Assets/GameRes/UI/Panels/hero_portrait_shield.png",
                 "Assets/GameRes/UI/Panels/hero_portrait_cav.png",
-                "Assets/GameRes/UI/Panels/hero_portrait_archer.png"
+                "Assets/GameRes/UI/Panels/hero_portrait_archer.png",
+                "Assets/GameRes/UI/Panels/detail_wing_left_normal.png",
+                "Assets/GameRes/UI/Panels/detail_wing_left_active.png",
+                "Assets/GameRes/UI/Panels/detail_wing_right_normal.png",
+                "Assets/GameRes/UI/Panels/detail_wing_right_active.png",
+                "Assets/GameRes/UI/Panels/detail_btn_bronze.png",
+                "Assets/GameRes/UI/Panels/detail_btn_gold.png",
+                "Assets/GameRes/UI/Panels/detail_title_hex_plaque.png",
+                "Assets/GameRes/UI/Panels/detail_right_inner_bg.png",
+                "Assets/GameRes/UI/Panels/detail_ic_expbook.png",
+                "Assets/GameRes/UI/Panels/detail_ic_skill_passive.png",
+                "Assets/GameRes/UI/Panels/detail_ic_skill_ult.png",
+                "Assets/GameRes/UI/Panels/detail_ic_stratagem.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_weapon.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_helm.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_armor.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_boots.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_evo_cur.png",
+                "Assets/GameRes/UI/Panels/detail_ic_gear_evo_next.png",
+                "Assets/GameRes/UI/Panels/login_epic_bg.png",
+                "Assets/GameRes/UI/Panels/login_title_logo.png",
+                "Assets/GameRes/UI/Panels/login_smoke_layer.png",
+                "Assets/GameRes/UI/Panels/login_ember_dot.png"
             };
             foreach (string pPath in panelTextures)
             {
@@ -99,9 +126,10 @@ namespace Sanguo.Tests.UI
             Assert.AreEqual(AtlasPopulationMode.Dynamic, fontAsset.atlasPopulationMode);
 
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            Assert.Contains(SanguoUiBuilder.LoginScenePath, scenes);
             Assert.Contains(SanguoUiBuilder.MainCityScenePath, scenes);
             Assert.Contains(SanguoUiBuilder.WorldMapScenePath, scenes);
-            Assert.AreEqual(SanguoUiBuilder.MainCityScenePath, scenes[0], "首场景应为主城 MainCity.unity");
+            Assert.AreEqual(SanguoUiBuilder.LoginScenePath, scenes[0], "首场景应为登录页 Login.unity");
         }
 
         [Test]
@@ -123,13 +151,17 @@ namespace Sanguo.Tests.UI
                 "chatVoiceBtn", "chatInputField", "chatEmojiBtn", "chatSendBtn", "chatBlockListBtn",
                 "subPageHost", "generalsLayer1Roster", "generalsLayer2Detail",
                 "troopFilterAll", "troopFilterSpear", "troopFilterShield", "troopFilterCav", "troopFilterArcher",
-                "detailTabStats", "detailTabSkills", "detailTabAwaken", "detailTabWeapon",
-                "btnGeneralLevelUp1", "btnGeneralLevelUp5", "btnGeneralAwaken", "btnGeneralForgeWeapon"
+                "detailTabStats", "detailTabGear", "detailTabPotential", "detailTabTalent", "detailTabBond",
+                "detailTabAwaken", "detailTabJade", "detailTabWeapon", "detailTabSeal", "detailTabRebirth",
+                "btnGeneralLevelUp1", "btnOneKeySkillUpgrade", "btnGeneralStarUp", "btnGeneralAwaken", "btnGeneralForgeWeapon",
+                "btnHeroPortraitInspect", "detailHeroInfoModal", "detailStratagemModal", "detailGearEvoModal"
             };
             foreach (string id in requiredNodes)
             {
                 Assert.IsNotNull(mainRoot.Q<VisualElement>(id), $"MainCityHud.uxml 缺少节点: {id}");
             }
+            Assert.IsNotNull(mainRoot.Q<Button>("portraitWrap"), "主公头像 portraitWrap 应为可点击 Button 节点");
+            Assert.IsNotNull(mainRoot.Q<Button>("btnLord"), "底部主公入口 btnLord 应为可点击 Button 节点");
 
             // 确认不含 CityLabelsFont.ttf 缺失的间隔号字符 U+00B7
             Assert.IsFalse(File.ReadAllText(Path.GetFullPath(SanguoUiBuilder.MainCityUxmlPath)).Contains("·"));
@@ -144,6 +176,33 @@ namespace Sanguo.Tests.UI
             string worldSceneYaml = File.ReadAllText(Path.GetFullPath(SanguoUiBuilder.WorldMapScenePath));
             Assert.IsTrue(mainSceneYaml.Contains(panelGuid) && mainSceneYaml.Contains(uxmlGuid), "MainCity.unity 未绑定统一 HUD");
             Assert.IsTrue(worldSceneYaml.Contains(panelGuid) && worldSceneYaml.Contains(uxmlGuid), "CampaignMap.unity 未绑定统一常驻 HUD");
+        }
+
+        [Test]
+        public void FormalRosterUsesTheLoadedBundleInsteadOfReadingAnEditorAsset()
+        {
+            var source = new FormalRosterFixture();
+            var bundle = Task.Run(() => ConfigRepository.LoadAsync(source))
+                .GetAwaiter().GetResult();
+            var roster = Sanguo.UI.GeneralRosterRepository.LoadFormal(bundle);
+
+            Assert.That(roster.Count, Is.EqualTo(280));
+            Assert.That(roster.All.Select(row => row.Id), Is.EquivalentTo(bundle.Generals.Keys));
+            Assert.That(roster.All.Single(row => row.Id == 3401).DisplayName, Is.EqualTo("正式配表名册核验"));
+        }
+
+        private sealed class FormalRosterFixture : IConfigSource
+        {
+            private readonly DirectoryConfigSource _source = new DirectoryConfigSource(
+                Path.Combine(Application.dataPath, "Configs"));
+
+            public async Task<byte[]> ReadAsync(string fileName, CancellationToken cancellationToken)
+            {
+                byte[] bytes = await _source.ReadAsync(fileName, cancellationToken);
+                if (fileName != "generals.json") return bytes;
+                return Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(bytes)
+                    .Replace("骁锐·吕布", "正式配表名册核验"));
+            }
         }
 
         [Test]
@@ -177,6 +236,33 @@ namespace Sanguo.Tests.UI
             Assert.IsTrue(repo.TryForgeWeapon(top, out long wpCost, out long wpDelta));
             Assert.Greater(wpCost, 0);
             Assert.Greater(wpDelta, 0);
+        }
+
+        [Test]
+        public void LoginScreenUxmlSceneAndAccountAuthAreComplete()
+        {
+            var loginUxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(SanguoUiBuilder.LoginUxmlPath);
+            Assert.IsNotNull(loginUxml, $"缺少 {SanguoUiBuilder.LoginUxmlPath}");
+            var root = loginUxml.Instantiate();
+            string[] nodes =
+            {
+                "loginBgImage", "loginSmokeBack", "loginSmokeFront", "loginEmberHost",
+                "loginTitleLogo", "loginTitleSheen", "btnOpenAuth", "btnCheckUpdate", "btnOpenServerModal", "btnEnterGame",
+                "loginAuthModal", "tabAuthLogin", "tabAuthRegister",
+                "authAccountInput", "authPasswordInput", "authConfirmInput", "btnAuthSubmit",
+                "loginServerModal", "srvCatRecommend", "srvCat1To10", "srvCat11To20", "srvCatMyRoles", "serverGridContainer",
+                "loginUpdateModal", "updateBarFill", "btnUpdateAction"
+            };
+            foreach (string id in nodes)
+            {
+                Assert.IsNotNull(root.Q<VisualElement>(id), $"LoginScreen.uxml 缺少节点: {id}");
+            }
+            Assert.IsFalse(File.ReadAllText(Path.GetFullPath(SanguoUiBuilder.LoginUxmlPath)).Contains("·"));
+
+            string panelGuid = AssetDatabase.AssetPathToGUID(SanguoUiBuilder.PanelSettingsPath);
+            string loginUxmlGuid = AssetDatabase.AssetPathToGUID(SanguoUiBuilder.LoginUxmlPath);
+            string loginSceneYaml = File.ReadAllText(Path.GetFullPath(SanguoUiBuilder.LoginScenePath));
+            Assert.IsTrue(loginSceneYaml.Contains(panelGuid) && loginSceneYaml.Contains(loginUxmlGuid), "Login.unity 未绑定 PanelSettings 与 LoginScreen.uxml");
         }
     }
 }

@@ -1,0 +1,548 @@
+/* 玩家中枢共享样式表（Unity 6.3 UI Toolkit / 1920x1080 东汉旧青铜与暖羊皮纸主题） */
+
+/* 根容器与全视口半透明遮罩 */
+.player-hub-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 36px;
+    overflow: hidden;
+    color: #e8dac2;
+    font-size: 15px;
+}
+
+.player-hub-scrim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(12, 9, 7, 0.68);
+}
+
+/* 模态主框：低饱和棕褐 #211812 与古铜边框，边缘保留场景可见 */
+.player-hub-frame {
+    position: relative;
+    width: 88%;
+    max-width: 1250px;
+    min-width: 720px;
+    height: 82%;
+    min-height: 540px;
+    max-height: 88%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 18px 22px 16px 22px;
+    background-color: #211812;
+    border-width: 2px;
+    border-top-color: #b88254;
+    border-left-color: #9e6b43;
+    border-right-color: #8f5f3a;
+    border-bottom-color: #70482b;
+    border-radius: 6px;
+}
+
+/* 顶栏、暖金标题与状态提示 */
+.player-hub-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 0 2px 12px 2px;
+    margin-bottom: 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(176, 126, 78, 0.42);
+}
+
+.player-hub-title {
+    color: #e5c37b;
+    font-size: 26px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    margin: 0 16px 4px 0;
+    padding: 0;
+    white-space: normal;
+    text-shadow: 0 1px 2px rgba(10, 6, 4, 0.85);
+}
+
+.player-hub-status {
+    flex-shrink: 1;
+    padding: 5px 11px;
+    margin: 0 0 4px 0;
+    background-color: rgba(46, 34, 24, 0.9);
+    border-width: 1px;
+    border-color: rgba(158, 107, 67, 0.5);
+    border-radius: 4px;
+    color: #dbc8ab;
+    font-size: 13px;
+    white-space: normal;
+}
+
+.player-hub-status--error {
+    background-color: rgba(94, 31, 23, 0.92);
+    border-color: #c95d47;
+    color: #f6bfb2;
+    -unity-font-style: bold;
+}
+
+/* 页签行与页签交互态 */
+.player-hub-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(158, 107, 67, 0.3);
+}
+
+.player-hub-tab {
+    min-height: 36px;
+    padding: 7px 16px;
+    margin: 0 8px 6px 0;
+    flex-shrink: 0;
+    background-color: #2c2017;
+    border-width: 1px;
+    border-color: #785336;
+    border-radius: 4px;
+    color: #cbb79c;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.player-hub-tab:hover {
+    background-color: #3a2a1e;
+    border-color: #b47e4e;
+    color: #efe1c8;
+}
+
+.player-hub-tab:active {
+    background-color: #241912;
+    border-color: #9e6b43;
+}
+
+.player-hub-tab:focus {
+    border-width: 2px;
+    border-color: #eccb83;
+    color: #f7ebd4;
+}
+
+.player-hub-tab:disabled {
+    opacity: 0.42;
+    background-color: #201813;
+    border-color: rgba(120, 88, 62, 0.32);
+    color: #847360;
+}
+
+.player-hub-tab--active {
+    background-color: #4a3421;
+    border-color: #dfb96e;
+    border-bottom-width: 2px;
+    border-bottom-color: #f0cf88;
+    color: #f7e6bf;
+}
+
+.player-hub-tab--active:hover {
+    background-color: #553c26;
+    border-color: #edd08c;
+    color: #fff2d6;
+}
+
+/* 主体与主从分栏布局（列表约 43%，详情弹性填充，内部可滚动） */
+.player-hub-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.player-hub-split {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.player-hub-list {
+    width: 43%;
+    min-width: 280px;
+    max-width: 520px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    min-height: 0;
+    flex-direction: column;
+    margin-right: 16px;
+    padding: 10px;
+    background-color: #19120d;
+    border-width: 1px;
+    border-color: rgba(158, 107, 67, 0.45);
+    border-radius: 4px;
+}
+
+.player-hub-detail {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    padding: 16px 18px;
+    background-color: #271d16;
+    border-width: 1px;
+    border-color: rgba(158, 107, 67, 0.5);
+    border-radius: 4px;
+}
+
+.player-hub-list ScrollView,
+.player-hub-detail ScrollView,
+.player-hub-list ListView,
+.player-hub-detail ListView {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.player-hub-root .unity-scroll-view__content-container {
+    padding-right: 6px;
+}
+
+.player-hub-root .unity-scroller--vertical {
+    width: 14px;
+    margin-left: 6px;
+}
+
+.player-hub-root .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(20, 14, 10, 0.8);
+    border-width: 1px;
+    border-color: rgba(160, 114, 70, 0.42);
+    border-radius: 6px;
+}
+
+.player-hub-root .unity-scroller--vertical .unity-base-slider__dragger {
+    min-height: 36px;
+    background-color: #9e6f45;
+    border-width: 1px;
+    border-color: rgba(235, 196, 134, 0.55);
+    border-radius: 6px;
+}
+
+.player-hub-root .unity-scroller--vertical .unity-base-slider__dragger:hover {
+    background-color: #c58d58;
+}
+
+.player-hub-root .unity-scroller__low-button,
+.player-hub-root .unity-scroller__high-button {
+    display: none;
+}
+
+/* 列表行、结果行与排版文字 */
+.player-hub-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    background-color: #261c15;
+    border-width: 1px;
+    border-color: rgba(145, 100, 62, 0.35);
+    border-radius: 4px;
+    color: #e8dac2;
+    font-size: 15px;
+    -unity-text-align: middle-left;
+}
+
+.player-hub-row:hover {
+    background-color: #33251b;
+    border-color: #ad794b;
+    color: #f5ead6;
+}
+
+.player-hub-row:active {
+    background-color: #211812;
+}
+
+.player-hub-row:focus {
+    background-color: #38281c;
+    border-width: 2px;
+    border-color: #e8c67c;
+    color: #fbf1de;
+}
+
+.player-hub-row:checked,
+.unity-collection-view__item--selected .player-hub-row,
+.unity-collection-view__item--selected > .player-hub-row {
+    background-color: #463220;
+    border-color: #e2be74;
+    border-left-width: 3px;
+    border-left-color: #f0cf88;
+    color: #fff2d6;
+}
+
+.player-hub-row:disabled {
+    opacity: 0.44;
+    background-color: #1e1611;
+    border-color: rgba(112, 84, 60, 0.25);
+    color: #8a7966;
+}
+
+.player-hub-result-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: rgba(44, 32, 23, 0.78);
+    border-width: 1px;
+    border-color: rgba(158, 107, 67, 0.36);
+    border-radius: 4px;
+    color: #eadcc4;
+    font-size: 14px;
+}
+
+.player-hub-heading {
+    color: #e4c17a;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin: 0 0 10px 0;
+    padding: 0 0 6px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(168, 121, 74, 0.36);
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+.player-hub-caption {
+    color: #b7a58d;
+    font-size: 12px;
+    -unity-font-style: normal;
+    letter-spacing: 0.4px;
+    margin: 0 0 4px 0;
+    padding: 0;
+    white-space: normal;
+    flex-shrink: 0;
+}
+
+.player-hub-badge {
+    padding: 2px 8px;
+    margin: 0 6px 0 0;
+    flex-shrink: 0;
+    background-color: rgba(138, 92, 48, 0.36);
+    border-width: 1px;
+    border-color: #a87646;
+    border-radius: 3px;
+    color: #eed6a4;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.player-hub-empty {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    background-color: rgba(20, 15, 11, 0.45);
+    border-width: 1px;
+    border-color: rgba(138, 96, 60, 0.26);
+    border-radius: 4px;
+    color: #a89680;
+    font-size: 15px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* 操作栏与克制复用现有纹理的青铜/鎏金按钮 */
+.player-hub-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-top-color: rgba(158, 107, 67, 0.34);
+}
+
+.player-hub-button {
+    min-width: 108px;
+    min-height: 38px;
+    padding: 8px 18px;
+    margin: 0 10px 8px 0;
+    flex-shrink: 0;
+    background-color: #3b2a1d;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgba(178, 148, 118, 0.92);
+    border-width: 1px;
+    border-color: #9e6b43;
+    border-radius: 4px;
+    color: #f5e8d0;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(12, 8, 5, 0.92);
+}
+
+.player-hub-button:hover {
+    -unity-background-image-tint-color: rgba(214, 180, 142, 0.98);
+    border-color: #d29f64;
+    color: #fff6e6;
+}
+
+.player-hub-button:active {
+    -unity-background-image-tint-color: rgba(140, 112, 88, 0.95);
+    border-color: #8c5d37;
+    color: #e6d5b8;
+}
+
+.player-hub-button:focus {
+    border-width: 2px;
+    border-color: #f0cf88;
+}
+
+.player-hub-button:disabled {
+    opacity: 0.45;
+    background-color: #29201a;
+    -unity-background-image-tint-color: rgba(112, 98, 86, 0.72);
+    border-color: rgba(118, 92, 68, 0.4);
+    color: #9b8c7b;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.player-hub-button--primary {
+    background-color: #b2833c;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgba(242, 210, 146, 0.96);
+    border-color: #e6c47c;
+    color: #fff5de;
+    text-shadow: 0 1px 2px rgba(18, 10, 4, 0.85);
+}
+
+.player-hub-button--primary:hover {
+    -unity-background-image-tint-color: rgba(255, 228, 168, 1);
+    border-color: #f7dc9c;
+    color: #fffaf0;
+    text-shadow: 0 1px 2px rgba(18, 10, 4, 0.9);
+}
+
+.player-hub-button--primary:active {
+    -unity-background-image-tint-color: rgba(206, 170, 108, 0.96);
+    border-color: #c99b52;
+    color: #f3e4c2;
+    text-shadow: 0 1px 2px rgba(18, 10, 4, 0.9);
+}
+
+.player-hub-button--primary:focus {
+    border-width: 2px;
+    border-color: #fff0c2;
+}
+
+.player-hub-button--primary:disabled {
+    opacity: 0.45;
+    background-color: #473928;
+    -unity-background-image-tint-color: rgba(132, 114, 92, 0.72);
+    border-color: rgba(145, 118, 82, 0.42);
+    color: #9e8f7d;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.player-hub-list-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #f4e6c8;
+    margin: 0;
+    padding: 0;
+    border-bottom-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.player-hub-frame .unity-text-field__input,
+.player-hub-frame .unity-base-text-field__input {
+    background-color: #261b13;
+    background-image: none;
+    color: #f4e6c8;
+    border-color: #a86d3b;
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+.player-hub-frame .unity-text-field__input:hover,
+.player-hub-frame .unity-base-text-field__input:hover {
+    background-color: #2e2117;
+    border-color: #c8864b;
+    color: #f8ecd2;
+}
+
+.player-hub-frame .unity-text-field__input:focus,
+.player-hub-frame .unity-base-text-field__input:focus,
+.player-hub-frame .unity-text-field:focus > .unity-text-field__input,
+.player-hub-frame .unity-base-text-field:focus > .unity-base-text-field__input {
+    background-color: #312318;
+    border-color: #e0a15e;
+    color: #fff5de;
+}
+
+.player-hub-frame .unity-text-field__input > .unity-text-element,
+.player-hub-frame .unity-base-text-field__input > .unity-text-element {
+    color: #f4e6c8;
+}
+
+/* 隐藏工具类 */
+.player-hub-hidden {
+    display: none;
+}
+
+/* 放大弹窗模式（用于商城等宽幅货架面板） */
+.player-hub-frame--large {
+    width: 95%;
+    max-width: 1680px;
+    height: 90%;
+    max-height: 92%;
+    padding: 18px 24px 16px 24px;
+}
+
+/* 二级全屏业务页模式（与武将第一层 UI 一致：紧贴顶部常驻黑金通栏 168px 正下方） */
+.player-hub-root--subpage {
+    top: 168px;
+    height: auto;
+    padding: 14px 28px 18px 28px;
+    background-color: rgb(22, 16, 11);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/generals_stage_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.player-hub-root--subpage > .player-hub-scrim {
+    background-color: rgba(8, 6, 4, 0.28);
+}
+
+.player-hub-frame--subpage {
+    width: 100%;
+    max-width: 1720px;
+    min-width: 720px;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    padding: 16px 22px 14px 22px;
+    background-color: rgba(30, 21, 15, 0.96);
+    border-width: 2px;
+    border-color: rgba(188, 146, 86, 0.78);
+    border-radius: 8px;
+}

@@ -12,6 +12,8 @@ def main():
     parser.add_argument("batch", choices=("batch1", "batch2", "batch3", "batch4"))
     parser.add_argument("--editor", type=Path, default=Path("G:/Unity/Editors/6000.3.29f1/Editor/Unity.exe"))
     parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--filter", help="Unity Test Framework test filter")
+    parser.add_argument("--with-graphics", action="store_true", help="Allow the editor to render during tests")
     args = parser.parse_args()
 
     if not args.editor.is_file():
@@ -29,11 +31,13 @@ def main():
     if os_name == "nt" and "ALLUSERSPROFILE" not in editor_environment and environ.get("ProgramData"):
         # UPM resolves its machine-wide settings relative to the standard Windows profile directory.
         editor_environment["ALLUSERSPROFILE"] = environ["ProgramData"]
-    process = run(
-        [str(args.editor.resolve()), "-batchmode", "-nographics", "-projectPath", str(project),
-         "-runTests", "-testPlatform", "EditMode", "-testResults", str(results), "-logFile", str(log)],
-        timeout=args.timeout, check=False, env=editor_environment,
-    )
+    command = [str(args.editor.resolve()), "-batchmode", "-projectPath", str(project),
+               "-runTests", "-testPlatform", "EditMode", "-testResults", str(results), "-logFile", str(log)]
+    if not args.with_graphics:
+        command.append("-nographics")
+    if args.filter:
+        command.extend(("-testFilter", args.filter))
+    process = run(command, timeout=args.timeout, check=False, env=editor_environment)
     if not results.is_file():
         print(f"Unity exit {process.returncode}. No EditMode report at {results}")
         return process.returncode or 2

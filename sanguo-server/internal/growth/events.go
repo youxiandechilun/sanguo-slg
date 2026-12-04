@@ -62,8 +62,8 @@ func (s *Service) recordGrowthFacts(ctx context.Context, role model.Role, state 
 		if req.ModuleID == 9 && req.Action == "accept" && !before.double && twoRedAffixes(h.Equipment[req.Slot]) {
 			event.Notice = &model.GameNotice{Kind: "gear_highlight", Subject: subject + ":" + req.Slot, Text: "武将装备洗出双红词条", Entry: "hero_growth"}
 		}
-		if req.ModuleID == 11 && h.WeaponForm == "exclusive" && h.WeaponRank == 30 && before.weapon < 30 {
-			event.Notice = &model.GameNotice{Kind: "gear_highlight", Subject: subject + ":weapon", Text: "武将专属神器达到 30 阶", Entry: "hero_growth"}
+		if req.ModuleID == 11 && h.WeaponForm == "exclusive" && h.WeaponRank == 360 && before.weapon < 360 {
+			event.Notice = &model.GameNotice{Kind: "gear_highlight", Subject: subject + ":weapon", Text: "武将专属神器达到 36 阶 10 级", Entry: "hero_growth"}
 		}
 	}
 	if req.ModuleID == 10 && (req.Action == "upgrade" || req.Action == "synthesize") {

@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using Sanguo.BattlePlayer;
 using Sanguo.Domains.SandboxShared;
 using Sanguo.Network;
+using Sanguo.Pve;
 
 namespace Sanguo.Domains.Sandtable
 {
@@ -35,6 +36,7 @@ namespace Sanguo.Domains.Sandtable
         [JsonProperty("grain_reward")] public long GrainReward { get; private set; }
         [JsonProperty("tactic_tokens")] public long TacticTokens { get; private set; }
         [JsonProperty("replay")] public BattleReplay Replay { get; private set; }
+        [JsonProperty("presentation")] public BattlePresentation Presentation { get; private set; }
     }
 
     public sealed class SandReportSummary : SandReportReference

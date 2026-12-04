@@ -15,6 +15,10 @@ namespace Sanguo.Domains.LiveOps.Commercial
 
         [JsonProperty("net_paid_fen")] public long NetPaidFen { get; private set; }
         [JsonProperty("vip")] public CommercialVip Vip { get; private set; }
+        [JsonProperty("pass_level")] public long PassLevel { get; private set; }
+
+        [JsonProperty("claims", NullValueHandling = NullValueHandling.Ignore)]
+        public ReadOnlyCollection<CommercialClaimStatus> Claims { get; private set; } = Empty<CommercialClaimStatus>.List;
 
         [JsonProperty("pass", NullValueHandling = NullValueHandling.Ignore)]
         public ReadOnlyDictionary<string, long> Pass { get; private set; } = EmptyPass;
@@ -55,6 +59,21 @@ namespace Sanguo.Domains.LiveOps.Commercial
         }
 
         private long ReadPassBucket(string key) => Pass.TryGetValue(key, out var value) ? value : 0;
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
+    public sealed class CommercialClaimStatus
+    {
+        [JsonProperty("kind")] public string Kind { get; private set; }
+        [JsonProperty("key")] public string Key { get; private set; }
+        [JsonProperty("tier")] public int Tier { get; private set; }
+        [JsonProperty("day")] public int Day { get; private set; }
+        [JsonProperty("claimed")] public bool Claimed { get; private set; }
+        [JsonProperty("claimable")] public bool Claimable { get; private set; }
+        [JsonProperty("condition")] public string Condition { get; private set; }
+
+        [JsonProperty("grants", NullValueHandling = NullValueHandling.Ignore)]
+        public ReadOnlyCollection<AssetAmount> Grants { get; private set; } = Empty<AssetAmount>.List;
     }
 
     public sealed class CommercialVip

@@ -37,6 +37,40 @@ func assertBalance(t *testing.T, service *Service, asset string, want int64) {
 	}
 }
 
+func TestExactCreditDoesNotCreateOverflowOrConsumeItsReceiptWhenFull(t *testing.T) {
+	service, repo := testService(t)
+	ctx := context.Background()
+	const asset = "expbook"
+	capacity := service.catalog.stackLimit
+	if err := service.Apply(ctx, testRole, "fill-stack", []Delta{{asset, capacity - 1}}); err != nil {
+		t.Fatal(err)
+	}
+	grants := []Delta{{Gold, 50}, {asset, 2}}
+	const key = "protected-mail:1"
+	if err := service.ApplyWithoutOverflow(ctx, testRole, key, "mail.claim", grants); !errors.Is(err, ErrOverflow) {
+		t.Fatalf("mixed grant with full bag: %v", err)
+	}
+	assertBalance(t, service, Gold, 0)
+	assertBalance(t, service, asset, capacity-1)
+	state := repo.state.roles[scope(testRole)]
+	if len(state.parcels) != 0 || len(state.ledger) != 1 {
+		t.Fatalf("capacity refusal stored inventory effects: parcels=%d ledger=%d", len(state.parcels), len(state.ledger))
+	}
+	if _, exists := state.receipts[key]; exists {
+		t.Fatal("capacity refusal spent its idempotency key")
+	}
+	if err := service.Apply(ctx, testRole, "free-space", []Delta{{asset, -1}}); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err := service.ApplyWithoutOverflow(ctx, testRole, key, "mail.claim", grants); err != nil {
+			t.Fatal(err)
+		}
+	}
+	assertBalance(t, service, Gold, 50)
+	assertBalance(t, service, asset, capacity)
+}
+
 func TestConcurrentRetriesBilledOnceAndPreserveMergeScope(t *testing.T) {
 	service, repo := testService(t)
 	ctx := context.Background()

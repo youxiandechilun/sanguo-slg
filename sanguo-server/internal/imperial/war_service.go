@@ -126,7 +126,7 @@ func (s *Service) advanceWar(ctx context.Context, server int64, w *warWeek, now 
 		w.Odds = s.predictOdds(*w)
 	}
 	if offset >= s.rules.end && !w.Settled && len(w.Final) > 0 {
-		if err := s.settleWar(ctx, server, w); err != nil {
+		if err := s.settleWar(ctx, server, w, now); err != nil {
 			return err
 		}
 	}
@@ -136,7 +136,7 @@ func (s *Service) advanceWar(ctx context.Context, server int64, w *warWeek, now 
 				if lot.Done {
 					continue
 				}
-				if err := s.closeLot(ctx, *w, house, i, lot); err != nil {
+				if err := s.closeLot(ctx, *w, house, i, lot, now); err != nil {
 					return err
 				}
 				lot.Done = true
@@ -153,6 +153,7 @@ type eventView struct {
 	Week         int             `json:"week"`
 	Registration *registration   `json:"registration,omitempty"`
 	Room         *warRoom        `json:"room,omitempty"`
+	FinalRoom    *FinalRoomView  `json:"final_room,omitempty"`
 	Ranking      []int64         `json:"ranking,omitempty"`
 	Regent       int64           `json:"regent,string,omitempty"`
 	Auction      *auctionHouse   `json:"auction,omitempty"`
@@ -172,6 +173,7 @@ func (s *Service) eventStatus(ctx context.Context, p account.State, now time.Tim
 	if room, err := activeRoom(&w, p.LegionID, now); err == nil {
 		info.Room = room
 	}
+	info.FinalRoom = s.finalRoomView(w, p)
 	if house, ok := w.Auction[p.LegionID]; ok {
 		info.Auction = &house
 	}
@@ -243,7 +245,7 @@ func (r *Rules) prize(rank int) (rankReward, bool) {
 	return rankReward{}, false
 }
 
-func (s *Service) settleWar(ctx context.Context, server int64, w *warWeek) error {
+func (s *Service) settleWar(ctx context.Context, server int64, w *warWeek, at time.Time) error {
 	w.Settled = true
 	if len(w.Entries) < s.rules.war.Bracket.Legions {
 		return nil
@@ -263,9 +265,25 @@ func (s *Service) settleWar(ctx context.Context, server int64, w *warWeek) error
 				return ErrConflict
 			}
 			eligible := make([]contribution, 0, len(room.Contributions))
+			var awardedPoints int64
 			for _, c := range room.Contributions {
 				if c.Points >= s.rules.war.Final.Contribution.Minimum && inRoster(w.Entries[id], c.Role.RoleID) {
 					eligible = append(eligible, c)
+					awardedPoints += c.Points
+				}
+			}
+			if s.worldAnalytics != nil {
+				division := "tertiary"
+				switch room.Index {
+				case 0:
+					division = "top"
+				case 1:
+					division = "secondary"
+				}
+				fact := model.ImperialPlacement{Season: w.Week, LegionID: id, Division: division, Rank: room.StartRank + i, Contribution: awardedPoints}
+				key := model.EventKey("imperial.rank.settle", ledgerID(strconv.Itoa(w.Week), strconv.FormatInt(id, 10)))
+				if err := s.worldAnalytics.RecordWorldFact(ctx, model.WorldFact{ID: key, Role: model.Role{ServerID: server}, At: at, Payload: fact}); err != nil {
+					return err
 				}
 			}
 			if len(eligible) == 0 {

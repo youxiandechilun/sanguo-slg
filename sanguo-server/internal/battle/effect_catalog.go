@@ -65,6 +65,7 @@ type RuleSet struct {
 	scrolls    map[int]scrollAbility
 	statuses   map[string]statusDefinition
 	weaponRank map[string]int
+	weaponCap  map[string]int
 	bounds     [2]float64
 	terrain    map[string]terrainTactic
 	statusText map[string]*statusReplayText
@@ -91,6 +92,11 @@ func LoadRules(dir string) (*RuleSet, error) {
 		Bindings   []heroBinding
 		WeaponRank map[string]int `json:"weapon_trait_rank"`
 	}
+	var heroGrowth struct {
+		Artifacts struct {
+			ExclusiveCaps map[string]int `json:"exclusive_caps"`
+		}
+	}
 	var combat struct {
 		Statuses  []statusDefinition
 		Bounds    [2]float64        `json:"status_apply_clamp"`
@@ -103,12 +109,14 @@ func LoadRules(dir string) (*RuleSet, error) {
 	for _, in := range []struct {
 		file string
 		to   any
-	}{{"generals.json", &heroes}, {"general_skills.json", &skills}, {"stratagems.json", &scrolls}, {"combat_rules.json", &combat}, {"sandtable_rules.json", &world}} {
+	}{{"generals.json", &heroes}, {"general_skills.json", &skills}, {"hero_growth.json", &heroGrowth},
+		{"stratagems.json", &scrolls}, {"combat_rules.json", &combat}, {"sandtable_rules.json", &world}} {
 		if err := readRuleFile(dir, in.file, in.to); err != nil {
 			return nil, err
 		}
 	}
 	r.profiles, r.weaponRank, r.bounds = skills.Profiles, skills.WeaponRank, combat.Bounds
+	r.weaponCap = heroGrowth.Artifacts.ExclusiveCaps
 	if r.bounds[0] < 0 || r.bounds[1] > 1 || r.bounds[0] >= r.bounds[1] {
 		return nil, fmt.Errorf("invalid status probability limits")
 	}
@@ -139,7 +147,8 @@ func LoadRules(dir string) (*RuleSet, error) {
 		r.heroes[h.ID] = h
 	}
 	for _, b := range skills.Bindings {
-		if _, ok := r.heroes[b.GeneralID]; !ok || r.binds[b.GeneralID].GeneralID != 0 {
+		h, ok := r.heroes[b.GeneralID]
+		if !ok || r.binds[b.GeneralID].GeneralID != 0 {
 			return nil, fmt.Errorf("invalid general binding %d", b.GeneralID)
 		}
 		for _, ref := range []string{b.Passive, b.Ultimate} {
@@ -147,8 +156,13 @@ func LoadRules(dir string) (*RuleSet, error) {
 				return nil, fmt.Errorf("missing profile %s", ref)
 			}
 		}
-		if b.Weapon != "" && len(r.profiles[b.Weapon]) == 0 {
-			return nil, fmt.Errorf("missing weapon %s", b.Weapon)
+		if b.Weapon != "" {
+			if len(r.profiles[b.Weapon]) == 0 {
+				return nil, fmt.Errorf("missing weapon %s", b.Weapon)
+			}
+			if rank := r.weaponRank[h.Quality]; rank <= 0 || rank > r.weaponCap[h.Quality] {
+				return nil, fmt.Errorf("invalid exclusive weapon limits for quality %s", h.Quality)
+			}
 		}
 		r.binds[b.GeneralID] = b
 	}
@@ -193,8 +207,11 @@ func (r *RuleSet) ValidateSquad(u SquadUnit) error {
 	if !ok {
 		return fmt.Errorf("unknown general %d", u.GeneralID)
 	}
-	if u.UltLevel < 0 || u.UltLevel > 15 || u.PassiveLevel < 0 || u.PassiveLevel > 15 || u.WeaponRank < 0 || u.WeaponRank > 30 || u.StratagemLevel < 0 || u.StratagemLevel > 10 {
+	if u.UltLevel < 0 || u.UltLevel > 15 || u.PassiveLevel < 0 || u.PassiveLevel > 15 || u.StratagemLevel < 0 || u.StratagemLevel > 10 {
 		return fmt.Errorf("invalid skill level for general %d", h.ID)
+	}
+	if u.WeaponRank < 0 || u.WeaponRank > r.weaponCap[h.Quality] {
+		return fmt.Errorf("invalid exclusive weapon level for general %d", h.ID)
 	}
 	if u.StratagemID != 0 {
 		if _, ok := r.scrolls[u.StratagemID]; !ok {

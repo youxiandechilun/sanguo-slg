@@ -23,7 +23,7 @@ func (s *Service) challenge(ctx context.Context, role model.Role, cmd Command, h
 	if err != nil {
 		return s.failedChallenge(ctx, role, cmd, hash, err)
 	}
-	replay, err := s.fight(ctx, role, ticket.Defender.Role, false)
+	fight, err := s.fight(ctx, role, ticket.Defender.Role, false)
 	if err != nil {
 		return s.failedChallenge(ctx, role, cmd, hash, err)
 	}
@@ -64,7 +64,8 @@ func (s *Service) challenge(ctx context.Context, role model.Role, cmd Command, h
 			s.rules.mostRecentCutoff(ticket.Started) != s.rules.mostRecentCutoff(now) || arenaDate(ticket.Started) != arenaDate(now)
 		if stale {
 			out = s.seatResult(attacker, now)
-			out.Stale, out.Replay = true, &replay
+			out.Stale = true
+			out.Replay, out.Presentation = fight.Replay, fight.Presentation
 			return s.repo.SaveReceipt(ctx, role, cmd.RequestID, hash, out)
 		}
 		if attacker.Used >= s.rules.Attempts {
@@ -72,7 +73,7 @@ func (s *Service) challenge(ctx context.Context, role model.Role, cmd Command, h
 		}
 		attacker.Used++
 		var gold int64
-		if replay.WinnerSide == 0 && attacker.Rank > defender.Rank {
+		if fight.Replay.WinnerSide == 0 && attacker.Rank > defender.Rank {
 			attacker.Rank, defender.Rank = defender.Rank, attacker.Rank
 			gold = s.rules.historyReward(attacker.Best, attacker.Rank)
 			attacker.Best = min(attacker.Best, attacker.Rank)
@@ -88,9 +89,9 @@ func (s *Service) challenge(ctx context.Context, role model.Role, cmd Command, h
 			return err
 		}
 		out = s.seatResult(attacker, now)
-		out.Replay, out.HistoryGold = &replay, gold
+		out.Replay, out.Presentation, out.HistoryGold = fight.Replay, fight.Presentation, gold
 		var activity [4]model.ActivityFact
-		facts := replay.AppendActivityFacts(activity[:0], "arena", 0, true, 0)
+		facts := fight.Replay.AppendActivityFacts(activity[:0], "arena", 0, true, 0)
 		if err := s.recordParticipation(ctx, role, cmd.RequestID, now, "arena_challenge", facts); err != nil {
 			return err
 		}
@@ -158,11 +159,10 @@ func (s *Service) practice(ctx context.Context, role model.Role, cmd Command, ha
 		}
 		target = seat.Role
 	}
-	replay, err := s.fight(ctx, role, target, true)
+	out, err := s.fight(ctx, role, target, true)
 	if err != nil {
 		return Result{}, err
 	}
-	out := Result{Practice: true, Replay: &replay}
 	err = s.repo.Within(ctx, func(ctx context.Context) error {
 		if err := s.repo.LockRole(ctx, role); err != nil {
 			return err
@@ -180,41 +180,44 @@ func (s *Service) practice(ctx context.Context, role model.Role, cmd Command, ha
 	return out, err
 }
 
-func (s *Service) fight(ctx context.Context, role, opponent model.Role, practice bool) (battle.BattleReplay, error) {
+func (s *Service) fight(ctx context.Context, role, opponent model.Role, practice bool) (Result, error) {
 	version, rules := s.source()
 	if rules == nil {
-		return battle.BattleReplay{}, ErrConflict
+		return Result{}, ErrConflict
 	}
 	draft, err := s.teams.Capture(ctx, role, formation.Arena)
-	if practice && errors.Is(err, formation.ErrNotReady) {
+	if practice && (errors.Is(err, formation.ErrNotReady) || errors.Is(err, formation.ErrNotFound)) {
 		draft, err = s.teams.Capture(ctx, role, formation.PVE)
+		if errors.Is(err, formation.ErrNotFound) {
+			return Result{}, ErrLocked
+		}
 	}
 	if err != nil {
-		return battle.BattleReplay{}, err
+		return Result{}, err
 	}
 	units, err := draft.BattleUnits(0, 0)
 	if err != nil {
-		return battle.BattleReplay{}, err
+		return Result{}, err
 	}
 	if practice && len(units) < s.rules.Practice.Minimum {
-		return battle.BattleReplay{}, ErrLocked
+		return Result{}, ErrLocked
 	}
 	defense := draft
 	if opponent.RoleID != 0 {
 		defense, err = s.teams.Defense(ctx, opponent, formation.Arena)
 		if err != nil {
-			return battle.BattleReplay{}, err
+			return Result{}, err
 		}
 	}
 	other, err := defense.BattleUnits(0, 1)
 	if err != nil {
-		return battle.BattleReplay{}, err
+		return Result{}, err
 	}
 	if opponent.RoleID != 0 && len(other) < s.rules.defenseMin {
-		return battle.BattleReplay{}, ErrLocked
+		return Result{}, ErrLocked
 	}
 	if version != "" && (draft.Source.CatalogVersion != version || defense.Source.CatalogVersion != version) {
-		return battle.BattleReplay{}, ErrConflict
+		return Result{}, ErrConflict
 	}
 	if opponent.RoleID == 0 {
 		for i := range other {
@@ -222,12 +225,15 @@ func (s *Service) fight(ctx context.Context, role, opponent model.Role, practice
 		}
 	}
 	if err := ctx.Err(); err != nil {
-		return battle.BattleReplay{}, err
+		return Result{}, err
 	}
 	var nonce [8]byte
 	if _, err := rand.Read(nonce[:]); err != nil {
-		return battle.BattleReplay{}, err
+		return Result{}, err
 	}
-	seed := int64(binary.LittleEndian.Uint64(nonce[:]))
-	return battle.SimulateWithRules(battle.BattleRequest{Seed: seed, SceneType: "arena", Attackers: units, Defenders: other}, rules), nil
+	request := battle.BattleRequest{
+		Seed: int64(binary.LittleEndian.Uint64(nonce[:])), SceneType: "arena", Attackers: units, Defenders: other,
+	}
+	replay := battle.SimulateWithRules(request, rules)
+	return Result{Practice: practice, Replay: &replay, Presentation: request.Presentation(version)}, nil
 }

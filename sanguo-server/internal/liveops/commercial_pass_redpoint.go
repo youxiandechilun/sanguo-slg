@@ -2,6 +2,7 @@ package liveops
 
 import (
 	"context"
+	"maps"
 	"strconv"
 	"time"
 
@@ -18,8 +19,37 @@ func isPassSKU(sku string) bool {
 }
 
 func passAccess(values map[string]int64) (premium, plus bool) {
-	plus = values["sku:season_pass_plus"] > 0 || values["sku:season_pass_upgrade"] > 0
-	return plus || values["sku:season_pass_base"] > 0, plus
+	base := values["sku:season_pass_base"] > 0
+	plus = values["sku:season_pass_plus"] > 0 || (base && values["sku:season_pass_upgrade"] > 0)
+	return base || plus, plus
+}
+
+func (s *Commercial) paidPassState(ctx context.Context, state account.State, at time.Time) (string, map[string]int64, error) {
+	start, end, err := passWindow(state.OpenedAt, at, s.rules.spec.Pass.Days)
+	if err != nil {
+		return "", nil, err
+	}
+	period := "pass:" + commerceDay(start)
+	values, err := s.repo.Buckets(ctx, state.Role, period)
+	if err != nil {
+		return "", nil, err
+	}
+	orders, err := s.repo.PaidEntitlements(ctx, state.Role, start, end)
+	if err != nil {
+		return "", nil, err
+	}
+	cloned := false
+	for _, sku := range [...]string{"season_pass_base", "season_pass_plus", "season_pass_upgrade"} {
+		key := "sku:" + sku
+		if values[key] > 0 && (!orders[sku] || (sku == "season_pass_upgrade" && !orders["season_pass_base"])) {
+			if !cloned {
+				values = maps.Clone(values)
+				cloned = true
+			}
+			delete(values, key)
+		}
+	}
+	return period, values, nil
 }
 
 func passClaimKey(track string, tier int) string {
@@ -28,11 +58,7 @@ func passClaimKey(track string, tier int) string {
 
 func (s *Commercial) PassRedPoint(ctx context.Context, state account.State, at time.Time) (int, error) {
 	pass := s.rules.spec.Pass
-	period, err := purchasePeriod("season", state.OpenedAt, at, pass.Days)
-	if err != nil {
-		return 0, err
-	}
-	values, err := s.repo.Buckets(ctx, state.Role, period)
+	_, values, err := s.paidPassState(ctx, state, at)
 	if err != nil {
 		return 0, err
 	}

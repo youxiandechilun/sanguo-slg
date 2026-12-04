@@ -20,6 +20,7 @@ func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFu
 	mux.HandleFunc("POST /api/game/v1/growth.items", authenticated(h.items))
 	mux.HandleFunc("POST /api/game/v1/growth.apply", authenticated(h.apply))
 	mux.HandleFunc("POST /api/game/v1/growth.rebirthPreview", authenticated(h.rebirthPreview))
+	mux.HandleFunc("POST /api/game/v1/growth.inheritancePreview", authenticated(h.inheritancePreview))
 }
 
 func (h *Handler) items(w http.ResponseWriter, r *http.Request) {
@@ -97,6 +98,30 @@ func (h *Handler) rebirthPreview(w http.ResponseWriter, r *http.Request) {
 	}
 	result, err := h.service.PreviewRebirth(r.Context(), role, input.GeneralID)
 	if err != nil {
+		writeGrowthError(w, r, "", err)
+		return
+	}
+	response.OK(w, result)
+}
+
+func (h *Handler) inheritancePreview(w http.ResponseWriter, r *http.Request) {
+	role, ok := growthRole(w, r)
+	if !ok {
+		return
+	}
+	var input struct {
+		GeneralID       int `json:"general_id"`
+		TargetGeneralID int `json:"target_general_id"`
+	}
+	if !gamehttp.Decode(w, r, &input) {
+		return
+	}
+	result, err := h.service.PreviewInheritance(r.Context(), role, input.GeneralID, input.TargetGeneralID)
+	if err != nil {
+		if errors.Is(err, ErrOperationInvalid) {
+			response.Fail(w, http.StatusBadRequest, 42001, "请选择两名不同武将")
+			return
+		}
 		writeGrowthError(w, r, "", err)
 		return
 	}

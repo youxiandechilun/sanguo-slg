@@ -93,6 +93,7 @@ type Army struct {
 	Arrival      int64     `json:"arrival_at,omitempty"`
 	Sequence     int64     `json:"sequence,omitempty"`
 	EdgeGrain    int64     `json:"edge_grain,omitempty"`
+	VIPMarchBP   int       `json:"vip_march_bp,omitempty"`
 	CutUntil     int64     `json:"cut_until,omitempty"`
 	RestoreAfter int64     `json:"restore_after,omitempty"`
 	Connected    bool      `json:"connected"`
@@ -155,22 +156,33 @@ type NodeState struct {
 }
 
 type ShardState struct {
-	ID             int64                `json:"-"`
-	Server         int64                `json:"server_id"`
-	Number         int                  `json:"shard"`
-	Week           int                  `json:"week"`
-	Start          int64                `json:"start"`
-	End            int64                `json:"end"`
-	Now            int64                `json:"now"`
-	NextAI         int64                `json:"next_ai"`
-	NextBandits    int64                `json:"next_bandits"`
-	NextHazard     int64                `json:"next_hazard"`
-	MedianPower    int64                `json:"median_power"`
-	Sequence       int64                `json:"sequence"`
-	Settled        bool                 `json:"settled,omitempty"`
-	FinalAnnounced bool                 `json:"final_announced,omitempty"`
-	Seats          [SeatCount]Seat      `json:"seats"`
-	Nodes          [NodeCount]NodeState `json:"nodes"`
+	ID                int64                `json:"-"`
+	Server            int64                `json:"server_id"`
+	Number            int                  `json:"shard"`
+	Week              int                  `json:"week"`
+	Start             int64                `json:"start"`
+	End               int64                `json:"end"`
+	Now               int64                `json:"now"`
+	NextAI            int64                `json:"next_ai"`
+	NextBandits       int64                `json:"next_bandits"`
+	NextHazard        int64                `json:"next_hazard"`
+	MedianPower       int64                `json:"median_power"`
+	Sequence          int64                `json:"sequence"`
+	ScoreFactSequence int64                `json:"score_fact_sequence,omitempty"`
+	Settled           bool                 `json:"settled,omitempty"`
+	FinalAnnounced    bool                 `json:"final_announced,omitempty"`
+	Seats             [SeatCount]Seat      `json:"seats"`
+	Nodes             [NodeCount]NodeState `json:"nodes"`
+	captureWorld      bool
+	worldScores       []worldScore
+}
+
+type worldScore struct {
+	Seat     uint8
+	Reason   string
+	Points   int64
+	At       int64
+	Sequence int64
 }
 
 type Signup struct {
@@ -191,12 +203,13 @@ type Command struct {
 }
 
 type Standing struct {
-	RoleID        int64  `json:"role_id,string"`
-	Rank          int    `json:"rank"`
-	Name          string `json:"name"`
-	Score         int64  `json:"score"`
-	ThroneSeconds int64  `json:"throne_seconds"`
-	Reached       int64  `json:"first_reached_at"`
+	OriginServerID int64  `json:"origin_server_id,omitempty"`
+	RoleID         int64  `json:"role_id,string"`
+	Rank           int    `json:"rank"`
+	Name           string `json:"name"`
+	Score          int64  `json:"score"`
+	ThroneSeconds  int64  `json:"throne_seconds"`
+	Reached        int64  `json:"first_reached_at"`
 }
 
 type WeatherWindow struct {
@@ -206,17 +219,18 @@ type WeatherWindow struct {
 }
 
 type Report struct {
-	ID       int64               `json:"id,string"`
-	At       int64               `json:"resolved_at"`
-	Node     uint8               `json:"node"`
-	Attacker uint8               `json:"attacker"`
-	Defender uint8               `json:"defender"`
-	Bandit   uint8               `json:"bandit"`
-	Score    int64               `json:"score"`
-	Merit    int64               `json:"sandtable_merit,omitempty"`
-	Grain    int64               `json:"grain_reward,omitempty"`
-	Tokens   int64               `json:"tactic_tokens,omitempty"`
-	Replay   battle.BattleReplay `json:"replay"`
+	ID           int64                `json:"id,string"`
+	At           int64                `json:"resolved_at"`
+	Node         uint8                `json:"node"`
+	Attacker     uint8                `json:"attacker"`
+	Defender     uint8                `json:"defender"`
+	Bandit       uint8                `json:"bandit"`
+	Score        int64                `json:"score"`
+	Merit        int64                `json:"sandtable_merit,omitempty"`
+	Grain        int64                `json:"grain_reward,omitempty"`
+	Tokens       int64                `json:"tactic_tokens,omitempty"`
+	Replay       battle.BattleReplay  `json:"replay"`
+	Presentation *battle.Presentation `json:"presentation,omitempty"`
 }
 
 type ReportSummary struct {

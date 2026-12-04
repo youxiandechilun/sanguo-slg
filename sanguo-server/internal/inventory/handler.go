@@ -18,6 +18,7 @@ func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFu
 	mux.HandleFunc("POST /api/game/v1/inventory.list", authenticated(h.list))
 	mux.HandleFunc("POST /api/game/v1/inventory.open", authenticated(h.open))
 	mux.HandleFunc("POST /api/game/v1/inventory.exchange", authenticated(h.exchange))
+	mux.HandleFunc("POST /api/game/v1/inventory.salvage", authenticated(h.salvage))
 	mux.HandleFunc("POST /api/game/v1/inventory.claim_overflow", authenticated(h.claimOverflow))
 }
 
@@ -78,6 +79,34 @@ func (h *Handler) exchange(w http.ResponseWriter, r *http.Request) {
 	respond(w, h.service.Exchange(r.Context(), role, id, request.ExchangeRequest))
 }
 
+func (h *Handler) salvage(w http.ResponseWriter, r *http.Request) {
+	role, ok := authenticatedRole(w, r)
+	if !ok {
+		return
+	}
+	var request struct {
+		RequestID string `json:"request_id"`
+		SalvageRequest
+	}
+	if !gamehttp.Decode(w, r, &request) {
+		return
+	}
+	id, ok := clientRequestID(w, request.RequestID)
+	if !ok {
+		return
+	}
+	if request.InstanceID != "" {
+		receipt, err := h.service.SalvageLegacyEquipment(r.Context(), role, id, request.SalvageRequest)
+		if err != nil {
+			writeError(w, err)
+			return
+		}
+		response.OK(w, receipt)
+		return
+	}
+	respond(w, h.service.Salvage(r.Context(), role, id, request.SalvageRequest))
+}
+
 func (h *Handler) claimOverflow(w http.ResponseWriter, r *http.Request) {
 	role, ok := authenticatedRole(w, r)
 	if !ok {
@@ -133,6 +162,10 @@ func writeError(w http.ResponseWriter, err error) {
 		response.Fail(w, http.StatusConflict, 40942, "数量超过可存放上限")
 	case errors.Is(err, ErrConflict):
 		response.Fail(w, http.StatusConflict, 40943, "请求编号已用于其他操作或当前对象无法领取")
+	case errors.Is(err, ErrLegacyEquipmentEquipped):
+		response.Fail(w, http.StatusConflict, 40943, "装备已穿戴、绑定或有待确认的洗练")
+	case errors.Is(err, ErrLegacyEquipmentUnverified):
+		response.Fail(w, http.StatusConflict, 40944, "历史装备投入无法核实，未熔炼")
 	case errors.Is(err, ErrUnavailable):
 		response.Fail(w, http.StatusServiceUnavailable, 50341, "此背包操作暂不可用")
 	default:

@@ -1,0 +1,201 @@
+.battle-stats-root {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    color: #efe2c6;
+}
+
+.battle-stats-title {
+    flex-shrink: 0;
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding: 0 2px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #e2be74;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.battle-stats-tabs {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.battle-stats-tab {
+    flex-grow: 0;
+    flex-shrink: 1;
+    min-width: 96px;
+    height: 34px;
+    margin: 0 8px 0 0;
+    padding: 4px 18px;
+    background-color: rgba(44, 32, 23, 0.92);
+    border-width: 1px;
+    border-color: #6b5233;
+    border-radius: 3px;
+    color: #cfc0a2;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.battle-stats-tab:hover {
+    background-color: rgba(66, 48, 32, 0.95);
+    border-color: #9e7b47;
+    color: #efe2c6;
+}
+
+.battle-stats-tab:focus {
+    border-width: 2px;
+    border-color: #e2be74;
+    color: #efe2c6;
+}
+
+.battle-stats-tab--active {
+    background-color: rgba(94, 67, 38, 0.96);
+    border-color: #cfa65c;
+    color: #f6e7c5;
+}
+
+.battle-stats-tab--active:hover {
+    background-color: rgba(108, 77, 44, 0.98);
+    border-color: #e2be74;
+    color: #fff3d6;
+}
+
+.battle-stats-table {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: rgba(24, 17, 13, 0.88);
+    border-width: 1px;
+    border-color: #6d5334;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.battle-stats-header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 6px 14px;
+    background-color: rgba(54, 39, 26, 0.94);
+    border-bottom-width: 1px;
+    border-bottom-color: #7c5f3b;
+}
+
+.battle-stats-header-cell {
+    margin: 0;
+    padding: 0 6px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #e2be74;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.battle-stats-list {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.battle-stats-list .unity-list-view__item {
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.battle-stats-list .unity-list-view__item:hover {
+    background-color: rgba(112, 83, 47, 0.22);
+}
+
+.battle-stats-row {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 14px;
+    background-color: rgba(34, 24, 18, 0.72);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(92, 70, 43, 0.55);
+}
+
+.battle-stats-row--even {
+    background-color: rgba(45, 33, 24, 0.72);
+}
+
+.battle-stats-cell {
+    margin: 0;
+    padding: 0 6px;
+    font-size: 14px;
+    color: #efe2c6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.battle-stats-col-name {
+    flex-grow: 1.5;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    -unity-text-align: middle-left;
+}
+
+.battle-stats-col-metric {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    -unity-text-align: middle-right;
+}
+
+.battle-stats-col-damage-dealt {
+    color: #ebd08c;
+}
+
+.battle-stats-col-damage-taken {
+    color: #e4b698;
+}
+
+.battle-stats-col-healing {
+    color: #c6d6a8;
+}
+
+.battle-stats-header .battle-stats-col-damage-dealt,
+.battle-stats-header .battle-stats-col-damage-taken,
+.battle-stats-header .battle-stats-col-healing {
+    color: #e2be74;
+}
+
+.battle-stats-empty {
+    flex-grow: 1;
+    flex-shrink: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 16px;
+    font-size: 15px;
+    color: #cfc0a2;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

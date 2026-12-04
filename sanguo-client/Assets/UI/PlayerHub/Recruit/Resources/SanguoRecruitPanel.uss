@@ -1,0 +1,1021 @@
+/* ==========================================================================
+   招贤馆 · 双池邀贤精工样式表（Unity 6.3 UI Toolkit / 1920x1080 基准）
+   严格位于主城永久常驻顶部黑金通栏（168px）正下方，还原客栈双池、
+   行楷竖排「低级邀贤 / 高级邀贤」牌匾、左上角概率问号弹窗与全局召唤特效。
+   ========================================================================== */
+
+.recruit-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 168px;
+    bottom: 0;
+    background-color: rgb(26, 16, 11);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_inn_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+    overflow: hidden;
+}
+
+.recruit-screen--standalone {
+    top: 0;
+}
+
+.recruit-screen-veil {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(18, 10, 7, 0.36);
+}
+
+.recruit-screen .unity-scroller--vertical,
+.recruit-screen .unity-scroller--horizontal,
+.recruit-screen .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.recruit-xingkai {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+}
+
+/* 左上角问号：概率说明按钮 */
+.recruit-odds-btn {
+    position: absolute;
+    left: 78px;
+    top: 26px;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    margin: 0;
+    border-radius: 29px;
+    border-width: 2px;
+    border-color: rgb(213, 171, 102);
+    background-color: rgba(34, 21, 12, 0.92);
+    color: rgb(252, 224, 155);
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 3px rgba(16, 7, 2, 0.95);
+    transition-duration: 0.14s;
+}
+
+.recruit-odds-btn:hover {
+    background-color: rgba(68, 42, 20, 0.96);
+    border-color: rgb(252, 218, 134);
+    scale: 1.08 1.08;
+}
+
+.recruit-odds-btn:active {
+    scale: 0.94 0.94;
+}
+
+/* 右上角将魂碎片与状态浮条 */
+.recruit-corner-tools {
+    position: absolute;
+    right: 28px;
+    top: 22px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.recruit-tool-btn {
+    height: 44px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-left: 10px;
+    border-width: 1px;
+    border-color: rgb(184, 144, 84);
+    border-radius: 6px;
+    background-color: rgba(28, 18, 12, 0.88);
+    color: rgb(246, 222, 168);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+}
+
+.recruit-tool-btn:hover {
+    background-color: rgba(58, 38, 22, 0.94);
+    border-color: rgb(244, 204, 126);
+    scale: 1.03 1.03;
+}
+
+.recruit-tool-btn--highlight {
+    border-color: rgb(246, 200, 108);
+    background-color: rgba(88, 42, 18, 0.92);
+    color: rgb(255, 240, 186);
+}
+
+/* 状态栏（加载 / 报错 / 重试） */
+.recruit-status-banner {
+    position: absolute;
+    top: 18px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 18px;
+    padding-right: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background-color: rgba(24, 16, 11, 0.94);
+    border-width: 1px;
+    border-color: rgb(176, 132, 74);
+    border-radius: 8px;
+}
+
+.recruit-status-banner--error {
+    background-color: rgba(86, 26, 20, 0.95);
+    border-color: rgb(216, 104, 82);
+}
+
+.recruit-status-text {
+    color: rgb(246, 228, 192);
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-right: 12px;
+}
+
+.recruit-retry-btn {
+    height: 34px;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-width: 1px;
+    border-color: rgb(232, 192, 112);
+    border-radius: 4px;
+    background-color: rgba(132, 86, 36, 0.92);
+    color: rgb(255, 244, 212);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+/* 双池 + 中间贵族 15 牌主舞台 */
+.recruit-stage {
+    position: absolute;
+    left: 138px;
+    right: 138px;
+    top: 12px;
+    bottom: 24px;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.recruit-pool-col {
+    flex-grow: 1;
+    flex-basis: 0;
+    position: relative;
+    overflow: visible;
+}
+
+/* 武将立绘：严丝合缝锚定在卷轴木轴后方（绝不悬空断层） */
+.recruit-portrait {
+    position: absolute;
+    bottom: 294px;
+    left: 6%;
+    right: 6%;
+    height: 580px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.recruit-portrait--ordinary {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_zhang_fei.png");
+}
+
+.recruit-portrait--famed {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_guan_yu.png");
+}
+
+/* 立绘左侧竖排行楷牌匾：低级邀贤 / 高级邀贤 */
+.recruit-plaque {
+    position: absolute;
+    left: 18px;
+    bottom: 516px;
+    width: 78px;
+    height: 314px;
+    padding: 4px;
+    background-color: rgba(18, 12, 9, 0.95);
+    border-width: 2px;
+    border-color: rgb(164, 126, 72);
+    border-radius: 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.recruit-plaque-inner {
+    flex-grow: 1;
+    width: 100%;
+    border-width: 1px;
+    border-color: rgba(186, 146, 88, 0.42);
+    border-radius: 13px;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.recruit-plaque-text {
+    font-size: 50px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1.5px;
+    white-space: normal;
+}
+
+.recruit-plaque-text--ordinary {
+    color: rgb(146, 238, 86);
+    -unity-text-outline-color: rgb(14, 38, 10);
+    text-shadow: 0 2px 6px rgba(72, 210, 56, 0.65);
+}
+
+.recruit-plaque-text--famed {
+    color: rgb(255, 166, 62);
+    -unity-text-outline-color: rgb(48, 12, 4);
+    text-shadow: 0 2px 6px rgba(255, 118, 36, 0.72);
+}
+
+/* 立绘右上角武将对白气泡 */
+.recruit-bubble {
+    position: absolute;
+    right: 6px;
+    bottom: 702px;
+    max-width: 274px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: rgba(24, 22, 13, 0.88);
+    border-width: 1px;
+    border-color: rgba(168, 152, 98, 0.74);
+    border-radius: 8px;
+}
+
+.recruit-bubble-text {
+    color: rgb(244, 235, 216);
+    font-size: 18px;
+    white-space: normal;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+
+/* 卷轴上沿醒目暖金行楷标题 */
+.recruit-headline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 334px;
+    color: rgb(250, 212, 118);
+    font-size: 46px;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(32, 14, 5);
+    text-shadow: 0 3px 6px rgba(10, 5, 2, 0.94);
+    letter-spacing: 3px;
+}
+
+/* 古风卷轴容器 */
+.recruit-scroll-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 340px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_scroll.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    padding-left: 72px;
+    padding-right: 72px;
+    padding-top: 56px;
+    padding-bottom: 54px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 卷轴上半区：温润墨褐圆角内嵌面板 */
+.recruit-scroll-panel {
+    flex-grow: 1;
+    margin-bottom: 16px;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: rgba(28, 19, 13, 0.82);
+    border-width: 1px;
+    border-color: rgba(140, 104, 60, 0.58);
+    border-radius: 7px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.recruit-panel-main {
+    color: rgb(246, 224, 166);
+    font-size: 27px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+    margin-bottom: 8px;
+}
+
+.recruit-panel-main--free {
+    color: rgb(156, 238, 146);
+    font-size: 38px;
+    -unity-font-style: normal;
+    letter-spacing: 4px;
+}
+
+.recruit-panel-sub-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.recruit-token-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.recruit-panel-sub {
+    color: rgb(210, 188, 152);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.recruit-free-pill {
+    margin-left: 10px;
+    padding-left: 9px;
+    padding-right: 9px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: rgba(54, 132, 62, 0.38);
+    border-width: 1px;
+    border-color: rgba(142, 228, 138, 0.62);
+    border-radius: 10px;
+    color: rgb(168, 244, 164);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.recruit-lock-banner {
+    margin-top: 4px;
+    color: rgb(236, 148, 118);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+/* 卷轴下半区：舒展双抽取按钮 */
+.recruit-actions-row {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.recruit-draw-btn {
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_draw_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    transition-duration: 0.14s;
+}
+
+.recruit-draw-btn--left {
+    margin-right: 14px;
+}
+
+.recruit-draw-btn--gold {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_draw_gold.png");
+}
+
+.recruit-draw-btn:hover {
+    scale: 1.03 1.03;
+}
+
+.recruit-draw-btn:active {
+    scale: 0.97 0.97;
+}
+
+.recruit-draw-btn:disabled {
+    opacity: 0.5;
+}
+
+.recruit-draw-btn--lack {
+    opacity: 0.72;
+}
+
+.recruit-draw-label {
+    color: rgb(255, 236, 188);
+    font-size: 31px;
+    margin-right: 10px;
+    text-shadow: 0 2px 3px rgba(18, 8, 3, 0.95);
+}
+
+.recruit-draw-cost-wrap {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    border-left-width: 1px;
+    border-left-color: rgba(255, 222, 162, 0.45);
+}
+
+.recruit-draw-cost {
+    color: rgb(255, 236, 188);
+    font-size: 18px;
+    -unity-font-style: bold;
+    text-shadow: 0 1px 2px rgba(14, 7, 2, 0.95);
+}
+
+.recruit-draw-cost--free {
+    color: rgb(156, 240, 152);
+}
+
+.recruit-discount-badge {
+    position: absolute;
+    right: 8px;
+    top: -12px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: rgb(176, 36, 22);
+    border-width: 1px;
+    border-color: rgb(246, 206, 124);
+    border-radius: 4px;
+    color: rgb(255, 243, 202);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+/* 中间贵族特权竖牌 */
+.recruit-vip-col {
+    width: 204px;
+    margin-left: 18px;
+    margin-right: 18px;
+    justify-content: flex-end;
+    padding-bottom: 26px;
+    flex-shrink: 0;
+}
+
+.recruit-vip-card {
+    height: 288px;
+    padding: 6px;
+    background-color: rgba(18, 12, 8, 0.92);
+    border-width: 2px;
+    border-color: rgba(164, 125, 72, 0.8);
+    border-radius: 8px;
+}
+
+.recruit-vip-card-inner {
+    flex-grow: 1;
+    border-width: 1px;
+    border-color: rgba(142, 108, 60, 0.48);
+    border-radius: 5px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.recruit-vip-crest {
+    width: 10px;
+    height: 10px;
+    background-color: rgb(238, 198, 112);
+    rotate: 45deg;
+    margin-bottom: 14px;
+}
+
+.recruit-vip-title {
+    color: rgb(252, 212, 110);
+    font-size: 24px;
+    -unity-font-style: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    margin-bottom: 12px;
+}
+
+.recruit-vip-divider {
+    width: 112px;
+    height: 1px;
+    background-color: rgba(212, 168, 92, 0.56);
+    margin-bottom: 14px;
+}
+
+.recruit-vip-desc {
+    color: rgb(230, 215, 189);
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 14px;
+}
+
+.recruit-vip-count {
+    color: rgb(255, 226, 128);
+    font-size: 30px;
+    -unity-font-style: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* ==========================================================================
+   通用弹窗遮罩与概率说明 / 碎片合成 / 确认弹窗
+   ========================================================================== */
+
+.recruit-modal-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 5, 3, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+}
+
+.recruit-modal-window {
+    width: 1320px;
+    max-width: 92%;
+    max-height: 92%;
+    background-color: rgb(32, 21, 14);
+    border-width: 2px;
+    border-color: rgb(184, 142, 82);
+    border-radius: 10px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.recruit-modal-window--compact {
+    width: 680px;
+}
+
+.recruit-modal-header {
+    position: relative;
+    height: 68px;
+    background-color: rgba(54, 35, 20, 0.9);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(184, 142, 82, 0.52);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.recruit-modal-title {
+    color: rgb(252, 226, 159);
+    font-size: 38px;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 3px rgba(16, 7, 2, 0.95);
+}
+
+.recruit-modal-close {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 20px;
+    border-width: 1px;
+    border-color: rgb(184, 142, 82);
+    background-color: rgba(24, 14, 9, 0.92);
+    color: rgb(246, 213, 143);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.recruit-modal-close:hover {
+    background-color: rgba(114, 42, 22, 0.95);
+}
+
+.recruit-modal-body {
+    flex-grow: 1;
+    padding: 24px 28px 18px 28px;
+    flex-direction: column;
+}
+
+.recruit-odds-grid {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.recruit-odds-col {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 18px 20px;
+    background-color: rgba(16, 10, 7, 0.72);
+    border-width: 1px;
+    border-color: rgba(164, 128, 76, 0.45);
+    border-radius: 8px;
+    flex-direction: column;
+}
+
+.recruit-odds-col--left {
+    margin-right: 18px;
+}
+
+.recruit-odds-col-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(164, 128, 76, 0.34);
+}
+
+.recruit-odds-col-title {
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.recruit-odds-col-title--ordinary { color: rgb(141, 242, 87); }
+.recruit-odds-col-title--famed { color: rgb(255, 171, 74); }
+
+.recruit-odds-pity {
+    color: rgb(215, 190, 146);
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+.recruit-odds-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.recruit-odds-name {
+    width: 156px;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.recruit-odds-track {
+    flex-grow: 1;
+    height: 10px;
+    margin-left: 10px;
+    margin-right: 12px;
+    background-color: rgba(255, 240, 208, 0.12);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.recruit-odds-fill {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.recruit-odds-pct {
+    width: 72px;
+    color: rgb(255, 232, 179);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.recruit-odds-desc {
+    margin-top: 6px;
+    color: rgb(200, 182, 152);
+    font-size: 15px;
+    white-space: normal;
+}
+
+.recruit-odds-rules {
+    padding: 16px 20px;
+    background-color: rgba(38, 25, 16, 0.72);
+    border-width: 1px;
+    border-color: rgba(164, 128, 76, 0.38);
+    border-radius: 8px;
+}
+
+.recruit-odds-rules-title {
+    color: rgb(244, 208, 132);
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.recruit-odds-rule-line {
+    color: rgb(223, 208, 182);
+    font-size: 15px;
+    margin-bottom: 6px;
+    white-space: normal;
+}
+
+.recruit-modal-footer {
+    padding-top: 14px;
+    padding-bottom: 18px;
+    border-top-width: 1px;
+    border-top-color: rgba(184, 142, 82, 0.35);
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.recruit-modal-ok-btn {
+    width: 210px;
+    height: 54px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_draw_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(255, 240, 196);
+    font-size: 28px;
+    -unity-text-align: middle-center;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.recruit-modal-cancel-btn {
+    width: 180px;
+    height: 54px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_draw_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(240, 220, 184);
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.recruit-confirm-text {
+    color: rgb(244, 232, 206);
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* 碎片列表弹窗 */
+.recruit-shard-list {
+    height: 440px;
+}
+
+/* ==========================================================================
+   招募结果页覆盖层（5x2 古风卡片网格）
+   ========================================================================== */
+
+.recruit-results-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(14, 9, 6, 0.88);
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 26px;
+    padding-bottom: 34px;
+    padding-left: 180px;
+    padding-right: 180px;
+}
+
+.recruit-results-head {
+    flex-direction: column;
+    align-items: center;
+}
+
+.recruit-results-title {
+    color: rgb(249, 219, 146);
+    font-size: 62px;
+    letter-spacing: 8px;
+    padding-bottom: 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(196, 148, 85, 0.45);
+    text-shadow: 0 3px 6px rgba(12, 6, 2, 0.95);
+}
+
+.recruit-results-sub {
+    margin-top: 10px;
+    color: rgb(224, 193, 154);
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.recruit-results-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    max-width: 1220px;
+}
+
+.recruit-card {
+    width: 196px;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.recruit-card-frame {
+    position: relative;
+    width: 164px;
+    height: 164px;
+    border-width: 3px;
+    border-color: rgb(120, 203, 255);
+    border-radius: 5px;
+    background-color: rgb(29, 52, 68);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.recruit-card--white .recruit-card-frame { border-color: rgb(202, 212, 220); background-color: rgb(42, 45, 50); }
+.recruit-card--green .recruit-card-frame { border-color: rgb(124, 230, 129); background-color: rgb(30, 56, 36); }
+.recruit-card--blue .recruit-card-frame { border-color: rgb(120, 203, 255); background-color: rgb(29, 52, 68); }
+.recruit-card--purple .recruit-card-frame { border-color: rgb(206, 150, 255); background-color: rgb(52, 30, 68); }
+.recruit-card--red .recruit-card-frame { border-color: rgb(255, 124, 87); background-color: rgb(78, 28, 20); }
+.recruit-card--gold .recruit-card-frame { border-color: rgb(255, 214, 102); background-color: rgb(78, 52, 24); }
+
+.recruit-card-avatar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_hero_avatar_placeholder.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.recruit-card-quality {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: rgba(24, 14, 10, 0.88);
+    border-width: 1px;
+    border-color: rgba(232, 198, 128, 0.72);
+    border-radius: 3px;
+    color: rgb(252, 232, 184);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.recruit-card-tag {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 3px;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.recruit-card-tag--new {
+    background-color: rgb(186, 36, 22);
+    border-width: 1px;
+    border-color: rgb(255, 212, 128);
+    color: rgb(255, 242, 198);
+}
+
+.recruit-card-tag--shard {
+    background-color: rgba(20, 14, 10, 0.88);
+    border-width: 1px;
+    border-color: rgba(182, 142, 86, 0.65);
+    color: rgb(232, 207, 164);
+}
+
+.recruit-card-name {
+    color: rgb(243, 223, 185);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.recruit-results-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-top: 16px;
+    border-top-width: 1px;
+    border-top-color: rgba(198, 153, 94, 0.35);
+    width: 100%;
+}
+
+/* ==========================================================================
+   全局全屏 · 三国水墨鎏金抽卡演出层（挂在 host 最顶层覆盖全屏）
+   ========================================================================== */
+
+.recruit-vfx-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.recruit-vfx-canvas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.recruit-vfx-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-left: 110px;
+    padding-right: 110px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    background-color: rgba(16, 10, 7, 0.84);
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-color: rgba(244, 198, 108, 0.82);
+    border-bottom-color: rgba(244, 198, 108, 0.82);
+}
+
+.recruit-vfx-calligraphy {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 128px;
+    letter-spacing: 14px;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(24, 10, 4);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+}
+
+.recruit-vfx-seal {
+    width: 82px;
+    height: 82px;
+    margin-left: 24px;
+    background-color: rgba(176, 28, 22, 0.94);
+    border-width: 2px;
+    border-color: rgb(242, 198, 121);
+    border-radius: 4px;
+    rotate: -8deg;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.recruit-vfx-seal-char {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    color: rgb(255, 236, 194);
+    font-size: 34px;
+    padding: 0;
+    margin: 0;
+}
+
+.recruit-vfx-hud {
+    position: absolute;
+    right: 54px;
+    bottom: 36px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.recruit-vfx-tip {
+    color: rgba(246, 224, 178, 0.88);
+    font-size: 18px;
+    margin-right: 16px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.recruit-vfx-skip-btn {
+    height: 44px;
+    padding-left: 22px;
+    padding-right: 22px;
+    border-width: 1px;
+    border-color: rgba(196, 152, 92, 0.9);
+    border-radius: 4px;
+    background-color: rgba(34, 22, 16, 0.92);
+    color: rgb(255, 223, 162);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.recruit-vfx-skip-btn:hover {
+    background-color: rgba(68, 42, 24, 0.96);
+    border-color: rgb(250, 212, 134);
+}

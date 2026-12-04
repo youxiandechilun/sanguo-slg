@@ -2,7 +2,9 @@ using System;
 using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Sanguo.Domains.SandboxShared;
+using Sanguo.Network;
 
 namespace Sanguo.Domains.Imperial
 {
@@ -16,6 +18,57 @@ namespace Sanguo.Domains.Imperial
         Participation, Clear
     }
 
+    public sealed class LegionDailyStatus
+    {
+        [JsonProperty("day")] public int Day { get; private set; }
+        [JsonProperty("checkin")] public LegionCheckInStatus CheckIn { get; private set; }
+        [JsonProperty("research")] public LegionResearchStatus Research { get; private set; }
+        [JsonProperty("boss")] public LegionBossStatus Boss { get; private set; }
+    }
+
+    public sealed class LegionCheckInStatus
+    {
+        [JsonProperty("legion_id"), JsonConverter(typeof(Int64StringConverter))]
+        public long LegionId { get; private set; }
+        [JsonProperty("signed")] public bool Signed { get; private set; }
+        [JsonProperty("progress")] public long Progress { get; private set; }
+        [JsonProperty("chests", NullValueHandling = NullValueHandling.Ignore)]
+        public ReadOnlyCollection<LegionCheckInChest> Chests { get; private set; } = EmptyList<LegionCheckInChest>.Value;
+    }
+
+    public sealed class LegionCheckInChest
+    {
+        [JsonProperty("index")] public int Index { get; private set; }
+        [JsonProperty("required_progress")] public long RequiredProgress { get; private set; }
+        [JsonProperty("claimed")] public bool Claimed { get; private set; }
+        [JsonProperty("claimable")] public bool Claimable { get; private set; }
+    }
+
+    public sealed class LegionResearchStatus
+    {
+        [JsonProperty("donated")] public long Donated { get; private set; }
+        [JsonProperty("daily_limit")] public long DailyLimit { get; private set; }
+        [JsonProperty("remaining")] public long Remaining { get; private set; }
+        [JsonProperty("branches", NullValueHandling = NullValueHandling.Ignore)]
+        public ReadOnlyDictionary<string, ResearchResult> Branches { get; private set; } = EmptyMap<string, ResearchResult>.Value;
+    }
+
+    public sealed class LegionBossStatus
+    {
+        [JsonProperty("open")] public bool Open { get; private set; }
+        [JsonProperty("attempts_used")] public int AttemptsUsed { get; private set; }
+        [JsonProperty("attempts_limit")] public int AttemptsLimit { get; private set; }
+        [JsonProperty("remaining_attempts")] public int RemainingAttempts { get; private set; }
+        [JsonProperty("hits")] public int Hits { get; private set; }
+        [JsonProperty("damage")] public long Damage { get; private set; }
+        [JsonProperty("max_hp")] public long MaxHp { get; private set; }
+        [JsonProperty("remaining_hp")] public long RemainingHp { get; private set; }
+        [JsonProperty("participation_claimed")] public bool ParticipationClaimed { get; private set; }
+        [JsonProperty("clear_claimed")] public bool ClearClaimed { get; private set; }
+        [JsonProperty("participation_claimable")] public bool ParticipationClaimable { get; private set; }
+        [JsonProperty("clear_claimable")] public bool ClearClaimable { get; private set; }
+    }
+
     public sealed partial class ImperialService
     {
         public Task<long> CheckInAsync(int tier, string requestId = null, CancellationToken cancellationToken = default)
@@ -23,7 +76,11 @@ namespace Sanguo.Domains.Imperial
             if (tier < 1 || tier > 2)
                 throw new ArgumentOutOfRangeException(nameof(tier));
             return Send<long>(new ImperialCommand("checkin", requests.RequestId(requestId), index: tier),
-                result => Store.Update(next => next.CheckInProgress = result), cancellationToken);
+                result => Store.Update(next =>
+                {
+                    next.CheckInProgress = result;
+                    next.RequiresDailyRefresh = true;
+                }), cancellationToken);
         }
 
         public Task<ReadOnlyCollection<AssetDelta>> ClaimCheckInAsync(int chest, string requestId = null,
@@ -55,6 +112,7 @@ namespace Sanguo.Domains.Imperial
                 {
                     next.Boss = result.Data;
                     next.BossReplay = result.Replay;
+                    next.RequiresDailyRefresh = true;
                 }), cancellationToken);
 
         public Task<ReadOnlyCollection<AssetDelta>> ClaimBossAsync(LegionBossReward reward, string requestId = null,
@@ -70,7 +128,10 @@ namespace Sanguo.Domains.Imperial
         }
 
         private Task<ReadOnlyCollection<AssetDelta>> SendRewards(ImperialCommand command, CancellationToken ct) =>
-            Send<ReadOnlyCollection<AssetDelta>>(command, result => Store.Update(next => next.LastRewards = result),
-                ct, EmptyList<AssetDelta>.Value);
+            Send<ReadOnlyCollection<AssetDelta>>(command, result => Store.Update(next =>
+            {
+                next.LastRewards = result;
+                next.RequiresDailyRefresh = true;
+            }), ct, EmptyList<AssetDelta>.Value);
     }
 }

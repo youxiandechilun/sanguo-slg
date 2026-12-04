@@ -164,6 +164,7 @@ type Receipt struct {
 }
 
 type receiptResult struct {
-	Draw    *DrawReceipt    `json:"draw,omitempty"`
-	General *GeneralReceipt `json:"general,omitempty"`
+	Draw     *DrawReceipt    `json:"draw,omitempty"`
+	General  *GeneralReceipt `json:"general,omitempty"`
+	PityHits []bool          `json:"pity_hits,omitempty"`
 }

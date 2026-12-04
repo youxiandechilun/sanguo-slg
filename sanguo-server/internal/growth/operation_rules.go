@@ -137,7 +137,7 @@ func rankFromTable(req OperationRequest, module opModule, value *int, cap int, r
 		return OperationPlan{}, err
 	}
 	*value = target
-	return OperationPlan{Costs: costs, Refundable: refundable}, nil
+	return OperationPlan{Costs: costs, TargetRank: target, Refundable: refundable}, nil
 }
 
 func idKey(id int, key string) string { return strconv.Itoa(id) + ":" + key }

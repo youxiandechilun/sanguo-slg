@@ -27,7 +27,7 @@ func (s *Service) Tick(ctx context.Context, server int64, at time.Time) error {
 	}
 	for _, key := range maps {
 		err := s.repo.Within(ctx, func(tx context.Context) error {
-			state, err := s.repo.Map(tx, key)
+			state, err := s.loadWorldMap(tx, key)
 			if err != nil {
 				return err
 			}
@@ -37,7 +37,7 @@ func (s *Service) Tick(ctx context.Context, server int64, at time.Time) error {
 			if _, err := s.advance(tx, state, at.Unix()); err != nil {
 				return err
 			}
-			return s.repo.SaveMap(tx, state)
+			return s.saveWorldMap(tx, state)
 		})
 		if err != nil {
 			result = errors.Join(result, err)

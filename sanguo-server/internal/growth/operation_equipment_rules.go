@@ -72,7 +72,7 @@ func (r *OperationRules) equipmentStrength(s *OperationState, req OperationReque
 	if err != nil {
 		return OperationPlan{}, err
 	}
-	plan, err := rankFromTable(req, m, &piece.Enhance, s.Account.Level*3/2, true)
+	plan, err := rankFromTable(req, m, &piece.Enhance, min(360, max(10, s.Account.Level*2)), true)
 	if err != nil {
 		return OperationPlan{}, err
 	}
@@ -153,12 +153,18 @@ func (r *OperationRules) rollAffix(s *OperationState, forced bool) (Affix, error
 	if len(span) != 2 || cfg.Step <= 0 {
 		return Affix{}, ErrOperationInvalid
 	}
-	width := int(math.Round((span[1]-span[0])/cfg.Step)) + 1
-	roll, err := getRoll(s, width)
+	low, high := affixTierSteps(span, cfg.Factors[tier-1], cfg.Step)
+	roll, err := getRoll(s, high-low+1)
 	if err != nil {
 		return Affix{}, err
 	}
 	return Affix{Stat: stat, Tier: tier, Roll: roll}, nil
+}
+
+func affixTierSteps(span []float64, factor, step float64) (int, int) {
+	low := int(math.Ceil(span[0]*factor/step - 1e-9))
+	high := int(math.Floor(span[1]*factor/step + 1e-9))
+	return low, high
 }
 
 func (r *OperationRules) defaultSealID(generalID int) string {
@@ -172,7 +178,7 @@ func (r *OperationRules) defaultSealID(generalID int) string {
 	return "vajra"
 }
 
-// 模块 12：武将自带本命将印兵符，支持直耗道具逐品升阶（upgrade，1~5 品外观演进）与免费切换三印形态（switch）。
+// 模块 12 的自带将印可付费升至 Lv.360，免费切换形态保留已培养等级。
 func (r *OperationRules) seal(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
 	if s.Hero == nil {
 		return OperationPlan{}, ErrGrowthOwner
@@ -184,9 +190,6 @@ func (r *OperationRules) seal(s *OperationState, req OperationRequest, m opModul
 		}
 		s.Hero.SealInstanceID = ""
 		s.Hero.SealID = req.Key
-		if s.Hero.SealRank == 0 {
-			s.Hero.SealRank = 1
-		}
 		return OperationPlan{}, nil
 	case "upgrade":
 		if s.Hero.SealID == "" {

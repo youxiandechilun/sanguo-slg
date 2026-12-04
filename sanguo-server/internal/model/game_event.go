@@ -29,6 +29,18 @@ type ContestFact struct {
 	Absolute bool
 }
 
+type RoleAnalytics struct {
+	AccountLevel int
+	OccupiedCity int
+}
+
+type RechargeRankFact struct {
+	Board     string
+	Period    string
+	Position  int
+	TotalJade int64
+}
+
 // GameEvent is emitted by a game domain after it verifies the underlying progress.
 type GameEvent struct {
 	ID               string
@@ -38,6 +50,7 @@ type GameEvent struct {
 	Contests         []ContestFact
 	MeasureFormation bool
 	Notice           *GameNotice
+	Analytics        RoleAnalytics
 }
 
 type EventRecorder interface {

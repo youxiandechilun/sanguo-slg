@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../../../Theme/SanguoTheme.uss" />
+    <Style src="SanguoPlayerHubShared.uss" />
+    <ui:VisualElement name="playerHubRoot" class="player-hub-root" picking-mode="Ignore">
+        <ui:VisualElement name="playerHubScrim" class="player-hub-scrim" picking-mode="Position" />
+        <ui:VisualElement name="playerHubFrame" class="player-hub-frame" picking-mode="Position">
+            <ui:VisualElement name="playerHubHeader" class="player-hub-header">
+                <ui:Label name="playerHubTitle" text="" class="player-hub-title" />
+                <ui:Button name="playerHubClose" text="关闭" class="player-hub-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="playerHubStatusBox" class="player-hub-status">
+                <ui:Label name="playerHubStatus" text="" />
+                <ui:Button name="playerHubRetry" text="重试" class="player-hub-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="playerHubBody" class="player-hub-body" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

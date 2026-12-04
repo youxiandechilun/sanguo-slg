@@ -278,6 +278,10 @@ func (s *Commercial) refund(ctx context.Context, role model.Role, profile commer
 	if refunded < 0 {
 		return row, ErrCommercialConflict
 	}
+	before, err := s.refundableEntitlements(ctx, role, row)
+	if err != nil {
+		return row, err
+	}
 	if err := addCommercialDebt(&profile, row.Delivered); err != nil {
 		return row, err
 	}
@@ -345,6 +349,9 @@ func (s *Commercial) refund(ctx context.Context, role model.Role, profile commer
 	profile.PaidFen = refunded
 	row.RefundMicros, row.RefundEventMicros = posted.UnixMicro(), refundAt.UnixMicro()
 	if err := s.repo.RefundOrder(ctx, row); err != nil {
+		return row, err
+	}
+	if err := s.addLostEntitlementDebt(ctx, role, row, before, &profile); err != nil {
 		return row, err
 	}
 	return row, s.repo.SaveProfile(ctx, role, profile)

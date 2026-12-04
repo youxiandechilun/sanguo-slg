@@ -13,6 +13,7 @@ type item struct {
 	ID              string   `json:"item_id"`
 	Kind            string   `json:"kind"`
 	Quality         string   `json:"quality"`
+	Tier            string   `json:"tier"`
 	GeneralID       int      `json:"general_id"`
 	StratagemIDs    []int    `json:"stratagem_ids"`
 	GrantLevel      int      `json:"grant_level"`
@@ -40,11 +41,13 @@ type exchange struct {
 
 // Catalog is constructed once at startup and is read-only during requests.
 type Catalog struct {
-	items            map[string]item
-	exchanges        map[[2]string]exchange
-	stackLimit       int64
-	mailDuration     time.Duration
-	selectorQuantity int64
+	items                  map[string]item
+	exchanges              map[[2]string]exchange
+	equipmentSalvage       map[string][]Delta
+	equipmentSalvageRefund *int64
+	stackLimit             int64
+	mailDuration           time.Duration
+	selectorQuantity       int64
 }
 
 func (s *Service) CanMoveAsset(asset string) bool {
@@ -54,8 +57,9 @@ func (s *Service) CanMoveAsset(asset string) bool {
 
 func LoadCatalog(configDir string) (*Catalog, error) {
 	var items struct {
-		Items []item         `json:"items"`
-		Rules inventoryRules `json:"inventory_rules"`
+		Items            []item                     `json:"items"`
+		Rules            inventoryRules             `json:"inventory_rules"`
+		EquipmentSalvage map[string]json.RawMessage `json:"equipment_salvage"`
 	}
 	var economy struct {
 		Currencies []struct {
@@ -91,6 +95,9 @@ func LoadCatalog(configDir string) (*Catalog, error) {
 		if err := c.validateItem(i); err != nil {
 			return nil, fmt.Errorf("inventory: invalid definition of %s: %w", i.ID, err)
 		}
+	}
+	if err := c.loadEquipmentSalvage(items.EquipmentSalvage); err != nil {
+		return nil, err
 	}
 	if len(economy.Currencies) != len(walletAssets)-1 {
 		return nil, fmt.Errorf("inventory: currency count does not match wallet")

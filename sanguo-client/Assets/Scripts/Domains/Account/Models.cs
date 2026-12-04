@@ -72,6 +72,19 @@ namespace Sanguo.Domains.Account
     }
 
     [JsonObject(MemberSerialization.OptIn)]
+    public sealed class PasswordAccountLogin : AccountLogin
+    {
+        [JsonProperty("account")]
+        public string Account { get; private set; }
+
+        [JsonProperty("credential")]
+        public string Credential { get; private set; }
+
+        [JsonProperty("expires_at")]
+        public DateTimeOffset ExpiresAt { get; private set; }
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
     public sealed class AccountStatus : RoleCard
     {
         [JsonProperty("account_exp")]

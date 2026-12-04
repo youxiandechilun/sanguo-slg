@@ -16,6 +16,7 @@ var (
 	ErrRoleConflict    = errors.New("该区服已有角色或昵称已被使用")
 	ErrRequestConflict = errors.New("请求号已用于其他操作")
 	ErrUnavailable     = errors.New("当前不可领取或操作")
+	ErrStaminaQuote    = errors.New("体力购买价格已变化，请重新确认")
 	ErrTutorial        = errors.New("尚未达到引导条件")
 )
 

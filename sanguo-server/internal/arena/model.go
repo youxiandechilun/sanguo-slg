@@ -13,12 +13,13 @@ import (
 )
 
 var (
-	ErrInvalid  = errors.New("校场请求无效")
-	ErrLocked   = errors.New("校场条件尚未达成")
-	ErrConflict = errors.New("校场请求编号已使用或席位已变化")
-	ErrNotFound = errors.New("校场席位或记录不存在")
-	ErrAttempts = errors.New("今日演武挑战次数已用完")
-	ErrRefresh  = errors.New("候选刷新冷却中")
+	ErrInvalid       = errors.New("校场请求无效")
+	ErrLocked        = errors.New("校场条件尚未达成")
+	ErrConflict      = errors.New("校场请求编号已使用或席位已变化")
+	ErrNotFound      = errors.New("校场席位或记录不存在")
+	ErrAttempts      = errors.New("今日演武挑战次数已用完")
+	ErrRefresh       = errors.New("候选刷新冷却中")
+	ErrSparForbidden = errors.New("仅能和同服好友切磋")
 )
 
 type Command struct {
@@ -44,14 +45,16 @@ type Ladder struct {
 }
 
 type Result struct {
-	Seat        *Seat                `json:"seat,omitempty"`
-	Candidates  []Seat               `json:"candidates,omitempty"`
-	Remaining   int                  `json:"remaining_attempts"`
-	RefreshAt   *time.Time           `json:"next_refresh_at,omitempty"`
-	HistoryGold int64                `json:"history_gold,omitempty"`
-	Practice    bool                 `json:"practice,omitempty"`
-	Stale       bool                 `json:"stale,omitempty"`
-	Replay      *battle.BattleReplay `json:"replay,omitempty"`
+	Seat          *Seat                `json:"seat,omitempty"`
+	Candidates    []Seat               `json:"candidates,omitempty"`
+	Remaining     int                  `json:"remaining_attempts"`
+	RefreshAt     *time.Time           `json:"next_refresh_at,omitempty"`
+	HistoryGold   int64                `json:"history_gold,omitempty"`
+	Practice      bool                 `json:"practice,omitempty"`
+	SparRequestID string               `json:"spar_request_id,omitempty"`
+	Stale         bool                 `json:"stale,omitempty"`
+	Replay        *battle.BattleReplay `json:"replay,omitempty"`
+	Presentation  *battle.Presentation `json:"presentation,omitempty"`
 }
 
 type RewardRow struct {

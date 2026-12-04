@@ -14,10 +14,10 @@ import (
 )
 
 func activityService(dir string, db *sql.DB, ids *snowflake.Generator, accounts *account.Service,
-	assets *inventory.Service, commercial *liveops.Commercial) (*activity.Service, error) {
+	assets *inventory.Service, commercial *liveops.Commercial) (*activity.Service, func(context.Context) error, error) {
 	var templates activity.TemplateRegistry
 	if err := activity.RegisterBuiltins(&templates); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var states activity.StateRegistry
 	for _, reader := range []struct {
@@ -32,22 +32,18 @@ func activityService(dir string, db *sql.DB, ids *snowflake.Generator, accounts 
 			state, err := accounts.Progress(ctx, role)
 			return int64(reader.value(state)), err
 		}, withoutActivitySubject); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 	if err := states.Register("lifetime_paid_fen", func(ctx context.Context, role model.Role, _ string) (int64, error) {
 		return commercial.LifetimePaidFen(ctx, role)
 	}, withoutActivitySubject); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if err := states.Register("item_balance", assets.Balance, assets.CanMoveAsset); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	catalog, err := activity.LoadCatalog(dir, &templates, &states, assets.CanMoveAsset)
-	if err != nil {
-		return nil, err
-	}
-	return activity.NewService(catalog, activity.NewMySQLRepo(db, ids), assets, clock.Now), nil
+	return activity.NewWatchedService(dir, &templates, &states, assets.CanMoveAsset, activity.NewMySQLRepo(db, ids), assets, clock.Now)
 }
 
 func withoutActivitySubject(subject string) bool { return subject == "" }

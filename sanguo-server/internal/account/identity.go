@@ -91,6 +91,31 @@ func (p *SignedIdentityProvider) Verify(ctx context.Context, raw string) (Identi
 	return Identity{AccountID: base64.RawURLEncoding.EncodeToString(sum[:]), ExpiresAt: expiresAt}, nil
 }
 
+// Issue signs a ch1.<base64url payload>.<base64url HMAC-SHA256> credential accepted by Verify.
+func (p *SignedIdentityProvider) Issue(issuer, subject string, ttl time.Duration) (string, time.Time, error) {
+	if !validChannelID(issuer) || !validChannelID(subject) || ttl <= 0 {
+		return "", time.Time{}, ErrInvalid
+	}
+	expiresAt := p.now().UTC().Add(ttl).Truncate(time.Second)
+	claims := channelClaims{
+		Issuer:    issuer,
+		Subject:   subject,
+		ExpiresAt: expiresAt.Unix(),
+		Qualified: true,
+	}
+	data, err := json.Marshal(claims)
+	if err != nil {
+		return "", time.Time{}, err
+	}
+	headerAndPayload := "ch1." + base64.RawURLEncoding.EncodeToString(data)
+	mac := hmac.New(sha256.New, p.key)
+	if _, err := mac.Write([]byte(headerAndPayload)); err != nil {
+		return "", time.Time{}, err
+	}
+	sig := base64.RawURLEncoding.EncodeToString(mac.Sum(nil))
+	return headerAndPayload + "." + sig, expiresAt, nil
+}
+
 func validChannelID(value string) bool {
 	return value != "" && len(value) <= 128 && strings.TrimSpace(value) == value && !strings.ContainsRune(value, 0)
 }

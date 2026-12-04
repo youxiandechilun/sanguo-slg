@@ -11,6 +11,9 @@ type commandReceipt struct {
 	ID          int64
 	Fingerprint [32]byte
 	Result      MutationResult
+	RenamedRole *RoleCard
+	AvatarRole  *RoleCard
+	Appearance  *AppearanceSelection
 }
 
 type Repository interface {

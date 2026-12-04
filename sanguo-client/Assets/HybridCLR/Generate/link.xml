@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linker>
+  <assembly fullname="Sanguo.App.Unity">
+    <type fullname="Sanguo.App.HotUpdate.HotUpdateAssetProvider" preserve="all" />
+  </assembly>
+  <assembly fullname="UnityEngine.CoreModule">
+  </assembly>
+  <assembly fullname="netstandard">
+    <type fullname="System.Diagnostics.DebuggableAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.DebuggableAttribute/DebuggingModes" preserve="all" />
+    <type fullname="System.Object" preserve="all" />
+    <type fullname="System.Runtime.CompilerServices.CompilationRelaxationsAttribute" preserve="all" />
+    <type fullname="System.Runtime.CompilerServices.RuntimeCompatibilityAttribute" preserve="all" />
+    <type fullname="System.String" preserve="all" />
+  </assembly>
+</linker>

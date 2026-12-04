@@ -23,14 +23,15 @@ type StaminaRefresher interface {
 }
 
 type Service struct {
-	repo           Repository
-	catalog        *Catalog
-	generals       GeneralGranter
-	staminaRefresh StaminaRefresher
-	now            func() time.Time
-	events         model.EventRecorder
-	watchedAssets  []string
-	balanceChanged func(context.Context, Role)
+	repo            Repository
+	catalog         *Catalog
+	generals        GeneralGranter
+	staminaRefresh  StaminaRefresher
+	legacyEquipment LegacyEquipmentSalvageSource
+	now             func() time.Time
+	events          model.EventRecorder
+	watchedAssets   []string
+	balanceChanged  func(context.Context, Role)
 }
 
 func NewService(repo Repository, catalog *Catalog) *Service {
@@ -121,14 +122,30 @@ func (s *Service) Apply(ctx context.Context, role Role, requestID string, deltas
 
 // ApplyWithReason records the trusted gameplay source of the movement alongside the request ID.
 func (s *Service) ApplyWithReason(ctx context.Context, role Role, requestID, reason string, deltas []Delta) error {
+	return s.applyWithReason(ctx, role, requestID, reason, deltas, true)
+}
+
+// ApplyWithoutOverflow rejects the entire grant when any stack cannot fit its share.
+func (s *Service) ApplyWithoutOverflow(ctx context.Context, role Role, requestID, reason string, deltas []Delta) error {
+	return s.applyWithReason(ctx, role, requestID, reason, deltas, false)
+}
+
+func (s *Service) applyWithReason(ctx context.Context, role Role, requestID, reason string, deltas []Delta, allowOverflow bool) error {
 	if len(deltas) == 0 || len(deltas) > maxMovements || !validKey(reason, 64) {
 		return ErrInvalid
 	}
-	signature, err := fingerprint(reason, deltas)
+	namespace := reason
+	if !allowOverflow {
+		namespace = "no_overflow\x00" + reason
+	}
+	signature, err := fingerprint(namespace, deltas)
 	if err != nil {
 		return err
 	}
 	return s.mutate(ctx, role, requestID, reason, signature, func(ctx context.Context, wallet Wallet, now time.Time) (Mutation, error) {
+		if !allowOverflow {
+			return s.movementWithoutOverflow(ctx, role, wallet, deltas, now)
+		}
 		return s.movement(ctx, role, wallet, deltas, now)
 	})
 }
@@ -294,6 +311,14 @@ func (s *Service) movement(ctx context.Context, role Role, wallet Wallet, deltas
 		}
 	}
 	return s.catalog.plan(wallet, stacks, deltas, now)
+}
+
+func (s *Service) movementWithoutOverflow(ctx context.Context, role Role, wallet Wallet, deltas []Delta, now time.Time) (Mutation, error) {
+	change, err := s.movement(ctx, role, wallet, deltas, now)
+	if err == nil && len(change.Overflow) > 0 {
+		return Mutation{}, ErrOverflow
+	}
+	return change, err
 }
 
 func (s *Service) mutate(ctx context.Context, role Role, key, reason string, signature [32]byte,

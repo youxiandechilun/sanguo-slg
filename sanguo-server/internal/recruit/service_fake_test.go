@@ -156,6 +156,10 @@ func (f *fakeDomain) Apply(_ context.Context, role model.Role, _ string, deltas 
 	return nil
 }
 
+func (f *fakeDomain) Balance(_ context.Context, role model.Role, asset string) (int64, error) {
+	return f.lookup(role).assets[asset], nil
+}
+
 func (f *fakeDomain) RecordGeneralGrants(_ context.Context, role model.Role, _ string, ids []int) error {
 	p := f.lookup(role)
 	for _, id := range ids {

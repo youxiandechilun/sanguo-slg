@@ -85,10 +85,17 @@ namespace Sanguo.Domains.Activity
             }
             else if (due != null)
             {
-                var interval = _intervals.TryGetValue(due.Id, out var configured) ? configured : DefaultIntervalMilliseconds;
-                _due[due.Id] = new Deadline(due.Window.Key, monotonicMilliseconds + interval);
+                _due[due.Id] = new Deadline(due.Window.Key, monotonicMilliseconds + IntervalMilliseconds(due));
                 _operation = RunAsync(due.Id, _foreground.Token);
             }
+        }
+
+        private long IntervalMilliseconds(ActivityEntry entry)
+        {
+            if (entry.Details is OnlineRewardDetails online && online.MaxStepSeconds > 0)
+                return Math.Min(DefaultIntervalMilliseconds / 1000, online.MaxStepSeconds) * 1000;
+
+            return _intervals.TryGetValue(entry.Id, out var configured) ? configured : DefaultIntervalMilliseconds;
         }
 
         private async Task RunAsync(string activityId, CancellationToken cancellationToken)

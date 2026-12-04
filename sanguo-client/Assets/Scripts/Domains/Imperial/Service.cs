@@ -47,6 +47,14 @@ namespace Sanguo.Domains.Imperial
         public Task<LegionStatus> StatusAsync(CancellationToken cancellationToken = default) =>
             Send<LegionStatus>(new ImperialCommand("status"), Store.ApplyStatus, cancellationToken);
 
+        public Task<LegionApplicationsPage> ApplicationsAsync(long cursor = 0, CancellationToken cancellationToken = default)
+        {
+            if (cursor < 0)
+                throw new ArgumentOutOfRangeException(nameof(cursor));
+            return Send<LegionApplicationsPage>(new ImperialCommand("applications", target: OptionalId(cursor)),
+                page => Store.Update(next => next.ApplicationPage = page), cancellationToken);
+        }
+
         public Task<ImperialEvent> EventAsync(CancellationToken cancellationToken = default) =>
             Send<ImperialEvent>(new ImperialCommand("event"), Store.ApplyEvent, cancellationToken);
 

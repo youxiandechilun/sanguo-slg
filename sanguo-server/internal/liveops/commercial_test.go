@@ -68,6 +68,19 @@ func (m *commerceMemory) InsertOrder(_ context.Context, p paymentRow) error {
 func (m *commerceMemory) RefundOrder(ctx context.Context, p paymentRow) error {
 	return m.InsertOrder(ctx, p)
 }
+
+func (m *commerceMemory) PaidEntitlements(_ context.Context, role model.Role, start, end time.Time) (map[string]bool, error) {
+	active := make(map[string]bool)
+	for _, order := range m.orders {
+		if order.Role.OriginServerID != role.OriginServerID || order.Role.RoleID != role.RoleID || order.RefundMicros != 0 {
+			continue
+		}
+		if order.SKU == "growth_fund" || isPassSKU(order.SKU) && order.PaidMicros >= start.UnixMicro() && order.PaidMicros < end.UnixMicro() {
+			active[order.SKU] = true
+		}
+	}
+	return active, nil
+}
 func (m *commerceMemory) CardOrders(context.Context, model.Role) ([]paymentRow, error) {
 	var rows []paymentRow
 	for _, p := range m.orders {
@@ -151,6 +164,10 @@ func (m *commerceMemory) GrantGenerals(_ context.Context, _ model.Role, _ string
 	return nil
 }
 func (m *commerceMemory) EnqueueRanked(ctx context.Context, role model.Role, key, subject string, rows []inventory.Delta) error {
+	return m.Enqueue(ctx, role, key, subject, rows)
+}
+
+func (m *commerceMemory) EnqueuePurchase(ctx context.Context, role model.Role, key, subject string, rows []inventory.Delta) error {
 	return m.Enqueue(ctx, role, key, subject, rows)
 }
 
@@ -321,5 +338,54 @@ func TestMonthlyLookupWithNoAccruedTime(t *testing.T) {
 	windows, err := service.MonthlyWindows(context.Background(), model.Role{}, at, at)
 	if err != nil || len(windows) != 0 {
 		t.Fatalf("empty entitlement interval: %v %v", windows, err)
+	}
+}
+
+func TestRefundedPassAndFundStopUnclaimedPaidRewards(t *testing.T) {
+	s, repo, now := commerceFixture(t)
+	ctx := context.Background()
+	role := repo.source.Role
+	repo.source.Level = 100
+	base := payFixture(t, s, repo, *now, "pass-base", "season_pass_base")
+	upgrade := payFixture(t, s, repo, *now, "pass-upgrade", "season_pass_upgrade")
+	fund := payFixture(t, s, repo, *now, "fund", "growth_fund")
+	if err := s.CreditActivity(ctx, role, *now, "start", 300); err != nil {
+		t.Fatal(err)
+	}
+	refund := func(order PaymentNotice) {
+		t.Helper()
+		order.Event, order.RefundAt = "refunded", now
+		raw, sig := paymentPayload(t, order)
+		if _, err := s.HandlePayment(ctx, raw, sig); err != nil {
+			t.Fatal(err)
+		}
+	}
+	claim := func(kind, track string, tier int, requestID string, want error) CommercialResult {
+		t.Helper()
+		result, err := s.Execute(ctx, role, CommercialCommand{Action: "claim", Kind: kind, Key: track, Tier: tier, RequestID: requestID})
+		if !errors.Is(err, want) {
+			t.Fatalf("%s %s tier %d: %v, want %v", kind, track, tier, err, want)
+		}
+		return result
+	}
+	firstFund := claim("fund", "", 20, "fund-twenty", nil)
+	firstPlus := claim("pass", "plus", 1, "plus-one", nil)
+	refund(upgrade)
+	claim("pass", "plus", 2, "plus-two", ErrCommercialLocked)
+	claim("pass", "premium", 1, "premium-one", nil)
+	refund(base)
+	claim("pass", "premium", 2, "premium-two", ErrCommercialLocked)
+	claim("pass", "free", 1, "free-one", nil)
+	refund(fund)
+	claim("fund", "", 30, "fund-thirty", ErrCommercialLocked)
+	if replay := claim("fund", "", 20, "fund-twenty", nil); !slices.Equal(firstFund.Data, replay.Data) {
+		t.Fatal("fund refund changed the historical claim receipt")
+	}
+	if replay := claim("pass", "plus", 1, "plus-one", nil); !slices.Equal(firstPlus.Data, replay.Data) {
+		t.Fatal("pass refund changed the historical claim receipt")
+	}
+	period, pass, err := s.paidPassState(ctx, repo.source, *now)
+	if premium, plus := passAccess(pass); err != nil || premium || plus || repo.buckets[period]["sku:season_pass_base"] != 1 {
+		t.Fatalf("refunded pass stayed active or purchase history changed: %v %v %v", premium, plus, err)
 	}
 }

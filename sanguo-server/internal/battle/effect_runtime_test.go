@@ -23,7 +23,7 @@ func loadTestAbilities(t testing.TB) *RuleSet {
 
 func TestRejectUnknownConfiguredRuntimeEffect(t *testing.T) {
 	dir := t.TempDir()
-	for _, name := range []string{"combat_rules", "formation_rules", "nobility_catalog", "generals", "general_skills", "stratagems", "sandtable_rules"} {
+	for _, name := range []string{"combat_rules", "formation_rules", "nobility_catalog", "generals", "general_skills", "hero_growth", "stratagems", "sandtable_rules"} {
 		base := name + ".json"
 		data, err := os.ReadFile(filepath.Join("../../configs", base))
 		if err != nil {
@@ -55,6 +55,60 @@ func profileLoop(r *RuleSet, req BattleRequest, us ...SquadUnit) *battleLoop {
 	l.fx = newEffectRuntime(l)
 	return l
 }
+
+func TestConfiguredExclusiveWeaponLevelsAndTraitTriggers(t *testing.T) {
+	r := loadTestAbilities(t)
+	tests := []struct {
+		name   string
+		id     int
+		weapon int
+		trait  bool
+		valid  bool
+	}{
+		{"low quality without an exclusive weapon", 3401, 0, false, true},
+		{"low quality cannot carry an exclusive weapon", 3401, 1, false, false},
+		{"red below its trait threshold", 5101, 14, false, true},
+		{"red trait unlock", 5101, 15, true, true},
+		{"red at the configured cap", 5101, 360, true, true},
+		{"red over the configured cap", 5101, 361, false, false},
+		{"gold below its trait threshold", 6401, 29, false, true},
+		{"gold at the old cap and trait unlock", 6401, 30, true, true},
+		{"gold above the old cap", 6401, 31, true, true},
+		{"gold at the configured cap", 6401, 360, true, true},
+		{"gold over the configured cap", 6401, 361, false, false},
+		{"negative weapon rank", 6401, -1, false, false},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			unit := testProfileUnit(tc.id, tc.name, 0)
+			unit.WeaponRank = tc.weapon
+			unit.PassiveLevel, unit.UltLevel, unit.StratagemID, unit.StratagemLevel = 15, 15, 201, 10
+			if err := r.ValidateSquad(unit); (err == nil) != tc.valid {
+				t.Fatalf("weapon %d on general %d: error=%v", tc.weapon, tc.id, err)
+			}
+			if !tc.valid {
+				return
+			}
+			traitProfile := r.binds[tc.id].Weapon
+			hasTrait := slices.ContainsFunc(r.equipped(unit), func(rule equippedRule) bool {
+				return traitProfile != "" && rule.profile == traitProfile
+			})
+			if hasTrait != tc.trait {
+				t.Fatalf("weapon %d on general %d: trait=%t, want %t", tc.weapon, tc.id, hasTrait, tc.trait)
+			}
+		})
+	}
+	unit := testProfileUnit(6401, "trial", 0)
+	unit.WeaponRank, unit.UltLevel = 360, 16
+	if err := r.ValidateSquad(unit); err == nil {
+		t.Fatal("level 16 ultimate accepted")
+	}
+	unit.UltLevel, unit.StratagemID, unit.StratagemLevel = 15, 201, 11
+	if err := r.ValidateSquad(unit); err == nil {
+		t.Fatal("level 11 stratagem accepted")
+	}
+}
+
 func TestConfiguredBattleSkillsAndScroll201(t *testing.T) {
 	r := loadTestAbilities(t)
 	for id, h := range r.heroes {

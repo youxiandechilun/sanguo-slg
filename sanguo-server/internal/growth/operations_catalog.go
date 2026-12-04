@@ -81,13 +81,13 @@ type opHeroCatalog struct {
 		Pattern string `json:"shard_item_pattern"`
 	}
 	Artifacts struct {
-		GenericCap          int                `json:"generic_cap"`
-		ExclusiveCaps       map[string]int     `json:"exclusive_caps"`
-		DefaultShapeByTroop map[string]string  `json:"default_shape_by_troop"`
-		AppearanceTiers     []AppearanceTier   `json:"appearance_tiers"`
-		Shapes              []struct{ ID string } `json:"generic_shapes"`
+		GenericCap          int                       `json:"generic_cap"`
+		ExclusiveCaps       map[string]int            `json:"exclusive_caps"`
+		DefaultShapeByTroop map[string]string         `json:"default_shape_by_troop"`
+		AppearanceTiers     []AppearanceTier          `json:"appearance_tiers"`
+		Shapes              []struct{ ID string }     `json:"generic_shapes"`
 		Forge               struct{ Create []opCost } `json:"generic_forge"`
-		Rows                []opRank           `json:"rank_costs"`
+		Rows                []opRank                  `json:"rank_costs"`
 	}
 }
 
@@ -108,6 +108,7 @@ type opDetailCatalog struct {
 		Keep    int                  `json:"keep_max"`
 		Extra   int64                `json:"extra_wash_stones_per_kept_slot"`
 		Weights []int                `json:"rarity_weights"`
+		Factors []float64            `json:"strength_factor"`
 		Scale   int                  `json:"weights_scale"`
 		Step    float64              `json:"range_step"`
 		Ranges  map[string][]float64 `json:"max_tier_ranges"`
@@ -125,15 +126,29 @@ type opDetailCatalog struct {
 	} `json:"mount_tack"`
 }
 
+type gemSocketRules struct {
+	MaximumPerType   int      `json:"max_per_type"`
+	DefaultSlotTypes []string `json:"default_slot_types"`
+	Capacity         []struct {
+		Level int `json:"min_account_level"`
+		Slots int
+	} `json:"free_capacity_by_account_level"`
+}
+
+const maxGemSlots = 18
+
+func (rules gemSocketRules) capacity(accountLevel, legacyFloor int) int {
+	capacity := legacyFloor
+	for _, row := range rules.Capacity {
+		if accountLevel >= row.Level {
+			capacity = max(capacity, row.Slots)
+		}
+	}
+	return min(capacity, maxGemSlots)
+}
+
 type opGemCatalog struct {
-	Sockets struct {
-		MaximumPerType   int      `json:"max_per_type"`
-		DefaultSlotTypes []string `json:"default_slot_types"`
-		Capacity         []struct {
-			Level int `json:"min_account_level"`
-			Slots int
-		} `json:"free_capacity_by_account_level"`
-	} `json:"socket_rules"`
+	Sockets         gemSocketRules   `json:"socket_rules"`
 	AppearanceTiers []AppearanceTier `json:"appearance_tiers"`
 	Types           []struct {
 		ID      string `json:"type_id"`
@@ -301,6 +316,9 @@ func LoadOperationRules(dir string) (*OperationRules, error) {
 		r.stratagems[row.ID] = row
 	}
 	r.stratagemShards = items.StratagemShards
+	if len(r.detail.Affix.Factors) != len(r.detail.Affix.Weights) {
+		return nil, fmt.Errorf("affix rarity factors do not match weights")
+	}
 	for stat := range r.detail.Affix.Ranges {
 		r.affixStats = append(r.affixStats, stat)
 	}
@@ -308,9 +326,6 @@ func LoadOperationRules(dir string) (*OperationRules, error) {
 	for _, row := range r.gems.Types {
 		for _, level := range row.Levels {
 			id := strings.ReplaceAll(row.Pattern, "{level}", strconv.Itoa(level.Level))
-			if r.items[id].Kind != "gem" {
-				return nil, fmt.Errorf("unknown growth gem %s", id)
-			}
 			r.gemIDs[id] = gemIdentity{Type: row.ID, Pattern: row.Pattern, Level: level.Level}
 		}
 	}

@@ -57,7 +57,10 @@ def check_roster(heroes: dict, skills: dict, targets: set, statuses: set, events
     require(len({hero["name"] for hero in heroes.values()}) == len(heroes), "武将重名")
     require(skills["levels"] == {"passive": 15, "ultimate": 15, "weapon": 1}, "技能等级范围错误")
     weapon_caps = {q: row["weapon_cap"] for q, row in quality_caps.items() if row["unlock_weapon"]}
-    require(skills["weapon_trait_rank"] == weapon_caps, "专武终阶特性在对应品阶不可达")
+    trait_ranks = skills["weapon_trait_rank"]
+    require(trait_ranks.keys() == weapon_caps.keys() and
+            all(type(rank) is int and 0 < rank <= weapon_caps[q] for q, rank in trait_ranks.items()),
+            "专武被动缺少适用品阶或解锁等级高于成长上限")
     expected = Counter({(q, f): count for q, count in QUALITY_SIZES.items() for f in FACTIONS})
     observed = Counter((hero["quality"], hero["faction"]) for hero in heroes.values())
     require(expected == observed, "六品四阵营数量不符")

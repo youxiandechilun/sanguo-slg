@@ -1,0 +1,345 @@
+/* 三国聊天抽屉联系人叶面：深胡桃木、古铜与暖宣纸配色 */
+
+.chat-contacts {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px;
+    background-color: #1c1410;
+    border-width: 1px;
+    border-color: #4f3624;
+    border-radius: 4px;
+    color: #efe2ca;
+    overflow: hidden;
+}
+
+/* 顶部纤细操作栏 */
+.chat-contacts-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 30px;
+    padding: 4px 6px;
+    margin-bottom: 4px;
+    background-color: #261b14;
+    border-width: 1px;
+    border-color: #5b3e28;
+    border-bottom-color: #8c5f36;
+    border-radius: 3px;
+}
+
+/* 纤细页签栏 */
+.chat-contacts-tabs {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    padding: 2px;
+    margin-bottom: 4px;
+    background-color: #150f0c;
+    border-width: 1px;
+    border-color: #493221;
+    border-radius: 3px;
+}
+
+.chat-contacts-tab {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 24px;
+    padding: 3px 8px;
+    margin-left: 1px;
+    margin-right: 1px;
+    background-color: #241913;
+    border-width: 1px;
+    border-color: rgba(152, 106, 61, 0.28);
+    border-radius: 2px;
+    color: #bda98d;
+    font-size: 11px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.12s;
+}
+
+.chat-contacts-tab:hover {
+    background-color: #33231a;
+    border-color: #9e6d3d;
+    color: #f0e3cc;
+}
+
+.chat-contacts-tab:active {
+    background-color: #1e1510;
+    border-color: #c88f4c;
+    color: #e0ad68;
+}
+
+.chat-contacts-tab:focus {
+    border-color: #e0ad68;
+}
+
+.chat-contacts-tab:disabled {
+    background-color: #1d1511;
+    border-color: #3c2b1f;
+    color: #7c6c59;
+    opacity: 0.6;
+}
+
+.chat-contacts-tab--active {
+    background-color: #442d1c;
+    border-width: 1px;
+    border-color: #b88144;
+    border-bottom-width: 2px;
+    border-bottom-color: #e2b06b;
+    color: #f7ebd6;
+    -unity-font-style: bold;
+}
+
+.chat-contacts-tab--active:hover {
+    background-color: #4f3420;
+    border-color: #d09752;
+    border-bottom-color: #ecc07e;
+    color: #fff6e6;
+}
+
+.chat-contacts-tab--active:focus {
+    border-color: #f0c482;
+}
+
+/* 状态提示与反馈条 */
+.chat-contacts-status {
+    flex-shrink: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 20px;
+    padding: 3px 7px;
+    margin-bottom: 4px;
+    background-color: #231812;
+    border-width: 1px;
+    border-color: #473121;
+    border-left-width: 2px;
+    border-left-color: #b57d42;
+    border-radius: 2px;
+    color: #d2bfa1;
+    font-size: 11px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+/* 约束在页头与页签下方的可滚动虚拟化列表 */
+.chat-contacts > ListView,
+.chat-contacts > ScrollView {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px;
+    background-color: #16100d;
+    border-width: 1px;
+    border-color: #453020;
+    border-radius: 3px;
+}
+
+/* 联系人列表行 */
+.chat-contacts-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 6px;
+    margin-bottom: 2px;
+    background-color: #241913;
+    border-width: 1px;
+    border-color: rgba(140, 96, 55, 0.36);
+    border-left-width: 2px;
+    border-left-color: #825832;
+    border-radius: 3px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+.chat-contacts-row:hover {
+    background-color: #312219;
+    border-color: #a8733f;
+    border-left-color: #dca65e;
+}
+
+.chat-contacts-row:focus {
+    border-color: #e2b06b;
+}
+
+.chat-contacts-label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 6px;
+    padding: 0;
+    color: #efe2ca;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 紧凑且易于点选的操作区与按钮 */
+.chat-contacts-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.chat-contacts-button {
+    flex-shrink: 0;
+    min-width: 28px;
+    min-height: 24px;
+    padding: 2px 8px;
+    margin-left: 4px;
+    background-color: #362418;
+    border-width: 1px;
+    border-color: #9e6d3d;
+    border-radius: 3px;
+    color: #f3e5cd;
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.12s;
+}
+
+.chat-contacts-button:hover {
+    background-color: #4b3220;
+    border-color: #d29953;
+    color: #fff6e6;
+}
+
+.chat-contacts-button:active {
+    background-color: #291b12;
+    border-color: #e2b06b;
+    color: #e7bb7a;
+}
+
+.chat-contacts-button:focus {
+    border-color: #f0c482;
+}
+
+.chat-contacts-button:disabled {
+    background-color: #211813;
+    border-color: #4c3829;
+    color: #7d6d5b;
+    opacity: 0.6;
+}
+
+/* 深色内敛高对比度输入框 */
+.chat-contacts-input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 26px;
+    margin-top: 0;
+    margin-right: 4px;
+    margin-bottom: 0;
+    margin-left: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.chat-contacts-input .unity-text-field__input {
+    min-height: 26px;
+    padding: 3px 7px;
+    background-color: #140e0b;
+    border-width: 1px;
+    border-color: #5e422a;
+    border-radius: 3px;
+    color: #f1e4cd;
+    font-size: 12px;
+    -unity-text-align: middle-left;
+    --unity-cursor-color: #e2b06b;
+    --unity-selection-color: rgba(208, 151, 82, 0.36);
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.12s;
+}
+
+.chat-contacts-input:hover .unity-text-field__input {
+    background-color: #1a120e;
+    border-color: #8c6038;
+}
+
+.chat-contacts-input:focus .unity-text-field__input,
+.chat-contacts-input .unity-text-field__input:focus {
+    background-color: #1d1510;
+    border-width: 1px;
+    border-color: #e2b06b;
+    color: #fbf2e1;
+}
+
+.chat-contacts-input:disabled .unity-text-field__input,
+.chat-contacts-input .unity-text-field__input:disabled {
+    background-color: #1a1411;
+    border-color: #3d2d22;
+    color: #7e6e5c;
+    opacity: 0.65;
+}
+
+.chat-contacts-spar-banner {
+    flex-shrink: 0;
+    flex-direction: column;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: rgba(186, 146, 86, 0.55);
+    background-color: rgba(34, 27, 19, 0.92);
+}
+
+.chat-contacts-spar-banner--error {
+    border-color: rgba(196, 86, 74, 0.72);
+    background-color: rgba(46, 22, 20, 0.92);
+}
+
+.chat-contacts-spar-header {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: rgb(230, 202, 148);
+    margin-bottom: 2px;
+}
+
+.chat-contacts-spar-body {
+    font-size: 12px;
+    color: rgb(224, 214, 198);
+    white-space: normal;
+}
+
+.chat-contacts-spar-actions {
+    flex-direction: row;
+    margin-top: 6px;
+}

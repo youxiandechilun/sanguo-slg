@@ -39,16 +39,24 @@ type RoleRestorer interface {
 }
 
 type Service struct {
-	repo     Repository
-	assets   Assets
-	provider IdentityProvider
-	ids      IDGenerator
-	now      func() time.Time
-	rules    *Rules
-	imperial ImperialAvailability
-	panels   PanelInvalidator
-	events   model.EventRecorder
-	restorer RoleRestorer
+	repo           Repository
+	nicknames      nicknameWriter
+	avatars        avatarWriter
+	roster         avatarRoster
+	appearance     *appearanceService
+	assets         Assets
+	provider       IdentityProvider
+	passwords      PasswordStore
+	issuer         CredentialIssuer
+	ids            IDGenerator
+	now            func() time.Time
+	rules          *Rules
+	imperial       ImperialAvailability
+	panels         PanelInvalidator
+	events         model.EventRecorder
+	tutorialTiming TutorialTiming
+	restorer       RoleRestorer
+	legionRank     func(context.Context, model.Role, int64, int64) error
 }
 
 func NewService(repo Repository, assets Assets, provider IdentityProvider, ids IDGenerator, now func() time.Time, rules *Rules) *Service {
@@ -206,6 +214,9 @@ func (s *Service) CreateRole(ctx context.Context, credential string, originID in
 		}
 		state := State{RoleCard: role, MainClears: s.rules.character.Clears, Experience: s.rules.thresholds[role.Level-1]}
 		if err := s.repo.CreateRole(tx, identity.AccountID, nameKey, state); err != nil {
+			return err
+		}
+		if err := s.recordTutorialTransition(tx, State{}, state, s.now()); err != nil {
 			return err
 		}
 		if err := s.assets.ApplyWithReason(tx, role.Role, assetRequest("create", requestID), "account.create", s.rules.startGrants); err != nil {

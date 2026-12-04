@@ -20,6 +20,9 @@ namespace Sanguo.Domains.Recruit
         public RecruitStore Store { get; } = new RecruitStore();
         public void ResetRole() => _gate.Reset(Store.Reset);
 
+        public Task<RecruitStatus> GetStatusAsync(CancellationToken cancellationToken = default) =>
+            _gate.RunAsync(scope => scope.PostAsync<RecruitStatus>("recruit.status", new { }), cancellationToken);
+
         public Task<DrawReceipt> DrawAsync(RecruitHall hall, int drawCount, RecruitPayment payment,
             RecruitTutorial tutorial = RecruitTutorial.None, string requestId = null,
             CancellationToken cancellationToken = default)

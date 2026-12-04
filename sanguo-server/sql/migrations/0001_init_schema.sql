@@ -162,4 +162,5 @@ CREATE TABLE IF NOT EXISTS currency_ledger (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 默认初始化首个测试服
-INSERT IGNORE INTO game_servers (server_id, server_name, status) VALUES (1001, '一区·群雄逐鹿', 1);
+INSERT IGNORE INTO game_servers (server_id, server_name, status, opened_at, created_at)
+VALUES (1001, '一区·群雄逐鹿', 1, UTC_TIMESTAMP(), UTC_TIMESTAMP());

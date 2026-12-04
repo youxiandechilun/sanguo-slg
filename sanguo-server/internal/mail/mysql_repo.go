@@ -9,6 +9,7 @@ import (
 	"math"
 	"time"
 
+	"sanguo-server/internal/inventory"
 	"sanguo-server/internal/model"
 	"sanguo-server/internal/pkg/dbtx"
 )
@@ -17,34 +18,79 @@ type MySQLRepo struct{ db *sql.DB }
 
 func NewMySQLRepo(db *sql.DB) *MySQLRepo { return &MySQLRepo{db: db} }
 
-func (r *MySQLRepo) UnreadCount(ctx context.Context, role model.Role, ranked bool) (int, error) {
+// RankedReward reads the original delivery proof by request key, including
+// expired letters. The inbox-facing APIs still enforce their retention policy.
+func (r *MySQLRepo) RankedReward(ctx context.Context, role model.Role, key string) ([]inventory.Delta, bool, error) {
+	const query = `SELECT grants_json FROM game_mail
+		WHERE origin_server_id=? AND role_id=? AND request_id=? AND ranked=TRUE`
+	var raw []byte
+	err := dbtx.Queryer(ctx, r.db).QueryRowContext(ctx, query, role.OriginServerID, role.RoleID, key).Scan(&raw)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, false, nil
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	var grants []inventory.Delta
+	if err := json.Unmarshal(raw, &grants); err != nil {
+		return nil, false, err
+	}
+	return grants, true, nil
+}
+
+const activeLetter = `(expires_at IS NULL OR expires_at>? OR
+	(claimed_at IS NULL AND category IN ('purchase','merge') AND JSON_LENGTH(grants_json)>0))`
+
+func (r *MySQLRepo) UnreadCount(ctx context.Context, role model.Role, now time.Time, ranked bool) (int, error) {
 	var count int
 	err := dbtx.Queryer(ctx, r.db).QueryRowContext(ctx, `SELECT COUNT(*) FROM game_mail
-		WHERE origin_server_id=? AND role_id=? AND ranked=? AND claimed_at IS NULL`, role.OriginServerID, role.RoleID, ranked).Scan(&count)
+		WHERE origin_server_id=? AND role_id=? AND ranked=? AND claimed_at IS NULL AND `+activeLetter,
+		role.OriginServerID, role.RoleID, ranked, now).Scan(&count)
 	return count, err
 }
 
-func (r *MySQLRepo) Enqueue(ctx context.Context, role model.Role, id int64, key string, hash [32]byte, subject string, grants []byte, at time.Time, ranked bool) error {
+func (r *MySQLRepo) Enqueue(ctx context.Context, role model.Role, incoming delivery) error {
 	return dbtx.Within(ctx, r.db, func(ctx context.Context) error {
 		tx := dbtx.Queryer(ctx, r.db)
-		if _, err := tx.ExecContext(ctx, `INSERT INTO game_mail (id,server_id,origin_server_id,role_id,request_id,fingerprint,subject,grants_json,created_at,ranked)
-			VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id`, id, role.ServerID, role.OriginServerID, role.RoleID, key, hash[:], subject, grants, at, ranked); err != nil {
+		ranked := incoming.Category == CategoryRankReward
+		if _, err := tx.ExecContext(ctx, `INSERT INTO game_mail
+			(id,server_id,origin_server_id,role_id,request_id,fingerprint,subject,grants_json,created_at,ranked,category,expires_at)
+			VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id`,
+			incoming.ID, role.ServerID, role.OriginServerID, role.RoleID, incoming.Key, incoming.Hash[:], incoming.Subject,
+			incoming.Payload, incoming.Created, ranked, incoming.Category, incoming.Expiry); err != nil {
 			return err
 		}
 		var previous []byte
 		var wasRanked bool
-		if err := tx.QueryRowContext(ctx, `SELECT fingerprint,ranked FROM game_mail WHERE origin_server_id=? AND role_id=? AND request_id=?`, role.OriginServerID, role.RoleID, key).Scan(&previous, &wasRanked); err != nil {
+		var category sql.NullString
+		if err := tx.QueryRowContext(ctx, `SELECT fingerprint,ranked,category FROM game_mail
+			WHERE origin_server_id=? AND role_id=? AND request_id=?`,
+			role.OriginServerID, role.RoleID, incoming.Key).Scan(&previous, &wasRanked, &category); err != nil {
 			return err
 		}
-		if !bytes.Equal(previous, hash[:]) {
+		if !bytes.Equal(previous, incoming.Hash[:]) {
 			return ErrConflict
 		}
-		if ranked && !wasRanked {
-			_, err := tx.ExecContext(ctx, `UPDATE game_mail SET ranked=TRUE WHERE origin_server_id=? AND role_id=? AND request_id=?`, role.OriginServerID, role.RoleID, key)
+		update, err := refineCategory(Category(category.String), wasRanked, incoming.Category)
+		if err != nil || !update {
 			return err
 		}
-		return nil
+		// A more specific retry can supply a category without changing historical deadlines.
+		_, err = tx.ExecContext(ctx, `UPDATE game_mail SET ranked=?,category=?
+			WHERE origin_server_id=? AND role_id=? AND request_id=?`,
+			ranked, incoming.Category, role.OriginServerID, role.RoleID, incoming.Key)
+		return err
 	})
+}
+
+func refineCategory(current Category, ranked bool, requested Category) (bool, error) {
+	if requested == CategorySystem || current == requested {
+		return false, nil
+	}
+	if ranked && requested != CategoryRankReward || current != "" && current != CategorySystem {
+		return false, ErrConflict
+	}
+	return true, nil
 }
 
 func (r *MySQLRepo) Within(ctx context.Context, role model.Role, fn func(context.Context) error) error {
@@ -61,12 +107,15 @@ func (r *MySQLRepo) Within(ctx context.Context, role model.Role, fn func(context
 	})
 }
 
-func (r *MySQLRepo) List(ctx context.Context, role model.Role, before int64, count int) ([]Letter, error) {
+const letterFields = `id,subject,grants_json,created_at,claimed_at,ranked,category,expires_at`
+
+func (r *MySQLRepo) List(ctx context.Context, role model.Role, now time.Time, before int64, count int) ([]Letter, error) {
 	if before == 0 {
 		before = math.MaxInt64
 	}
-	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, `SELECT id,subject,grants_json,created_at,claimed_at,ranked FROM game_mail
-		WHERE origin_server_id=? AND role_id=? AND id<? ORDER BY id DESC LIMIT ?`, role.OriginServerID, role.RoleID, before, count)
+	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, `SELECT `+letterFields+` FROM game_mail
+		WHERE origin_server_id=? AND role_id=? AND id<? AND `+activeLetter+` ORDER BY id DESC LIMIT ?`,
+		role.OriginServerID, role.RoleID, before, now, count)
 	if err != nil {
 		return nil, err
 	}
@@ -87,8 +136,9 @@ type scanner interface{ Scan(...any) error }
 func scanLetter(row scanner) (Letter, error) {
 	var letter Letter
 	var raw []byte
-	var claimed sql.NullTime
-	if err := row.Scan(&letter.ID, &letter.Subject, &raw, &letter.CreatedAt, &claimed, &letter.Ranked); err != nil {
+	var claimed, expiry sql.NullTime
+	var category sql.NullString
+	if err := row.Scan(&letter.ID, &letter.Subject, &raw, &letter.CreatedAt, &claimed, &letter.Ranked, &category, &expiry); err != nil {
 		return Letter{}, err
 	}
 	if err := json.Unmarshal(raw, &letter.Grants); err != nil {
@@ -97,12 +147,16 @@ func scanLetter(row scanner) (Letter, error) {
 	if claimed.Valid {
 		letter.ClaimedAt = &claimed.Time
 	}
+	letter.Category = Category(category.String)
+	if expiry.Valid {
+		letter.ExpiresAt = &expiry.Time
+	}
 	return letter, nil
 }
 
-func (r *MySQLRepo) Lock(ctx context.Context, role model.Role, id int64) (Letter, error) {
-	letter, err := scanLetter(dbtx.Queryer(ctx, r.db).QueryRowContext(ctx, `SELECT id,subject,grants_json,created_at,claimed_at,ranked FROM game_mail
-		WHERE origin_server_id=? AND role_id=? AND id=? FOR UPDATE`, role.OriginServerID, role.RoleID, id))
+func (r *MySQLRepo) Lock(ctx context.Context, role model.Role, now time.Time, id int64) (Letter, error) {
+	letter, err := scanLetter(dbtx.Queryer(ctx, r.db).QueryRowContext(ctx, `SELECT `+letterFields+` FROM game_mail
+		WHERE origin_server_id=? AND role_id=? AND id=? AND `+activeLetter+` FOR UPDATE`, role.OriginServerID, role.RoleID, id, now))
 	if errors.Is(err, sql.ErrNoRows) {
 		return Letter{}, ErrNotFound
 	}

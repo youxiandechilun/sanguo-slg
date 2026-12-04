@@ -1,0 +1,16 @@
+{
+  "name": "Sanguo.Tests.Performance.PlayMode",
+  "rootNamespace": "Sanguo.Tests.Performance",
+  "references": [
+    "Sanguo.BattlePlayer",
+    "Sanguo.MainCity",
+    "Sanguo.Pve",
+    "Sanguo.UI",
+    "Sanguo.WorldMap",
+    "UnityEngine.TestRunner"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

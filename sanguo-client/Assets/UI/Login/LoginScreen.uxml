@@ -1,0 +1,245 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Theme/SanguoTheme.uss" />
+    <Style src="project://database/Assets/UI/Login/LoginScreen.uss" />
+
+    <ui:VisualElement name="loginRoot" class="lg-root" picking-mode="Position">
+        <!-- ==================== 1. 电影级多层动态背景（60fps 实时运行） ==================== -->
+        <ui:VisualElement name="loginBgViewport" class="lg-bg-viewport" picking-mode="Ignore">
+            <!-- 底层主视觉：赤壁雄关与大江千帆（缓慢镜头呼吸与视差漂移） -->
+            <ui:VisualElement name="loginBgImage" class="lg-bg-image" picking-mode="Ignore" />
+
+            <!-- 无缝流动战烟暮云层 A（慢速右漂） -->
+            <ui:VisualElement name="loginSmokeBack" class="lg-smoke-strip lg-smoke-back" picking-mode="Ignore">
+                <ui:VisualElement class="lg-smoke-tile" picking-mode="Ignore" />
+                <ui:VisualElement class="lg-smoke-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- 无缝流动战烟暮云层 B（中速左漂） -->
+            <ui:VisualElement name="loginSmokeFront" class="lg-smoke-strip lg-smoke-front" picking-mode="Ignore">
+                <ui:VisualElement class="lg-smoke-tile" picking-mode="Ignore" />
+                <ui:VisualElement class="lg-smoke-tile" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- 实时战火余烬粒子层（38 枚弧线升腾闪烁火星） -->
+            <ui:VisualElement name="loginEmberHost" class="lg-ember-host" picking-mode="Ignore" />
+
+            <!-- 柔和暗边景深遮罩 -->
+            <ui:VisualElement class="lg-vignette-top" picking-mode="Ignore" />
+            <ui:VisualElement class="lg-vignette-bottom" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- ==================== 2. 主画面前景交互层 ==================== -->
+        <ui:VisualElement name="loginMainUi" class="lg-main-ui" picking-mode="Ignore">
+            <!-- 右上角账号状态与快捷按钮 -->
+            <ui:VisualElement class="lg-top-bar" picking-mode="Ignore">
+                <ui:VisualElement class="lg-account-pill" picking-mode="Ignore">
+                    <ui:Label name="topAccountStatusLabel" text="未登录账号" class="lg-account-pill-txt" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="btnOpenAuth" text="登录 / 注册" class="lg-top-btn lg-top-btn-gold" />
+                <ui:Button name="btnCheckUpdate" text="检查更新" class="lg-top-btn lg-top-btn-rel">
+                    <ui:VisualElement name="updateRedDot" class="lg-btn-reddot sg-hidden" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="btnOpenNotice" text="游戏公告" class="lg-top-btn" />
+                <ui:Button name="btnToggleAudio" text="音效: 开" class="lg-top-btn" />
+            </ui:VisualElement>
+
+            <!-- 中上：3D 鎏金浮雕书法主标题「三国霸业」+ 周期扫光 -->
+            <ui:VisualElement class="lg-hero-header" picking-mode="Ignore">
+                <ui:VisualElement name="loginTitleWrap" class="lg-title-wrap" picking-mode="Ignore">
+                    <ui:VisualElement name="loginTitleLogo" class="lg-title-logo" picking-mode="Ignore" />
+                    <ui:VisualElement name="loginTitleSheen" class="lg-title-sheen" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="lg-subtitle-plaque" picking-mode="Ignore">
+                    <ui:Label text="九州烽火 - 铁血争雄" class="lg-subtitle-text" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- 中下：当前区服条 + 居中霸气「进入游戏」金铜大钮 -->
+            <ui:VisualElement class="lg-center-actions" picking-mode="Ignore">
+                <ui:Button name="btnOpenServerModal" class="lg-server-bar">
+                    <ui:VisualElement class="lg-server-bar-left" picking-mode="Ignore">
+                        <ui:VisualElement name="currentServerDot" class="lg-status-dot lg-dot-hot" picking-mode="Ignore" />
+                        <ui:Label name="currentServerName" text="S1 官渡争雄" class="lg-server-bar-name" picking-mode="Ignore" />
+                        <ui:Label name="currentServerTag" text="火爆" class="lg-server-bar-tag lg-tag-hot" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label text="切换区服 &gt;" class="lg-server-bar-switch" picking-mode="Ignore" />
+                </ui:Button>
+
+                <ui:VisualElement class="lg-enter-wrap" picking-mode="Ignore">
+                    <ui:VisualElement name="enterGameGlow" class="lg-enter-glow" picking-mode="Ignore" />
+                    <ui:Button name="btnEnterGame" text="进入游戏" class="lg-enter-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- 最底端：版本与健康游戏忠告 -->
+            <ui:VisualElement class="lg-footer-bar" picking-mode="Ignore">
+                <ui:Label text="抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。" class="lg-footer-advice" picking-mode="Ignore" />
+                <ui:Label name="loginVersionLabel" text="版本号 v3.7.0  |  三国霸业" class="lg-footer-ver" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ==================== 3. 弹窗一：账号登录 / 注册二合一窗口 ==================== -->
+        <ui:VisualElement name="loginAuthModal" class="lg-modal-overlay sg-hidden" picking-mode="Position">
+            <ui:VisualElement name="loginAuthWindow" class="lg-modal-window lg-auth-window" picking-mode="Position">
+                <ui:VisualElement class="lg-modal-header" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-hex-title-bg" picking-mode="Ignore">
+                        <ui:Label name="authModalTitle" text="主公登录" class="lg-hex-title-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="btnCloseAuthModal" text="X" class="lg-modal-close-btn" />
+                </ui:VisualElement>
+
+                <!-- 同一弹窗顶部双页签：账号登录 / 账号注册 -->
+                <ui:VisualElement class="lg-auth-tabs" picking-mode="Ignore">
+                    <ui:Button name="tabAuthLogin" text="账号登录" class="lg-auth-tab-btn lg-auth-tab-active" />
+                    <ui:Button name="tabAuthRegister" text="账号注册" class="lg-auth-tab-btn" />
+                </ui:VisualElement>
+
+                <!-- 表单区 -->
+                <ui:VisualElement class="lg-auth-form" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-field-row" picking-mode="Ignore">
+                        <ui:Label text="账  号" class="lg-field-label" picking-mode="Ignore" />
+                        <ui:TextField name="authAccountInput" value="" max-length="20" class="lg-field-input" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="lg-field-row" picking-mode="Ignore">
+                        <ui:Label text="密  码" class="lg-field-label" picking-mode="Ignore" />
+                        <ui:TextField name="authPasswordInput" value="" password="true" max-length="24" class="lg-field-input lg-field-input-pwd" />
+                        <ui:Button name="btnTogglePassword" text="显示" class="lg-pwd-toggle-btn" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="authConfirmRow" class="lg-field-row sg-hidden" picking-mode="Ignore">
+                        <ui:Label text="确认密码" class="lg-field-label" picking-mode="Ignore" />
+                        <ui:TextField name="authConfirmInput" value="" password="true" max-length="24" class="lg-field-input" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="authRememberRow" class="lg-auth-opt-row" picking-mode="Ignore">
+                        <ui:Toggle name="authRememberToggle" label="记住账号密码" value="true" class="lg-remember-toggle" />
+                        <ui:Button name="btnSwitchToRegister" text="新主公？去注册 &gt;" class="lg-link-btn" />
+                    </ui:VisualElement>
+
+                    <ui:Label name="authFeedbackLabel" text="请输入 4-20 位字母或数字账号登录，未注册可直接切至注册页。" class="lg-auth-feedback" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lg-auth-submit-row" picking-mode="Ignore">
+                    <ui:Button name="btnAuthSubmit" text="立即登录" class="lg-gold-action-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ==================== 4. 弹窗二：横屏区服选择窗口 ==================== -->
+        <ui:VisualElement name="loginServerModal" class="lg-modal-overlay sg-hidden" picking-mode="Position">
+            <ui:VisualElement name="loginServerWindow" class="lg-modal-window lg-server-window" picking-mode="Position">
+                <ui:VisualElement class="lg-modal-header" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-hex-title-bg" picking-mode="Ignore">
+                        <ui:Label text="选择区服" class="lg-hex-title-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="btnCloseServerModal" text="X" class="lg-modal-close-btn" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lg-server-body" picking-mode="Ignore">
+                    <!-- 左侧分类书签栏 -->
+                    <ui:VisualElement class="lg-server-cats" picking-mode="Ignore">
+                        <ui:Button name="srvCatRecommend" text="推荐新服" class="lg-srv-cat-btn lg-srv-cat-active" />
+                        <ui:Button name="srvCat1To10" text="1 - 10区" class="lg-srv-cat-btn" />
+                        <ui:Button name="srvCat11To20" text="11 - 20区" class="lg-srv-cat-btn" />
+                        <ui:Button name="srvCatMyRoles" text="我的角色" class="lg-srv-cat-btn" />
+                    </ui:VisualElement>
+
+                    <!-- 右侧 2 列区服列表（隐藏滚动条） -->
+                    <ui:ScrollView name="serverGridScroll" class="lg-server-scroll">
+                        <ui:VisualElement name="serverGridContainer" class="lg-server-grid" picking-mode="Ignore" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <!-- 底部区服状态图例 -->
+                <ui:VisualElement class="lg-server-legend" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-legend-item" picking-mode="Ignore">
+                        <ui:VisualElement class="lg-status-dot lg-dot-new" picking-mode="Ignore" />
+                        <ui:Label text="新服" class="lg-legend-txt" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="lg-legend-item" picking-mode="Ignore">
+                        <ui:VisualElement class="lg-status-dot lg-dot-hot" picking-mode="Ignore" />
+                        <ui:Label text="火爆" class="lg-legend-txt" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="lg-legend-item" picking-mode="Ignore">
+                        <ui:VisualElement class="lg-status-dot lg-dot-smooth" picking-mode="Ignore" />
+                        <ui:Label text="流畅" class="lg-legend-txt" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="lg-legend-item" picking-mode="Ignore">
+                        <ui:VisualElement class="lg-status-dot lg-dot-maint" picking-mode="Ignore" />
+                        <ui:Label text="维护" class="lg-legend-txt" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ==================== 5. 弹窗三：游戏公告窗口 ==================== -->
+        <ui:VisualElement name="loginNoticeModal" class="lg-modal-overlay sg-hidden" picking-mode="Position">
+            <ui:VisualElement class="lg-modal-window lg-notice-window" picking-mode="Position">
+                <ui:VisualElement class="lg-modal-header" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-hex-title-bg" picking-mode="Ignore">
+                        <ui:Label text="九州军情公告" class="lg-hex-title-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="btnCloseNoticeModal" text="X" class="lg-modal-close-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement class="lg-notice-content" picking-mode="Ignore">
+                    <ui:Label text="【版本更新 v3.7】武将养成全面减负与 36 阶外观演进开启" class="lg-notice-title" picking-mode="Ignore" />
+                    <ui:Label text="1. 全系名将自带四件套战装、灵玉、本命神器与将印，最高可达 36 阶 10 级，每进一阶同步演进流光外观；" class="lg-notice-line" picking-mode="Ignore" />
+                    <ui:Label text="2. 自由锦囊支持跨将无损一键换装，免费重生 100% 返还全部养成消耗材料；" class="lg-notice-line" picking-mode="Ignore" />
+                    <ui:Label text="3. 新服 S1 官渡争雄、S2 赤壁烽火火热开放中，登录即领名将与海量经验书！" class="lg-notice-line" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="lg-auth-submit-row" picking-mode="Ignore">
+                    <ui:Button name="btnConfirmNotice" text="朕已知晓" class="lg-gold-action-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ==================== 6. 弹窗四：检查更新与热更新进度窗口 ==================== -->
+        <ui:VisualElement name="loginUpdateModal" class="lg-modal-overlay sg-hidden" picking-mode="Position">
+            <ui:VisualElement name="loginUpdateWindow" class="lg-modal-window lg-update-window" picking-mode="Position">
+                <ui:VisualElement class="lg-modal-header" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-hex-title-bg" picking-mode="Ignore">
+                        <ui:Label text="版本检查与热更新" class="lg-hex-title-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="btnCloseUpdateModal" text="X" class="lg-modal-close-btn" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lg-update-ver-row" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-update-ver-box" picking-mode="Ignore">
+                        <ui:Label text="当前客户端 / 资源版本" class="lg-update-ver-k" picking-mode="Ignore" />
+                        <ui:Label name="updateCurVerLabel" text="v3.7.0  (资源 3.7.0.100)" class="lg-update-ver-v" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label text="&gt;&gt;" class="lg-update-ver-arrow" picking-mode="Ignore" />
+                    <ui:VisualElement class="lg-update-ver-box lg-update-ver-box-gold" picking-mode="Ignore">
+                        <ui:Label name="updatePlatformLabel" text="最新线上版本 (Android / 桌面端)" class="lg-update-ver-k" picking-mode="Ignore" />
+                        <ui:Label name="updateLatestVerLabel" text="检查中..." class="lg-update-ver-v lg-update-ver-v-gold" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="updateNotesBox" class="lg-update-notes-box" picking-mode="Ignore">
+                    <ui:Label name="updateStatusHeadline" text="正在连接更新服务器检查热更新补丁..." class="lg-update-headline" picking-mode="Ignore" />
+                    <ui:VisualElement name="updateNotesList" class="lg-update-notes-list" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lg-update-progress-wrap" picking-mode="Ignore">
+                    <ui:VisualElement class="lg-update-bar-track" picking-mode="Ignore">
+                        <ui:VisualElement name="updateBarFill" class="lg-update-bar-fill" picking-mode="Ignore" />
+                        <ui:Label name="updateBarText" text="准备就绪" class="lg-update-bar-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="lg-update-btn-row" picking-mode="Ignore">
+                    <ui:Button name="btnRecheckUpdate" text="重新检查" class="lg-bronze-action-btn" />
+                    <ui:Button name="btnUpdateAction" text="立即热更新" class="lg-gold-action-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 顶部轻提示 Toast -->
+        <ui:VisualElement name="loginToastHost" class="lg-toast-host" picking-mode="Ignore">
+            <ui:VisualElement name="loginToastBanner" class="lg-toast sg-hidden" picking-mode="Ignore">
+                <ui:Label name="loginToastText" text="" class="lg-toast-txt" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

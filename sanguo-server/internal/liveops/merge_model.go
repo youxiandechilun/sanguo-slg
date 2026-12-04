@@ -71,6 +71,7 @@ type MergePlan struct {
 	RenamedLegions int64          `json:"renamed_legions,omitempty"`
 	Archived       int64          `json:"archived,omitempty"`
 	AppliedAt      *time.Time     `json:"applied_at,omitempty"`
+	ConfigVersion  string         `json:"config_version,omitempty"`
 }
 
 type FoldedMergeSource struct {

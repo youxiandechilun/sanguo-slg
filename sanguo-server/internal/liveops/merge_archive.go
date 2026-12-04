@@ -130,7 +130,7 @@ func (s *MergeService) RestoreIfArchived(ctx context.Context, accountID string, 
 				return ErrMergeInvalid
 			}
 			key := fmt.Sprintf("merge:%d:restore-name:%d", event, id)
-			if err := s.mail.Enqueue(tx, role, key, "冷档恢复改名补偿", []inventory.Delta{{Asset: s.rules.Items[0], Amount: 1}}); err != nil {
+			if err := s.mail.EnqueueMerge(tx, role, key, "冷档恢复改名补偿", []inventory.Delta{{Asset: s.rules.Items[0], Amount: 1}}); err != nil {
 				return err
 			}
 		}

@@ -70,6 +70,8 @@ namespace Sanguo.WorldMap
             public SpriteRenderer BurnRenderer;
         }
 
+        public event Action<int> StageSelected;
+
         public void Initialize(
             CampaignWorldMapConfig config,
             int clearedMaxStage = 0,
@@ -89,6 +91,8 @@ namespace Sanguo.WorldMap
             {
                 _cameraController = GetComponent<WorldMapCameraController>();
                 if (_cameraController == null) _cameraController = gameObject.AddComponent<WorldMapCameraController>();
+                _cameraController.MapTapped -= SelectStageAtScreenPoint;
+                _cameraController.MapTapped += SelectStageAtScreenPoint;
                 _cameraController.enabled = true;
                 _cameraController.Initialize(mapCamera, _coord);
             }
@@ -131,7 +135,9 @@ namespace Sanguo.WorldMap
 
         public void SetClearedMaxStage(int clearedMaxStage, bool animateFog = true)
         {
-            _clearedMaxStage = Math.Max(0, clearedMaxStage);
+            int next = Math.Max(0, clearedMaxStage);
+            if (next == _clearedMaxStage) return;
+            _clearedMaxStage = next;
             if (fogController != null)
             {
                 fogController.SetClearedMaxStage(_clearedMaxStage, animateFog);
@@ -139,10 +145,32 @@ namespace Sanguo.WorldMap
             RefreshViewportImmediate();
         }
 
-        public void FocusStage(int stageId)
+        private void SelectStageAtScreenPoint(Vector2 position)
+        {
+            if (mapCamera == null) return;
+
+            int nearest = 0;
+            float distance = float.PositiveInfinity;
+            foreach (var entry in _activeStages)
+            {
+                var castle = entry.Value.CastleRenderer;
+                if (castle == null || !castle.enabled || castle.sprite == null) continue;
+                var center = (Vector2)mapCamera.WorldToScreenPoint(castle.bounds.center);
+                var corner = (Vector2)mapCamera.WorldToScreenPoint(castle.bounds.max);
+                float radius = Mathf.Max(24f, Mathf.Max(Mathf.Abs(corner.x - center.x), Mathf.Abs(corner.y - center.y)));
+                float offset = (position - center).sqrMagnitude;
+                if (offset > radius * radius || offset >= distance) continue;
+                nearest = entry.Key;
+                distance = offset;
+            }
+            if (nearest > 0) StageSelected?.Invoke(nearest);
+        }
+
+        public void FocusStage(int stageId, bool showDetail = false)
         {
             if (_config == null || mapCamera == null) return;
             if (!_config.StagesById.TryGetValue(stageId, out var stage)) return;
+            if (showDetail) _cameraController?.ShowDetail();
 
             var (wx, wy) = _coord.PixelToWorld(stage.X, stage.Y);
             Vector3 pos = mapCamera.transform.position;

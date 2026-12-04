@@ -17,8 +17,26 @@ type Handler struct {
 func NewHandler(service *Service) *Handler { return &Handler{service: service} }
 
 func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFunc) http.HandlerFunc) {
+	mux.HandleFunc("POST /api/game/v1/recruit.status", authenticated(h.status))
 	mux.HandleFunc("POST /api/game/v1/recruit.draw", authenticated(h.draw))
 	mux.HandleFunc("POST /api/game/v1/recruit.synthesize", authenticated(h.synthesize))
+}
+
+func (h *Handler) status(w http.ResponseWriter, r *http.Request) {
+	role, ok := gamehttp.Role(r.Context())
+	if !ok {
+		response.Fail(w, http.StatusUnauthorized, 40101, "请选择已登录的角色")
+		return
+	}
+	if !gamehttp.Decode(w, r, &struct{}{}) {
+		return
+	}
+	status, err := h.service.Status(r.Context(), role)
+	if err != nil {
+		writeError(w, r, "", err)
+		return
+	}
+	response.OK(w, status)
 }
 
 func (h *Handler) draw(w http.ResponseWriter, r *http.Request) {

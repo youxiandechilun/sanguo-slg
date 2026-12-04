@@ -181,7 +181,8 @@ func TestGrowthSoulQuoteAndAcademyInstallments(t *testing.T) {
 func TestInnateGearGemsWeaponSealUpgradeAndEvolveAppearanceWithoutCollectibles(t *testing.T) {
 	r := productionOperationRules(t)
 	s := testOperationState()
-	s.Hero.GeneralID = 6401 // 彩金武将：自带专属专武（上限+30）
+	s.Account.Level = 200
+	s.Hero.GeneralID = 6401 // 彩金武将：全部自带模块上限 36 阶 × 10 级 = 360 级
 
 	// 1. 拒绝装备/灵玉/神器/将印的旧穿脱或锻造实体操作
 	for _, forbidden := range []OperationRequest{
@@ -197,45 +198,55 @@ func TestInnateGearGemsWeaponSealUpgradeAndEvolveAppearanceWithoutCollectibles(t
 		}
 	}
 
-	// 2. 自带四件套直接强化/精炼/升品，外观同步从白品(1阶)演进至绿品(2阶)
+	// 2. 初始全部为 1 阶外观
 	beforeApp := r.ResolveHeroAppearance(s.Account.Level, *s.Hero)
 	if beforeApp.Equipment["weapon"].Tier != 1 || beforeApp.Weapon.Tier != 1 || beforeApp.Gems[1].Tier != 1 || beforeApp.Seal.Tier != 1 {
 		t.Fatalf("unexpected initial appearance tiers: %+v", beforeApp)
 	}
-	plan, err := r.Plan(&s, OperationRequest{ModuleID: 8, GeneralID: 6401, Action: "promote", Slot: "weapon"})
-	if err != nil || !plan.Refundable || s.Hero.Equipment["weapon"].Quality != "green" {
-		t.Fatalf("innate weapon promote: %+v, %+v, %v", plan, s.Hero.Equipment["weapon"], err)
+
+	// 3. 自带装备直接强化至 36 阶 10 级（Lv.360），外观同步演进至 36 阶；超 360 拒绝
+	plan, err := r.Plan(&s, OperationRequest{ModuleID: 7, GeneralID: 6401, Action: "upgrade", Slot: "weapon", TargetRank: 360})
+	if err != nil || !plan.Refundable || s.Hero.Equipment["weapon"].Enhance != 360 {
+		t.Fatalf("innate weapon enhance 360: %+v, %+v, %v", plan, s.Hero.Equipment["weapon"], err)
+	}
+	if _, err := r.Plan(&s, OperationRequest{ModuleID: 7, GeneralID: 6401, Action: "upgrade", Slot: "weapon", TargetRank: 361}); err == nil {
+		t.Fatal("accepted enhance above 360")
 	}
 
-	// 3. 自带灵玉槽直接消耗研磨砂+铜钱升至 Lv.16（外观从1阶璞玉演进至4阶玄纹神玉），且可免费切换流派
-	plan, err = r.Plan(&s, OperationRequest{ModuleID: 10, GeneralID: 6401, Action: "upgrade", Slot: "1", TargetRank: 16})
-	if err != nil || !plan.Refundable || !containsCost(plan.Costs, inventory.Delta{Asset: "gem_polish_dust", Amount: -193}) {
-		t.Fatalf("innate jade upgrade: %+v, %v", plan, err)
+	// 4. 自带灵玉槽直耗研磨砂+铜钱升至 36 阶 10 级（Lv.360），且可免费切换流派保留等级
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 10, GeneralID: 6401, Action: "upgrade", Slot: "1", TargetRank: 360})
+	if err != nil || !plan.Refundable {
+		t.Fatalf("innate jade upgrade 360: %+v, %v", plan, err)
 	}
 	if _, err := r.Plan(&s, OperationRequest{ModuleID: 10, GeneralID: 6401, Action: "switch", Slot: "1", Key: "amber"}); err != nil {
 		t.Fatalf("innate jade switch failed: %v", err)
 	}
-	if s.Hero.GemSlots[0].ItemID != "gem_amber_16" {
+	if s.Hero.GemSlots[0].ItemID != "gem_amber_360" {
 		t.Fatalf("switched jade lost level: %+v", s.Hero.GemSlots[0])
 	}
 
-	// 4. 自带本命专武直接升级至 +30（外观演进至5阶九霄神威）
-	plan, err = r.Plan(&s, OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "upgrade", TargetRank: 30})
-	if err != nil || !plan.Refundable || s.Hero.WeaponForm != "exclusive" || s.Hero.WeaponRank != 30 {
-		t.Fatalf("innate weapon upgrade: %+v, %+v, %v", plan, s.Hero, err)
+	// 5. 自带本命专武直接升级至 36 阶 10 级（Lv.360）
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 11, GeneralID: 6401, Action: "upgrade", TargetRank: 360})
+	if err != nil || !plan.Refundable || s.Hero.WeaponForm != "exclusive" || s.Hero.WeaponRank != 360 {
+		t.Fatalf("innate weapon upgrade 360: %+v, %+v, %v", plan, s.Hero, err)
 	}
 
-	// 5. 自带将印直接逐品升级至 5 品（外观演进至5阶传国龙玺）并支持免费切换形态
-	plan, err = r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "upgrade", TargetRank: 5})
-	if err != nil || !plan.Refundable || s.Hero.SealRank != 5 || !containsCost(plan.Costs, inventory.Delta{Asset: "seal_shard", Amount: -500}) {
-		t.Fatalf("innate seal upgrade: %+v, %+v, %v", plan, s.Hero, err)
+	// 6. 自带将印直接升级至 36 阶 10 级（Lv.360）并支持免费切换形态保留等级
+	plan, err = r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "upgrade", TargetRank: 360})
+	if err != nil || !plan.Refundable || s.Hero.SealRank != 360 {
+		t.Fatalf("innate seal upgrade 360: %+v, %+v, %v", plan, s.Hero, err)
 	}
-	if _, err := r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "switch", Key: "jade"}); err != nil || s.Hero.SealID != "jade" || s.Hero.SealRank != 5 {
+	if _, err := r.Plan(&s, OperationRequest{ModuleID: 12, GeneralID: 6401, Action: "switch", Key: "jade"}); err != nil || s.Hero.SealID != "jade" || s.Hero.SealRank != 360 {
 		t.Fatalf("innate seal switch failed: %+v, %v", s.Hero, err)
 	}
 
+	// 7. 校验全部四大自带模块外观演进至第 36 阶，且阶层换算精确
+	st, sub := InnateStageAndSubLevel(360)
+	if st != 36 || sub != 10 {
+		t.Fatalf("expected 36阶10级, got %d阶%d级", st, sub)
+	}
 	afterApp := r.ResolveHeroAppearance(s.Account.Level, *s.Hero)
-	if afterApp.Equipment["weapon"].Tier != 2 || afterApp.Gems[1].Tier != 4 || afterApp.Weapon.Tier != 5 || afterApp.Seal.Tier != 5 {
-		t.Fatalf("appearance tiers did not evolve: %+v", afterApp)
+	if afterApp.Equipment["weapon"].Tier != 36 || afterApp.Gems[1].Tier != 36 || afterApp.Weapon.Tier != 36 || afterApp.Seal.Tier != 36 {
+		t.Fatalf("appearance tiers did not reach 36: %+v", afterApp)
 	}
 }

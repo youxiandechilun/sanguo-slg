@@ -32,7 +32,16 @@ func (s *Service) command(ctx context.Context, state *ShardState, seat uint8, c 
 				return ErrInvalid
 			}
 		}
-		route, err := s.route(state, a, uint8(c.Node), at)
+		progress, err := s.accounts.Progress(ctx, p.Role)
+		if err != nil {
+			return err
+		}
+		if progress.VIP < 0 || progress.VIP >= len(s.rules.vipMarchSpeedBP) {
+			return ErrInvalid
+		}
+		nextMarch := *a
+		nextMarch.VIPMarchBP = s.rules.vipMarchSpeedBP[progress.VIP]
+		route, err := s.route(state, &nextMarch, uint8(c.Node), at)
 		if err != nil {
 			return err
 		}
@@ -42,6 +51,7 @@ func (s *Service) command(ctx context.Context, state *ShardState, seat uint8, c 
 			return nil
 		}
 		s.cancelCamp(state, p, a)
+		a.VIPMarchBP = nextMarch.VIPMarchBP
 		return s.startMarch(state, p, a, route, uint8(c.TargetSeat), at)
 	case "recall":
 		if a.PendingCamp {
@@ -97,8 +107,11 @@ func (s *Service) route(state *ShardState, a *Army, target uint8, now int64) (Ro
 func (s *Service) edgeSeconds(a *Army, node *NodeState, at int64) int {
 	rules := s.rules.config.Movement
 	base := rules.Base
+	speed := float64(a.VIPMarchBP) / 10000
 	if level := scrollLevel(a, 303); level > 0 {
-		speed := s.rules.scroll(303, "march_mod", "speed", level)
+		speed += s.rules.scroll(303, "march_mod", "speed", level)
+	}
+	if speed > 0 {
 		base = max(rules.Min, int(math.Round(float64(base)/(1+speed))))
 	}
 	if node.FloodUntil > at && scrollLevel(a, 103) == 0 {

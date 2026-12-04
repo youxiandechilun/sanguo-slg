@@ -84,7 +84,7 @@ func (s *Service) PreviewRebirth(ctx context.Context, role model.Role, generalID
 		if err != nil {
 			return err
 		}
-		if err := verifyGrowthRefund(*state.Hero, meta.RefundCoverage[generalID], refunds); err != nil {
+		if err := verifyGrowthRefund(state.refundableState(*state.Hero), meta.RefundCoverage[generalID], refunds); err != nil {
 			return err
 		}
 		if refunds == nil {
@@ -211,7 +211,7 @@ func (s *Service) settle(ctx context.Context, role model.Role, req OperationRequ
 	priorFacts := measureBeforeGrowth(state, req)
 	if state.Hero != nil {
 		oldStars = state.Hero.Stars
-		beforeRefund = refundableState(*state.Hero)
+		beforeRefund = state.refundableState(*state.Hero)
 		startedWithoutRefunds = !beforeRefund.hasSpend()
 		coverageBefore = meta.RefundCoverage[state.Hero.GeneralID]
 	}
@@ -222,32 +222,20 @@ func (s *Service) settle(ctx context.Context, role model.Role, req OperationRequ
 		if err != nil {
 			return result, err
 		}
-		if err := verifyGrowthRefund(*state.Hero, coverageBefore, plan.Costs); err != nil {
+		if err := verifyGrowthRefund(beforeRefund, coverageBefore, plan.Costs); err != nil {
 			return result, err
 		}
 		result.Detached = detachHero(state)
+		state.moveWashState(req.GeneralID, 0)
 		if err := s.repo.CloseSpends(ctx, role, req.GeneralID, id); err != nil {
 			return result, err
 		}
 		delete(meta.RefundCoverage, req.GeneralID)
 	case "inherit":
-		targetSpends, err := s.repo.Refundable(ctx, role, req.TargetGeneralID)
-		if err != nil {
+		if err := s.prepareInheritance(ctx, role, meta, state, beforeRefund); err != nil {
 			return result, err
 		}
-		if err := verifyGrowthRefund(*state.TargetHero, meta.RefundCoverage[req.TargetGeneralID], targetSpends); err != nil {
-			return result, err
-		}
-		if validator, ok := s.rules.(interface {
-			ValidateInheritance(Account, Hero, Hero) error
-		}); ok {
-			if err := validator.ValidateInheritance(state.Account, *state.Hero, *state.TargetHero); err != nil {
-				return result, err
-			}
-		}
-		if err := inheritHero(state); err != nil {
-			return result, err
-		}
+		state.moveWashState(req.GeneralID, req.TargetGeneralID)
 		if err := s.repo.TransferSpends(ctx, role, req.GeneralID, req.TargetGeneralID); err != nil {
 			return result, err
 		}
@@ -276,6 +264,12 @@ func (s *Service) settle(ctx context.Context, role model.Role, req OperationRequ
 	if plan.Inspect {
 		return result, nil
 	}
+	// Changing a jade type preserves its level and already verified spending.
+	if req.ModuleID == 10 && req.Action == "switch" && !beforeRefund.UnverifiedWash &&
+		coverageBefore.Fingerprint != "" && coverageBefore.Fingerprint == beforeRefund.signature() {
+		coverageBefore.Fingerprint = state.refundableState(*state.Hero).signature()
+		meta.RefundCoverage[req.GeneralID] = coverageBefore
+	}
 	if len(plan.Costs) > 0 {
 		if err := s.assets.ApplyWithReason(ctx, role, growthRequestID(req.RequestID, "assets"), "growth."+req.Action, plan.Costs); err != nil {
 			return result, err
@@ -292,11 +286,11 @@ func (s *Service) settle(ctx context.Context, role model.Role, req OperationRequ
 		if err := s.repo.RecordSpend(ctx, role, spendID, state.Hero.GeneralID, plan.Costs); err != nil {
 			return result, err
 		}
-		if startedWithoutRefunds || coverageBefore.Fingerprint != "" && coverageBefore.Fingerprint == beforeRefund.signature() {
+		if !beforeRefund.UnverifiedWash && (startedWithoutRefunds || coverageBefore.Fingerprint != "" && coverageBefore.Fingerprint == beforeRefund.signature()) {
 			if startedWithoutRefunds {
 				coverageBefore = refundCoverage{}
 			}
-			covered, err := extendRefundCoverage(refundableState(*state.Hero), coverageBefore, plan.Costs)
+			covered, err := extendRefundCoverage(state.refundableState(*state.Hero), coverageBefore, plan.Costs)
 			if err != nil {
 				return result, err
 			}
@@ -341,7 +335,11 @@ func (s *Service) settle(ctx context.Context, role model.Role, req OperationRequ
 		}
 	}
 	result.Version = meta.Version
-	if err := s.repo.SaveReceipt(ctx, role, req.RequestID, growthReceipt{ID: id, Hash: hash, Result: result}); err != nil {
+	receipt := growthReceipt{ID: id, Hash: hash, Result: result}
+	if plan.TargetRank > 0 {
+		receipt.Upgrade = &growthUpgradeFact{ModuleID: req.ModuleID, TargetRank: plan.TargetRank}
+	}
+	if err := s.repo.SaveReceipt(ctx, role, req.RequestID, receipt); err != nil {
 		return result, err
 	}
 	if err := s.recordGrowthFacts(ctx, role, state, req, priorFacts); err != nil {

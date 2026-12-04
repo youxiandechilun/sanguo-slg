@@ -10,9 +10,11 @@ import (
 
 	"sanguo-server/internal/account"
 	"sanguo-server/internal/battle"
+	"sanguo-server/internal/growth"
 	"sanguo-server/internal/inventory"
 	"sanguo-server/internal/model"
 	"sanguo-server/internal/pkg/clock"
+	"sanguo-server/internal/pkg/gamedata"
 )
 
 type campaignTestRepo struct {
@@ -141,6 +143,63 @@ func campaignDecode[T any](t *testing.T, result Result) T {
 		t.Fatal(err)
 	}
 	return out
+}
+
+func TestCampaignTrialUsesProductionBattleRules(t *testing.T) {
+	service, players, _, role := campaignFixture(t)
+	tables, err := gamedata.NewStore("../../configs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	service.battles = NewEngineRunner(tables.EncounterCatalog, players)
+	trial, err := service.Execute(context.Background(), role, Command{Mode: "campaign", Action: "trial", RequestID: "battle-trial"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	presentation := trial.Presentation
+	if trial.Replay == nil || len(trial.Replay.Events) == 0 || presentation == nil || presentation.SceneType != "trial" ||
+		len(presentation.InitialUnits) < 2 || presentation.InitialUnits[0].GeneralID != 6401 || presentation.InitialUnits[1].GeneralID != 6101 {
+		t.Fatalf("actual trial did not produce a replay of both borrowed generals: %+v", presentation)
+	}
+	if !campaignDecode[campaignBattleResult](t, trial).Trial || len(trial.Rewards) != 0 || players.captures != 0 || players.state.MainClears != 0 {
+		t.Fatal("trial used an owned lineup or changed campaign progression")
+	}
+}
+
+func TestSpecialPveCanonicalSidesMatchReplayAndLeaveInputsUntouched(t *testing.T) {
+	store, err := gamedata.NewStore("../../configs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tables, _ := store.EncounterCatalog()
+	var units [6]battle.SquadUnit
+	_, err = tables.Baker.BakeInto(growth.Account{Level: 5}, growth.Formation{
+		Side: 0, Heroes: []growth.Hero{{UnitID: "hero", GeneralID: 3401, Level: 5, Stars: 1, Slot: 0}},
+	}, &units)
+	if err != nil {
+		t.Fatal(err)
+	}
+	boss := units[0]
+	boss.UnitID = "boss"
+	defenders := []battle.SquadUnit{boss}
+	runner := NewEngineRunner(store.EncounterCatalog, nil)
+	result, err := runner.Run(context.Background(), Player{Seed: 72}, Encounter{
+		Scene: "demon_boss", Attackers: units[:1], DefenderUnits: defenders, DurationSeconds: 1, InfiniteHealth: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	initial := result.Presentation.InitialUnits
+	if len(initial) != 2 || initial[0].Side != 0 || initial[1].Side != 1 || defenders[0].Side != 0 {
+		t.Fatalf("invalid canonical sides or modified input: presentation=%+v, defender side=%d", initial, defenders[0].Side)
+	}
+	for _, final := range result.Replay.FinalUnits {
+		for _, unit := range initial {
+			if unit.UnitID == final.UnitID && unit.Side != final.Side {
+				t.Fatalf("invalid side for %s: presentation=%d, replay=%d", unit.UnitID, unit.Side, final.Side)
+			}
+		}
+	}
 }
 
 func TestCampaignTrialFirstClearAndSweep(t *testing.T) {

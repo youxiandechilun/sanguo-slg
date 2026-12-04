@@ -79,6 +79,17 @@ func (s *Commercial) paymentRankAfter(ctx context.Context, role model.Role, befo
 			continue
 		}
 		key := commercialKey("rank.changed", b.Window.Key, channel, order, event)
+		if s.rankAnalytics != nil {
+			for i, leader := range leaders {
+				if i < len(b.Leaders) && b.Leaders[i].Role == leader.Role {
+					continue
+				}
+				fact := model.RechargeRankFact{Board: b.Window.Board, Period: b.Window.Key, Position: i + 1, TotalJade: leader.Score}
+				if err := s.rankAnalytics.RecordRechargeRank(ctx, leader.Role, key, now, fact); err != nil {
+					return err
+				}
+			}
+		}
 		if err := s.events.RecordGameEvent(ctx, role, model.GameEvent{ID: key, At: now, Notice: &model.GameNotice{
 			Kind: "recharge_rank_changed", Subject: b.Window.Key, Text: "充值风云榜前三名次发生变化", Entry: "recharge",
 		}}); err != nil {
@@ -276,8 +287,14 @@ func (s *Commercial) settleRanking(ctx context.Context, w rechargeWindow) error 
 		ranks = rows
 		return nil
 	})
-	if err != nil || done {
+	if err != nil {
 		return err
+	}
+	if done {
+		if w.Board == openRecharge {
+			return s.backfillOpeningRankTitles(ctx, w)
+		}
+		return nil
 	}
 	for _, row := range ranks {
 		if err := s.deliverRank(ctx, w, row); err != nil {
@@ -382,6 +399,11 @@ func (s *Commercial) deliverRank(ctx context.Context, w rechargeWindow, row rech
 				return err
 			}
 			grants = s.takeDebt(&profile, grants)
+			if w.Board == openRecharge {
+				if err := s.grantOpeningRankTitles(ctx, role, grants); err != nil {
+					return err
+				}
+			}
 			name := "充值风云榜结算奖励"
 			if w.Contest > 0 {
 				name = "开服主题冲榜奖励"
@@ -389,7 +411,7 @@ func (s *Commercial) deliverRank(ctx context.Context, w rechargeWindow, row rech
 			if w.Board == weeklySpending {
 				name = "每周元宝消费榜奖励"
 			}
-			if err := s.queue(ctx, role, key, name, grants, true); err != nil {
+			if err := s.queue(ctx, role, key, name, grants, s.mail.EnqueueRanked); err != nil {
 				return err
 			}
 		}

@@ -14,81 +14,89 @@
     left: 0;
     right: 0;
     top: 0;
-    height: 102px;
-    background-color: rgba(88, 66, 44, 0.94);
+    height: 110px;
+    background-color: rgba(42, 30, 20, 0.96);
     background-image: url("project://database/Assets/GameRes/UI/Panels/topbar_warm_pattern_bg.png");
+    -unity-background-image-tint-color: rgba(154, 132, 106, 0.86);
     -unity-background-scale-mode: stretch-to-fill;
     border-bottom-width: 2px;
-    border-bottom-color: rgba(112, 88, 54, 0.88);
+    border-bottom-color: rgba(168, 130, 74, 0.94);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding-left: 170px;
-    padding-right: 12px;
+    padding-left: 180px;
+    padding-right: 16px;
 }
 
 .mc-sub-bar {
     position: absolute;
     left: 0;
     right: 0;
-    top: 102px;
-    height: 54px;
-    background-color: rgba(9, 7, 5, 0.92);
+    top: 110px;
+    height: 58px;
+    background-color: rgba(6, 5, 4, 0.96);
     border-bottom-width: 2px;
-    border-bottom-color: rgba(98, 76, 46, 0.68);
+    border-bottom-color: rgba(142, 108, 62, 0.84);
     flex-direction: row;
     align-items: center;
-    padding-left: 164px;
-    padding-right: 24px;
+    padding-left: 176px;
+    padding-right: 26px;
 }
 
 .mc-portrait-wrap {
     position: absolute;
-    left: 14px;
+    left: 12px;
     top: 7px;
-    width: 142px;
-    height: 142px;
+    width: 154px;
+    height: 154px;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
     align-items: center;
     justify-content: center;
+    transition-duration: 0.14s;
+}
+
+.mc-portrait-wrap:hover {
+    scale: 1.03 1.03;
 }
 
 .mc-portrait-inner {
     position: absolute;
-    left: 8px;
-    top: 8px;
-    width: 126px;
-    height: 126px;
-    background-color: rgb(60, 26, 18);
+    left: 9px;
+    top: 9px;
+    width: 136px;
+    height: 136px;
+    background-color: rgb(52, 22, 16);
     align-items: center;
     justify-content: center;
 }
 
 .mc-portrait-glyph {
-    font-size: 62px;
+    font-size: 66px;
 }
 
 .mc-portrait-frame {
     position: absolute;
     left: 0;
     top: 0;
-    width: 142px;
-    height: 142px;
-    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_portrait_frame.png");
-    -unity-background-scale-mode: scale-to-fit;
+    width: 154px;
+    height: 154px;
 }
 
 .mc-level-badge {
     position: absolute;
     right: -10px;
     top: -4px;
-    width: 40px;
-    height: 40px;
-    border-radius: 20px;
-    background-color: rgb(32, 20, 12);
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    background-color: rgb(26, 16, 10);
     border-width: 2px;
-    border-color: var(--sg-gold-line);
-    color: var(--sg-text-gold);
-    font-size: 18px;
+    border-color: rgb(214, 174, 104);
+    color: rgb(255, 240, 194);
+    font-size: 20px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -105,12 +113,12 @@
 }
 
 .mc-exp-track {
-    width: 196px;
-    height: 12px;
-    background-color: rgba(12, 9, 6, 0.94);
-    border-width: 1px;
-    border-color: rgba(154, 128, 86, 0.88);
-    border-radius: 6px;
+    width: 212px;
+    height: 14px;
+    background-color: rgba(10, 7, 5, 0.96);
+    border-width: 1.5px;
+    border-color: rgba(182, 148, 94, 0.92);
+    border-radius: 7px;
     overflow: hidden;
     margin-bottom: 6px;
 }
@@ -118,14 +126,39 @@
 .mc-exp-fill {
     height: 100%;
     width: 68%;
-    background-color: rgb(42, 206, 178);
+    background-color: rgb(46, 224, 190);
     border-top-width: 2px;
-    border-top-color: rgb(162, 252, 236);
-    border-radius: 5px;
+    border-top-color: rgb(172, 255, 240);
+    border-radius: 6px;
 }
 
 .mc-lord-name {
-    font-size: 28px;
+    font-size: 32px;
+    color: rgb(255, 243, 212);
+    -unity-text-outline-width: 1.8px;
+    -unity-text-outline-color: rgb(14, 8, 2);
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.96);
+}
+
+.mc-lord-title {
+    align-self: flex-start;
+    max-width: 196px;
+    min-width: 0;
+    height: 24px;
+    max-height: 28px;
+    margin: 2px 0 0 0;
+    padding: 0 10px;
+    flex-shrink: 1;
+    background-color: rgba(34, 18, 12, 0.78);
+    border-width: 1px;
+    border-color: rgba(214, 174, 96, 0.65);
+    border-radius: 4px;
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: end;
 }
 
 .mc-vip-btn {
@@ -175,13 +208,13 @@
 
 .mc-power-badge {
     position: relative;
-    height: 50px;
-    min-width: 356px;
+    height: 54px;
+    min-width: 380px;
     flex-direction: row;
     align-items: center;
     padding-left: 16px;
     padding-right: 38px;
-    margin-right: 16px;
+    margin-right: 18px;
 }
 
 .mc-power-flame-bg {
@@ -228,35 +261,37 @@
 }
 
 .mc-power-colon {
-    height: 42px;
-    font-size: 31px;
+    height: 46px;
+    font-size: 35px;
     padding: 0;
     margin: 0;
-    margin-right: 4px;
-    color: rgb(255, 224, 108);
+    margin-right: 5px;
+    color: rgb(255, 232, 126);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    -unity-text-outline-width: 1.6px;
-    -unity-text-outline-color: rgb(56, 16, 2);
-    text-shadow: 0px 1px 4px rgba(255, 152, 20, 0.9);
+    -unity-text-outline-width: 1.8px;
+    -unity-text-outline-color: rgb(46, 12, 2);
+    text-shadow: 0px 1px 5px rgba(255, 162, 28, 0.95);
 }
 
 .mc-power-val {
-    height: 42px;
-    font-size: 32px;
+    height: 46px;
+    font-size: 36px;
     padding: 0;
     margin: 0;
-    color: rgb(255, 232, 132);
+    color: rgb(255, 240, 148);
     -unity-font-style: bold;
     -unity-text-align: middle-left;
-    -unity-text-outline-width: 1.6px;
-    -unity-text-outline-color: rgb(48, 14, 2);
-    text-shadow: 0px 1px 5px rgba(255, 152, 20, 0.92);
+    -unity-text-outline-width: 1.8px;
+    -unity-text-outline-color: rgb(42, 10, 2);
+    text-shadow: 0px 1px 6px rgba(255, 162, 28, 0.96);
 }
 
 .mc-marquee-text {
-    font-size: 20px;
-    color: var(--sg-text-light);
+    font-size: 24px;
+    color: rgb(245, 236, 216);
+    -unity-font-style: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.98);
     overflow: hidden;
 }
 
@@ -268,14 +303,14 @@
 .mc-currency-group {
     flex-direction: row;
     align-items: center;
-    margin-right: 36px;
+    margin-right: 26px;
 }
 
 .mc-currency-item {
     position: relative;
-    width: 242px;
-    height: 58px;
-    margin-left: 16px;
+    width: 246px;
+    height: 62px;
+    margin-left: 14px;
     justify-content: center;
 }
 
@@ -284,11 +319,11 @@
     left: 30px;
     right: 44px;
     top: 7px;
-    height: 44px;
-    background-color: rgba(12, 9, 6, 0.90);
-    border-width: 1px;
-    border-color: rgba(114, 92, 58, 0.78);
-    border-radius: 3px;
+    height: 48px;
+    background-color: rgba(8, 6, 4, 0.95);
+    border-width: 1.5px;
+    border-color: rgba(148, 118, 72, 0.86);
+    border-radius: 4px;
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -319,15 +354,15 @@
 
 .mc-currency-val {
     flex-grow: 1;
-    height: 40px;
+    height: 44px;
     padding: 0;
     margin: 0;
-    font-size: 27px;
+    font-size: 30px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgb(14, 8, 4);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.96);
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(10, 6, 2);
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.98);
 }
 
 .mc-currency-val-hot {
@@ -352,6 +387,13 @@
     transition-duration: 0.12s;
 }
 
+.mc-res-plus-btn > .mc-stamina-red-dot {
+    width: 18px;
+    height: 18px;
+    top: -1px;
+    right: -1px;
+}
+
 .mc-res-plus-btn:hover {
     scale: 1.08 1.08;
 }
@@ -364,7 +406,7 @@
 .mc-events-anchor {
     position: absolute;
     left: 6px;
-    top: 170px;
+    top: 182px;
     flex-direction: row;
     align-items: flex-start;
 }
@@ -471,50 +513,50 @@
 /* 右下角紧凑 L 型功能菜单组（再次放大 22%） */
 .mc-right-col {
     position: absolute;
-    right: 4px;
-    bottom: 144px;
+    right: 2px;
+    bottom: 164px;
     align-items: center;
 }
 
 .mc-right-item {
-    margin-bottom: -10px;
+    margin-bottom: -16px;
 }
 
 .mc-bottom-row {
     position: absolute;
-    right: 140px;
-    bottom: 2px;
+    right: 162px;
+    bottom: 0px;
     flex-direction: row;
     align-items: center;
 }
 
 .mc-bottom-item {
-    margin-left: -2px;
+    margin-left: -10px;
 }
 
 .mc-toggle-wrap {
     position: absolute;
     right: 16px;
     bottom: 14px;
-    width: 118px;
-    height: 118px;
+    width: 138px;
+    height: 138px;
     align-items: center;
     justify-content: center;
 }
 
 .mc-toggle-ink {
     position: absolute;
-    left: -16px;
-    top: -16px;
-    width: 150px;
-    height: 150px;
+    left: -18px;
+    top: -18px;
+    width: 174px;
+    height: 174px;
     background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ink_backdrop.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .mc-toggle-btn {
-    width: 114px;
-    height: 114px;
+    width: 132px;
+    height: 132px;
     padding: 0;
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);

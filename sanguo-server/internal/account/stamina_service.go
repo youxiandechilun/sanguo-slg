@@ -147,6 +147,9 @@ func (s *Service) mutate(ctx context.Context, role model.Role, requestID, operat
 			if err := s.repo.SaveState(tx, state); err != nil {
 				return err
 			}
+			if err := s.recordTutorialTransition(tx, original, state, now); err != nil {
+				return err
+			}
 		}
 		if s.panels != nil && (state.Level != original.Level || state.MainClears != original.MainClears || state.VIP != original.VIP) {
 			if err := s.panels.MarkGrowthDirty(tx, role); err != nil {
@@ -161,6 +164,7 @@ func (s *Service) mutate(ctx context.Context, role model.Role, requestID, operat
 			if state.Level > original.Level {
 				event.Progress = append(event.Progress, model.ProgressFact{Metric: "account_level", Amount: int64(state.Level)})
 				event.Contests = append(event.Contests, model.ContestFact{Metric: "account_level", Score: int64(state.Level), Absolute: true})
+				event.Analytics.AccountLevel = state.Level
 			}
 			event.MeasureFormation = state.Level > original.Level || state.VIP > original.VIP
 			if err := s.events.RecordGameEvent(tx, role, event); err != nil {
@@ -201,11 +205,29 @@ func (s *Service) ClaimMeal(ctx context.Context, role model.Role, requestID stri
 }
 
 func (s *Service) BuyStamina(ctx context.Context, role model.Role, requestID string) (MutationResult, error) {
-	return s.mutate(ctx, role, requestID, "buy", "",
+	return s.buyStamina(ctx, role, requestID, nil)
+}
+
+func (s *Service) BuyStaminaAtPrice(ctx context.Context, role model.Role, requestID string, expectedGold int64) (MutationResult, error) {
+	if expectedGold < 0 {
+		return MutationResult{}, ErrInvalid
+	}
+	return s.buyStamina(ctx, role, requestID, &expectedGold)
+}
+
+func (s *Service) buyStamina(ctx context.Context, role model.Role, requestID string, expectedGold *int64) (MutationResult, error) {
+	input := ""
+	if expectedGold != nil {
+		input = strconv.FormatInt(*expectedGold, 10)
+	}
+	return s.mutate(ctx, role, requestID, "buy", input,
 		func(tx context.Context, _ time.Time, state *State, balance *int64) error {
 			cost, permitted := s.rules.staminaPrice(state.StaminaBuys, state.VIP)
 			if !permitted {
 				return ErrUnavailable
+			}
+			if expectedGold != nil && cost != *expectedGold {
+				return ErrStaminaQuote
 			}
 			amount := s.rules.pve.Stamina.BuyAmount
 			deltas := []inventory.Delta{{Asset: inventory.Gold, Amount: -cost}, {Asset: inventory.Stamina, Amount: amount}}

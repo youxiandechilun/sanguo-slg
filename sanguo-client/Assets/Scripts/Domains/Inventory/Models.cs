@@ -18,6 +18,31 @@ namespace Sanguo.Domains.Inventory
     }
 
     [JsonObject(MemberSerialization.OptIn)]
+    public sealed class EquipmentSalvageReceipt
+    {
+        private IReadOnlyList<AssetAmount> _baseRewards = Array.Empty<AssetAmount>();
+        private IReadOnlyList<AssetAmount> _refundedMaterials = Array.Empty<AssetAmount>();
+
+        [JsonProperty("request_id")] public string RequestId { get; private set; }
+        [JsonProperty("instance_id")] public string InstanceId { get; private set; }
+        [JsonProperty("item_id")] public string ItemId { get; private set; }
+
+        [JsonProperty("base_rewards")]
+        public IReadOnlyList<AssetAmount> BaseRewards
+        {
+            get => _baseRewards;
+            private set => _baseRewards = DomainCollections.FreezeList(value);
+        }
+
+        [JsonProperty("refunded_materials")]
+        public IReadOnlyList<AssetAmount> RefundedMaterials
+        {
+            get => _refundedMaterials;
+            private set => _refundedMaterials = DomainCollections.FreezeList(value);
+        }
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
     public class InventoryPage
     {
         private IReadOnlyList<AssetAmount> _balances = Array.Empty<AssetAmount>();

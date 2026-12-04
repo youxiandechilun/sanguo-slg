@@ -43,13 +43,13 @@ func detachHero(state *OperationState) []string {
 func inheritHero(state *OperationState) error {
 	source, target := state.Hero, state.TargetHero
 	if source == nil || target == nil || source.GeneralID == target.GeneralID || source.Level > min(200, state.Account.Level) {
-		return ErrOperationLocked
+		return &inheritanceBlock{ErrOperationLocked, "继承需两名不同武将，且来源等级不得超过当前上限"}
 	}
 	if target.Level > 1 || target.Divine != 0 || target.Awakening != 0 || target.Potential != 0 || target.PassiveLevel > 1 || target.UltimateLevel > 1 || len(target.Talents) != 0 || len(target.Equipment) != 0 || len(target.GemSlots) != 0 || len(target.Gems) != 0 || target.StratagemID != 0 || target.WeaponRank != 0 || target.SealRank != 0 {
-		return ErrOperationConflict
+		return &inheritanceBlock{ErrOperationConflict, "目标武将已有养成，需先恢复至可继承状态"}
 	}
 	if source.WeaponForm == "exclusive" && source.WeaponRank > 0 {
-		return ErrOperationLocked
+		return &inheritanceBlock{ErrOperationLocked, "来源武将的专属神器暂不能继承"}
 	}
 	keepPeak(&state.Account, source)
 	original := *source

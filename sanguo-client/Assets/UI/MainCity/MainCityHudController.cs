@@ -1,11 +1,18 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using Sanguo.App;
 using Sanguo.Config;
 using Sanguo.Core;
 using Sanguo.Domains.Account;
 using Sanguo.Domains.Inventory;
+using Sanguo.Domains.Formation;
+using Sanguo.Domains.LiveOps.Chat;
+using Sanguo.Domains.LiveOps.Tasks;
 using Sanguo.MainCity;
+using Sanguo.UI.Chat.Contacts;
+using Sanguo.UI.PlayerHub.Seasons;
 using Sanguo.WorldMap;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -36,7 +43,7 @@ namespace Sanguo.UI
     /// - 同时支持对接 MainCitySceneRenderer 与 WorldMapStreamRenderer 防 UI 穿透拦截。
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class MainCityHudController : MonoBehaviour
+    public sealed partial class MainCityHudController : MonoBehaviour
     {
         private const string MainCitySceneName = "MainCity";
         private const string WorldMapSceneName = "CampaignMap";
@@ -44,6 +51,8 @@ namespace Sanguo.UI
         private const string ToggleCollapsedClass = "mc-toggle-btn-collapsed";
         private const string ChatTabActiveClass = "mc-chat-tab-active";
         private const float ToastSeconds = 2.0f;
+        private CampaignHudFlow _campaign;
+        private PlayerHubFlow _playerHub;
 
         private sealed class ChatEntry
         {
@@ -83,6 +92,8 @@ namespace Sanguo.UI
 
         private VisualElement _chatDrawer;
         private Label _chatPreviewLabel;
+        private Label _marqueeLabel;
+        private string _marqueeIdleText;
         private ScrollView _chatMessageList;
         private TextField _chatInputField;
         private Button _tabWorld;
@@ -94,7 +105,13 @@ namespace Sanguo.UI
         private VisualElement _tasksRedDot;
         private VisualElement _legionRedDot;
         private VisualElement _mailRedDot;
+        private VisualElement _welfareRedDot;
         private VisualElement _eventsRedDot;
+        private VisualElement _dungeonsRedDot;
+        private VisualElement _staminaRedDot;
+        private VisualElement _chatRedDot;
+        private VisualElement _chatFriendsRedDot;
+        private VisualElement _shopRedDot;
 
         private VisualElement _toastBanner;
         private Label _toastText;
@@ -171,20 +188,39 @@ namespace Sanguo.UI
 
         public HudSceneMode SceneMode => sceneMode;
         public GeneralsPanelController Generals => _generalsPanel;
-        public bool IsSubPageOpen => _generalsPanel != null && _generalsPanel.CurrentLayer != GeneralsViewLayer.Closed;
+        public bool IsSubPageOpen =>
+            (_generalsPanel != null && _generalsPanel.CurrentLayer != GeneralsViewLayer.Closed) ||
+            (_playerHub != null && _playerHub.IsSubPageOpen);
         public bool IsDockCollapsed => _dockCollapsed;
         public bool IsEventsOpen => _eventsOpen;
         public bool IsChatOpen => _chatOpen;
         public MainCityChatChannel ActiveChatChannel => _activeChannel;
 
+        // 全板块在线联调可观测状态
+        public bool OnlineSynced { get; private set; }
+        public long SyncedCopper { get; private set; }
+        public long SyncedJade { get; private set; }
+        public long SyncedStamina { get; private set; }
+        public long LastOnlineChatSentId { get; private set; }
+        public long LastGrowthSyncVersion { get; private set; }
+        public string LastOnlineError { get; private set; }
+
         private void OnEnable()
         {
             _document = GetComponent<UIDocument>();
+            _onlineLifetime = new CancellationTokenSource();
+            if (Application.isPlaying && LoginSessionState.IsOnlineSession)
+                foreach (var channel in _chatMessages.Values) channel.Clear();
             BindUiElements();
             ApplySceneModeVisuals();
             TryBindSceneRenderers();
             TryBindGameApp();
             RenderChatMessages();
+
+            if (Application.isPlaying && LoginSessionState.IsOnlineSession)
+            {
+                StartCoroutine(SyncOnlineSessionCoroutine());
+            }
         }
 
         private void Start()
@@ -197,6 +233,7 @@ namespace Sanguo.UI
         {
             TryBindSceneRenderers();
             if (!_boundToApp) TryBindGameApp();
+            _campaign?.UpdatePlayback();
 
             StepPowerCalligraphyShimmer(Time.unscaledTime);
 
@@ -240,6 +277,20 @@ namespace Sanguo.UI
 
         private void OnDisable()
         {
+            _onlineLifetime?.Cancel();
+            _onlineLifetime?.Dispose();
+            _onlineLifetime = null;
+            _growthPending = false;
+            _unlockGeneralPending = false;
+            _generalsPanel?.SetOnlineUpgradePending(false);
+            _generalsPanel?.SetOnlineUnlockPending(false);
+            _generalsPanel?.UnbindFormalGrowth();
+            DisposeGeneralArchive();
+            _rosterSynthesisEntry?.Dispose();
+            _rosterSynthesisEntry = null;
+            _leaderboardEntry?.Dispose();
+            _leaderboardEntry = null;
+            CloseChatContacts();
             if (cityRenderer != null)
             {
                 cityRenderer.BuildingClicked -= OnBuildingClicked;
@@ -254,13 +305,26 @@ namespace Sanguo.UI
             {
                 _worldCameraController.IsPointerBlockedByUi = null;
             }
+            if (worldMapRenderer != null) worldMapRenderer.StageSelected -= OnCampaignStageSelected;
+            _campaign?.Dispose();
+            _campaign = null;
+            _playerHub?.Dispose();
+            _playerHub = null;
+            _formationHub?.Dispose();
+            _formationHub = null;
             _boundToWorldMap = false;
 
             if (_boundToApp && appHost != null && appHost.App != null)
             {
                 appHost.App.Account.Store.Changed -= OnAccountChanged;
+                appHost.App.Account.AppearanceChanged -= ApplyProfileAppearance;
                 appHost.App.Inventory.Store.Changed -= OnInventoryChanged;
+                appHost.App.Formation.Store.Changed -= OnFormationChanged;
                 appHost.App.RedPoints.CountChanged -= OnRedPointChanged;
+                appHost.App.Chat.Store.ThreadChanged -= ApplyChatThread;
+                appHost.App.Chat.Store.Cleared -= ClearOnlineChat;
+                appHost.App.Marquee.Changed -= ApplyMarqueeNotice;
+                appHost.App.Stream.ConnectionChanged -= OnChatConnectionChanged;
             }
             _boundToApp = false;
         }
@@ -275,6 +339,7 @@ namespace Sanguo.UI
         {
             _root = _document != null ? _document.rootVisualElement : null;
             if (_root == null) return;
+            UiScrollDragHelper.InstallGlobal(_root);
 
             _lordNameLabel = _root.Q<Label>("lordNameLabel");
             _accountExpFill = _root.Q<VisualElement>("accountExpFill");
@@ -296,7 +361,10 @@ namespace Sanguo.UI
 
             _chatDrawer = _root.Q<VisualElement>("chatDrawer");
             _chatPreviewLabel = _root.Q<Label>("chatPreviewLabel");
+            _marqueeLabel = _root.Q<Label>("marqueeLabel");
+            _marqueeIdleText = _marqueeLabel?.text ?? string.Empty;
             _chatMessageList = _root.Q<ScrollView>("chatMessageList");
+            UiScrollDragHelper.Attach(_chatMessageList);
             _chatInputField = _root.Q<TextField>("chatInputField");
             if (_chatInputField != null)
             {
@@ -312,7 +380,21 @@ namespace Sanguo.UI
             _tasksRedDot = _root.Q<VisualElement>("tasksRedDot");
             _legionRedDot = _root.Q<VisualElement>("legionRedDot");
             _mailRedDot = _root.Q<VisualElement>("mailRedDot");
+            _welfareRedDot = _root.Q<VisualElement>("welfareRedDot");
             _eventsRedDot = _root.Q<VisualElement>("eventsRedDot");
+            _dungeonsRedDot = _root.Q<VisualElement>("dungeonsRedDot");
+            _staminaRedDot = _root.Q<VisualElement>("staminaRedDot");
+            _chatRedDot = _root.Q<VisualElement>("chatRedDot");
+            _chatFriendsRedDot = _root.Q<VisualElement>("chatFriendsRedDot");
+            _shopRedDot = _root.Q<VisualElement>("shopRedDot");
+            SetVisible(_welfareRedDot, false);
+            SetVisible(_eventsRedDot, false);
+            if (LoginSessionState.IsOnlineSession)
+            {
+                SetVisible(_generalsRedDot, false);
+                SetVisible(_tasksRedDot, false);
+                SetVisible(_mailRedDot, false);
+            }
 
             _toastBanner = _root.Q<VisualElement>("toastBanner");
             _toastText = _root.Q<Label>("toastText");
@@ -323,39 +405,52 @@ namespace Sanguo.UI
             _powerTitleSheen = _root.Q<VisualElement>("powerTitleSheen");
             StepPowerCalligraphyShimmer(0.35f);
 
-            // 顶部按钮（右上角在「世界」与「回城」之间切换）
+            // 顶部按钮（右上角在「世界」与「回城」之间切换；左上头像打开主公档案与设置）
+            BindButton("portraitWrap", OpenPlayerProfile);
             BindButton("worldEmblemBtn", ToggleMainCityAndWorldMap);
-            BindButton("vipButton", () => ShowToast("贵族 VIP 特权界面"));
+            BindButton("vipButton", OpenCommercialVip);
             BindButton("addCopperBtn", () => ShowToast("铜钱获取入口"));
-            BindButton("addStaminaBtn", () => ShowToast("体力补充与三餐领取"));
-            BindButton("addJadeBtn", () => ShowToast("元宝充值商店"));
+            BindButton("addStaminaBtn", OpenStaminaRecovery);
+            BindButton("addJadeBtn", OpenRechargeDialog);
 
             // 左侧展开活动抽屉（含邮件）
             BindButton("eventsTabBtn", ToggleEventsDrawer);
-            BindButton("mailBtn", () => ShowToast("打开邮箱（收件箱与战报奖励）"));
-            BindButton("welfareBtn", () => ShowToast("打开开服狂欢与福利活动"));
+            BindButton("mailBtn", OpenMail);
+            BindButton("welfareBtn", OpenActivityHub);
 
             // 右下角 L 型菜单组 + 折叠圆钮
             BindButton("toggleDockBtn", ToggleDockCollapsed);
             BindButton("btnMinimap", OnMinimapButtonClicked);
             BindButton("btnGenerals", OpenGeneralsRoster);
-            BindButton("btnTasks", () => ShowToast("打开【日常活跃与主线任务】"));
-            BindButton("btnBag", () => ShowToast("打开【主公背包】"));
-            BindButton("btnLord", () => FocusBuildingAndToast("generals", "打开【主公养成】"));
-            BindButton("btnBeauties", () => ShowToast("打开【红颜府邸】"));
-            BindButton("btnShop", () => ShowToast("打开【常设商城】"));
-            BindButton("btnLegion", () => FocusBuildingAndToast("legion", "打开【军团与洛阳皇城赛】"));
-            BindButton("btnDungeons", () => FocusBuildingAndToast("training", "打开【校场副本与爬塔】"));
+            BindButton("btnTasks", OpenPlayerTasks);
+            BindButton("btnBag", OpenInventory);
+            BindButton("btnLord", OpenLordGrowth);
+            BindButton("btnBeauties", OpenResidence);
+            BindButton("btnShop", OpenCommercialProducts);
+            BindButton("btnLegion", OpenLegion);
+            BindButton("btnDungeons", OpenDungeons);
 
             // 初始化二级页面：双层武将 UI（位于顶部永久常驻通栏正下方）
-            var repo = GeneralRosterRepository.LoadDefault();
+            bool onlineRoster = Application.isPlaying && LoginSessionState.IsOnlineSession;
+            var repo = onlineRoster
+                ? GeneralRosterRepository.LoadFormal(LoginSessionState.App.Config)
+                : GeneralRosterRepository.LoadDefault();
             _displayTotalPower = Math.Max(138070000L, repo.ComputeTotalRosterPower());
             _generalsPanel = new GeneralsPanelController(
                 _root,
                 repo,
                 OnGeneralGrowthApplied,
                 ShowToast,
-                ApplySceneModeVisuals);
+                ApplySceneModeVisuals,
+                OnOnlineGrowthActionRequested,
+                OnOnlineHeroDetailOpened,
+                OnOnlineUnlockGeneralRequested);
+            if (onlineRoster)
+            {
+                _generalsPanel.SetOnlineOwned(null);
+                _generalsPanel.BindFormalGrowth(LoginSessionState.App, _onlineLifetime.Token);
+                BindLeaderboards();
+            }
             RefreshDisplayedPowerAndCopper();
 
             // 左下角聊天条与新版全高大聊天窗
@@ -364,7 +459,7 @@ namespace Sanguo.UI
             BindButton("chatSendBtn", SendCurrentChatInput);
             BindButton("chatVoiceBtn", InsertQuickPhrase);
             BindButton("chatEmojiBtn", InsertTextEmote);
-            BindButton("chatBlockListBtn", () => ShowToast("当前屏蔽列表为空"));
+            BindButton("chatBlockListBtn", () => OpenChatContacts(ChatContactsTab.Blocked));
             BindButton("chatTabWorld", () => SelectChatChannel(MainCityChatChannel.World));
             BindButton("chatTabSystem", () => SelectChatChannel(MainCityChatChannel.System));
             BindButton("chatTabLegion", () => SelectChatChannel(MainCityChatChannel.Legion));
@@ -395,6 +490,11 @@ namespace Sanguo.UI
 
         public void ToggleMainCityAndWorldMap()
         {
+            if (_playerHub != null && _playerHub.HandleRecruitBackNavigation())
+            {
+                return;
+            }
+
             if (_generalsPanel != null && _generalsPanel.HandleBackNavigation())
             {
                 return;
@@ -473,7 +573,7 @@ namespace Sanguo.UI
             }
             else
             {
-                worldMapRenderer.FocusStage(1);
+                worldMapRenderer.FocusStage(NextCampaignStage(), showDetail: true);
                 ShowToast("已定位至当前征战关卡");
             }
         }
@@ -536,10 +636,24 @@ namespace Sanguo.UI
         {
             _chatOpen = open;
             SetVisible(_chatDrawer, open);
+            if (!open) CloseChatContacts();
             if (open) RenderChatMessages();
         }
 
         public void SelectChatChannel(MainCityChatChannel channel)
+        {
+            if (channel == MainCityChatChannel.Friends && Application.isPlaying && LoginSessionState.IsOnlineSession)
+            {
+                OpenChatContacts(ChatContactsTab.Friends);
+                return;
+            }
+            CloseChatContacts();
+            ApplyChatChannel(channel);
+            if (Application.isPlaying && LoginSessionState.IsOnlineSession)
+                StartCoroutine(FetchChatHistoryOnlineCoroutine(channel));
+        }
+
+        private void ApplyChatChannel(MainCityChatChannel channel)
         {
             _activeChannel = channel;
             SetTabActive(_tabWorld, channel == MainCityChatChannel.World);
@@ -570,6 +684,12 @@ namespace Sanguo.UI
             string text = (_chatInputField.value ?? string.Empty).Trim();
             if (string.IsNullOrEmpty(text)) return;
 
+            if (Application.isPlaying && LoginSessionState.IsOnlineSession)
+            {
+                StartCoroutine(SendChatOnlineCoroutine(_activeChannel, text));
+                return;
+            }
+
             string sender = _lordNameLabel != null && !string.IsNullOrEmpty(_lordNameLabel.text)
                 ? _lordNameLabel.text : "汉室主公";
             string timeText = DateTime.Now.ToString("HH:mm");
@@ -591,6 +711,8 @@ namespace Sanguo.UI
                 _chatPreviewLabel.text = $"[世界] {sender}: {text}";
             }
             RenderChatMessages();
+
+
         }
 
         public void ShowToast(string message)
@@ -613,6 +735,16 @@ namespace Sanguo.UI
         private void OnBuildingClicked(MainCityBuildingNode building)
         {
             if (building == null) return;
+            var status = LoginSessionState.App?.Account.Store.Snapshot.Status;
+            if (status != null)
+            {
+                foreach (var home in status.Home)
+                {
+                    if (home.Id != building.Id || home.Unlocked) continue;
+                    ShowToast($"{home.Name}尚未开放。");
+                    return;
+                }
+            }
             if (string.Equals(building.Id, "gate", StringComparison.OrdinalIgnoreCase))
             {
                 OpenWorldMap();
@@ -621,6 +753,36 @@ namespace Sanguo.UI
             if (string.Equals(building.Id, "generals", StringComparison.OrdinalIgnoreCase))
             {
                 OpenGeneralsRoster();
+                return;
+            }
+            if (building.Id == "recruit")
+            {
+                OpenRecruit();
+                return;
+            }
+            if (building.Id == "academy")
+            {
+                OpenLordGrowth();
+                return;
+            }
+            if (building.Id == "legion")
+            {
+                OpenSeason(SeasonLobbyMode.Imperial);
+                return;
+            }
+            if (building.Id == "observation")
+            {
+                OpenSeason(SeasonLobbyMode.Sandtable);
+                return;
+            }
+            if (building.Id == "sheji")
+            {
+                OpenSheji();
+                return;
+            }
+            if (building.Id == "training")
+            {
+                OpenDungeons();
                 return;
             }
             ShowToast($"进入主城建筑【{building.Name}】");
@@ -661,8 +823,25 @@ namespace Sanguo.UI
                 if (_worldCameraController == null) return;
 
                 _worldCameraController.IsPointerBlockedByUi = IsPointerBlocked;
+                if (worldMapRenderer != null)
+                {
+                    worldMapRenderer.StageSelected += OnCampaignStageSelected;
+                    if (LoginSessionState.IsOnlineSession)
+                    {
+                        worldMapRenderer.SetClearedMaxStage(Math.Max(0, NextCampaignStage() - 1), false);
+                        worldMapRenderer.FocusStage(NextCampaignStage(), showDetail: true);
+                    }
+                }
                 _boundToWorldMap = true;
             }
+        }
+
+        private int NextCampaignStage() =>
+            Mathf.Clamp((LoginSessionState.App?.Account.Store.Snapshot.Status?.MainClears ?? 0) + 1, 1, 400);
+
+        private void OnCampaignStageSelected(int stage)
+        {
+            GetCampaignPanel()?.OpenStage(stage);
         }
 
         private bool IsPointerBlocked(Vector2 screenPosition)
@@ -678,14 +857,38 @@ namespace Sanguo.UI
 
             var app = appHost.App;
             app.Account.Store.Changed += OnAccountChanged;
+            app.Account.AppearanceChanged += ApplyProfileAppearance;
             app.Inventory.Store.Changed += OnInventoryChanged;
+            app.Formation.Store.Changed += OnFormationChanged;
             app.RedPoints.CountChanged += OnRedPointChanged;
+            app.Chat.Store.ThreadChanged += ApplyChatThread;
+            app.Chat.Store.Cleared += ClearOnlineChat;
+            app.Marquee.Changed += ApplyMarqueeNotice;
+            app.Stream.ConnectionChanged += OnChatConnectionChanged;
             _boundToApp = true;
+            if (LoginSessionState.IsOnlineSession)
+            {
+                var world = new ChatThread(ChatChannel.World);
+                ApplyChatThread(world, app.Chat.Store.GetThread(world));
+                ApplyMarqueeNotice(app.Marquee.Current);
+            }
+            foreach (var badge in app.RedPoints.Snapshot) OnRedPointChanged(badge.Key, badge.Value);
             RefreshFromGameApp();
+            ApplyProfileAppearance(app.Account.Appearance);
         }
 
-        private void OnAccountChanged(AccountSnapshot _) => RefreshFromGameApp();
-        private void OnInventoryChanged(InventorySnapshot _) => RefreshFromGameApp();
+        private void OnAccountChanged(AccountSnapshot snapshot)
+        {
+            RefreshFromGameApp();
+            if (snapshot.Status != null && worldMapRenderer != null)
+                worldMapRenderer.SetClearedMaxStage(snapshot.Status.MainClears);
+        }
+        private void OnInventoryChanged(InventorySnapshot _)
+        {
+            RefreshFromGameApp();
+            _generalsPanel?.RefreshInventoryVisuals();
+        }
+        private void OnFormationChanged(FormationSnapshot snapshot) => _generalsPanel?.SetOnlineOwned(snapshot.Owned);
 
         private void RefreshFromGameApp()
         {
@@ -705,40 +908,63 @@ namespace Sanguo.UI
             SetAccountExpProgress(expProgress);
 
             var stamina = app.Account.ReadStamina();
+            SyncedStamina = stamina.Points;
             if (_staminaLabel != null) _staminaLabel.text = $"{stamina.Points}/{stamina.Cap}";
 
             var inv = app.Inventory.Store.Snapshot;
             if (inv != null)
             {
-                if (_copperLabel != null) _copperLabel.text = FormatCompact(inv.QuantityOf("copper"));
-                if (_jadeLabel != null) _jadeLabel.text = FormatCompact(inv.QuantityOf("jade"));
+                SyncedCopper = inv.QuantityOf("copper");
+                _displayCopper = SyncedCopper;
+                if (_copperLabel != null) _copperLabel.text = FormatCompact(SyncedCopper);
+                SyncedJade = inv.QuantityOf("gold");
+                if (_jadeLabel != null) _jadeLabel.text = FormatCompact(SyncedJade);
             }
         }
 
         private void OnRedPointChanged(string key, int count)
         {
             bool visible = count > 0;
-            if (string.IsNullOrEmpty(key)) return;
-            if (key.StartsWith("growth.", StringComparison.OrdinalIgnoreCase))
+            var points = appHost?.App?.RedPoints;
+            bool HasPoint(string child) => points?.GetCount(child) > 0;
+            switch (key)
             {
-                SetVisible(_generalsRedDot, visible);
-                cityRenderer?.SetBuildingRedDot("generals", visible);
+                case "growth":
+                    SetVisible(_generalsRedDot, visible);
+                    cityRenderer?.SetBuildingRedDot("generals", visible);
+                    break;
+                case "daily.daily_chests":
+                case "events.liveops_claim":
+                    SetVisible(_tasksRedDot, HasPoint("daily.daily_chests") || HasPoint("events.liveops_claim"));
+                    break;
+                case "daily.dungeon_attempts":
+                    SetVisible(_dungeonsRedDot, visible);
+                    cityRenderer?.SetBuildingRedDot("training", visible);
+                    break;
+                case "daily.meal":
+                    SetVisible(_staminaRedDot, visible);
+                    break;
+                case "events.pass_reward":
+                    SetVisible(_shopRedDot, visible);
+                    break;
+                case "events.rank_mail":
+                case "social.mail_unread":
+                    SetVisible(_mailRedDot, HasPoint("events.rank_mail") || HasPoint("social.mail_unread"));
+                    break;
+                case "social.friend_request":
+                    SetVisible(_chatRedDot, visible);
+                    SetVisible(_chatFriendsRedDot, visible);
+                    break;
+                case "social.legion_invite":
+                    SetVisible(_legionRedDot, visible);
+                    cityRenderer?.SetBuildingRedDot("legion", visible);
+                    break;
+                case RedPointStore.ActivityKey:
+                    SetVisible(_welfareRedDot, visible);
+                    break;
             }
-            else if (key.StartsWith("daily.", StringComparison.OrdinalIgnoreCase))
-            {
-                SetVisible(_tasksRedDot, visible);
-                cityRenderer?.SetBuildingRedDot("training", visible);
-            }
-            else if (key.StartsWith("social.mail", StringComparison.OrdinalIgnoreCase))
-            {
-                SetVisible(_mailRedDot, visible);
-                SetVisible(_eventsRedDot, visible);
-            }
-            else if (key.StartsWith("social.legion", StringComparison.OrdinalIgnoreCase))
-            {
-                SetVisible(_legionRedDot, visible);
-                cityRenderer?.SetBuildingRedDot("legion", visible);
-            }
+            if (key is "events" or "social.mail_unread" or RedPointStore.ActivityKey)
+                SetVisible(_eventsRedDot, HasPoint("events") || HasPoint("social.mail_unread") || HasPoint(RedPointStore.ActivityKey));
         }
 
         private void RenderChatMessages()

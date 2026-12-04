@@ -9,7 +9,12 @@
 | 1 | POST | [`/api/game/v1/config.generals`](#api-post-api-game-v1-config-generals) |
 | 2 | POST | [`/api/game/v1/sheji.cities`](#api-post-api-game-v1-sheji-cities) |
 | 3 | POST | [`/api/game/v1/battle.simulate`](#api-post-api-game-v1-battle-simulate) |
-| 4 | POST | [`/api/game/v1/account.login`](#api-post-api-game-v1-account-login) |
+| 4 | POST | [`/api/game/v1/client.version`](#api-post-api-game-v1-client-version) |
+| 5 | GET | [`/api/game/v1/client.patch/{file}`](#api-get-api-game-v1-client-patch) |
+| 6 | POST | [`/api/game/v1/account.servers`](#api-post-api-game-v1-account-servers) |
+| 5 | POST | [`/api/game/v1/account.register`](#api-post-api-game-v1-account-register) |
+| 6 | POST | [`/api/game/v1/account.password_login`](#api-post-api-game-v1-account-password-login) |
+| 7 | POST | [`/api/game/v1/account.login`](#api-post-api-game-v1-account-login) |
 | 5 | POST | [`/api/game/v1/account.role.create`](#api-post-api-game-v1-account-role-create) |
 | 6 | POST | [`/api/game/v1/account.role.select`](#api-post-api-game-v1-account-role-select) |
 | 7 | POST | [`/api/game/v1/account.status`](#api-post-api-game-v1-account-status) |
@@ -21,6 +26,7 @@
 | 13 | POST | [`/api/game/v1/inventory.open`](#api-post-api-game-v1-inventory-open) |
 | 14 | POST | [`/api/game/v1/inventory.exchange`](#api-post-api-game-v1-inventory-exchange) |
 | 15 | POST | [`/api/game/v1/inventory.claim_overflow`](#api-post-api-game-v1-inventory-claim-overflow) |
+| 15a | POST | [`/api/game/v1/inventory.salvage`](#api-post-api-game-v1-inventory-salvage) |
 | 16 | POST | [`/api/game/v1/recruit.draw`](#api-post-api-game-v1-recruit-draw) |
 | 17 | POST | [`/api/game/v1/recruit.synthesize`](#api-post-api-game-v1-recruit-synthesize) |
 | 18 | POST | [`/api/game/v1/mail.list`](#api-post-api-game-v1-mail-list) |
@@ -40,6 +46,7 @@
 | 32 | POST | [`/api/game/v1/arena.refresh`](#api-post-api-game-v1-arena-refresh) |
 | 33 | POST | [`/api/game/v1/arena.challenge`](#api-post-api-game-v1-arena-challenge) |
 | 34 | POST | [`/api/game/v1/arena.practice`](#api-post-api-game-v1-arena-practice) |
+| 34a | POST | [`/api/game/v1/arena.spar`](#api-post-api-game-v1-arena-spar) |
 | 35 | POST | [`/api/game/v1/sheji.command`](#api-post-api-game-v1-sheji-command) |
 | 36 | POST | [`/api/game/v1/sandtable.command`](#api-post-api-game-v1-sandtable-command) |
 | 37 | POST | [`/api/game/v1/imperial.command`](#api-post-api-game-v1-imperial-command) |
@@ -55,7 +62,7 @@
 
 ## 通用协议
 
-本手册以 `cmd/gameserver` 实际装配为准。接口索引中的 44 条客户端路由含 43 条 HTTP JSON 路由和 1 条 WebSocket 路由。支付通知、人工聊天审核使用服务端签名。健康与就绪探针供运维调用。
+本手册以 `cmd/gameserver` 实际装配为准。客户端接入包括 HTTP JSON 和 WebSocket。支付通知、人工聊天审核使用服务端签名。健康与就绪探针供运维调用。
 
 - 正式入口走 HTTPS 与 WSS，地址由部署环境提供。普通 POST 使用 `Content-Type: application/json`。接口章节的成功示例展示外层信封中的 `data`。
 - 登录、创角、选角使用渠道凭证。选角返回的角色令牌通过 `Authorization: Bearer <token>` 发送，包括 WSS 握手。角色、区服和资产归属由服务端从令牌解析。带角色鉴权的请求不在请求体中额外附加角色 ID，除非条目列明该字段用于指定目标。
@@ -324,10 +331,10 @@ HTTP 错误信封示例
 
 ### POST /api/game/v1/account.stamina.buy
 
-必填 `request_id` string。每次购买当前配置的 120 体力，元宝价格与每日购买上限由 `account.status` 给出。成功返回账号变更结果。
+必填 `request_id` string。每次购买当前配置的 120 体力，元宝价格与每日购买上限由 `account.status` 给出。客户端确认后提交展示的 `expected_gold`。价格变化返回 `409/1114`，这次请求不扣元宝或购买次数。已有客户端省略 `expected_gold` 时按当前配置成交。成功返回账号变更结果，重放同一请求号须使用相同报价。
 
 ```json
-{"request_id":"stamina-buy-01"}
+{"request_id":"stamina-buy-01","expected_gold":50}
 ```
 
 ```json
@@ -438,9 +445,39 @@ HTTP 错误信封示例
 
 成功信封省略 `data`。错误 `400/40041`、`404/40441`、`409/40942`、`409/40943`、`500/50041`。
 
+<a id="api-post-api-game-v1-inventory-salvage"></a>
+
+### POST /api/game/v1/inventory.salvage
+
+使用角色 Bearer 会话。必填 `request_id`、`item_id` string 和 `quantity` 正 int64。由客户端展示材料预览和装备数量，玩家确认后提交。服务端读取 `items.json`，扣除背包内的装备模板并按 `equipment_salvage` 中该品质的配方增加材料。每件紫品装备产出 6 个 `refine_iron`，每件橙品装备产出 16 个。支持配置了配方的装备模板，武将自带装备走养成系统。
+
+```json
+{"request_id":"salvage-01","item_id":"purple_equip_weapon","quantity":1}
+```
+
+```json
+{"code":0,"msg":"ok","server_time":1796190000000}
+```
+
+成功信封省略 `data`，客户端刷新 `inventory.list`。材料超过上限时整批回滚，保留装备和重试机会。同号同参重放结果，修改参数须使用新请求号。错误 `400/40041`、`404/40441`、`409/40941`、`409/40942`、`409/40943`、`500/50041`。
+
 ## 招募
 
 招募写请求号 1–64 字节。同角色同号同参重放回执，抽卡与合成共用公共请求号空间。`general_id` 为武将配置整数，由 `formation.owned` 获取上阵实例 ID。
+
+<a id="api-post-api-game-v1-recruit-status"></a>
+
+### POST /api/game/v1/recruit.status
+
+使用角色会话，请求 `{}`。`business_day` 是上海自然日整数 `YYYYMMDD`。`halls` 固定按普通、高级排列，每项含 `hall_id` 与整数保底计数 `pity.blue`、`pity.purple`、`pity.red`。保底按原区角色读取，高级馆首次抽卡尚未保存时会显示计入的合法旧硬保底。
+
+`normal_copper` 返回配置的普通馆铜钱抽取日上限 `daily_limit` 和当天剩余次数 `remaining`。跨日显示新额度，读取时不写池状态。`tutorials.free_first_single` 和 `tutorials.first_guided_ten` 各自表示对应教学的服务端前置已满足、尚未领取且已有足够令牌。读取不扣资产，也不创建招募回执。
+
+```json
+{"business_day":20261204,"halls":[{"hall_id":"normal_recruit","pity":{"blue":0,"purple":0,"red":0}},{"hall_id":"advanced_recruit","pity":{"blue":0,"purple":0,"red":0}}],"normal_copper":{"daily_limit":10,"remaining":10},"tutorials":{"free_first_single":false,"first_guided_ten":false}}
+```
+
+公共鉴权与 JSON 错误见文档开头，招募状态异常返回 `500/50001`。
 
 <a id="api-post-api-game-v1-recruit-draw"></a>
 
@@ -483,20 +520,22 @@ HTTP 错误信封示例
 
 ## 邮箱
 
-邮件实体含 `mail_id` 十进制 int64 字符串，`subject` string，`grants` 资产行数组，`created_at` RFC 3339，可选 `claimed_at` RFC 3339 和 `ranked` bool。`ranked` 为真表示排名邮件。通知可以没有资产。普通邮箱和背包溢出包裹是独立入口。
+邮件实体含 `mail_id` 十进制 int64 字符串、`subject` string、`grants` 资产行数组、`created_at` RFC 3339，可选 `claimed_at` 和 `expires_at`（均为 RFC 3339），以及可选 `ranked` bool 和 `category` string。`ranked` 为真表示排名邮件。`category` 为 `system`、`rank_reward`、`purchase`、`social` 或 `merge`。来源无法确认的历史邮件省略 `category`，未设置期限的历史邮件省略 `expires_at`。通知可以没有资产。普通邮箱和背包溢出包裹是独立入口。
+
+新邮件按 `account_home.json` 从发件时起保留 30 天。支付与合服的待领取附件持续保留，待领期间省略 `expires_at`，成功领取后恢复原有期限。背包容量不足时，支付、合服和未设置期限的历史邮件的附件整批保留，清出空间后可再次领取。
 
 <a id="api-post-api-game-v1-mail-list"></a>
 
 ### POST /api/game/v1/mail.list
 
-可选 `before` 正十进制 int64 字符串，缺省或空字符串返回最新一页。`letters` 是邮件实体数组，含已领奖邮件，按 ID 倒序，每页最多 40 封；还有下一页时 `next` string，原样传入下次 `before`。
+可选 `before` 正十进制 int64 字符串，缺省或空字符串返回最新一页。`letters` 是可见邮件数组，包含仍在保留期内的已领奖邮件，按 ID 倒序，每页最多 40 封。还有下一页时返回 `next` string，原样传入下次 `before`。超过期限的邮件不进入列表和未读计数，待领取的支付与合服附件仍可访问。
 
 ```json
 {}
 ```
 
 ```json
-{"letters":[{"mail_id":"701234567890123459","subject":"每日排名奖励","grants":[{"item_id":"gold","quantity":50}],"created_at":"2026-12-02T10:00:00Z","ranked":true}]}
+{"letters":[{"mail_id":"701234567890123459","subject":"每日排名奖励","grants":[{"item_id":"gold","quantity":50}],"created_at":"2026-12-02T10:00:00Z","expires_at":"2027-01-01T10:00:00Z","category":"rank_reward","ranked":true}]}
 ```
 
 错误 `400/44001` 游标无效、`500/54999` 服务异常。
@@ -505,17 +544,17 @@ HTTP 错误信封示例
 
 ### POST /api/game/v1/mail.claim
 
-必填 `mail_id` 正十进制 int64 字符串。按角色与邮件 ID 幂等，重复请求返回原已确认邮件。确认通知没有账本奖励。成功结果为单个邮件实体。
+必填 `mail_id` 正十进制 int64 字符串。按角色与邮件 ID 幂等，可见期内重复请求返回原已确认邮件。过期后仍保留原领取记录。确认通知没有账本奖励。成功结果为单个邮件实体。
 
 ```json
 {"mail_id":"701234567890123459"}
 ```
 
 ```json
-{"mail_id":"701234567890123459","subject":"每日排名奖励","grants":[{"item_id":"gold","quantity":50}],"created_at":"2026-12-02T10:00:00Z","claimed_at":"2026-12-02T10:05:00Z","ranked":true}
+{"mail_id":"701234567890123459","subject":"每日排名奖励","grants":[{"item_id":"gold","quantity":50}],"created_at":"2026-12-02T10:00:00Z","claimed_at":"2026-12-02T10:05:00Z","expires_at":"2027-01-01T10:00:00Z","category":"rank_reward","ranked":true}
 ```
 
-错误 `400/44001` 参数、`404/44004` 邮件或角色不可访问、`409/44009` 邮件状态冲突、`500/54999` 服务或发奖错误。
+错误 `400/44001` 参数，`404/44004` 邮件已过期或邮件、角色不可访问，`409/44009` 邮件状态冲突，`409/44010` 背包容量不足且邮件奖励仍保留，`500/54999` 服务或发奖错误。
 
 ## 养成
 
@@ -588,9 +627,9 @@ HTTP 错误信封示例
 | 3 觉醒 | `upgrade`；`exchange` 用配置允许的单条 `ingredients`，仍走模块武将校验 |
 | 4 技能、5 天赋 | `upgrade`。4 用 `key=passive/ultimate`；5 用 `key` 选天赋支系、`slot` 选节点字符串 |
 | 6 锦囊 | **唯一收集穿戴位**：`synthesize`、`equip`、`materialize`、`unequip`、`upgrade`；材料、配置 ID 和实例按动作填写。合成、物化、未装配升阶可走独立物品 |
-| 7 武将自带装备、8 精炼升品 | 武将天生自带武器/头盔/铠甲/战靴四件套，无需锻造与穿脱。7 `upgrade`（按 `slot` 直接强化）；8 `upgrade`（精炼）与 `promote`（直耗通用材料升品并同步进化装备外观） |
+| 7 武将自带装备、8 精炼升品 | 武将天生自带四件套，最高均达 **36 阶 × 10 级（360 级）**，每满 10 级演进一阶外观。7 `upgrade`（按 `slot` 强化）；8 `upgrade`（精炼）与 `promote`（升品） |
 | 9 洗练 | `wash`、`accept`、`discard`；按 `general_id` + `slot` 对武将自带装备洗练，保留词条由 `keep_slots` 决定 |
-| 10 自带灵玉、11 自带神兵、12 自带将印 | 均由武将天生自带，无需收集穿脱，升阶后外观同步演进：10 `upgrade`（按 `slot` 直耗研磨砂升至 Lv.30）与 `switch`（免费切换灵玉流派）；11 `upgrade`（直耗道具进阶）；12 `upgrade`（直耗将印碎片与铸魂粉逐品升至 5 品）与 `switch`（免费切换三印形态） |
+| 10 自带灵玉、11 自带神兵、12 自带将印 | 均由武将天生自带，最高统一为 **36 阶 × 10 级（360 级）**，每满 10 级外观演进一阶：10 `upgrade`（直耗研磨砂）与 `switch`（免费切流派）；11 `upgrade`（直耗锻造石/兵魂）；12 `upgrade`（直耗将印碎片/铸魂粉）与 `switch`（免费切三印形态） |
 | 13 兵营、14 特种兵、15 军械、16 阵法 | 13 `upgrade`，`key` 为 `spear/cav/archer/shield`；14 `upgrade`、`equip`、`unequip`，`key` 为兵种配置 ID；15、16 `upgrade`，`key` 为军械或阵法配置 ID |
 | 17 战马、18 珍宝、23 爵位 | 17 `feed`、`acquire`、`tack`；18 `feed`、`acquire`；23 `feed`。`feed` 传配置允许的 `ingredients`，`acquire` 按配置选 `item_id`，`tack` 用 `key` 选马具 |
 | 19 军师、20 府邸 | 19 `consult`、`unlock`、`acquire`、`appoint`、`upgrade`，`key` 是军师 ID 字符串。20 `visit`、`visit_bonus`、`unlock`、`synthesize`、`upgrade`、`commission_start`、`commission_claim`；`key` 多数是府邸角色 ID，领委派时为实例 ID |
@@ -743,11 +782,13 @@ HTTP 错误信封示例
 {"data":[{"id":1,"chapter_id":1,"name":"涿郡前哨","terrain":"forest","mechanic":"none","recommended_power":30000,"stars":0,"can_enter":true}]}
 ```
 
-`data` 的形状取决于动作。`rewards?` 是已发放的 `Delta[]`（`item_id: string`、`quantity: int64`）。有战斗时返回 `replay?: BattleReplay`，按公共战报结构解析。战败可作为成功结算返回。下表的 `*` 表示该动作需要 `request_id`。
+`data` 的形状取决于动作。`rewards?` 是已发放的 `Delta[]`（`item_id: string`、`quantity: int64`）。有战斗时返回 `replay?: BattleReplay`，按公共战报结构解析。实际战斗还会返回同级字段 `presentation`，提供回放开始时的双方站位。战败可作为成功结算返回。下表的 `*` 表示该动作需要 `request_id`。
+
+`presentation` 包含字符串 `scene_type`、可选字符串 `terrain`、配置摘要字符串 `config_version` 及数组 `initial_units`。每个单位含 `unit_id`、`name`、`troop` 字符串和 `general_id`、`side`、`row`、`col` 整数。`unit_id` 与战报事件和最终状态中的 ID 对应。`side` 取 0 或 1，`row` 取 0–2，`col` 取 0–3。服务端随回执保存 `presentation`，历史战报回执可能缺省该字段。
 
 | `mode` | `action` | 动作字段及约束 | 内层 `data` |
 |---|---|---|---|
-| 所有已注册模式 | `receipt` | `reference` 传原写操作的 `request_id` | 同模式保存的原操作结果，包括外层 `rewards`/`replay` |
+| 所有已注册模式 | `receipt` | `reference` 传原写操作的 `request_id` | 同模式保存的原操作结果，包括外层 `rewards`、`replay` 和 `presentation` |
 | `campaign` | `list`、`status` | 可选 `stage`，省略或 `0` 列全部，指定单关也返回数组 | `CampaignStage[]` |
 | `campaign` | `start`* | `stage` 为配置借用锦囊关且等于下一关 | `CampaignAttempt`，保留 `reference` 供后续使用 |
 | `campaign` | `resume` | 可选 `reference`，指定时须与现有尝试匹配 | `CampaignAttempt`，无现有尝试返回未找到 |
@@ -805,6 +846,28 @@ HTTP 错误信封示例
 | 409 | `43003` | 请求号、记录状态或结算冲突 |
 | 404 | `43004` | 指定的副本、尝试或回执记录不存在 |
 | 500 | `53999` | 副本暂不可用 |
+
+<a id="api-post-api-game-v1-pve-reports"></a>
+
+### POST /api/game/v1/pve.reports
+
+使用角色会话，请求 `{}`。按原区角色读取最近 7×24 小时内最新 50 条有回放的副本战报。按 `played_at` 倒序，同一时间按 `report_id` 倒序。成功 `data.reports` 为摘要数组，空结果为 `[]`。
+
+```json
+{"reports":[{"report_id":"701234567890123456","mode":"campaign","played_at":"2026-12-02T08:00:00Z","winner_side":0}]}
+```
+
+`report_id` 是十进制字符串，`played_at` 为 UTC RFC 3339。 `winner_side` 中 0 表示攻方胜，1 表示守方胜，-1 表示平局。
+
+<a id="api-post-api-game-v1-pve-report"></a>
+
+### POST /api/game/v1/pve.report
+
+使用角色会话，必填 `report_id`，传 `pve.reports` 返回的十进制字符串。成功 `data` 沿用单场副本结果结构，包括 `replay`、结算数据、可选 `rewards` 及 `presentation`。旧战报可能省略 `presentation`。当前角色以外或超过最近列表窗口的记录返回 `404/43004`，已落盘写操作仍可从原 `pve.command receipt` 恢复。
+
+```json
+{"report_id":"701234567890123456"}
+```
 
 <a id="api-post-api-game-v1-arena-status"></a>
 
@@ -890,7 +953,7 @@ HTTP 错误信封示例
 
 **校场公共字段与错误**
 
-五条路由的请求只接受 `request_id?`、`target_role_id?`。`enter`、`refresh`、`challenge`、`practice` 须带长度 1–64 的 `request_id`（`[A-Za-z0-9:_.-]`），用相同参数重试返回已保存的结果。`status`、`enter`、`refresh` 应省略 `target_role_id`。所有动作按配置校验角色等级，目前为 18。
+上述五条校场路由的请求只接受 `request_id?`、`target_role_id?`。`enter`、`refresh`、`challenge`、`practice` 须带长度 1–64 的 `request_id`（`[A-Za-z0-9:_.-]`），用相同参数重试返回已保存的结果。`status`、`enter`、`refresh` 应省略 `target_role_id`。校场等级门槛当前为 18。
 
 `ArenaResult` 字段为 `remaining_attempts`（整数）、`seat?: ArenaSeat`、`candidates?: ArenaSeat[]`、`next_refresh_at?`（UTC 时间字符串）、`history_gold?`（`int64`）、`practice?`/`stale?`（布尔值）、`replay?: BattleReplay`。`ArenaSeat` 中 `server_id`、`origin_server_id`、`role_id` 为 JSON 整数，`rank`、`best_rank` 为整数，`revision` 为十进制字符串。示例战报仅展示字段形状，实际 `events` 和 `final_units` 由战斗填充。
 
@@ -904,6 +967,18 @@ HTTP 错误信封示例
 | 429 | `42961` | 候选尚在刷新冷却 |
 | 404 | `40461` | 席位不存在 |
 | 500 | `50061` | 校场请求暂不可用 |
+
+<a id="api-post-api-game-v1-arena-spar"></a>
+
+### POST /api/game/v1/arena.spar
+
+从好友列表对同服、已互为好友且双方均未屏蔽的角色发起切磋。进攻使用自己的校场编队，未保存校场编队时沿用主线编队。防守使用好友已发布的校场防守镜像。切磋不要求排位席位，双方资产、任务和校场名次保持原值。
+
+```json
+{"request_id":"friend-spar-1","target_role_id":"10002"}
+```
+
+成功返回 `practice: true`、`spar_request_id`、权威 `replay` 与 `presentation`。重试传原请求号与目标，成功回执在屏蔽或重登后仍可读回。已完成战报也可从 `arena.reports` 列表进入并由 `arena.report` 按战报 ID 打开。新请求在非同服好友时返回 `403/40361`，编队或镜像未就绪返回 `409/40961`，原请求号改参返回 `409/40962`。
 
 ## 社稷与九州沙盘
 
@@ -1277,6 +1352,8 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
 ### POST /api/game/v1/liveops.redpoints.status
 
 需要角色会话。请求无业务字段，可使用 `{}`。`version` 为红点版本 int64，`groups` 为分组数组。每组的 `id` 是字符串分组标识，`count` 为子项计数之和，`children` 包含字符串 `key` 和整数 `count`，零计数的配置子项也返回。活动通用引擎可领取数从 `activity.command` 的 `list` 单独读取。
+
+`social.legion_invite` 为军团审批入口的兼容键。团长和副团长看到本团待审批的申请数，其余角色返回 0。`growth.codex_reward` 当前为 0，点将录提供收录与属性预览。
 
 最小请求。
 

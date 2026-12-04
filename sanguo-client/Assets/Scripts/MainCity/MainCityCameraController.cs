@@ -15,6 +15,8 @@ namespace Sanguo.MainCity
         private const float InertiaDamping = 9f;
         private const float StopSpeedSq = 0.0004f;
         private const float FocusLerpSpeed = 10f;
+        // 严格贴合主城底图边界，避免向上滚屏超出贴图顶部产生 UV Clamp 拉丝
+        private const float TopHudOverscanRatio = 0f;
 
         private Camera _camera;
         private MainCityCoord _coord;
@@ -121,10 +123,11 @@ namespace Sanguo.MainCity
 
             float halfHeight = _camera.orthographicSize;
             float halfWidth = halfHeight * aspect;
+            float topOverscan = halfHeight * 2f * TopHudOverscanRatio;
             MinX = Mathf.Min(halfWidth, _coord.WorldWidth * 0.5f);
             MaxX = Mathf.Max(MinX, _coord.WorldWidth - halfWidth);
             MinY = Mathf.Min(halfHeight, _coord.WorldHeight * 0.5f);
-            MaxY = Mathf.Max(MinY, _coord.WorldHeight - halfHeight);
+            MaxY = Mathf.Max(MinY, _coord.WorldHeight - halfHeight + topOverscan);
 
             _camera.transform.position = ClampPosition(_camera.transform.position);
         }

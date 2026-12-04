@@ -62,7 +62,12 @@ sanguo-slg/
 docker compose -f ./sanguo-server/deploy/docker-compose.yml up -d
 ```
 
+首次初始化按顺序执行 `sanguo-server/sql/migrations/` 下的迁移。Compose 将 MySQL 的默认会话时区设为 UTC。本机直接使用已有 MySQL 实例时，每个执行迁移的连接应先运行 `SET time_zone = '+00:00';`。若使用隔离库，执行前将脚本内的 `CREATE DATABASE` 和 `USE` 指向该库，逐文件执行时也要通过客户端选定该库。使用已有数据库时，按已执行的迁移版本增量应用后续文件，包括账号密码表的 `0009_account_credentials.sql`。
+
 ### 2. 测试并启动 Go 服务端
+
+启动游戏主服前，通过部署环境分别配置 `GAME_CHANNEL_SIGNING_KEY`、`GAME_PAYMENT_SIGNING_KEY` 和 `GAME_CHAT_REVIEW_KEY`，每项至少 32 字节。
+
 ```bash
 cd ./sanguo-server
 go test ./...

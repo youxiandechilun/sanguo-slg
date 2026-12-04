@@ -17,18 +17,20 @@ import (
 )
 
 type Service struct {
-	rules    *Rules
-	repo     repository
-	locker   Locker
-	teams    Teams
-	accounts Accounts
-	servers  Servers
-	assets   Ledger
-	mail     Mailbox
-	catalog  CatalogSource
-	now      func() time.Time
-	monthly  MonthlyBonus
-	events   model.EventRecorder
+	rules           *Rules
+	repo            repository
+	locker          Locker
+	teams           Teams
+	accounts        Accounts
+	servers         Servers
+	assets          Ledger
+	mail            Mailbox
+	catalog         CatalogSource
+	now             func() time.Time
+	monthly         MonthlyBonus
+	events          model.EventRecorder
+	reportRetention time.Duration
+	reportLimit     int
 }
 
 func NewService(rules *Rules, repo repository, locker Locker, teams Teams, accounts Accounts, servers Servers,

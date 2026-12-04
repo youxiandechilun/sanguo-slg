@@ -10,6 +10,47 @@ namespace Sanguo.Tests.Batch3
     public sealed class BattleReplayTests
     {
         [Test]
+        public void StatisticsCountActualLossAndHealingWithoutIncludingShieldsOrUnknownUnits()
+        {
+            var replay = JsonReplay(
+                @"{""tick"":1,""type"":""hit"",""actor_id"":""a"",""target_id"":""d"",""damage"":9223372036854775807},
+                  {""tick"":1,""type"":""skill"",""actor_id"":""a"",""target_id"":""d"",""damage"":9},
+                  {""tick"":1,""type"":""shield"",""actor_id"":""d"",""target_id"":""d"",""damage"":500},
+                  {""tick"":2,""type"":""tactic"",""actor_id"":""illusion"",""target_id"":""a"",""damage"":11},
+                  {""tick"":2,""type"":""heal"",""actor_id"":""d"",""target_id"":""d"",""heal"":7}",
+                2, @"{""unit_id"":""a"",""side"":0},{""unit_id"":""d"",""side"":1}");
+
+            var rows = BattleReplayStatistics.Summarize(replay);
+            Assert.That(rows.Count, Is.EqualTo(2));
+            Assert.That(rows[0].DamageDealt, Is.EqualTo(9223372036854775816m));
+            Assert.That(rows[0].DamageTaken, Is.EqualTo(11m));
+            Assert.That(rows[1].DamageTaken, Is.EqualTo(rows[0].DamageDealt));
+            Assert.That(rows[1].DamageDealt, Is.Zero);
+            Assert.That(rows[1].Healing, Is.EqualTo(7m));
+        }
+
+        [Test]
+        public void StatisticsUseTheEmptyStateForLegacyReportsWithoutCombatAmounts()
+        {
+            var replay = JsonReplay(@"{""tick"":1,""type"":""death"",""actor_id"":""a"",""target_id"":""d""}",
+                1, @"{""unit_id"":""a"",""side"":0},{""unit_id"":""d"",""side"":1}");
+
+            Assert.That(BattleReplayStatistics.Summarize(replay), Is.Empty);
+        }
+
+        [Test]
+        public void AppliesTheLegacySceneHintWithoutRewritingEventsOrExplicitScenes()
+        {
+            var original = JsonReplay(@"{""tick"":1,""type"":""hit""}", 1);
+            var contextual = original.WithSceneFallback("sheji");
+
+            Assert.That(original.SceneType, Is.Null.Or.Empty);
+            Assert.That(contextual.SceneType, Is.EqualTo("sheji"));
+            Assert.That(contextual.Events, Is.SameAs(original.Events));
+            Assert.That(contextual.WithSceneFallback("arena"), Is.SameAs(contextual));
+        }
+
+        [Test]
         public void InterpolatesPositionHpAndRageAtSixtyFramesPerSecond()
         {
             BattleReplay replay = JsonReplay(

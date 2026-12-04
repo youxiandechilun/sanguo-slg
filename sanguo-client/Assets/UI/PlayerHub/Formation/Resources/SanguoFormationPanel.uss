@@ -1,0 +1,393 @@
+/* ==========================================================================
+   出阵准备（战斗准备）精工样式表（参考图 4）
+   - 左侧：出战阵容 (x/6) 暗金框 + 头像/等级/星级阵位格 + 阵容摘要
+   - 右侧：圆形兵种浮雕筛选栏 + 5 列武将头像网格（已上阵大绿勾 ✓）+ 青铜「一键布阵」/ 鎏金「出征」
+   - 全部滚动条彻底隐形 · 全部头像与兵种图标统一占位映射
+   ========================================================================== */
+
+.form-root {
+    flex-grow: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px 14px;
+    background-color: rgb(24, 18, 13);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_right_inner_bg.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 2px;
+    border-color: rgb(166, 134, 82);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.form-root .unity-scroller--vertical,
+.form-root .unity-scroller--horizontal,
+.form-root .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.form-topbar {
+    flex-shrink: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.form-split {
+    flex-grow: 1;
+    flex-direction: row;
+    min-height: 0;
+}
+
+/* 左侧：出战阵容 (x/6) 暗金框 */
+.form-left-pane {
+    width: 44%;
+    margin-right: 12px;
+    padding: 8px 10px;
+    background-color: rgba(20, 15, 11, 0.90);
+    border-width: 2px;
+    border-color: rgba(154, 122, 74, 0.72);
+    border-radius: 8px;
+    flex-direction: column;
+}
+
+.form-left-titlebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 12px;
+    margin-bottom: 8px;
+    background-color: rgba(48, 35, 22, 0.94);
+    border-width: 1px;
+    border-color: rgba(186, 148, 86, 0.62);
+    border-radius: 6px;
+}
+
+.form-slot-cell {
+    position: relative;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 82px;
+    padding: 3px;
+    background-color: rgba(30, 22, 16, 0.92);
+    border-width: 2px;
+    border-color: rgba(136, 108, 70, 0.66);
+    border-radius: 7px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition-duration: 0.10s;
+}
+
+.form-slot-cell:hover {
+    border-color: rgb(228, 190, 108);
+}
+
+.form-slot-cell--occupied {
+    background-color: rgba(54, 38, 22, 0.96);
+    border-color: rgb(216, 174, 96);
+}
+
+.form-slot-cell--selected {
+    border-width: 3px;
+    border-color: rgb(255, 224, 128);
+    background-color: rgba(84, 58, 28, 0.96);
+}
+
+.form-slot-avatar {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 2px;
+    bottom: 20px;
+    border-radius: 5px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.form-slot-coord {
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    font-size: 11px;
+    color: rgb(218, 204, 174);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(12, 8, 5);
+}
+
+.form-slot-lv {
+    position: absolute;
+    right: 5px;
+    bottom: 22px;
+    font-size: 13px;
+    color: rgb(255, 248, 226);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(14, 8, 4);
+}
+
+.form-slot-stars {
+    position: absolute;
+    left: 4px;
+    bottom: 22px;
+    font-size: 10px;
+    color: rgb(255, 214, 78);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(20, 10, 4);
+}
+
+.form-slot-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 20px;
+    padding: 1px 3px;
+    background-color: rgba(14, 10, 7, 0.88);
+    font-size: 12px;
+    color: rgb(252, 238, 202);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 右侧：圆形兵种浮雕筛选栏 + 5 列大绿勾武将网格 */
+.form-right-pane {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    background-color: rgba(20, 15, 11, 0.90);
+    border-width: 2px;
+    border-color: rgba(154, 122, 74, 0.72);
+    border-radius: 8px;
+    flex-direction: column;
+}
+
+.form-troop-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    background-color: rgba(34, 25, 18, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(172, 138, 84, 0.65);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.form-troop-circle {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 34px;
+    background-color: rgba(42, 33, 24, 0.96);
+    border-width: 2px;
+    border-color: rgba(160, 134, 92, 0.78);
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 4px;
+    transition-duration: 0.12s;
+}
+
+.form-troop-circle:hover {
+    scale: 1.05 1.05;
+    border-color: rgb(236, 198, 118);
+}
+
+.form-troop-circle--active {
+    background-color: rgba(108, 74, 30, 0.98);
+    border-width: 3px;
+    border-color: rgb(255, 224, 128);
+}
+
+.form-troop-circle-ic {
+    position: absolute;
+    left: 15px;
+    top: 6px;
+    width: 34px;
+    height: 34px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.form-troop-circle-lbl {
+    font-size: 13px;
+    color: rgb(248, 232, 190);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(16, 9, 4);
+}
+
+/* 5 列武将卡片网格行 */
+.form-grid-row {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 118px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.form-hero-card {
+    width: 19.2%;
+    margin-right: 1%;
+    padding: 4px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: rgba(34, 25, 18, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(146, 114, 70, 0.65);
+    border-radius: 7px;
+    transition-duration: 0.10s;
+}
+
+.form-hero-card:hover {
+    border-color: rgb(242, 198, 112);
+    scale: 1.03 1.03;
+}
+
+.form-hero-card--deployed {
+    border-width: 2px;
+    border-color: rgb(104, 232, 82);
+    background-color: rgba(44, 54, 30, 0.92);
+}
+
+.form-hero-avatar-box {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    border-width: 2px;
+    border-color: rgb(216, 174, 96);
+    background-color: rgb(22, 16, 11);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.form-hero-avatar-img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.form-hero-lv {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    font-size: 13px;
+    color: rgb(255, 250, 230);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(12, 7, 3);
+}
+
+/* 已上阵立体翠绿大对勾（参考图 4） */
+.form-hero-check {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(12, 30, 12, 0.36);
+    color: rgb(88, 242, 68);
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2.2px;
+    -unity-text-outline-color: rgb(8, 36, 8);
+}
+
+.form-hero-stars {
+    font-size: 11px;
+    color: rgb(255, 214, 78);
+    -unity-text-align: middle-center;
+    margin-bottom: 1px;
+}
+
+.form-hero-name {
+    width: 100%;
+    font-size: 12px;
+    color: rgb(248, 236, 206);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 底部一键布阵 & 鎏金出征大按钮（参考图 4） */
+.form-footer {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 8px 14px;
+    background-color: rgba(18, 13, 10, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(164, 132, 82, 0.62);
+    border-radius: 8px;
+}
+
+.form-btn-auto {
+    min-width: 158px;
+    height: 48px;
+    margin-right: 12px;
+    border-width: 2px;
+    border-color: rgb(186, 152, 92);
+    border-radius: 24px;
+    background-color: rgb(84, 62, 34);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(250, 236, 198);
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 24px;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(20, 10, 4);
+}
+
+.form-btn-deploy {
+    min-width: 176px;
+    height: 48px;
+    border-width: 2.5px;
+    border-color: rgb(255, 224, 118);
+    border-radius: 24px;
+    background-color: rgb(164, 106, 28);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(255, 246, 212);
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 26px;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(30, 12, 4);
+}
+
+.form-btn-auto:hover,
+.form-btn-deploy:hover {
+    scale: 1.04 1.04;
+}
+
+/* ==========================================================================
+   出阵准备统一占位图标映射区（PLACEHOLDER ICONS - 后期美术统一替换此处）
+   ========================================================================== */
+
+.form-ic-all    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_all.png"); }
+.form-ic-spear  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_spear.png"); }
+.form-ic-cav    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_cav.png"); }
+.form-ic-archer { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_archer.png"); }
+.form-ic-shield { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_shield.png"); }
+
+.form-hero-placeholder { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_hero_avatar_placeholder.png"); }

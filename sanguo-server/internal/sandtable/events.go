@@ -265,7 +265,7 @@ func (s *Service) holdScore(state *ShardState, at int64) {
 			n.HoldAt = 0
 			continue
 		}
-		s.rules.addScore(state, n.Owner, s.rules.hold[meta.Kind], min(at, state.End-1))
+		s.rules.addScore(state, n.Owner, s.rules.hold[meta.Kind], min(at, state.End-1), "hold")
 		n.HoldAt = at + s.rules.config.Score.HoldSeconds
 	}
 }
@@ -294,7 +294,7 @@ func (s *Service) capture(state *ShardState, seat, node uint8, at int64) bool {
 	mask := uint64(1) << (bit % 64)
 	if p.FirstCaptures[bit/64]&mask == 0 {
 		p.FirstCaptures[bit/64] |= mask
-		s.rules.addScore(state, seat, s.rules.capture[s.rules.Nodes[node-1].Kind], min(at, state.End-1))
+		s.rules.addScore(state, seat, s.rules.capture[s.rules.Nodes[node-1].Kind], min(at, state.End-1), "first_capture")
 	}
 	if s.rules.Nodes[node-1].Kind == Supply {
 		return s.refreshSupply(state, seat, old, at)

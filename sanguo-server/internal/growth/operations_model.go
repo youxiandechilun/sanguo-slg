@@ -84,6 +84,7 @@ type OperationState struct {
 
 type OperationPlan struct {
 	Costs        []inventory.Delta
+	TargetRank   int
 	Refundable   bool
 	Inspect      bool
 	Quote        string
@@ -138,7 +139,13 @@ type growthMeta struct {
 }
 
 type growthReceipt struct {
-	ID     int64
-	Hash   [32]byte
-	Result OperationResult
+	ID      int64
+	Hash    [32]byte
+	Result  OperationResult
+	Upgrade *growthUpgradeFact
+}
+
+type growthUpgradeFact struct {
+	ModuleID   int `json:"module_id"`
+	TargetRank int `json:"target_rank"`
 }

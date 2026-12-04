@@ -189,7 +189,7 @@ func standings(state *ShardState, minimum int64) []Standing {
 		if p.AI != 0 || p.Score < minimum || p.Role.RoleID <= 0 {
 			continue
 		}
-		out = append(out, Standing{RoleID: p.Role.RoleID, Name: p.Name, Score: p.Score, ThroneSeconds: p.ThroneSeconds, Reached: p.Reached})
+		out = append(out, Standing{OriginServerID: p.Role.OriginServerID, RoleID: p.Role.RoleID, Name: p.Name, Score: p.Score, ThroneSeconds: p.ThroneSeconds, Reached: p.Reached})
 	}
 	sort.Slice(out, func(i, j int) bool {
 		a, b := out[i], out[j]
@@ -219,7 +219,7 @@ func (r *Rules) rankGrants(rank int) []inventory.Delta {
 	return nil
 }
 
-func (r *Rules) addScore(state *ShardState, seat uint8, amount, at int64) int64 {
+func (r *Rules) addScore(state *ShardState, seat uint8, amount, at int64, reason string) int64 {
 	if seat == 0 || amount <= 0 {
 		return 0
 	}
@@ -235,5 +235,9 @@ func (r *Rules) addScore(state *ShardState, seat uint8, amount, at int64) int64 
 	amount = min(amount, math.MaxInt64-p.Score)
 	p.Score += amount
 	p.Reached = at
+	if state.captureWorld && amount > 0 && p.AI == 0 && p.Role.RoleID > 0 {
+		state.ScoreFactSequence++
+		state.worldScores = append(state.worldScores, worldScore{Seat: seat, Reason: reason, Points: amount, At: at, Sequence: state.ScoreFactSequence})
+	}
 	return amount
 }

@@ -55,6 +55,16 @@ namespace Sanguo.Arena
             CancellationToken cancellationToken = default) =>
             RunAsync(ArenaAction.Practice, requestId, targetRoleId.GetValueOrDefault(), cancellationToken);
 
+        public Task<ArenaResult> SparFriendAsync(string requestId, long targetRoleId,
+            CancellationToken cancellationToken = default) =>
+            _operations.RunAsync(async scope =>
+            {
+                var result = await ArenaApi.ExecuteAsync(scope, ArenaAction.Spar, requestId, targetRoleId);
+                if (result?.Replay == null || result.SparRequestId != requestId)
+                    throw new JsonSerializationException("好友切磋响应缺少与请求匹配的战报。");
+                return result;
+            }, cancellationToken);
+
         public void Reset() => _operations.Reset(Store.Reset);
 
         private Task<ArenaResult> RunAsync(ArenaAction action, string requestId, long targetRoleId,

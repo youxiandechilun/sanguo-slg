@@ -15,8 +15,11 @@ namespace Sanguo.WorldMap
         private int _previousTouchCount;
         private bool _mouseDragging;
         private Vector2 _previousMouse;
+        private Vector2 _pressedAt;
+        private bool _tapCandidate;
 
         public Func<Vector2, bool> IsPointerBlockedByUi;
+        public event Action<Vector2> MapTapped;
 
         public void Initialize(Camera target, WorldMapCoord coord)
         {
@@ -26,6 +29,7 @@ namespace Sanguo.WorldMap
             _fullMapSize = 0f;
             _previousTouchCount = 0;
             _mouseDragging = false;
+            _tapCandidate = false;
             RefreshViewportBounds();
         }
 
@@ -33,6 +37,13 @@ namespace Sanguo.WorldMap
         {
             RefreshViewportBounds();
             _camera.orthographicSize = _fullMapSize;
+            _camera.transform.position = ClampPosition(_camera.transform.position);
+        }
+
+        public void ShowDetail()
+        {
+            RefreshViewportBounds();
+            _camera.orthographicSize = _detailSize;
             _camera.transform.position = ClampPosition(_camera.transform.position);
         }
 
@@ -81,6 +92,7 @@ namespace Sanguo.WorldMap
             _camera.transform.position = ClampPosition(_camera.transform.position);
             _previousTouchCount = 0;
             _mouseDragging = false;
+            _tapCandidate = false;
         }
 
         private void Update()
@@ -91,9 +103,11 @@ namespace Sanguo.WorldMap
             if (count > 0)
             {
                 _mouseDragging = false;
+                if (count == 1) TrackTap(Input.GetTouch(0));
+                else _tapCandidate = false;
                 if (count == _previousTouchCount && count <= 2) ApplyTouches(count);
             }
-            else
+            else if (_previousTouchCount == 0)
             {
                 ApplyMouse();
             }
@@ -133,14 +147,60 @@ namespace Sanguo.WorldMap
         {
             Vector2 position = Input.mousePosition;
             if (Input.GetMouseButtonDown(0))
-                _mouseDragging = _viewport.Contains(position) && (IsPointerBlockedByUi == null || !IsPointerBlockedByUi(position));
+            {
+                StartTap(position);
+                _mouseDragging = _tapCandidate;
+            }
+            if (Input.GetMouseButton(0)) RejectMovedTap(position);
             if (_mouseDragging && Input.GetMouseButton(0) && !Input.GetMouseButtonDown(0) && position != _previousMouse)
                 ApplyGesture(_previousMouse, position, 1f);
+            if (Input.GetMouseButtonUp(0)) EndTap(position);
             if (!Input.GetMouseButton(0)) _mouseDragging = false;
             _previousMouse = position;
             float scroll = Input.mouseScrollDelta.y;
-            if (scroll != 0f && _viewport.Contains(position))
+            if (scroll != 0f && IsMapPosition(position))
                 ApplyGesture(position, position, Mathf.Pow(0.85f, scroll));
         }
+
+        private void TrackTap(Touch touch)
+        {
+            switch (touch.phase)
+            {
+                case TouchPhase.Began:
+                    if (_previousTouchCount == 0) StartTap(touch.position);
+                    break;
+                case TouchPhase.Moved:
+                    RejectMovedTap(touch.position);
+                    break;
+                case TouchPhase.Ended:
+                    EndTap(touch.position);
+                    break;
+                case TouchPhase.Canceled:
+                    _tapCandidate = false;
+                    break;
+            }
+        }
+
+        private void StartTap(Vector2 position)
+        {
+            _pressedAt = position;
+            _tapCandidate = IsMapPosition(position);
+        }
+
+        private void RejectMovedTap(Vector2 position)
+        {
+            if ((position - _pressedAt).sqrMagnitude > 100f) _tapCandidate = false;
+        }
+
+        private void EndTap(Vector2 position)
+        {
+            RejectMovedTap(position);
+            bool emit = _tapCandidate && IsMapPosition(position);
+            _tapCandidate = false;
+            if (emit) MapTapped?.Invoke(position);
+        }
+
+        private bool IsMapPosition(Vector2 position) =>
+            _viewport.Contains(position) && (IsPointerBlockedByUi == null || !IsPointerBlockedByUi(position));
     }
 }

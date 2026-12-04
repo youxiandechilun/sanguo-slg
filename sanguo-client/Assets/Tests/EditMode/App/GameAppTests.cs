@@ -129,6 +129,7 @@ namespace Sanguo.Tests.App
             stream.Receive("{\"message_id\":\"9007199254741002\",\"channel\":\"system\",\"text\":\"重复主题\",\"notice\":{\"kind\":\"recruit_red\",\"subject\":\"one\",\"display_seconds\":2}}");
             app.Tick(0);
             Assert.That(app.Marquee.Current.Text, Is.EqualTo("公告"));
+            Assert.That(app.Chat.Store.GetThread(new ChatThread(ChatChannel.System)).Messages.Count, Is.EqualTo(2));
             app.Tick(2);
             Assert.That(app.Marquee.Current, Is.Null);
             app.SetNoticesEnabled(false);

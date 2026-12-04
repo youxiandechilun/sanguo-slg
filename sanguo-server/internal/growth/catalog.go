@@ -216,9 +216,16 @@ type gemType struct {
 	}
 }
 type gem struct {
-	Type    string
-	Columns []struct{ Stat, Unit string }
-	Values  []float64
+	Type      string
+	TypeIndex int
+	Effects   []gemEffect
+}
+type gemEffect struct {
+	stat              battle.StatIndex
+	flat, basisPoints float64
+}
+type defaultGemBonus struct {
+	flat, basisPoints battle.StatBlock
 }
 type Baker struct {
 	heroes             map[int]general
@@ -234,6 +241,9 @@ type Baker struct {
 	collection         map[string]map[string]entityEffects
 	technology         map[string]tech
 	gems               map[string]gem
+	gemSockets         gemSocketRules
+	defaultGemIDs      [maxGemSlots]string
+	defaultGemBonuses  [maxGemSlots + 1]defaultGemBonus
 	stratagems         map[int]bool
 	unlockDay          map[int]int
 	titleBP            map[string]int
@@ -279,7 +289,10 @@ func Load(dir string, contributors ...Contributor) (*Baker, error) {
 		Effects  map[string]advisorEffect
 	}
 	var t struct{ Technologies []tech }
-	var g struct{ Types []gemType }
+	var g struct {
+		Types   []gemType
+		Sockets gemSocketRules `json:"socket_rules"`
+	}
 	var spells []struct{ ID int }
 	b := &Baker{
 		heroes: make(map[int]general), formations: make(map[int]formationRule),
@@ -331,13 +344,37 @@ func Load(dir string, contributors ...Contributor) (*Baker, error) {
 			b.collection[family][v.ID] = v
 		}
 	}
-	for _, v := range g.Types {
+	if len(g.Types) > maxGemSlots {
+		return nil, fmt.Errorf("too many jade types")
+	}
+	for typeIndex, v := range g.Types {
 		for _, row := range v.Levels {
-			if len(v.Columns) != len(row.Values) {
-				return nil, fmt.Errorf("gem columns %s", v.ID)
+			effects, err := loadGemEffects(v, row.Values)
+			if err != nil {
+				return nil, err
 			}
-			b.gems[fmt.Sprintf("gem_%s_%d", v.ID, row.Level)] = gem{v.ID, v.Columns, row.Values}
+			b.gems[fmt.Sprintf("gem_%s_%d", v.ID, row.Level)] = gem{Type: v.ID, TypeIndex: typeIndex, Effects: effects}
 		}
+	}
+	if len(g.Sockets.DefaultSlotTypes) != maxGemSlots || g.Sockets.MaximumPerType <= 0 || len(g.Sockets.Capacity) == 0 {
+		return nil, fmt.Errorf("invalid default jade slots")
+	}
+	b.gemSockets = g.Sockets
+	var defaultCounts [maxGemSlots]int
+	var defaults PanelAccumulator
+	for slot, gemType := range g.Sockets.DefaultSlotTypes {
+		id := "gem_" + gemType + "_1"
+		jade, ok := b.gems[id]
+		if !ok {
+			return nil, invalid("default jade template", id)
+		}
+		defaultCounts[jade.TypeIndex]++
+		if defaultCounts[jade.TypeIndex] > b.gemSockets.MaximumPerType {
+			return nil, invalid("default jade type maximum", jade.Type)
+		}
+		b.defaultGemIDs[slot] = id
+		jade.addTo(&defaults)
+		b.defaultGemBonuses[slot+1] = defaultGemBonus{flat: defaults.special, basisPoints: defaults.specialBP}
 	}
 	if err := b.loadAvailability(dir); err != nil {
 		return nil, err

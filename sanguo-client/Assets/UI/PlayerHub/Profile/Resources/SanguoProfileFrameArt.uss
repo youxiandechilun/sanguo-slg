@@ -1,0 +1,20 @@
+.profile-frame--bronze {
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_portrait_frame.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.profile-frame--campaign {
+    background-image: url("project://database/Assets/GameRes/UI/ProfileFrames/kit_portrait_frame_campaign.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.profile-frame--imperial {
+    background-image: url("project://database/Assets/GameRes/UI/ProfileFrames/kit_portrait_frame_imperial.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}

@@ -110,6 +110,7 @@ type Ledger interface {
 }
 type Mailbox interface {
 	Enqueue(context.Context, model.Role, string, string, []inventory.Delta) error
+	EnqueueRanked(context.Context, model.Role, string, string, []inventory.Delta) error
 }
 type CatalogSource func() (gamedata.BattleTables, map[int]gamedata.GeneralCfg)
 

@@ -1,0 +1,433 @@
+/* ==========================================================================
+   任务与成就精工样式表（参考图 1：左佳人立绘 + 右上日常/开服/成就页签 +
+   任务奖励卡片 + 底部每日活跃度黄金宝箱进度条 · 全部滚动条隐形 · 占位图集中映射）
+   ========================================================================== */
+
+.task-root {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    padding: 8px 12px 10px 10px;
+    background-color: rgb(32, 24, 18);
+    border-width: 2px;
+    border-color: rgb(156, 124, 76);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.task-root .unity-scroller--vertical,
+.task-root .unity-scroller--horizontal,
+.task-root .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.task-main-row {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: stretch;
+    margin-bottom: 8px;
+}
+
+/* 左侧：引导佳人立绘占位框 + 左上 ? 提示 */
+.task-left-portrait {
+    position: relative;
+    width: 224px;
+    flex-shrink: 0;
+    margin-right: 12px;
+    background-color: rgba(20, 14, 10, 0.86);
+    border-width: 1.5px;
+    border-color: rgba(164, 128, 76, 0.52);
+    border-radius: 8px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.task-guide-art {
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.task-help-btn {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    background-color: rgba(34, 22, 12, 0.92);
+    border-width: 2px;
+    border-color: rgb(228, 184, 98);
+    color: rgb(255, 234, 166);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.task-help-tip {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 8px;
+    background-color: rgba(16, 11, 8, 0.92);
+    border-width: 1px;
+    border-color: rgba(186, 146, 84, 0.62);
+    border-radius: 5px;
+    font-size: 12px;
+    color: rgb(236, 222, 188);
+    white-space: normal;
+}
+
+/* 右侧主体区 */
+.task-right-col {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.task-tabs-bar {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.task-tab-btn {
+    position: relative;
+    min-width: 128px;
+    height: 40px;
+    margin-right: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: rgba(44, 33, 24, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(146, 116, 72, 0.65);
+    border-radius: 6px;
+    color: rgb(228, 212, 178);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.task-tab-btn.player-hub-tab--active {
+    background-color: rgb(146, 78, 30);
+    border-width: 2px;
+    border-color: rgb(248, 198, 108);
+    color: rgb(255, 244, 210);
+}
+
+.task-tab-dot {
+    position: absolute;
+    right: 6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: rgb(218, 32, 18);
+    border-width: 1px;
+    border-color: rgb(255, 220, 148);
+}
+
+.task-list-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    background-color: rgba(20, 14, 10, 0.72);
+    border-width: 1.5px;
+    border-color: rgba(142, 110, 68, 0.52);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* 参考图 1 同款任务卡片 */
+.task-card {
+    flex-direction: column;
+    margin-bottom: 8px;
+    background-color: rgba(42, 31, 22, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(154, 120, 72, 0.65);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.task-card--selected {
+    border-width: 2px;
+    border-color: rgb(252, 216, 120);
+}
+
+.task-card-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px 5px 12px;
+    background-color: rgba(26, 19, 14, 0.88);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(146, 114, 70, 0.42);
+}
+
+.task-card-title-wrap {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 10px;
+}
+
+.task-card-name {
+    font-size: 16px;
+    color: rgb(248, 206, 112);
+    -unity-font-style: bold;
+    margin-right: 8px;
+}
+
+.task-card-desc {
+    font-size: 14px;
+    color: rgb(232, 222, 198);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.task-card-status-pill {
+    min-width: 112px;
+    padding: 3px 12px;
+    background-color: rgb(146, 36, 24);
+    border-width: 1px;
+    border-color: rgb(216, 154, 82);
+    border-radius: 4px;
+    font-size: 14px;
+    color: rgb(255, 226, 146);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.task-card-status-pill--done {
+    background-color: rgb(62, 74, 58);
+    border-color: rgb(142, 174, 130);
+    color: rgb(206, 232, 198);
+}
+
+.task-card-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 8px 10px;
+}
+
+.task-card-left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.task-scene-thumb {
+    position: relative;
+    width: 68px;
+    height: 62px;
+    margin-right: 10px;
+    border-width: 1.5px;
+    border-color: rgb(172, 136, 80);
+    border-radius: 4px;
+    background-color: rgb(24, 17, 12);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.task-scene-art {
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.task-scene-ribbon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 1px 6px;
+    background-color: rgba(164, 34, 62, 0.92);
+    font-size: 11px;
+    color: rgb(255, 240, 212);
+    -unity-font-style: bold;
+}
+
+.task-reward-label {
+    width: 24px;
+    font-size: 14px;
+    color: rgb(224, 206, 168);
+    -unity-font-style: bold;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.task-reward-icons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.task-reward-slot {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    margin-right: 8px;
+    background-color: rgba(20, 15, 11, 0.94);
+    border-width: 2px;
+    border-color: rgb(186, 128, 224);
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.task-reward-slot-ic {
+    width: 42px;
+    height: 42px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.task-reward-slot-qty {
+    position: absolute;
+    right: 2px;
+    bottom: 1px;
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(14, 8, 4);
+}
+
+.task-reward-name-chip {
+    font-size: 12px;
+    color: rgb(236, 222, 188);
+    margin-right: 8px;
+}
+
+.task-claim-btn {
+    min-width: 112px;
+    height: 42px;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-color: rgb(246, 198, 108);
+    border-radius: 5px;
+    background-color: rgb(172, 84, 30);
+    color: rgb(255, 246, 214);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(24, 10, 4);
+}
+
+.task-claim-btn--muted {
+    border-color: rgb(166, 140, 92);
+    background-color: rgb(104, 82, 42);
+    color: rgb(244, 232, 198);
+}
+
+.task-claim-btn:hover { scale: 1.03 1.03; }
+
+/* 底部每日活跃度积分 + 黄金宝箱进度栏（参考图 1） */
+.task-chest-footer {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 14px;
+    background-color: rgba(20, 14, 10, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(164, 128, 76, 0.56);
+    border-radius: 6px;
+}
+
+.task-chest-summary {
+    width: 176px;
+    flex-shrink: 0;
+    flex-direction: column;
+    margin-right: 12px;
+}
+
+.task-chest-title {
+    font-size: 16px;
+    color: rgb(252, 224, 146);
+    -unity-font-style: bold;
+}
+
+.task-chest-meta {
+    font-size: 12px;
+    color: rgb(198, 184, 154);
+    margin-top: 2px;
+}
+
+.task-chest-strip {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.task-chest-node {
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: rgba(38, 27, 18, 0.92);
+    border-width: 1.5px;
+    border-color: rgba(154, 120, 72, 0.62);
+    border-radius: 6px;
+    min-width: 96px;
+}
+
+.task-chest-node--ready {
+    border-width: 2px;
+    border-color: rgb(255, 220, 112);
+    background-color: rgba(96, 62, 24, 0.96);
+}
+
+.task-chest-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.task-chest-btn {
+    min-width: 72px;
+    height: 24px;
+    margin-top: 2px;
+    border-width: 1px;
+    border-color: rgb(228, 184, 96);
+    border-radius: 4px;
+    background-color: rgb(146, 88, 30);
+    color: rgb(255, 244, 208);
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.task-chest-status {
+    font-size: 11px;
+    color: rgb(228, 214, 180);
+}
+
+/* ==========================================================================
+   任务与成就统一占位图映射区（PLACEHOLDER ICONS - 后期美术统一替换此处）
+   ========================================================================== */
+
+.task-ic-guide  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_beauties.png"); }
+.task-ic-scene  { background-image: url("project://database/Assets/GameRes/UI/Panels/generals_stage_bg.png"); }
+.task-ic-chest  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_bag.png"); }
+.task-ic-reward-default { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.task-ic-reward-coin    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.task-ic-reward-ingot   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.task-ic-reward-exp     { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }

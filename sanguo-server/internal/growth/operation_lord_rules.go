@@ -107,7 +107,7 @@ func (r *OperationRules) mountProgress(s *OperationState, req OperationRequest, 
 		sum := int64(target*(target+1)-current*(current+1)) / 2
 		costs = append(costs, inventory.Delta{Asset: r.detail.Tack.Asset, Amount: -sum * r.detail.Tack.Quantity})
 		opMap(&s.Account.MountTack)[req.Key] = target
-		return OperationPlan{Costs: costs}, nil
+		return OperationPlan{Costs: costs, TargetRank: target}, nil
 	case "acquire":
 		for _, row := range r.mount.Special {
 			if row.Legacy != "" && req.ItemID == row.Legacy {
@@ -389,36 +389,34 @@ func (r *OperationRules) collection(_ *OperationState, req OperationRequest, fam
 		cost += amount
 	}
 	opMap(ranks)[req.Key] = target
-	return OperationPlan{Costs: []inventory.Delta{{Asset: cfg.Asset, Amount: -cost}}}, nil
+	return OperationPlan{Costs: []inventory.Delta{{Asset: cfg.Asset, Amount: -cost}}, TargetRank: target}, nil
 }
 
 func (r *OperationRules) ValidateInheritance(account Account, source, target Hero) error {
-	if source.GeneralID == target.GeneralID || source.Level > account.Level || source.Level > r.cap {
-		return ErrOperationInvalid
+	if source.GeneralID == target.GeneralID {
+		return &inheritanceBlock{ErrOperationInvalid, "请选择两名不同武将"}
+	}
+	if source.Level > account.Level || source.Level > r.cap {
+		return &inheritanceBlock{ErrOperationInvalid, "来源武将等级超过当前可继承上限"}
 	}
 	if source.WeaponForm == "exclusive" || target.WeaponForm == "exclusive" {
-		return ErrOperationLocked
+		return &inheritanceBlock{ErrOperationLocked, "专属神器形态暂不能继承"}
 	}
 	maxArtifact := max(r.hero.Artifacts.GenericCap, r.hero.Artifacts.ExclusiveCaps[r.generals[target.GeneralID].Quality])
 	if source.WeaponRank > maxArtifact {
-		return ErrOperationLocked
+		return &inheritanceBlock{ErrOperationLocked, "来源武将的本命神器等级超过目标武将上限"}
 	}
-	maxSlot := target.LegacyGemFloor
-	for _, row := range r.gems.Sockets.Capacity {
-		if account.Level >= row.Level {
-			maxSlot = max(maxSlot, row.Slots)
-		}
-	}
+	maxSlot := r.gemSlotCapacity(account.Level, target.LegacyGemFloor)
 	for _, slot := range source.GemSlots {
 		if slot.Slot > maxSlot {
-			return ErrOperationLocked
+			return &inheritanceBlock{ErrOperationLocked, "目标武将尚未开放来源武将占用的灵玉槽位"}
 		}
 	}
 	if len(source.Gems) > maxSlot {
-		return ErrOperationLocked
+		return &inheritanceBlock{ErrOperationLocked, "目标武将的灵玉槽位不足"}
 	}
 	if target.Level > account.Level || target.Level > r.cap {
-		return ErrOperationInvalid
+		return &inheritanceBlock{ErrOperationInvalid, "目标武将等级超过当前可继承上限"}
 	}
 	return nil
 }

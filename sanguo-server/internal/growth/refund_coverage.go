@@ -25,13 +25,15 @@ type refundableFingerprint struct {
 	Talents                                                              []string
 	Equipment                                                            []string
 	Gems                                                                 []string
+	PaidWash, UnverifiedWash                                             bool
 }
 
-func refundableState(h Hero) refundableFingerprint {
+func (s *OperationState) refundableState(h Hero) refundableFingerprint {
 	out := refundableFingerprint{
 		Level: max(0, h.Level-1), Potential: h.Potential, Divine: h.Divine,
 		Awakening: h.Awakening, Passive: max(0, h.PassiveLevel-1),
 		Ultimate: max(0, h.UltimateLevel-1), Weapon: h.WeaponRank, Seal: h.SealRank,
+		PaidWash: s.Numbers[washReceiptKey(h.GeneralID)] == 1, UnverifiedWash: s.unverifiedWash(h),
 	}
 	for _, branch := range sorted(h.Talents) {
 		for node, rank := range h.Talents[branch] {
@@ -59,7 +61,7 @@ func refundableState(h Hero) refundableFingerprint {
 func (s refundableFingerprint) hasSpend() bool {
 	return s.Level != 0 || s.Potential != 0 || s.Divine != 0 || s.Awakening != 0 ||
 		s.Passive != 0 || s.Ultimate != 0 || s.Weapon != 0 || s.Seal != 0 ||
-		len(s.Talents) != 0 || len(s.Equipment) != 0 || len(s.Gems) != 0
+		len(s.Talents) != 0 || len(s.Equipment) != 0 || len(s.Gems) != 0 || s.PaidWash || s.UnverifiedWash
 }
 
 func (s refundableFingerprint) signature() string {
@@ -82,6 +84,10 @@ func (s refundableFingerprint) signature() string {
 	writeList("T", s.Talents)
 	writeList("E", s.Equipment)
 	writeList("G", s.Gems)
+	if s.PaidWash {
+		// Preserve hashes for preexisting verified investments without a wash history.
+		payload.WriteByte('W')
+	}
 	sum := sha256.Sum256([]byte(payload.String()))
 	return hex.EncodeToString(sum[:])
 }
@@ -102,15 +108,14 @@ func extendRefundCoverage(state refundableFingerprint, previous refundCoverage, 
 	return refundCoverage{Fingerprint: state.signature(), Total: total}, nil
 }
 
-func verifyGrowthRefund(hero Hero, coverage refundCoverage, refunds []inventory.Delta) error {
-	state := refundableState(hero)
+func verifyGrowthRefund(state refundableFingerprint, coverage refundCoverage, refunds []inventory.Delta) error {
 	if !state.hasSpend() && len(refunds) == 0 {
 		return nil
 	}
 	invalid := func() error {
 		return fmt.Errorf("%w: %w", ErrOperationConflict, ErrGrowthRefundUnverified)
 	}
-	if !state.hasSpend() || len(refunds) == 0 || len(coverage.Total) == 0 || coverage.Fingerprint != state.signature() {
+	if state.UnverifiedWash || !state.hasSpend() || len(refunds) == 0 || len(coverage.Total) == 0 || coverage.Fingerprint != state.signature() {
 		return invalid()
 	}
 	actual := make(map[string]int64, len(refunds))

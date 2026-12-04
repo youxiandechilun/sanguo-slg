@@ -17,6 +17,8 @@ func NewHandler(service *Service) *Handler { return &Handler{service: service} }
 
 func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFunc) http.HandlerFunc) {
 	mux.HandleFunc("POST /api/game/v1/pve.command", authenticated(h.execute))
+	mux.HandleFunc("POST /api/game/v1/pve.reports", authenticated(h.reports))
+	mux.HandleFunc("POST /api/game/v1/pve.report", authenticated(h.report))
 }
 
 func (h *Handler) execute(w http.ResponseWriter, r *http.Request) {

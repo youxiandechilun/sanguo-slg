@@ -18,6 +18,7 @@ import (
 
 type AssetLedger interface {
 	Apply(ctx context.Context, role model.Role, requestID string, deltas []inventory.Delta) error
+	Balance(ctx context.Context, role model.Role, asset string) (int64, error)
 	RecordGeneralGrants(ctx context.Context, role model.Role, requestID string, generalIDs []int) error
 	RecordGeneralStars(ctx context.Context, role model.Role, requestID string, generalID, delta, balanceAfter int) error
 }
@@ -110,11 +111,13 @@ func (s *Service) Draw(ctx context.Context, role model.Role, req DrawRequest) (D
 				return err
 			}
 		}
-		draw, err := s.drawNew(ctx, role, req, h, tut, cost, legacyRed)
+		var pityHits [maxDrawCount]bool
+		draw, err := s.drawNew(ctx, role, req, h, tut, cost, legacyRed, &pityHits)
 		if err != nil {
 			return err
 		}
 		result = draw
+		receipt.Result.PityHits = pityHits[:len(draw.Results)]
 		if s.events != nil {
 			event := model.GameEvent{ID: model.EventKey("recruit.draw", req.RequestID), At: s.now()}
 			if req.HallID == NormalHall {
@@ -142,7 +145,7 @@ func (s *Service) Draw(ctx context.Context, role model.Role, req DrawRequest) (D
 	return result, nil
 }
 
-func (s *Service) drawNew(ctx context.Context, role model.Role, req DrawRequest, h hall, tut tutorialRule, cost Cost, legacyRed int) (DrawReceipt, error) {
+func (s *Service) drawNew(ctx context.Context, role model.Role, req DrawRequest, h hall, tut tutorialRule, cost Cost, legacyRed int, pityHits *[maxDrawCount]bool) (DrawReceipt, error) {
 	state, err := s.repo.LoadHall(ctx, role, req.HallID)
 	if err != nil {
 		return DrawReceipt{}, err
@@ -153,9 +156,7 @@ func (s *Service) drawNew(ctx context.Context, role model.Role, req DrawRequest,
 		if err != nil {
 			return DrawReceipt{}, err
 		}
-		if h.PityRed > 0 {
-			state.Pity.Red = max(0, min(legacyRed, h.PityRed-1))
-		}
+		state.Pity = h.initialPity(legacyRed)
 	}
 	if req.PaymentMethod == PayCopper {
 		if err := applyDailyCopper(&state, s.now().In(clock.Location()), req.DrawCount, h.CopperDailyLimit); err != nil {
@@ -165,11 +166,12 @@ func (s *Service) drawNew(ctx context.Context, role model.Role, req DrawRequest,
 	var cards [maxDrawCount]general
 	var generalIDs [maxDrawCount]int
 	for i := range cards[:req.DrawCount] {
-		g, err := s.drawGeneral(h, tut, i+1, state.Pity)
+		g, forced, err := s.drawGeneral(h, tut, i+1, state.Pity)
 		if err != nil {
 			return DrawReceipt{}, err
 		}
 		cards[i], generalIDs[i] = g, g.id
+		pityHits[i] = forced
 		advancePity(&state.Pity, h, g.quality)
 	}
 	owned, err := s.repo.FindOwned(ctx, role, generalIDs[:req.DrawCount])
@@ -236,20 +238,21 @@ func (s *Service) checkTutorial(ctx context.Context, role model.Role, tut tutori
 	return s.tutorial.CheckRecruitTutorial(ctx, role, tut.Trigger)
 }
 
-func (s *Service) drawGeneral(h hall, tut tutorialRule, slot int, pity Pity) (general, error) {
+func (s *Service) drawGeneral(h hall, tut tutorialRule, slot int, pity Pity) (general, bool, error) {
 	if tut.Slot == slot {
-		return s.rules.generals[tut.GeneralID], nil
+		return s.rules.generals[tut.GeneralID], false, nil
 	}
 	roll, err := s.roll(weightTotal)
 	if err != nil {
-		return general{}, err
+		return general{}, false, err
 	}
-	members := s.rules.pool[h.selectQuality(roll+1, pity)]
+	selected, forced := h.selectQuality(roll+1, pity)
+	members := s.rules.pool[selected]
 	index, err := s.roll(len(members))
 	if err != nil {
-		return general{}, err
+		return general{}, false, err
 	}
-	return members[index], nil
+	return members[index], forced, nil
 }
 
 func (s *Service) roll(size int) (int, error) {

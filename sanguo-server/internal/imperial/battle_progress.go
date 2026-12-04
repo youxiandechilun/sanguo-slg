@@ -206,7 +206,7 @@ func (s *Service) arrive(ctx context.Context, room *warRoom, t warTeam, at int64
 			break
 		}
 		wall := s.rules.gateDefense(*room, target, opponent.Legion)
-		victory, err := s.roomFight(ctx, t, opponent, at, room, wall)
+		victory, err := s.roomFight(ctx, t, opponent, at, room, target, wall)
 		if err != nil {
 			return err
 		}
@@ -334,16 +334,23 @@ func (r *Rules) gateDefense(room warRoom, node string, defender int64) bool {
 	return false
 }
 
-func (s *Service) roomFight(ctx context.Context, a, b warTeam, at int64, room *warRoom, wall bool) (bool, error) {
+func (s *Service) roomFight(ctx context.Context, a, b warTeam, at int64, room *warRoom, node string, wall bool) (bool, error) {
 	version, rules := s.source()
 	if rules == nil || version != "" && (a.Version != version || b.Version != version) {
 		return false, ErrConflict
 	}
 	attack, defense := s.rules.roomForces(a, b, wall)
 	replay := battle.SimulateWithRules(battle.BattleRequest{Seed: at ^ a.Role.RoleID ^ b.Role.RoleID ^ int64(room.Index), SceneType: "imperial", Attackers: attack, Defenders: defense}, rules)
+	key := fmt.Sprintf("%s:%d:%d:%d:%d:%d", room.Phase, room.Start, room.Index, at, a.Role.RoleID, b.Role.RoleID)
+	id := model.EventKey("imperial.battle", key)
+	if version == "" {
+		version = a.Version
+	}
+	report := createBattleReport(a, b, room, node, version, at, attack, defense, replay)
+	if err := s.repo.SaveBattleReport(ctx, id, report); err != nil {
+		return false, err
+	}
 	if s.events != nil {
-		key := fmt.Sprintf("%s:%d:%d:%d:%d:%d", room.Phase, room.Start, room.Index, at, a.Role.RoleID, b.Role.RoleID)
-		id := model.EventKey("imperial.battle", key)
 		roles, sides := [2]model.Role{a.Role, b.Role}, [2]int{0, 1}
 		if a.Role.RoleID > b.Role.RoleID {
 			roles[0], roles[1], sides[0], sides[1] = roles[1], roles[0], sides[1], sides[0]

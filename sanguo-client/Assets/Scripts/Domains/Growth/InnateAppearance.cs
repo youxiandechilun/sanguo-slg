@@ -3,14 +3,16 @@ using System;
 namespace Sanguo.Domains.Growth
 {
     /// <summary>
-    /// v3.6 武将自带装备/灵玉/神器/将印随升级与进阶演进的外观视觉阶位。
+    /// v3.7 武将自带装备/灵玉/神器/将印随 36 阶 × 10 级（共 360 级）演进的外观视觉阶位。
     /// 与服务端 configs/growth_details.json、gem_catalog.json、hero_growth.json 严格一致。
     /// </summary>
     public readonly struct InnateAppearanceTier
     {
-        public InnateAppearanceTier(int tier, string name, string iconSuffix, string frameStyle, int vfxTier)
+        public InnateAppearanceTier(int stage, int subLevel, string name, string iconSuffix, string frameStyle, int vfxTier)
         {
-            Tier = tier;
+            Tier = stage;
+            Stage = stage;
+            SubLevel = subLevel;
             Name = name ?? string.Empty;
             IconSuffix = iconSuffix ?? string.Empty;
             FrameStyle = frameStyle ?? string.Empty;
@@ -18,51 +20,66 @@ namespace Sanguo.Domains.Growth
         }
 
         public int Tier { get; }
+        public int Stage { get; }
+        public int SubLevel { get; }
         public string Name { get; }
         public string IconSuffix { get; }
         public string FrameStyle { get; }
         public int VfxTier { get; }
+
+        public string StageLevelLabel => $"{Stage}阶 {SubLevel}级";
     }
 
     public static class InnateAppearanceResolver
     {
-        public static InnateAppearanceTier ResolveEquipment(string quality) => quality switch
-        {
-            "green"  => new InnateAppearanceTier(2, "精钢军备", "t2_green",  "jade",    0),
-            "blue"   => new InnateAppearanceTier(3, "玄铁虎贲", "t3_blue",   "azure",   1),
-            "purple" => new InnateAppearanceTier(4, "紫金流云", "t4_purple", "violet",  1),
-            "orange" => new InnateAppearanceTier(5, "炎阳龙鳞", "t5_orange", "amber",   2),
-            "red"    => new InnateAppearanceTier(6, "赤霄无双", "t6_red",    "crimson", 3),
-            "mythic" => new InnateAppearanceTier(7, "乾坤神话", "t7_mythic", "mythic",  4),
-            _        => new InnateAppearanceTier(1, "凡铁素装", "t1_white",  "iron",    0)
-        };
+        public const int MaxStage = 36;
+        public const int LevelsPerStage = 10;
+        public const int MaxLevel = MaxStage * LevelsPerStage; // 360
 
-        public static InnateAppearanceTier ResolveGem(int level)
+        /// <summary>
+        /// 将 0..360 总等级换算为 (1..36 阶, 阶内 0..10 级)。
+        /// 0 => (1, 0)；1..10 => (1, 1..10)；11..20 => (2, 1..10)；...；351..360 => (36, 1..10)。
+        /// </summary>
+        public static (int Stage, int SubLevel) ToStageAndSubLevel(int totalLevel)
         {
-            if (level >= 26) return new InnateAppearanceTier(6, "仙魄帝玉", "jade_t6", "mythic", 5);
-            if (level >= 21) return new InnateAppearanceTier(5, "天曜圣玉", "jade_t5", "crimson", 4);
-            if (level >= 16) return new InnateAppearanceTier(4, "玄纹神玉", "jade_t4", "amber", 3);
-            if (level >= 11) return new InnateAppearanceTier(3, "华彩宝玉", "jade_t3", "violet", 2);
-            if (level >= 6)  return new InnateAppearanceTier(2, "琢光灵玉", "jade_t2", "azure", 1);
-            return new InnateAppearanceTier(1, "璞玉原石", "jade_t1", "iron", 0);
+            if (totalLevel <= 0) return (1, 0);
+            int clamped = Math.Min(totalLevel, MaxLevel);
+            int stage = (clamped - 1) / LevelsPerStage + 1;
+            int sub = (clamped - 1) % LevelsPerStage + 1;
+            return (stage, sub);
         }
 
-        public static InnateAppearanceTier ResolveWeapon(int rank)
+        public static string FormatStageLevel(int totalLevel)
         {
-            if (rank >= 16) return new InnateAppearanceTier(5, "九霄神威", "wp_t5", "mythic", 4);
-            if (rank >= 11) return new InnateAppearanceTier(4, "赤霄圣器", "wp_t4", "crimson", 3);
-            if (rank >= 6)  return new InnateAppearanceTier(3, "流霜灵兵", "wp_t3", "violet", 2);
-            if (rank >= 1)  return new InnateAppearanceTier(2, "百炼玄锋", "wp_t2", "azure", 1);
-            return new InnateAppearanceTier(1, "初铸胚刃", "wp_t1", "iron", 0);
+            var (stage, sub) = ToStageAndSubLevel(totalLevel);
+            return $"{stage}阶 {sub}级";
         }
 
-        public static InnateAppearanceTier ResolveSeal(int rank) => Math.Max(1, rank) switch
+        public static InnateAppearanceTier ResolveEquipment(int totalLevel) => BuildTier("equip", "战装", totalLevel);
+        public static InnateAppearanceTier ResolveGem(int totalLevel) => BuildTier("jade", "灵玉", Math.Max(1, totalLevel));
+        public static InnateAppearanceTier ResolveWeapon(int totalLevel) => BuildTier("wp", "神兵", totalLevel);
+        public static InnateAppearanceTier ResolveSeal(int totalLevel) => BuildTier("seal", "将印", totalLevel);
+
+        private static InnateAppearanceTier BuildTier(string prefix, string noun, int totalLevel)
         {
-            2 => new InnateAppearanceTier(2, "青铜虎符", "seal_t2", "azure", 1),
-            3 => new InnateAppearanceTier(3, "鎏银将印", "seal_t3", "violet", 2),
-            4 => new InnateAppearanceTier(4, "赤金帅印", "seal_t4", "amber", 3),
-            >= 5 => new InnateAppearanceTier(5, "传国龙玺", "seal_t5", "mythic", 4),
-            _ => new InnateAppearanceTier(1, "玄铁兵符", "seal_t1", "iron", 0)
-        };
+            var (stage, sub) = ToStageAndSubLevel(totalLevel);
+            var (frame, vfx, realm) = stage switch
+            {
+                <= 5  => ("iron",    0, "凡铁"),
+                <= 10 => ("jade",    1, "精钢"),
+                <= 15 => ("azure",   2, "玄铁"),
+                <= 20 => ("violet",  3, "紫金"),
+                <= 26 => ("amber",   4, "炎阳"),
+                <= 31 => ("crimson", 5, "赤霄"),
+                _     => ("mythic",  6, "乾坤")
+            };
+            return new InnateAppearanceTier(
+                stage,
+                sub,
+                $"{stage}阶·{realm}{noun}",
+                $"{prefix}_s{stage:D2}",
+                frame,
+                vfx);
+        }
     }
 }

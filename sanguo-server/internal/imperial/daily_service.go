@@ -48,6 +48,11 @@ type bossState struct {
 	Rows    map[int64]bossRecord
 }
 
+const (
+	bossParticipationClaim uint8 = 1 << iota
+	bossClearClaim
+)
+
 func dayKey(prefix string, day int) string { return fmt.Sprintf("%s:%d", prefix, day) }
 
 func (s *Service) dailyCommand(ctx context.Context, p account.State, c Command, now time.Time) (Result, error) {
@@ -263,8 +268,8 @@ func (s *Service) hitBoss(ctx context.Context, p account.State, l Legion, roster
 	if err != nil {
 		return Result{}, err
 	}
-	replay := battle.SimulateWithScenario(battle.BattleRequest{Seed: seed, SceneType: "pve", Attackers: units, Defenders: []battle.SquadUnit{boss}},
-		rules, battle.Scenario{InfiniteDefender: true})
+	request := battle.BattleRequest{Seed: seed, SceneType: "pve", Attackers: units, Defenders: []battle.SquadUnit{boss}}
+	replay := battle.SimulateWithScenario(request, rules, battle.Scenario{InfiniteDefender: true})
 	actual := min(current.HP, damageOn(replay, units, boss.UnitID))
 	current.HP -= actual
 	row.Attempts++
@@ -284,6 +289,8 @@ func (s *Service) hitBoss(ctx context.Context, p account.State, l Legion, roster
 	}{
 		current.HP, actual, cfg.Attempts - row.Attempts})
 	result.Replay = &replay
+	result.Presentation = request.Presentation(team.Source.CatalogVersion)
+	result.Presentation.SceneType = "legion_boss"
 	return result, err
 }
 
@@ -327,12 +334,12 @@ func (s *Service) claimBoss(ctx context.Context, p account.State, l Legion, c Co
 	var bit uint8
 	switch c.Key {
 	case "participation":
-		bit, grant = 1, cfg.Participation
+		bit, grant = bossParticipationClaim, cfg.Participation
 	case "clear":
 		if b.HP != 0 {
 			return Result{}, ErrLocked
 		}
-		bit, grant = 2, cfg.Clear
+		bit, grant = bossClearClaim, cfg.Clear
 	default:
 		return Result{}, ErrInvalid
 	}

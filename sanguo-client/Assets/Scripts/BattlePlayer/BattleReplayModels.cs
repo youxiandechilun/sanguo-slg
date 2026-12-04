@@ -42,6 +42,15 @@ namespace Sanguo.BattlePlayer
             private set => _finalUnits = Freeze(value);
         }
 
+        public BattleReplay WithSceneFallback(string sceneType)
+        {
+            if (!string.IsNullOrEmpty(SceneType) || string.IsNullOrEmpty(sceneType))
+                return this;
+            var replay = (BattleReplay)MemberwiseClone();
+            replay.SceneType = sceneType;
+            return replay;
+        }
+
         internal static IReadOnlyList<T> Freeze<T>(IReadOnlyList<T> values)
         {
             if (values == null || values.Count == 0)

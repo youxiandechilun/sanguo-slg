@@ -5,6 +5,9 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"sync"
+	"sync/atomic"
 	"time"
 
 	"sanguo-server/internal/inventory"
@@ -13,18 +16,22 @@ import (
 )
 
 type Service struct {
-	catalog *Catalog
-	repo    Repository
-	assets  AssetLedger
-	now     func() time.Time
-	random  func(int64) (int64, error)
+	catalog    atomic.Pointer[Catalog]
+	reloadMu   sync.Mutex
+	knownRules map[string][32]byte
+	repo       Repository
+	assets     AssetLedger
+	now        func() time.Time
+	random     func(int64) (int64, error)
 }
 
 func NewService(catalog *Catalog, repo Repository, assets AssetLedger, now func() time.Time) *Service {
 	if now == nil {
 		now = clock.Now
 	}
-	return &Service{catalog: catalog, repo: repo, assets: assets, now: now, random: randomIndex}
+	service := &Service{repo: repo, assets: assets, now: now, random: randomIndex, knownRules: maps.Clone(catalog.rules)}
+	service.catalog.Store(catalog)
+	return service
 }
 
 func validRole(role model.Role) bool {
@@ -35,8 +42,9 @@ func (s *Service) List(ctx context.Context, role model.Role) (ListResult, error)
 	if !validRole(role) {
 		return ListResult{}, ErrInvalid
 	}
-	out := ListResult{Activities: make([]ActivityView, 0, len(s.catalog.activities))}
-	if len(s.catalog.activities) == 0 {
+	catalog := s.catalog.Load()
+	out := ListResult{Activities: make([]ActivityView, 0, len(catalog.activities))}
+	if len(catalog.activities) == 0 {
 		return out, nil
 	}
 	err := s.repo.WithRole(ctx, role, func(ctx context.Context, opened time.Time) error {
@@ -45,9 +53,9 @@ func (s *Service) List(ctx context.Context, role model.Role) (ListResult, error)
 			activity compiledActivity
 			window   Window
 		}
-		open := make([]openActivity, 0, len(s.catalog.activities))
-		keys := make([]stateKey, 0, len(s.catalog.activities))
-		for _, def := range s.catalog.activities {
+		open := make([]openActivity, 0, len(catalog.activities))
+		keys := make([]stateKey, 0, len(catalog.activities))
+		for _, def := range catalog.activities {
 			if window, ok := def.def.Cycle.window(now, opened); ok {
 				open = append(open, openActivity{def, window})
 				keys = append(keys, stateKey{def.def.ID, window.Key})
@@ -57,7 +65,7 @@ func (s *Service) List(ctx context.Context, role model.Role) (ListResult, error)
 		if err != nil {
 			return err
 		}
-		eval := evaluation{ctx: ctx, role: role, registry: &s.catalog.states}
+		eval := evaluation{ctx: ctx, role: role, registry: &catalog.states}
 		for i, entry := range open {
 			state := states[keys[i]]
 			run := Run{Now: now, CycleStart: entry.window.Start, state: &state, eval: &eval, random: s.random}
@@ -121,6 +129,8 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Ac
 	if err != nil {
 		return ActionResult{}, err
 	}
+	catalog := s.catalog.Load()
+	ctx = context.WithValue(ctx, activityCatalogKey{}, catalog)
 	var out ActionResult
 	err = s.repo.WithRole(ctx, role, func(tx context.Context, opened time.Time) error {
 		entry, exists, err := s.repo.ActionReceipt(tx, role, cmd.RequestID)
@@ -134,17 +144,17 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Ac
 			out = entry.Result
 			return nil
 		}
-		index, exists := s.catalog.byID[cmd.ActivityID]
+		index, exists := catalog.byID[cmd.ActivityID]
 		if !exists {
 			return ErrNotFound
 		}
-		activity := s.catalog.activities[index]
+		activity := catalog.activities[index]
 		now := s.now()
 		window, open := activity.def.Cycle.window(now, opened)
 		if !open {
 			return ErrLocked
 		}
-		out, err = s.executeNew(tx, role, activity, window, cmd, now)
+		out, err = s.executeNew(tx, role, catalog, activity, window, cmd, now)
 		if err != nil {
 			return err
 		}
@@ -153,14 +163,16 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Ac
 	return out, err
 }
 
-func (s *Service) executeNew(ctx context.Context, role model.Role, activity compiledActivity, window Window, cmd Command, now time.Time) (ActionResult, error) {
+type activityCatalogKey struct{}
+
+func (s *Service) executeNew(ctx context.Context, role model.Role, catalog *Catalog, activity compiledActivity, window Window, cmd Command, now time.Time) (ActionResult, error) {
 	key := stateKey{activity.def.ID, window.Key}
 	states, err := s.repo.LoadStates(ctx, role, []stateKey{key})
 	if err != nil {
 		return ActionResult{}, err
 	}
 	state := states[key]
-	eval := evaluation{ctx: ctx, role: role, registry: &s.catalog.states}
+	eval := evaluation{ctx: ctx, role: role, registry: &catalog.states}
 	run := Run{Now: now, CycleStart: window.Start, state: &state, eval: &eval, random: s.random}
 	if activity.def.Gate != nil {
 		gate, err := run.Check(*activity.def.Gate)

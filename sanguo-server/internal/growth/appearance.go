@@ -1,6 +1,26 @@
 package growth
 
-// HeroAppearance 描述武将天生自带四件套、灵玉、神器、将印随升级/进阶演进的权威外观阶位。
+const (
+	InnateMaxStage        = 36
+	InnateLevelsPerStage  = 10
+	InnateMaxLevel        = InnateMaxStage * InnateLevelsPerStage // 360
+)
+
+// InnateStageAndSubLevel 将 0..360 总等级换算为「1..36 阶」与「阶内 0..10 级」。
+// 0 => (1, 0)；1..10 => (1, 1..10)；11..20 => (2, 1..10)；...；351..360 => (36, 1..10)。
+func InnateStageAndSubLevel(level int) (stage, subLevel int) {
+	if level <= 0 {
+		return 1, 0
+	}
+	if level > InnateMaxLevel {
+		level = InnateMaxLevel
+	}
+	stage = (level-1)/InnateLevelsPerStage + 1
+	subLevel = (level-1)%InnateLevelsPerStage + 1
+	return stage, subLevel
+}
+
+// HeroAppearance 描述武将天生自带四件套、灵玉、神器、将印随 36 阶×10 级演进的权威外观阶位。
 type HeroAppearance struct {
 	Equipment map[string]AppearanceTier `json:"equipment"`
 	Gems      map[int]AppearanceTier    `json:"gems"`
@@ -8,76 +28,49 @@ type HeroAppearance struct {
 	Seal      AppearanceTier            `json:"seal"`
 }
 
-func (r *OperationRules) EquipmentAppearance(quality string) AppearanceTier {
-	if quality == "" && len(r.detail.Equipment.Qualities) > 0 {
-		quality = r.detail.Equipment.Qualities[0]
-	}
-	for _, tier := range r.detail.Equipment.AppearanceTiers {
-		if tier.Quality == quality {
+func resolveStageTier(tiers []AppearanceTier, level int) AppearanceTier {
+	stage, _ := InnateStageAndSubLevel(level)
+	var chosen AppearanceTier
+	for _, tier := range tiers {
+		if tier.Tier == stage {
 			return tier
 		}
+		if tier.Tier <= stage {
+			chosen = tier
+		}
 	}
-	if len(r.detail.Equipment.AppearanceTiers) > 0 {
-		return r.detail.Equipment.AppearanceTiers[0]
+	if chosen.Tier == 0 && len(tiers) > 0 {
+		return tiers[0]
 	}
-	return AppearanceTier{Tier: 1, Quality: quality}
+	return chosen
+}
+
+func (r *OperationRules) EquipmentAppearance(level int) AppearanceTier {
+	return resolveStageTier(r.detail.Equipment.AppearanceTiers, level)
 }
 
 func (r *OperationRules) GemAppearance(level int) AppearanceTier {
-	if level < 1 {
-		level = 1
-	}
-	for _, tier := range r.gems.AppearanceTiers {
-		if level >= tier.MinLevel && (tier.MaxLevel == 0 || level <= tier.MaxLevel) {
-			return tier
-		}
-	}
-	if len(r.gems.AppearanceTiers) > 0 {
-		return r.gems.AppearanceTiers[len(r.gems.AppearanceTiers)-1]
-	}
-	return AppearanceTier{Tier: 1}
+	return resolveStageTier(r.gems.AppearanceTiers, max(1, level))
 }
 
 func (r *OperationRules) WeaponAppearance(rank int) AppearanceTier {
-	var chosen AppearanceTier
-	for _, tier := range r.hero.Artifacts.AppearanceTiers {
-		if rank >= tier.MinRank {
-			chosen = tier
-		}
-	}
-	if chosen.Tier == 0 && len(r.hero.Artifacts.AppearanceTiers) > 0 {
-		return r.hero.Artifacts.AppearanceTiers[0]
-	}
-	return chosen
+	return resolveStageTier(r.hero.Artifacts.AppearanceTiers, rank)
 }
 
 func (r *OperationRules) SealAppearance(rank int) AppearanceTier {
-	if rank < 1 {
-		rank = 1
-	}
-	var chosen AppearanceTier
-	for _, tier := range r.detail.SealRules.AppearanceTiers {
-		if rank >= tier.MinRank {
-			chosen = tier
-		}
-	}
-	if chosen.Tier == 0 && len(r.detail.SealRules.AppearanceTiers) > 0 {
-		return r.detail.SealRules.AppearanceTiers[0]
-	}
-	return chosen
+	return resolveStageTier(r.detail.SealRules.AppearanceTiers, rank)
 }
 
-// ResolveHeroAppearance 计算武将当前自带四件套、已解锁灵玉、本命神器与本命将印的全部外观阶位。
+// ResolveHeroAppearance 计算武将当前自带四件套、已解锁灵玉、本命神器与本命将印的全部 36 阶外观阶位。
 func (r *OperationRules) ResolveHeroAppearance(accountLevel int, h Hero) HeroAppearance {
 	out := HeroAppearance{
 		Equipment: make(map[string]AppearanceTier, len(r.detail.Equipment.Slots)),
 		Gems:      make(map[int]AppearanceTier),
 		Weapon:    r.WeaponAppearance(h.WeaponRank),
-		Seal:      r.SealAppearance(max(1, h.SealRank)),
+		Seal:      r.SealAppearance(h.SealRank),
 	}
 	for slot := range r.detail.Equipment.Slots {
-		q := h.Equipment[slot].Quality
-		out.Equipment[slot] = r.EquipmentAppearance(q)
+		out.Equipment[slot] = r.EquipmentAppearance(h.Equipment[slot].Enhance)
 	}
 	capacity := r.gemSlotCapacity(accountLevel, h.LegacyGemFloor)
 	slotLevels := make(map[int]int, len(h.GemSlots))

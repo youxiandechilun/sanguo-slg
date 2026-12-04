@@ -120,6 +120,9 @@ func (b *Baker) selectBondVariant(a Account, f Formation, variants []int) (selec
 }
 
 func (b *Baker) applyHeroBonds(a Account, f Formation, h Hero, p *panel) {
+	if a.ServerDay > 0 && a.ServerDay < b.unlockDay[27] {
+		return
+	}
 	var sums battle.StatBlock
 	for _, ref := range b.bondRefs[h.GeneralID] {
 		relation := b.bonds[ref.relation]

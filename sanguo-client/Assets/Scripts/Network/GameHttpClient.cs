@@ -16,9 +16,10 @@ namespace Sanguo.Network
 
         private static readonly HashSet<string> ReadRoutes = new HashSet<string>(StringComparer.Ordinal)
         {
-            "config.generals", "sheji.cities", "battle.simulate", "account.status", "inventory.list", "mail.list", "mail.claim",
-            "growth.status", "growth.items", "growth.rebirthPreview", "formation.list", "formation.owned",
-            "formation.defense.get", "arena.status", "liveops.tasks.status", "liveops.redpoints.status"
+            "config.generals", "sheji.cities", "battle.simulate", "account.servers", "account.status", "inventory.list", "mail.list", "mail.claim",
+            "growth.status", "growth.items", "growth.rebirthPreview", "growth.inheritancePreview", "formation.list", "formation.owned",
+            "formation.defense.get", "arena.status", "liveops.tasks.status", "liveops.redpoints.status",
+            "account.profile.avatars", "account.profile.appearance", "recruit.status", "pve.reports", "pve.report", "leaderboard.list"
         };
 
         private readonly GameEnvironment _environment;
@@ -81,7 +82,8 @@ namespace Sanguo.Network
             string requestId = (string)body["request_id"];
             bool safeRetry = !string.IsNullOrEmpty(requestId) || ReadRoutes.Contains(suffix) ||
                 IsCommandRead(suffix, (string)body["action"]);
-            bool requiresRole = suffix != "account.login" && suffix != "account.role.create" &&
+            bool requiresRole = suffix != "account.login" && suffix != "account.servers" &&
+                suffix != "account.register" && suffix != "account.password_login" && suffix != "account.role.create" &&
                 suffix != "account.role.select" && suffix != "config.generals" && suffix != "sheji.cities" &&
                 (suffix != "battle.simulate" || (string)body["source"] == "saved");
             var request = new GameHttpRequest(new Uri(_environment.HttpBase, ApiPrefix + suffix),

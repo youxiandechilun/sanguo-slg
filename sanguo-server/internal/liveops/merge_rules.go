@@ -34,6 +34,7 @@ type MergeRules struct {
 	PostMergeCapacity int `json:"-"`
 	from, until       time.Duration
 	cityCount         int
+	configVersion     string
 }
 
 func LoadMergeRules(dir string) (*MergeRules, error) {
@@ -90,6 +91,11 @@ func LoadMergeRules(dir string) (*MergeRules, error) {
 	if r.cityCount == 0 {
 		return nil, ErrMergeInvalid
 	}
+	rulesDigest, cityDigest := sha256.Sum256(data), sha256.Sum256(cityData)
+	digest := sha256.New()
+	_, _ = digest.Write(rulesDigest[:])
+	_, _ = digest.Write(cityDigest[:])
+	r.configVersion = fmt.Sprintf("%x", digest.Sum(nil))
 	return &r, nil
 }
 

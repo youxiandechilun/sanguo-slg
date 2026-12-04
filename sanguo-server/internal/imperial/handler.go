@@ -16,6 +16,8 @@ type Handler struct{ service *Service }
 func NewHandler(service *Service) *Handler { return &Handler{service: service} }
 func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFunc) http.HandlerFunc) {
 	mux.HandleFunc("POST /api/game/v1/imperial.command", authenticated(h.handle))
+	mux.HandleFunc("POST /api/game/v1/imperial.reports", authenticated(h.reports))
+	mux.HandleFunc("POST /api/game/v1/imperial.report", authenticated(h.report))
 }
 func (h *Handler) handle(w http.ResponseWriter, r *http.Request) {
 	role, ok := gamehttp.Role(r.Context())

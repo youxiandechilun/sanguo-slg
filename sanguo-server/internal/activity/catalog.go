@@ -31,6 +31,7 @@ type Catalog struct {
 	byID       map[string]int
 	byMetric   map[string][]listener
 	states     StateRegistry
+	rules      map[string][32]byte
 }
 
 func LoadCatalog(dir string, templates *TemplateRegistry, states *StateRegistry, assets AssetValidator) (*Catalog, error) {
@@ -38,6 +39,10 @@ func LoadCatalog(dir string, templates *TemplateRegistry, states *StateRegistry,
 	if err != nil {
 		return nil, err
 	}
+	return parseCatalog(raw, templates, states, assets)
+}
+
+func parseCatalog(raw []byte, templates *TemplateRegistry, states *StateRegistry, assets AssetValidator) (*Catalog, error) {
 	var config struct {
 		Activities []Definition `json:"activities"`
 	}
@@ -57,7 +62,7 @@ func compileCatalog(defs []Definition, templates *TemplateRegistry, states *Stat
 	}
 	out := &Catalog{
 		activities: make([]compiledActivity, 0, len(defs)), byID: make(map[string]int, len(defs)),
-		byMetric: make(map[string][]listener), states: registry,
+		byMetric: make(map[string][]listener), states: registry, rules: make(map[string][32]byte, len(defs)),
 	}
 	for _, def := range defs {
 		if err := out.add(def, templates, assets); err != nil {
@@ -72,6 +77,10 @@ func (c *Catalog) add(def Definition, registry *TemplateRegistry, assets AssetVa
 	if _, duplicate := c.byID[def.ID]; !validKey(def.ID) || duplicate || def.Name == "" || !validSubject(def.Name) ||
 		decode == nil || !def.Cycle.valid() {
 		return ErrInvalid
+	}
+	signature, err := activityRuleDigest(def)
+	if err != nil {
+		return err
 	}
 	tpl, err := decode(def.Options, assets)
 	if err != nil {
@@ -100,8 +109,26 @@ func (c *Catalog) add(def Definition, registry *TemplateRegistry, assets AssetVa
 	}
 	def.Options = nil
 	c.byID[def.ID] = index
+	c.rules[def.ID] = signature
 	c.activities = append(c.activities, compiledActivity{def, tpl})
 	return nil
+}
+
+func activityRuleDigest(def Definition) ([32]byte, error) {
+	// Titles may change in place. A rule change needs its own ID and progress namespace.
+	def.Name = ""
+	var options any
+	decoder := json.NewDecoder(bytes.NewReader(def.Options))
+	decoder.UseNumber()
+	if err := decoder.Decode(&options); err != nil {
+		return [32]byte{}, err
+	}
+	canonical, err := json.Marshal(options)
+	if err != nil {
+		return [32]byte{}, err
+	}
+	def.Options = canonical
+	return digestJSON(def)
 }
 
 func decodeOptions(raw json.RawMessage, dest any) error {

@@ -58,8 +58,7 @@ func (s *Commercial) claim(ctx context.Context, p account.State, c CommercialCom
 		if err != nil {
 			return CommercialResult{}, err
 		}
-		active := slices.ContainsFunc(s.cardWindows(paid, product.ID), func(w MonthlyWindow) bool { return !now.Before(w.Start) && now.Before(w.End) })
-		if !active {
+		if !hasActiveCard(s.cardWindows(paid, product.ID), now) {
 			return CommercialResult{}, ErrCommercialLocked
 		}
 		period, key = "day:"+commerceDay(now), "card:"+product.ID
@@ -75,11 +74,11 @@ func (s *Commercial) claim(ctx context.Context, p account.State, c CommercialCom
 		if i < 0 || p.Level < c.Tier {
 			return CommercialResult{}, ErrCommercialLocked
 		}
-		has, err := s.repo.Bucket(ctx, role, "lifetime", "sku:growth_fund")
+		active, err := s.repo.PaidEntitlements(ctx, role, time.Time{}, time.Time{})
 		if err != nil {
 			return CommercialResult{}, err
 		}
-		if has == 0 {
+		if !active["growth_fund"] {
 			return CommercialResult{}, ErrCommercialLocked
 		}
 		period, key = "lifetime", "fund:"+strconv.Itoa(c.Tier)
@@ -105,9 +104,14 @@ func (s *Commercial) claim(ctx context.Context, p account.State, c CommercialCom
 	if err != nil {
 		return CommercialResult{}, err
 	}
-	actual := s.takeDebt(&meta, grants)
+	actual, repaid := applyCommercialDebt(&meta, grants)
 	if err := s.issue(ctx, role, source, c.Kind, actual); err != nil {
 		return CommercialResult{}, err
+	}
+	if c.Kind == "fund" || c.Kind == "pass" && c.Key != "free" {
+		if err := s.saveEntitlementClaim(ctx, role, source, actual, repaid); err != nil {
+			return CommercialResult{}, err
+		}
 	}
 	if err := s.repo.SaveProfile(ctx, role, meta); err != nil {
 		return CommercialResult{}, err
@@ -120,11 +124,7 @@ func (s *Commercial) passClaim(ctx context.Context, p account.State, c Commercia
 	if c.Tier < 1 || c.Tier > pass.Max {
 		return "", "", nil, ErrCommercialInvalid
 	}
-	period, err := purchasePeriod("season", p.OpenedAt, now, pass.Days)
-	if err != nil {
-		return "", "", nil, err
-	}
-	values, err := s.repo.Buckets(ctx, p.Role, period)
+	period, values, err := s.paidPassState(ctx, p, now)
 	if err != nil {
 		return "", "", nil, err
 	}
@@ -218,6 +218,12 @@ func (s *Commercial) cardWindows(rows []paymentRow, sku string) []MonthlyWindow 
 	return spans
 }
 
+func hasActiveCard(windows []MonthlyWindow, now time.Time) bool {
+	return slices.ContainsFunc(windows, func(window MonthlyWindow) bool {
+		return !now.Before(window.Start) && now.Before(window.End)
+	})
+}
+
 func (s *Commercial) MonthlyWindows(ctx context.Context, role model.Role, from, until time.Time) ([]MonthlyWindow, error) {
 	if from.Equal(until) {
 		return nil, nil
@@ -256,22 +262,32 @@ func (s *Commercial) consecutiveClaim(ctx context.Context, p account.State, c Co
 		return "", "", nil, ErrCommercialInvalid
 	}
 	start := commerceWeek(now)
-	paid, err := s.repo.RecentPaidDays(ctx, p.Role, start, now.Add(time.Microsecond))
+	streak, err := s.consecutiveProgress(ctx, p.Role, start, now)
 	if err != nil {
 		return "", "", nil, err
 	}
+	if streak < cfg.Days {
+		return "", "", nil, ErrCommercialLocked
+	}
+	return "consecutive:" + commerceDay(start), "award", []inventory.Delta{{Asset: c.Key, Amount: 1}}, nil
+}
+
+func (s *Commercial) consecutiveProgress(ctx context.Context, role model.Role, start, now time.Time) (int, error) {
+	paid, err := s.repo.RecentPaidDays(ctx, role, start, now.Add(time.Microsecond))
+	if err != nil {
+		return 0, err
+	}
+	best := 0
 	streak := 0
 	for day := start; !day.After(now); day = day.AddDate(0, 0, 1) {
-		if paid[commerceDay(day)] >= cfg.Fen {
+		if paid[commerceDay(day)] >= s.rules.event.Consecutive.Fen {
 			streak++
+			best = max(best, streak)
 		} else {
 			streak = 0
 		}
-		if streak >= cfg.Days {
-			return "consecutive:" + commerceDay(start), "award", []inventory.Delta{{Asset: c.Key, Amount: 1}}, nil
-		}
 	}
-	return "", "", nil, ErrCommercialLocked
+	return best, nil
 }
 
 func (s *Commercial) sendMaturedFirst(ctx context.Context, server int64, now time.Time) error {
@@ -308,7 +324,7 @@ func (s *Commercial) sendMaturedFirst(ctx context.Context, server int64, now tim
 							return err
 						}
 						grants := s.takeDebt(&p, d.Grants)
-						if err := s.queue(ctx, role, key, "首充补领奖励", grants, false); err != nil {
+						if err := s.queue(ctx, role, key, "首充补领奖励", grants, s.mail.EnqueuePurchase); err != nil {
 							return err
 						}
 					}

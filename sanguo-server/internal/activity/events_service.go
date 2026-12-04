@@ -24,7 +24,11 @@ func (s *Service) RecordActivity(ctx context.Context, role model.Role, eventID s
 }
 
 func (s *Service) record(ctx context.Context, role model.Role, eventID string, at, now time.Time, facts []model.ActivityFact) error {
-	matches, err := s.tallies(at, now, facts)
+	catalog, pinned := ctx.Value(activityCatalogKey{}).(*Catalog)
+	if !pinned {
+		catalog = s.catalog.Load()
+	}
+	matches, err := catalog.tallies(at, now, facts)
 	if err != nil || len(matches) == 0 {
 		return err
 	}
@@ -48,7 +52,7 @@ func (s *Service) record(ctx context.Context, role model.Role, eventID string, a
 	return s.repo.WithRole(ctx, role, func(tx context.Context, opened time.Time) error {
 		updates := make(map[stateKey]map[string]eventTally, len(matches))
 		for index, changes := range matches {
-			def := s.catalog.activities[index].def
+			def := catalog.activities[index].def
 			if window, open := def.Cycle.window(now, opened); open && !at.Before(window.Start) && at.Before(window.End) {
 				updates[stateKey{def.ID, window.Key}] = changes
 			}
@@ -85,10 +89,10 @@ func (s *Service) record(ctx context.Context, role model.Role, eventID string, a
 	})
 }
 
-func (s *Service) tallies(at, now time.Time, facts []model.ActivityFact) (map[int]map[string]eventTally, error) {
+func (c *Catalog) tallies(at, now time.Time, facts []model.ActivityFact) (map[int]map[string]eventTally, error) {
 	var matches map[int]map[string]eventTally
 	for _, fact := range facts {
-		for _, sub := range s.catalog.byMetric[fact.Metric] {
+		for _, sub := range c.byMetric[fact.Metric] {
 			rule := sub.rule
 			if rule.Subject != "" && rule.Subject != fact.Subject {
 				continue
@@ -97,7 +101,7 @@ func (s *Service) tallies(at, now time.Time, facts []model.ActivityFact) (map[in
 				rule.Operator == "count" && fact.Amount < max(1, rule.MinEventAmount) {
 				continue
 			}
-			def := s.catalog.activities[sub.index].def
+			def := c.activities[sub.index].def
 			if def.Cycle.Type != "open_days" && !def.Cycle.sameOpenCycle(at, now, time.Time{}) {
 				continue
 			}

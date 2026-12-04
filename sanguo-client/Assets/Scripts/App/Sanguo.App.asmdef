@@ -2,7 +2,7 @@
   "name": "Sanguo.App",
   "rootNamespace": "Sanguo.App",
   "references": [
-    "Sanguo.Core", "Sanguo.Config", "Sanguo.Network", "Sanguo.BattlePlayer",
+    "Sanguo.Core", "Sanguo.Config", "Sanguo.Network", "Sanguo.BattlePlayer", "Sanguo.Domains.Shared",
     "Sanguo.Domains.Account", "Sanguo.Domains.Inventory", "Sanguo.Domains.Mail",
     "Sanguo.Domains.Recruit", "Sanguo.Domains.Growth", "Sanguo.Domains.Formation",
     "Sanguo.Pve", "Sanguo.Arena", "Sanguo.Sheji", "Sanguo.Sandtable", "Sanguo.Imperial",

@@ -1,6 +1,8 @@
 package growth
 
 import (
+	"reflect"
+	"strconv"
 	"testing"
 
 	"sanguo-server/internal/battle"
@@ -58,6 +60,73 @@ func TestBasicBattlePreparationReusesOutputWithoutAllocations(t *testing.T) {
 	})
 	if err != nil || count != 1 || allocations != 0 {
 		t.Fatalf("units=%d allocs=%f err=%v", count, allocations, err)
+	}
+}
+
+func TestRichBattlePreparationKeepsOwnedModifiersAndZeroTemporaryAllocations(t *testing.T) {
+	baker := testBaker(t)
+	account := Account{Level: 120, MountRank: 40, TreasureRank: 40}
+	var formation Formation
+	for i, id := range []int{1201, 1102, 3401, 6401, 6101, 3201} {
+		formation.Heroes = append(formation.Heroes, Hero{
+			UnitID: "panel/" + strconv.Itoa(id), GeneralID: id, Slot: i, Level: 120, Stars: 3,
+			Potential: 12, Awakening: 5, Divine: 6, PassiveLevel: 12, UltimateLevel: 12,
+			Equipment: map[string]Piece{"armor": {Quality: "purple", Enhance: 100, Refine: 40}, "weapon": {Quality: "purple", Enhance: 100, Refine: 40}},
+		})
+	}
+	var dst [6]battle.SquadUnit
+	var count int
+	var err error
+	allocations := testing.AllocsPerRun(100, func() {
+		count, err = baker.BakeInto(account, formation, &dst)
+	})
+	if err != nil || count != 6 || allocations != 0 {
+		t.Fatalf("rich numeric panel: units=%d allocs=%f err=%v", count, allocations, err)
+	}
+
+	account.NobilityRank = 70
+	count, err = baker.BakeInto(account, formation, &dst)
+	if err != nil || count != 6 {
+		t.Fatalf("rich conditional panel: units=%d err=%v", count, err)
+	}
+	detailed, err := baker.BakeDetailed(account, formation)
+	if err != nil || !reflect.DeepEqual(dst[:], detailed.Units) {
+		t.Fatalf("rich bake entrypoints disagree: %v", err)
+	}
+	first := dst[0]
+	const modifier = "nobility_pvp_band"
+	band := first.Modifiers[modifier]
+	if band <= 0 {
+		t.Fatal("the fixture must emit a conditional modifier")
+	}
+	if _, err := baker.BakeInto(account, formation, &dst); err != nil {
+		t.Fatal(err)
+	}
+	first.Modifiers[modifier] = -1
+	detailed.Conditional[first.UnitID][modifier] = -2
+	if dst[0].Modifiers[modifier] != band || dst[1].Modifiers[modifier] != band || detailed.Units[0].Modifiers[modifier] != band {
+		t.Fatal("rebaking or exporting snapshots aliased modifier maps between independently owned results")
+	}
+}
+
+func TestPanelModifiersRetainOrderingAndValuesWhenInlineStorageOverflows(t *testing.T) {
+	var mods panelModifiers
+	for i := 9; i >= 0; i-- {
+		mods.add(strconv.Itoa(i), float64(i+1))
+	}
+	mods.add("5", .5)
+	mods.remove("0")
+	var scratch [8]string
+	keys := mods.keys(scratch[:0])
+	want := []string{"1", "2", "3", "4", "5", "6", "7", "8", "9"}
+	if !reflect.DeepEqual(keys, want) || mods.get("5") != 6.5 || len(mods.toMap()) != 9 {
+		t.Fatalf("overflowed modifiers: keys=%v values=%v", keys, mods.toMap())
+	}
+	for _, key := range keys {
+		mods.remove(key)
+	}
+	if !mods.empty() || mods.toMap() != nil {
+		t.Fatal("empty modifier set retained a snapshot output")
 	}
 }
 

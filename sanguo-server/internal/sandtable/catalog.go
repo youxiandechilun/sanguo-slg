@@ -80,6 +80,7 @@ type Rules struct {
 	scrolls                 map[scrollKey]scrollParam
 	npc                     npcCatalog
 	hold, capture           [len(kindNames)]int64
+	vipMarchSpeedBP         []int
 }
 
 type sandConfig struct {
@@ -266,6 +267,30 @@ func LoadRules(dir string) (*Rules, error) {
 	}
 	if err := r.loadBattleRefs(dir); err != nil {
 		return nil, err
+	}
+	var commercial struct {
+		Levels []struct {
+			VIP     int
+			Unlocks struct {
+				MarchSpeedBP int `json:"sandtable_speed_bonus_bp"`
+			}
+		} `json:"vip_levels"`
+	}
+	if err := readJSON(dir, "vip_commercial", &commercial); err != nil {
+		return nil, err
+	}
+	if len(commercial.Levels) == 0 {
+		return nil, fmt.Errorf("missing sandtable VIP tiers")
+	}
+	r.vipMarchSpeedBP = make([]int, len(commercial.Levels))
+	var bonus int
+	for i, tier := range commercial.Levels {
+		speed := tier.Unlocks.MarchSpeedBP
+		if tier.VIP != i || speed < 0 || speed > 10000 {
+			return nil, fmt.Errorf("invalid sandtable march speed at VIP%d", i)
+		}
+		bonus = max(bonus, speed)
+		r.vipMarchSpeedBP[i] = bonus
 	}
 	return r, nil
 }

@@ -6,6 +6,7 @@
     "Sanguo.Config",
     "Sanguo.Network",
     "Sanguo.BattlePlayer",
+    "Sanguo.Pve",
     "Sanguo.SandboxShared"
   ],
   "noEngineReferences": true

@@ -33,6 +33,12 @@ namespace Sanguo.Domains.Mail
 
         [JsonProperty("ranked")]
         public bool Ranked { get; private set; }
+
+        [JsonProperty("category")]
+        public string Category { get; private set; }
+
+        [JsonProperty("expires_at")]
+        public DateTimeOffset? ExpiresAt { get; private set; }
     }
 
     [JsonObject(MemberSerialization.OptIn)]

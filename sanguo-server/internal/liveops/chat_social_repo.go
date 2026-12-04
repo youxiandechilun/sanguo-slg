@@ -19,6 +19,11 @@ func (r *ChatMySQLRepo) relation(ctx context.Context, server int64, pair chatPai
 	return out, err
 }
 
+func (r *ChatMySQLRepo) AcceptedFriend(ctx context.Context, role model.Role, other int64) (bool, error) {
+	relation, err := r.relation(ctx, role.ServerID, makeChatPair(role.RoleID, other))
+	return relation.Friend && relation.Blocks == 0, err
+}
+
 func (r *ChatMySQLRepo) saveRelation(ctx context.Context, server int64, value chatRelation) error {
 	if value.ID == 0 {
 		id, err := r.ids.Next()

@@ -4,11 +4,13 @@ using Newtonsoft.Json;
 using Sanguo.BattlePlayer;
 using Sanguo.Domains.SandboxShared;
 using Sanguo.Network;
+using Sanguo.Pve;
 
 namespace Sanguo.Domains.Imperial
 {
     public sealed class ImperialReply<T>
     {
+        [JsonProperty("presentation")] public BattlePresentation Presentation { get; private set; }
         [JsonProperty("data")] public T Data { get; private set; }
         [JsonProperty("replay")] public BattleReplay Replay { get; private set; }
     }
@@ -27,6 +29,7 @@ namespace Sanguo.Domains.Imperial
 
     public sealed class LegionMember : PublicRole
     {
+        [JsonProperty("nickname")] public string Nickname { get; private set; }
         [JsonProperty("office")] public int Office { get; private set; }
         [JsonProperty("level")] public int Level { get; private set; }
         [JsonProperty("power")] public long Power { get; private set; }
@@ -47,8 +50,39 @@ namespace Sanguo.Domains.Imperial
         [JsonProperty("members", NullValueHandling = NullValueHandling.Ignore)]
         public ReadOnlyCollection<LegionMember> Members { get; private set; } = EmptyList<LegionMember>.Value;
         [JsonProperty("info")] public LegionInfo Info { get; private set; }
+        [JsonProperty("self")] public LegionSelf Self { get; private set; }
+        [JsonProperty("daily")] public LegionDailyStatus Daily { get; private set; }
 
         [JsonIgnore] public long LegionId => Legion?.Id ?? EmptyLegionId;
+    }
+
+    public sealed class LegionSelf
+    {
+        [JsonProperty("office")] public int Office { get; private set; }
+        [JsonProperty("application_legion_id"), JsonConverter(typeof(Int64StringConverter))]
+        public long ApplicationLegionId { get; private set; }
+        [JsonProperty("join_after")] public long JoinAfter { get; private set; }
+
+        [JsonIgnore] public bool CanReviewApplications => Office >= 2;
+    }
+
+    public sealed class LegionApplicant
+    {
+        [JsonProperty("server_id")] public long ServerId { get; private set; }
+        [JsonProperty("origin_server_id")] public long OriginServerId { get; private set; }
+        [JsonProperty("role_id"), JsonConverter(typeof(Int64StringConverter))]
+        public long RoleId { get; private set; }
+        [JsonProperty("nickname")] public string Nickname { get; private set; }
+        [JsonProperty("level")] public int Level { get; private set; }
+        [JsonProperty("power")] public long Power { get; private set; }
+    }
+
+    public sealed class LegionApplicationsPage
+    {
+        [JsonProperty("applications", NullValueHandling = NullValueHandling.Ignore)]
+        public ReadOnlyCollection<LegionApplicant> Applications { get; private set; } = EmptyList<LegionApplicant>.Value;
+        [JsonProperty("next_after_id"), JsonConverter(typeof(Int64StringConverter))]
+        public long NextAfterId { get; private set; }
     }
 
     public sealed class JoinApplication

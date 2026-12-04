@@ -182,6 +182,9 @@ func (s *Service) finishChallenge(ctx context.Context, role model.Role, cmd Comm
 			event := model.GameEvent{ID: model.EventKey("sheji.attack", cmd.RequestID), At: now, Progress: []model.ProgressFact{{Metric: "city_attack", Amount: 1}}}
 			var facts [4]model.ActivityFact
 			event.Activities = attempt.replay.AppendActivityFacts(facts[:0], "sheji", 0, attempt.target.Owner.RoleID > 0, 0)
+			if out.Outcome == "win" {
+				event.Analytics.OccupiedCity = target.ID
+			}
 			if out.Outcome == "win" && target.Tier == "mythic" {
 				event.Notice = &model.GameNotice{Kind: "city_mythic_taken", Subject: fmt.Sprintf("city:%d", target.ID), Text: "神话城易主", Entry: "sheji"}
 			}

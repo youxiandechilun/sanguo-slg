@@ -24,6 +24,7 @@ type Service struct {
 	stratagems   StratagemReader
 	captureCache captureCache
 	events       model.EventRecorder
+	rankChanged  func(context.Context, model.Role) error
 }
 
 func NewService(repo Repository, rules *Rules, baker func() (string, *growth.Baker), ids IDGenerator, stratagems StratagemReader) *Service {
@@ -32,6 +33,11 @@ func NewService(repo Repository, rules *Rules, baker func() (string, *growth.Bak
 
 func (s *Service) WithGameEvents(recorder model.EventRecorder) *Service {
 	s.events = recorder
+	return s
+}
+
+func (s *Service) WithRankProjection(changed func(context.Context, model.Role) error) *Service {
+	s.rankChanged = changed
 	return s
 }
 
@@ -126,6 +132,11 @@ func (s *Service) Save(ctx context.Context, role model.Role, request SaveRequest
 		if err := s.repo.PutPreset(tx, role, Preset{Mode: request.Mode, Version: version, Draft: request.Draft}); err != nil {
 			return WriteResult{}, err
 		}
+		if s.rankChanged != nil {
+			if err := s.rankChanged(tx, role); err != nil {
+				return WriteResult{}, err
+			}
+		}
 		if s.events != nil {
 			if err := s.events.RecordGameEvent(tx, role, model.GameEvent{
 				ID: model.EventKey("formation.save", request.RequestID), At: clock.Now(), MeasureFormation: true,
@@ -218,7 +229,13 @@ func (s *Service) MarkGrowthDirty(ctx context.Context, role model.Role) error {
 		if err != nil {
 			return err
 		}
-		return s.repo.MarkGrowthDirty(tx, role, revision)
+		if err := s.repo.MarkGrowthDirty(tx, role, revision); err != nil {
+			return err
+		}
+		if s.rankChanged != nil {
+			return s.rankChanged(tx, role)
+		}
+		return nil
 	})
 }
 

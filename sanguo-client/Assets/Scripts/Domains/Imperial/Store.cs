@@ -13,6 +13,11 @@ namespace Sanguo.Domains.Imperial
         public ReadOnlyCollection<LegionMember> Members { get; internal set; } = EmptyList<LegionMember>.Value;
         public LegionInfo Info { get; internal set; }
         public JoinApplication Application { get; internal set; }
+        public LegionSelf Self { get; internal set; }
+        public LegionDailyStatus Daily { get; internal set; }
+        public bool RequiresDailyRefresh { get; internal set; }
+        public LegionApplicationsPage ApplicationPage { get; internal set; }
+        public long PendingApplicationLegionId => Application?.Application ?? Self?.ApplicationLegionId ?? 0;
         public ImperialEvent Event { get; internal set; }
         public WarRegistration Registration { get; internal set; }
         public ReadOnlyDictionary<long, string> Camps { get; internal set; } = EmptyMap<long, string>.Value;
@@ -45,27 +50,62 @@ namespace Sanguo.Domains.Imperial
 
         internal void Clear() => Replace(new ImperialSnapshot());
 
-        internal void RemoveLegion() => Replace(new ImperialSnapshot { Directory = Snapshot.Directory });
+        internal void RemoveLegion() => Replace(new ImperialSnapshot
+        {
+            Directory = Snapshot.Directory,
+            RequiresDailyRefresh = true
+        });
 
         internal void ApplyStatus(LegionStatus status)
         {
-            if (status.LegionId == 0)
-                RemoveLegion();
-            else
-                Update(next =>
-                {
-                    next.Legion = status.Legion;
-                    next.Members = status.Members;
-                    next.Info = status.Info;
-                    next.Application = null;
-                });
+            var sameLegion = status.LegionId > 0 && Snapshot.Legion?.Id == status.LegionId;
+            var next = sameLegion ? Snapshot.Copy() : new ImperialSnapshot { Directory = Snapshot.Directory };
+            if (next.Daily != null && status.Daily != null && next.Daily.Day != status.Daily.Day)
+            {
+                next.Boss = null;
+                next.BossReplay = null;
+                next.LastRewards = EmptyList<AssetDelta>.Value;
+            }
+
+            next.Legion = status.Legion;
+            next.Members = status.Members;
+            next.Info = status.Info;
+            next.Application = null;
+            next.Self = status.Self;
+            next.Daily = status.Daily;
+            next.RequiresDailyRefresh = false;
+            if (status.Self?.CanReviewApplications != true)
+                next.ApplicationPage = null;
+            if (status.Daily != null)
+            {
+                next.CheckInProgress = status.Daily.CheckIn?.Progress ?? 0;
+                next.Research = status.Daily.Research?.Branches ?? EmptyMap<string, ResearchResult>.Value;
+            }
+            Replace(next);
         }
 
-        internal void ApplyLegion(Legion legion) => Update(next =>
+        internal void ApplyLegion(Legion legion)
         {
-            next.Legion = legion;
-            next.Application = null;
-        });
+            if (Snapshot.Legion?.Id != legion.Id)
+            {
+                Replace(new ImperialSnapshot
+                {
+                    Directory = Snapshot.Directory,
+                    Legion = legion,
+                    RequiresDailyRefresh = true
+                });
+                return;
+            }
+
+            Update(next =>
+            {
+                if (next.Legion.LeaderId != legion.LeaderId)
+                    next.Self = null;
+                next.Legion = legion;
+                next.Application = null;
+                next.ApplicationPage = null;
+            });
+        }
 
         internal void SetApplication(LegionApplyResult result)
         {
@@ -132,6 +172,7 @@ namespace Sanguo.Domains.Imperial
         {
             var branches = new Dictionary<string, ResearchResult>(next.Research) { [branch] = value };
             next.Research = new ReadOnlyDictionary<string, ResearchResult>(branches);
+            next.RequiresDailyRefresh = true;
         });
 
         private void Replace(ImperialSnapshot snapshot)

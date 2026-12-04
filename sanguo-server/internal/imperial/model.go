@@ -43,8 +43,9 @@ type Command struct {
 }
 
 type Result struct {
-	Data   json.RawMessage      `json:"data,omitempty"`
-	Replay *battle.BattleReplay `json:"replay,omitempty"`
+	Data         json.RawMessage      `json:"data,omitempty"`
+	Replay       *battle.BattleReplay `json:"replay,omitempty"`
+	Presentation *battle.Presentation `json:"presentation,omitempty"`
 }
 
 func resultData[T any](value T) (Result, error) {
@@ -63,11 +64,21 @@ type Legion struct {
 
 type Member struct {
 	model.Role
+	Nickname     string    `json:"nickname,omitempty"`
 	Office       int       `json:"office"`
 	AccountLevel int       `json:"level"`
 	Power        int64     `json:"power"`
 	Joined       time.Time `json:"joined"`
 	Active       time.Time `json:"last_login_at"`
+}
+
+type LegionApplication struct {
+	ServerID       int64  `json:"server_id"`
+	OriginServerID int64  `json:"origin_server_id"`
+	RoleID         int64  `json:"role_id,string"`
+	Nickname       string `json:"nickname"`
+	Level          int    `json:"level"`
+	Power          int64  `json:"power"`
 }
 
 type AccountProgress interface {
@@ -84,6 +95,8 @@ type Ledger interface {
 type Mailbox interface {
 	Enqueue(context.Context, model.Role, string, string, []inventory.Delta) error
 	EnqueueRanked(context.Context, model.Role, string, string, []inventory.Delta) error
+	EnqueuePurchase(context.Context, model.Role, string, string, []inventory.Delta) error
+	EnqueueSocial(context.Context, model.Role, string, string, []inventory.Delta) error
 }
 type IDGenerator interface{ Next() (int64, error) }
 
@@ -97,9 +110,14 @@ type Repository interface {
 	Drop(context.Context, int64, int64, string) error
 	Receipt(context.Context, model.Role, string) ([32]byte, Result, bool, error)
 	SaveReceipt(context.Context, model.Role, string, [32]byte, Result) error
+	SaveBattleReport(context.Context, string, BattleReport) error
+	RecentBattleReports(context.Context, model.Role, time.Time, int) ([]BattleReportSummary, error)
+	RecentBattleReport(context.Context, model.Role, int64, time.Time, int) (BattleReport, error)
 	Legion(context.Context, int64, int64) (Legion, error)
 	Legions(context.Context, int64, int64, int) ([]Legion, error)
 	Members(context.Context, Legion, int) ([]Member, error)
+	Applications(ctx context.Context, legion Legion, officerRoleID, after int64, limit int) ([]LegionApplication, error)
+	PendingApplicationCount(ctx context.Context, server, legion, officer int64) (int, error)
 	CreateLegion(context.Context, Legion) error
 	UpdateLegion(context.Context, Legion) error
 	AddMember(context.Context, Legion, model.Role, int, time.Time) error

@@ -26,6 +26,7 @@ namespace Sanguo.Pve
 
         [JsonProperty("data")] public T Data { get; private set; }
         [JsonProperty("replay")] public BattleReplay Replay { get; private set; }
+        [JsonProperty("presentation")] public BattlePresentation Presentation { get; private set; }
 
         [JsonProperty("rewards")]
         public IReadOnlyList<AssetAmount> Rewards
@@ -35,6 +36,57 @@ namespace Sanguo.Pve
         }
 
         internal void NormalizeData(Func<T, T> normalize) => Data = normalize(Data);
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
+    public sealed class BattlePresentation
+    {
+        private IReadOnlyList<BattlePresentationUnit> _initialUnits = Array.Empty<BattlePresentationUnit>();
+
+        [JsonProperty("scene_type")] public string SceneType { get; private set; }
+        [JsonProperty("terrain")] public string Terrain { get; private set; }
+        [JsonProperty("config_version")] public string ConfigVersion { get; private set; }
+
+        [JsonProperty("initial_units")]
+        public IReadOnlyList<BattlePresentationUnit> InitialUnits
+        {
+            get => _initialUnits;
+            private set => _initialUnits = DomainCollections.FreezeList(value);
+        }
+
+        public IReadOnlyList<BattleInitialUnit> CreateInitialUnits(BattleReplay replay = null)
+        {
+            var units = new BattleInitialUnit[_initialUnits.Count];
+            for (var i = 0; i < units.Length; i++)
+            {
+                var source = _initialUnits[i];
+                int side = source.Side;
+                // Early special-PVE reports serialized a defender's default side in this presentation.
+                if (replay != null)
+                {
+                    foreach (var final in replay.FinalUnits)
+                    {
+                        if (final == null || final.UnitId != source.UnitId) continue;
+                        side = final.Side;
+                        break;
+                    }
+                }
+                units[i] = new BattleInitialUnit(source.UnitId, side, source.Row, source.Column);
+            }
+            return units;
+        }
+    }
+
+    [JsonObject(MemberSerialization.OptIn)]
+    public sealed class BattlePresentationUnit
+    {
+        [JsonProperty("unit_id")] public string UnitId { get; private set; }
+        [JsonProperty("general_id")] public int GeneralId { get; private set; }
+        [JsonProperty("name")] public string Name { get; private set; }
+        [JsonProperty("side")] public int Side { get; private set; }
+        [JsonProperty("row")] public int Row { get; private set; }
+        [JsonProperty("col")] public int Column { get; private set; }
+        [JsonProperty("troop")] public string Troop { get; private set; }
     }
 
     [JsonObject(MemberSerialization.OptIn)]

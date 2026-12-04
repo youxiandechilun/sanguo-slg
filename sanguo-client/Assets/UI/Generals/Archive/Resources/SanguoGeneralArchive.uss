@@ -1,0 +1,266 @@
+.general-archive-entry {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    height: 28px;
+    padding: 0 12px;
+    background-color: #4a3520;
+    border-width: 1px;
+    border-color: #9e7845;
+    border-radius: 3px;
+    color: #f0dfbe;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.general-archive-entry:hover {
+    background-color: #5e4429;
+    border-color: #c79c5e;
+}
+
+.general-archive-entry:active {
+    background-color: #3a2918;
+}
+
+#generalArchiveRoot {
+    flex-grow: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 10px 8px 10px;
+    background-color: #1c1611;
+    color: #e9dac2;
+    font-size: 13px;
+}
+
+#generalArchiveRoot .archive-stats {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+#generalArchiveRoot .archive-stat-item {
+    margin-right: 16px;
+    color: #bca88b;
+    font-size: 12px;
+}
+
+#generalArchiveRoot .archive-stat-owned {
+    color: #d6b174;
+}
+
+#generalArchiveRoot .archive-toolbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+#generalArchiveRoot .archive-search {
+    flex-grow: 1;
+    min-width: 120px;
+    margin: 0 6px 0 0;
+}
+
+#generalArchiveRoot .archive-filter {
+    width: 108px;
+    flex-shrink: 0;
+    margin: 0 0 0 6px;
+}
+
+#generalArchiveRoot .unity-base-field__input {
+    height: 28px;
+    min-height: 28px;
+    padding: 2px 8px;
+    background-color: #261e17;
+    border-width: 1px;
+    border-color: #614930;
+    border-radius: 2px;
+    color: #efe2cb;
+    font-size: 12px;
+}
+
+#generalArchiveRoot .archive-content {
+    flex-grow: 1;
+    flex-direction: row;
+    min-width: 0;
+    min-height: 0;
+}
+
+#generalArchiveRoot .archive-list-pane {
+    width: 44%;
+    min-width: 220px;
+    max-width: 420px;
+    min-height: 0;
+    margin-right: 10px;
+    background-color: #231c15;
+    border-width: 1px;
+    border-color: #543f2a;
+    border-radius: 3px;
+}
+
+#generalArchiveRoot .archive-list {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+#generalArchiveRoot .unity-collection-view__item {
+    border-bottom-width: 1px;
+    border-bottom-color: #2f251c;
+    background-color: transparent;
+}
+
+#generalArchiveRoot .unity-collection-view__item:hover {
+    background-color: #32261b;
+}
+
+#generalArchiveRoot .unity-collection-view__item--selected {
+    background-color: #4b3722;
+}
+
+#generalArchiveRoot .archive-row {
+    flex-direction: row;
+    align-items: stretch;
+    height: 44px;
+    padding: 0 10px;
+}
+
+#generalArchiveRoot .archive-row-name {
+    flex-grow: 1;
+    flex-basis: 0px;
+    min-width: 0px;
+    color: #f0e3cc;
+    font-size: 13px;
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#generalArchiveRoot .archive-row-id {
+    width: 68px;
+    flex-shrink: 0;
+    color: #9e8a70;
+    font-size: 11px;
+    -unity-text-align: middle-right;
+}
+
+#generalArchiveRoot .archive-row-owned {
+    width: 52px;
+    flex-shrink: 0;
+    margin-left: 8px;
+    font-size: 12px;
+    -unity-text-align: middle-right;
+}
+
+#generalArchiveRoot .archive-empty {
+    flex-grow: 1;
+    color: #99856c;
+    font-size: 13px;
+    -unity-text-align: middle-center;
+}
+
+#generalArchiveRoot .archive-detail-pane {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 14px;
+    background-color: #261e17;
+    border-width: 1px;
+    border-color: #543f2a;
+    border-radius: 3px;
+}
+
+#generalArchiveRoot .archive-detail {
+    flex-grow: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#generalArchiveRoot .archive-detail-head {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: #463523;
+    flex-shrink: 0;
+}
+
+#generalArchiveRoot #generalArchiveDetailAvatar {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    margin-right: 12px;
+    background-color: #19140f;
+    border-width: 1px;
+    border-color: #8f6b3e;
+    border-radius: 2px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_hero_avatar_placeholder.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+#generalArchiveRoot .archive-detail-meta {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+#generalArchiveRoot .archive-detail-name {
+    color: #f4e6cc;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+#generalArchiveRoot .archive-detail-subrow {
+    flex-direction: row;
+    align-items: center;
+}
+
+#generalArchiveRoot .archive-detail-id {
+    color: #a69176;
+    font-size: 12px;
+    margin-right: 12px;
+}
+
+#generalArchiveRoot .archive-detail-owned {
+    font-size: 12px;
+}
+
+#generalArchiveRoot .is-owned {
+    color: #d6b174;
+}
+
+#generalArchiveRoot .is-unowned {
+    color: #8f7e6a;
+}
+
+#generalArchiveRoot .archive-detail-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+#generalArchiveRoot .archive-field {
+    width: 50%;
+    padding: 5px 10px 5px 0;
+    flex-direction: column;
+}
+
+#generalArchiveRoot .archive-field-wide {
+    width: 100%;
+    padding-right: 0;
+}
+
+#generalArchiveRoot .archive-field-key {
+    color: #9e8a70;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+#generalArchiveRoot .archive-field-val {
+    color: #efe1c8;
+    font-size: 13px;
+    white-space: normal;
+}

@@ -76,7 +76,11 @@ func registerDungeons(cfg *config.Config, store *gamedata.Store, db *sql.DB, ids
 	if err != nil {
 		return nil, nil, err
 	}
-	dungeons.WithGameEvents(events)
+	reportSettings, err := pve.LoadReportSettings(cfg.ConfigDir)
+	if err != nil {
+		return nil, nil, err
+	}
+	dungeons.WithGameEvents(events).WithReports(repo, reportSettings)
 	if err := tasks.RegisterRedPointSource("dungeon_attempts", 0, dungeons.DailyAttempts); err != nil {
 		return nil, nil, err
 	}
@@ -84,10 +88,27 @@ func registerDungeons(cfg *config.Config, store *gamedata.Store, db *sql.DB, ids
 	if err != nil {
 		return nil, nil, err
 	}
+	relations := liveops.NewChatMySQLRepo(db, ids)
+	publicRoles := formation.NewMySQLRepo(db)
 	arenaService := arena.NewService(arenaRules, arena.NewMySQLRepo(db, ids), teams, accounts, assets, mailbox, func() (string, *battle.RuleSet) {
 		tables := store.Battle()
 		return tables.Version, tables.Rules
-	}, clock.Now).WithGameEvents(events)
+	}, clock.Now).WithGameEvents(events).
+		WithFriendMirror(func(ctx context.Context, actor model.Role, target int64) (model.Role, error) {
+			friend, err := relations.AcceptedFriend(ctx, actor, target)
+			if err != nil {
+				return model.Role{}, err
+			}
+			if !friend {
+				return model.Role{}, arena.ErrSparForbidden
+			}
+			peer, err := publicRoles.RoleOnServer(ctx, actor.ServerID, target)
+			if errors.Is(err, formation.ErrNotFound) {
+				return model.Role{}, arena.ErrSparForbidden
+			}
+			return peer, err
+		}).
+		WithReportWindow(time.Duration(reportSettings.RetentionDays)*24*time.Hour, reportSettings.Limit)
 	serverID := int64(cfg.ServerID)
 	routes := []game.RoleRoutes{pve.NewHandler(dungeons), arena.NewHandler(arenaService)}
 	weekly := weeklySnapshotJob(accountRepo, bagua, serverID)

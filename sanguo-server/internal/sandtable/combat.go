@@ -70,7 +70,7 @@ func (s *Service) banditBattle(ctx context.Context, state *ShardState, att uint8
 		before := p.Grain
 		p.Grain = min(s.rules.config.Movement.Cap, p.Grain+profile.Grain)
 		report.Grain = p.Grain - before
-		report.Score = s.rules.addScore(state, att, profile.Score, min(at, state.End-1))
+		report.Score = s.rules.addScore(state, att, profile.Score, min(at, state.End-1), "bandit_defeat")
 		day := dayKey(time.Unix(at, 0))
 		if p.BanditDay != day {
 			p.BanditDay, p.RewardedBandits = day, 0
@@ -161,8 +161,9 @@ func (s *Service) fight(ctx context.Context, state *ShardState, att uint8, a *Ar
 		return Report{}, ErrLocked
 	}
 	seed := int64(seasonalRand(state.Server, state.Week, state.Number, state.Sequence).Uint64())
-	replay := battle.SimulateWithScenario(battle.BattleRequest{Seed: seed, SceneType: "sandtable", Terrain: terrain, Weather: weather,
-		AmbushSide: ambush, SupplyCutSide: cut, Attackers: attackers, Defenders: defenders}, tables.Rules,
+	request := battle.BattleRequest{Seed: seed, SceneType: "sandtable", Terrain: terrain, Weather: weather,
+		AmbushSide: ambush, SupplyCutSide: cut, Attackers: attackers, Defenders: defenders}
+	replay := battle.SimulateWithScenario(request, tables.Rules,
 		battle.Scenario{SupplyCutBoth: a.CutUntil > at && d.CutUntil > at, FreshAmbush: ambush != nil,
 			BanditEncounter: bandit != 0, SupplyNode: kind == Supply, Forest: kind == Forest})
 	if err := ctx.Err(); err != nil {
@@ -173,7 +174,8 @@ func (s *Service) fight(ctx context.Context, state *ShardState, att uint8, a *Ar
 	}
 	carry(a, replay, 0)
 	carry(d, replay, 1)
-	return Report{At: at, Node: node, Attacker: att, Defender: def, Bandit: bandit, Replay: replay}, ctx.Err()
+	return Report{At: at, Node: node, Attacker: att, Defender: def, Bandit: bandit,
+		Replay: replay, Presentation: request.Presentation(tables.Version)}, ctx.Err()
 }
 
 func (s *Service) recordBattleActivities(ctx context.Context, state *ShardState, att, def uint8, at int64,
@@ -275,8 +277,10 @@ func (s *Service) defeatScore(state *ShardState, winner, victim uint8, at int64)
 	}
 	p.Defeats[victim-1]++
 	amount := cfg.Human
+	reason := "player_defeat"
 	if state.Seats[victim-1].AI != 0 {
 		amount = cfg.AI
+		reason = "ai_defeat"
 	}
-	return s.rules.addScore(state, winner, amount, min(at, state.End-1))
+	return s.rules.addScore(state, winner, amount, min(at, state.End-1), reason)
 }

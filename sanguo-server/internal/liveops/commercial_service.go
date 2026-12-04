@@ -16,16 +16,19 @@ import (
 )
 
 type Commercial struct {
-	rules       *CommercialRules
-	repo        CommercialRepository
-	accounts    CommercialAccounts
-	assets      CommercialLedger
-	roster      CommercialRoster
-	mail        CommercialMail
-	paymentKey  []byte
-	now         func() time.Time
-	events      model.EventRecorder
-	passChanged func(context.Context, model.Role)
+	rules             *CommercialRules
+	repo              CommercialRepository
+	accounts          CommercialAccounts
+	assets            CommercialLedger
+	roster            CommercialRoster
+	mail              CommercialMail
+	paymentKey        []byte
+	now               func() time.Time
+	events            model.EventRecorder
+	passChanged       func(context.Context, model.Role)
+	rankTitles        openingTitleWriter
+	rankTitleEvidence openingTitleEvidence
+	rankAnalytics     rechargeRankAnalytics
 }
 
 func NewCommercial(rules *CommercialRules, repo CommercialRepository, accounts CommercialAccounts, assets CommercialLedger, roster CommercialRoster,
@@ -35,6 +38,15 @@ func NewCommercial(rules *CommercialRules, repo CommercialRepository, accounts C
 
 func (s *Commercial) WithGameEvents(recorder model.EventRecorder) *Commercial {
 	s.events = recorder
+	return s
+}
+
+type rechargeRankAnalytics interface {
+	RecordRechargeRank(context.Context, model.Role, string, time.Time, model.RechargeRankFact) error
+}
+
+func (s *Commercial) WithRechargeRankAnalytics(analytics rechargeRankAnalytics) *Commercial {
+	s.rankAnalytics = analytics
 	return s
 }
 
@@ -134,11 +146,7 @@ func (s *Commercial) status(ctx context.Context, p account.State, now time.Time)
 	if err != nil {
 		return CommercialResult{}, err
 	}
-	period, err := purchasePeriod("season", p.OpenedAt, now, s.rules.spec.Pass.Days)
-	if err != nil {
-		return CommercialResult{}, err
-	}
-	pass, err := s.repo.Buckets(ctx, p.Role, period)
+	_, pass, err := s.paidPassState(ctx, p, now)
 	if err != nil {
 		return CommercialResult{}, err
 	}
@@ -146,12 +154,20 @@ func (s *Commercial) status(ctx context.Context, p account.State, now time.Time)
 	if err != nil {
 		return CommercialResult{}, err
 	}
+	silver := s.cardWindows(cards, "silver_card")
+	supreme := s.cardWindows(cards, "supreme_card")
+	claims, err := s.claimStatus(ctx, p, meta, pass, silver, supreme, now)
+	if err != nil {
+		return CommercialResult{}, err
+	}
 	return commercialResult(struct {
 		NetPaidFen      int64            `json:"net_paid_fen"`
 		VIP             commercialVIP    `json:"vip"`
 		Pass            map[string]int64 `json:"pass"`
+		PassLevel       int64            `json:"pass_level"`
+		Claims          []claimStatus    `json:"claims"`
 		Silver, Supreme []MonthlyWindow
-	}{meta.PaidFen, s.rules.perks(p.VIP), pass, s.cardWindows(cards, "silver_card"), s.cardWindows(cards, "supreme_card")})
+	}{meta.PaidFen, s.rules.perks(p.VIP), pass, pass["experience"] / s.rules.spec.Pass.ExpLevel, claims, silver, supreme})
 }
 
 func (s *Commercial) issue(ctx context.Context, role model.Role, key, reason string, grants []inventory.Delta) error {
@@ -176,7 +192,9 @@ func (s *Commercial) issue(ctx context.Context, role model.Role, key, reason str
 	return s.assets.ApplyWithReason(ctx, role, key, "commercial."+reason, stacks)
 }
 
-func (s *Commercial) queue(ctx context.Context, role model.Role, key, subject string, grants []inventory.Delta, ranked bool) error {
+func (s *Commercial) queue(ctx context.Context, role model.Role, key, subject string, grants []inventory.Delta,
+	deliver func(context.Context, model.Role, string, string, []inventory.Delta) error,
+) error {
 	var stacks []inventory.Delta
 	for i, row := range grants {
 		item := s.rules.items[row.Asset]
@@ -189,10 +207,7 @@ func (s *Commercial) queue(ctx context.Context, role model.Role, key, subject st
 			stacks = append(stacks, row)
 		}
 	}
-	if ranked {
-		return s.mail.EnqueueRanked(ctx, role, key, subject, stacks)
-	}
-	return s.mail.Enqueue(ctx, role, key, subject, stacks)
+	return deliver(ctx, role, key, subject, stacks)
 }
 
 func (s *Commercial) oneClaim(ctx context.Context, role model.Role, period, key string) (string, error) {

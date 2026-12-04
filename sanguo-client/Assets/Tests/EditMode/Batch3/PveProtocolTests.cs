@@ -10,6 +10,23 @@ namespace Sanguo.Tests.Batch3
 {
     public sealed class PveProtocolTests
     {
+        [Test]
+        public async Task LegacySpecialPvePresentationUsesAuthoritativeBattleSide()
+        {
+            var transport = new Batch3Transport();
+            transport.Queue(@"{""data"":{""attempts_used"":1},
+                ""presentation"":{""scene_type"":""demon_boss"",""initial_units"":[
+                    {""unit_id"":""boss"",""side"":0,""row"":1,""col"":2}]},
+                ""replay"":{""tick_rate_hz"":10,""total_ticks"":600,""final_units"":[
+                    {""unit_id"":""boss"",""side"":1}]} }");
+            var result = await NewService(transport).ExecuteAsync(PveCommands.DemonChallenge("legacy-presentation"));
+            var initial = result.Presentation.CreateInitialUnits(result.Replay)[0];
+            Assert.That(initial.Side, Is.EqualTo(1));
+            Assert.That(initial.Row, Is.EqualTo(1));
+            Assert.That(initial.Column, Is.EqualTo(2));
+            Assert.That(result.Presentation.InitialUnits[0].Side, Is.Zero);
+        }
+
         [TestCaseSource(nameof(AllPveCommands))]
         public async Task SendsOnlyActionFields(Func<PveService, Task> run, string request, string data)
         {

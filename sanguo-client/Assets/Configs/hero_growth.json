@@ -1,5 +1,5 @@
 {
-  "version": "3.6",
+  "version": "3.7",
   "identity": {
     "key": "(owner_id,general_id)",
     "base_table": "generals.json",
@@ -1282,10 +1282,10 @@
       "red",
       "gold"
     ],
-    "generic_cap": 15,
+    "generic_cap": 360,
     "exclusive_caps": {
-      "red": 15,
-      "gold": 30
+      "red": 360,
+      "gold": 360
     },
     "generic_shapes": [
       {
@@ -1336,6 +1336,7 @@
     "rank_costs": [
       {
         "rank": 1,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1345,15 +1346,47 @@
       },
       {
         "rank": 2,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 20
+            "quantity": 14
           }
         ]
       },
       {
         "rank": 3,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1362,38 +1395,98 @@
         ]
       },
       {
-        "rank": 4,
+        "rank": 7,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 40
+            "quantity": 34
           }
         ]
       },
       {
-        "rank": 5,
+        "rank": 8,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 46
+          }
+        ]
+      },
+      {
+        "rank": 11,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
             "quantity": 50
-          },
-          {
-            "item_id": "weapon_soul",
-            "quantity": 25
           }
         ]
       },
       {
-        "rank": 6,
+        "rank": 12,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 60
+            "quantity": 54
           }
         ]
       },
       {
-        "rank": 7,
+        "rank": 13,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 58
+          }
+        ]
+      },
+      {
+        "rank": 14,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 62
+          }
+        ]
+      },
+      {
+        "rank": 15,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 66
+          }
+        ]
+      },
+      {
+        "rank": 16,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1402,16 +1495,48 @@
         ]
       },
       {
-        "rank": 8,
+        "rank": 17,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 80
+            "quantity": 74
           }
         ]
       },
       {
-        "rank": 9,
+        "rank": 18,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 78
+          }
+        ]
+      },
+      {
+        "rank": 19,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 82
+          }
+        ]
+      },
+      {
+        "rank": 20,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 86
+          }
+        ]
+      },
+      {
+        "rank": 21,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1420,20 +1545,48 @@
         ]
       },
       {
-        "rank": 10,
+        "rank": 22,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 100
-          },
-          {
-            "item_id": "weapon_soul",
-            "quantity": 50
+            "quantity": 94
           }
         ]
       },
       {
-        "rank": 11,
+        "rank": 23,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 98
+          }
+        ]
+      },
+      {
+        "rank": 24,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 102
+          }
+        ]
+      },
+      {
+        "rank": 25,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 106
+          }
+        ]
+      },
+      {
+        "rank": 26,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1442,16 +1595,48 @@
         ]
       },
       {
-        "rank": 12,
+        "rank": 27,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 120
+            "quantity": 114
           }
         ]
       },
       {
-        "rank": 13,
+        "rank": 28,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 118
+          }
+        ]
+      },
+      {
+        "rank": 29,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 122
+          }
+        ]
+      },
+      {
+        "rank": 30,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 126
+          }
+        ]
+      },
+      {
+        "rank": 31,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1460,38 +1645,98 @@
         ]
       },
       {
-        "rank": 14,
+        "rank": 32,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 140
+            "quantity": 134
           }
         ]
       },
       {
-        "rank": 15,
+        "rank": 33,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 138
+          }
+        ]
+      },
+      {
+        "rank": 34,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 142
+          }
+        ]
+      },
+      {
+        "rank": 35,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 146
+          }
+        ]
+      },
+      {
+        "rank": 36,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
             "quantity": 150
-          },
-          {
-            "item_id": "weapon_soul",
-            "quantity": 75
           }
         ]
       },
       {
-        "rank": 16,
+        "rank": 37,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 160
+            "quantity": 154
           }
         ]
       },
       {
-        "rank": 17,
+        "rank": 38,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 158
+          }
+        ]
+      },
+      {
+        "rank": 39,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 162
+          }
+        ]
+      },
+      {
+        "rank": 40,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 166
+          }
+        ]
+      },
+      {
+        "rank": 41,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1500,16 +1745,48 @@
         ]
       },
       {
-        "rank": 18,
+        "rank": 42,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 180
+            "quantity": 174
           }
         ]
       },
       {
-        "rank": 19,
+        "rank": 43,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 178
+          }
+        ]
+      },
+      {
+        "rank": 44,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 182
+          }
+        ]
+      },
+      {
+        "rank": 45,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 186
+          }
+        ]
+      },
+      {
+        "rank": 46,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1518,20 +1795,48 @@
         ]
       },
       {
-        "rank": 20,
+        "rank": 47,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 200
-          },
-          {
-            "item_id": "weapon_soul",
-            "quantity": 100
+            "quantity": 194
           }
         ]
       },
       {
-        "rank": 21,
+        "rank": 48,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 198
+          }
+        ]
+      },
+      {
+        "rank": 49,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 202
+          }
+        ]
+      },
+      {
+        "rank": 50,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 206
+          }
+        ]
+      },
+      {
+        "rank": 51,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1540,16 +1845,48 @@
         ]
       },
       {
-        "rank": 22,
+        "rank": 52,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 220
+            "quantity": 214
           }
         ]
       },
       {
-        "rank": 23,
+        "rank": 53,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 218
+          }
+        ]
+      },
+      {
+        "rank": 54,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 222
+          }
+        ]
+      },
+      {
+        "rank": 55,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 226
+          }
+        ]
+      },
+      {
+        "rank": 56,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1558,38 +1895,98 @@
         ]
       },
       {
-        "rank": 24,
+        "rank": 57,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 240
+            "quantity": 234
           }
         ]
       },
       {
-        "rank": 25,
+        "rank": 58,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 238
+          }
+        ]
+      },
+      {
+        "rank": 59,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 242
+          }
+        ]
+      },
+      {
+        "rank": 60,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 246
+          }
+        ]
+      },
+      {
+        "rank": 61,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
             "quantity": 250
-          },
-          {
-            "item_id": "weapon_soul",
-            "quantity": 125
           }
         ]
       },
       {
-        "rank": 26,
+        "rank": 62,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 260
+            "quantity": 254
           }
         ]
       },
       {
-        "rank": 27,
+        "rank": 63,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 258
+          }
+        ]
+      },
+      {
+        "rank": 64,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 262
+          }
+        ]
+      },
+      {
+        "rank": 65,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 266
+          }
+        ]
+      },
+      {
+        "rank": 66,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1598,16 +1995,48 @@
         ]
       },
       {
-        "rank": 28,
+        "rank": 67,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 280
+            "quantity": 274
           }
         ]
       },
       {
-        "rank": 29,
+        "rank": 68,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 278
+          }
+        ]
+      },
+      {
+        "rank": 69,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 282
+          }
+        ]
+      },
+      {
+        "rank": 70,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 286
+          }
+        ]
+      },
+      {
+        "rank": 71,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
@@ -1616,15 +2045,3732 @@
         ]
       },
       {
-        "rank": 30,
+        "rank": 72,
+        "hero_level_min": 1,
         "cost": [
           {
             "item_id": "forge_stone",
-            "quantity": 300
+            "quantity": 294
+          }
+        ]
+      },
+      {
+        "rank": 73,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 298
+          }
+        ]
+      },
+      {
+        "rank": 74,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 302
+          }
+        ]
+      },
+      {
+        "rank": 75,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 306
+          }
+        ]
+      },
+      {
+        "rank": 76,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 310
+          }
+        ]
+      },
+      {
+        "rank": 77,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 314
+          }
+        ]
+      },
+      {
+        "rank": 78,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 318
+          }
+        ]
+      },
+      {
+        "rank": 79,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 322
+          }
+        ]
+      },
+      {
+        "rank": 80,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 326
+          }
+        ]
+      },
+      {
+        "rank": 81,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 330
+          }
+        ]
+      },
+      {
+        "rank": 82,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 334
+          }
+        ]
+      },
+      {
+        "rank": 83,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 338
+          }
+        ]
+      },
+      {
+        "rank": 84,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 342
+          }
+        ]
+      },
+      {
+        "rank": 85,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 346
+          }
+        ]
+      },
+      {
+        "rank": 86,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 350
+          }
+        ]
+      },
+      {
+        "rank": 87,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 354
+          }
+        ]
+      },
+      {
+        "rank": 88,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 358
+          }
+        ]
+      },
+      {
+        "rank": 89,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 362
+          }
+        ]
+      },
+      {
+        "rank": 90,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 366
+          }
+        ]
+      },
+      {
+        "rank": 91,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 370
+          }
+        ]
+      },
+      {
+        "rank": 92,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 374
+          }
+        ]
+      },
+      {
+        "rank": 93,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 378
+          }
+        ]
+      },
+      {
+        "rank": 94,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 382
+          }
+        ]
+      },
+      {
+        "rank": 95,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 386
+          }
+        ]
+      },
+      {
+        "rank": 96,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 390
+          }
+        ]
+      },
+      {
+        "rank": 97,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 394
+          }
+        ]
+      },
+      {
+        "rank": 98,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 398
+          }
+        ]
+      },
+      {
+        "rank": 99,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 402
+          }
+        ]
+      },
+      {
+        "rank": 100,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 406
+          }
+        ]
+      },
+      {
+        "rank": 101,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 410
+          }
+        ]
+      },
+      {
+        "rank": 102,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 414
+          }
+        ]
+      },
+      {
+        "rank": 103,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 418
+          }
+        ]
+      },
+      {
+        "rank": 104,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 422
+          }
+        ]
+      },
+      {
+        "rank": 105,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 426
+          }
+        ]
+      },
+      {
+        "rank": 106,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 430
+          }
+        ]
+      },
+      {
+        "rank": 107,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 434
+          }
+        ]
+      },
+      {
+        "rank": 108,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 438
+          }
+        ]
+      },
+      {
+        "rank": 109,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 442
+          }
+        ]
+      },
+      {
+        "rank": 110,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 446
+          }
+        ]
+      },
+      {
+        "rank": 111,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 450
+          }
+        ]
+      },
+      {
+        "rank": 112,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 454
+          }
+        ]
+      },
+      {
+        "rank": 113,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 458
+          }
+        ]
+      },
+      {
+        "rank": 114,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 462
+          }
+        ]
+      },
+      {
+        "rank": 115,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 466
+          }
+        ]
+      },
+      {
+        "rank": 116,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 470
+          }
+        ]
+      },
+      {
+        "rank": 117,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 474
+          }
+        ]
+      },
+      {
+        "rank": 118,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 478
+          }
+        ]
+      },
+      {
+        "rank": 119,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 482
+          }
+        ]
+      },
+      {
+        "rank": 120,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 486
+          }
+        ]
+      },
+      {
+        "rank": 121,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 490
+          }
+        ]
+      },
+      {
+        "rank": 122,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 494
+          }
+        ]
+      },
+      {
+        "rank": 123,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 498
+          }
+        ]
+      },
+      {
+        "rank": 124,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 502
+          }
+        ]
+      },
+      {
+        "rank": 125,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 506
+          }
+        ]
+      },
+      {
+        "rank": 126,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 510
+          }
+        ]
+      },
+      {
+        "rank": 127,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 514
+          }
+        ]
+      },
+      {
+        "rank": 128,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 518
+          }
+        ]
+      },
+      {
+        "rank": 129,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 522
+          }
+        ]
+      },
+      {
+        "rank": 130,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 526
+          }
+        ]
+      },
+      {
+        "rank": 131,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 530
+          }
+        ]
+      },
+      {
+        "rank": 132,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 534
+          }
+        ]
+      },
+      {
+        "rank": 133,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 538
+          }
+        ]
+      },
+      {
+        "rank": 134,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 542
+          }
+        ]
+      },
+      {
+        "rank": 135,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 546
+          }
+        ]
+      },
+      {
+        "rank": 136,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 550
+          }
+        ]
+      },
+      {
+        "rank": 137,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 554
+          }
+        ]
+      },
+      {
+        "rank": 138,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 558
+          }
+        ]
+      },
+      {
+        "rank": 139,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 562
+          }
+        ]
+      },
+      {
+        "rank": 140,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 566
+          }
+        ]
+      },
+      {
+        "rank": 141,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 570
+          }
+        ]
+      },
+      {
+        "rank": 142,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 574
+          }
+        ]
+      },
+      {
+        "rank": 143,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 578
+          }
+        ]
+      },
+      {
+        "rank": 144,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 582
+          }
+        ]
+      },
+      {
+        "rank": 145,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 586
+          }
+        ]
+      },
+      {
+        "rank": 146,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 590
+          }
+        ]
+      },
+      {
+        "rank": 147,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 594
+          }
+        ]
+      },
+      {
+        "rank": 148,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 598
+          }
+        ]
+      },
+      {
+        "rank": 149,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 602
+          }
+        ]
+      },
+      {
+        "rank": 150,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 606
+          }
+        ]
+      },
+      {
+        "rank": 151,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 610
           },
           {
             "item_id": "weapon_soul",
-            "quantity": 150
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 152,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 614
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 153,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 618
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 154,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 622
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 155,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 626
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 156,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 630
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 157,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 634
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 158,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 638
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 159,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 642
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 160,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 646
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "rank": 161,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 650
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 162,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 654
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 163,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 658
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 164,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 662
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 165,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 666
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 166,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 670
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 167,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 674
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 168,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 678
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 169,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 682
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 170,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 686
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 4
+          }
+        ]
+      },
+      {
+        "rank": 171,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 690
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 172,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 694
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 173,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 698
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 174,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 702
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 175,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 706
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 176,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 710
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 177,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 714
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 178,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 718
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 179,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 722
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 180,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 726
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 6
+          }
+        ]
+      },
+      {
+        "rank": 181,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 730
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 182,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 734
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 183,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 738
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 184,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 742
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 185,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 746
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 186,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 750
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 187,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 754
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 188,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 758
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 189,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 762
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 190,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 766
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 8
+          }
+        ]
+      },
+      {
+        "rank": 191,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 770
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 192,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 774
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 193,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 778
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 194,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 782
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 195,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 786
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 196,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 790
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 197,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 794
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 198,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 798
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 199,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 802
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 200,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 806
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 10
+          }
+        ]
+      },
+      {
+        "rank": 201,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 810
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 202,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 814
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 203,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 818
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 204,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 822
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 205,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 826
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 206,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 830
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 207,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 834
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 208,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 838
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 209,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 842
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 210,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 846
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 12
+          }
+        ]
+      },
+      {
+        "rank": 211,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 850
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 212,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 854
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 213,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 858
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 214,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 862
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 215,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 866
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 216,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 870
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 217,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 874
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 218,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 878
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 219,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 882
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 220,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 886
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 14
+          }
+        ]
+      },
+      {
+        "rank": 221,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 890
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 222,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 894
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 223,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 898
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 224,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 902
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 225,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 906
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 226,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 910
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 227,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 914
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 228,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 918
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 229,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 922
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 230,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 926
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 16
+          }
+        ]
+      },
+      {
+        "rank": 231,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 930
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 232,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 934
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 233,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 938
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 234,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 942
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 235,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 946
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 236,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 950
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 237,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 954
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 238,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 958
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 239,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 962
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 240,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 966
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 18
+          }
+        ]
+      },
+      {
+        "rank": 241,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 970
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 242,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 974
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 243,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 978
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 244,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 982
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 245,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 986
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 246,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 990
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 247,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 994
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 248,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 998
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 249,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1002
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 250,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1006
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 20
+          }
+        ]
+      },
+      {
+        "rank": 251,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1010
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 252,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1014
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 253,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1018
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 254,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1022
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 255,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1026
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 256,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1030
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 257,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1034
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 258,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1038
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 259,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1042
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 260,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1046
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 22
+          }
+        ]
+      },
+      {
+        "rank": 261,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1050
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 262,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1054
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 263,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1058
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 264,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1062
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 265,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1066
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 266,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1070
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 267,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1074
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 268,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1078
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 269,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1082
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 270,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1086
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 24
+          }
+        ]
+      },
+      {
+        "rank": 271,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1090
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 272,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1094
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 273,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1098
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 274,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1102
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 275,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1106
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 276,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1110
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 277,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1114
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 278,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1118
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 279,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1122
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 280,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1126
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 26
+          }
+        ]
+      },
+      {
+        "rank": 281,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1130
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 282,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1134
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 283,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1138
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 284,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1142
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 285,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1146
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 286,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1150
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 287,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1154
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 288,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1158
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 289,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1162
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 290,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1166
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 28
+          }
+        ]
+      },
+      {
+        "rank": 291,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1170
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 292,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1174
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 293,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1178
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 294,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1182
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 295,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1186
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 296,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1190
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 297,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1194
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 298,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1198
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 299,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1202
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 300,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1206
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 30
+          }
+        ]
+      },
+      {
+        "rank": 301,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1210
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 302,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1214
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 303,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1218
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 304,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1222
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 305,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1226
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 306,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1230
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 307,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1234
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 308,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1238
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 309,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1242
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 310,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1246
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 32
+          }
+        ]
+      },
+      {
+        "rank": 311,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1250
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 312,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1254
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 313,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1258
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 314,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1262
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 315,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1266
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 316,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1270
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 317,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1274
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 318,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1278
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 319,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1282
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 320,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1286
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 34
+          }
+        ]
+      },
+      {
+        "rank": 321,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1290
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 322,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1294
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 323,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1298
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 324,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1302
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 325,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1306
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 326,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1310
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 327,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1314
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 328,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1318
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 329,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1322
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 330,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1326
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 36
+          }
+        ]
+      },
+      {
+        "rank": 331,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1330
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 332,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1334
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 333,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1338
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 334,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1342
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 335,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1346
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 336,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1350
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 337,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1354
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 338,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1358
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 339,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1362
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 340,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1366
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 38
+          }
+        ]
+      },
+      {
+        "rank": 341,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1370
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 342,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1374
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 343,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1378
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 344,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1382
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 345,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1386
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 346,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1390
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 347,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1394
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 348,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1398
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 349,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1402
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 350,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1406
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 40
+          }
+        ]
+      },
+      {
+        "rank": 351,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1410
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 352,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1414
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 353,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1418
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 354,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1422
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 355,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1426
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 356,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1430
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 357,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1434
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 358,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1438
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 359,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1442
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
+          }
+        ]
+      },
+      {
+        "rank": 360,
+        "hero_level_min": 1,
+        "cost": [
+          {
+            "item_id": "forge_stone",
+            "quantity": 1446
+          },
+          {
+            "item_id": "weapon_soul",
+            "quantity": 42
           }
         ]
       }
@@ -1644,45 +5790,440 @@
     "appearance_tiers": [
       {
         "tier": 1,
+        "quality": "white",
+        "min_level": 0,
+        "max_level": 10,
         "min_rank": 0,
-        "max_rank": 0,
-        "name": "初铸胚刃",
-        "icon_suffix": "wp_t1",
+        "max_rank": 10,
+        "name": "1阶·凡铁神兵",
+        "icon_suffix": "wp_s01",
+        "frame_style": "iron",
         "vfx_tier": 0
       },
       {
         "tier": 2,
-        "min_rank": 1,
-        "max_rank": 5,
-        "name": "百炼玄锋",
-        "icon_suffix": "wp_t2",
-        "vfx_tier": 1
+        "quality": "white",
+        "min_level": 11,
+        "max_level": 20,
+        "min_rank": 11,
+        "max_rank": 20,
+        "name": "2阶·凡铁神兵",
+        "icon_suffix": "wp_s02",
+        "frame_style": "iron",
+        "vfx_tier": 0
       },
       {
         "tier": 3,
-        "min_rank": 6,
-        "max_rank": 10,
-        "name": "流霜灵兵",
-        "icon_suffix": "wp_t3",
-        "vfx_tier": 2
+        "quality": "white",
+        "min_level": 21,
+        "max_level": 30,
+        "min_rank": 21,
+        "max_rank": 30,
+        "name": "3阶·凡铁神兵",
+        "icon_suffix": "wp_s03",
+        "frame_style": "iron",
+        "vfx_tier": 0
       },
       {
         "tier": 4,
-        "min_rank": 11,
-        "max_rank": 15,
-        "name": "赤霄圣器",
-        "icon_suffix": "wp_t4",
-        "vfx_tier": 3
+        "quality": "white",
+        "min_level": 31,
+        "max_level": 40,
+        "min_rank": 31,
+        "max_rank": 40,
+        "name": "4阶·凡铁神兵",
+        "icon_suffix": "wp_s04",
+        "frame_style": "iron",
+        "vfx_tier": 0
       },
       {
         "tier": 5,
-        "min_rank": 16,
-        "max_rank": 30,
-        "name": "九霄神威",
-        "icon_suffix": "wp_t5",
+        "quality": "white",
+        "min_level": 41,
+        "max_level": 50,
+        "min_rank": 41,
+        "max_rank": 50,
+        "name": "5阶·凡铁神兵",
+        "icon_suffix": "wp_s05",
+        "frame_style": "iron",
+        "vfx_tier": 0
+      },
+      {
+        "tier": 6,
+        "quality": "green",
+        "min_level": 51,
+        "max_level": 60,
+        "min_rank": 51,
+        "max_rank": 60,
+        "name": "6阶·精钢神兵",
+        "icon_suffix": "wp_s06",
+        "frame_style": "jade",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 7,
+        "quality": "green",
+        "min_level": 61,
+        "max_level": 70,
+        "min_rank": 61,
+        "max_rank": 70,
+        "name": "7阶·精钢神兵",
+        "icon_suffix": "wp_s07",
+        "frame_style": "jade",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 8,
+        "quality": "green",
+        "min_level": 71,
+        "max_level": 80,
+        "min_rank": 71,
+        "max_rank": 80,
+        "name": "8阶·精钢神兵",
+        "icon_suffix": "wp_s08",
+        "frame_style": "jade",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 9,
+        "quality": "green",
+        "min_level": 81,
+        "max_level": 90,
+        "min_rank": 81,
+        "max_rank": 90,
+        "name": "9阶·精钢神兵",
+        "icon_suffix": "wp_s09",
+        "frame_style": "jade",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 10,
+        "quality": "green",
+        "min_level": 91,
+        "max_level": 100,
+        "min_rank": 91,
+        "max_rank": 100,
+        "name": "10阶·精钢神兵",
+        "icon_suffix": "wp_s10",
+        "frame_style": "jade",
+        "vfx_tier": 1
+      },
+      {
+        "tier": 11,
+        "quality": "blue",
+        "min_level": 101,
+        "max_level": 110,
+        "min_rank": 101,
+        "max_rank": 110,
+        "name": "11阶·玄铁神兵",
+        "icon_suffix": "wp_s11",
+        "frame_style": "azure",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 12,
+        "quality": "blue",
+        "min_level": 111,
+        "max_level": 120,
+        "min_rank": 111,
+        "max_rank": 120,
+        "name": "12阶·玄铁神兵",
+        "icon_suffix": "wp_s12",
+        "frame_style": "azure",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 13,
+        "quality": "blue",
+        "min_level": 121,
+        "max_level": 130,
+        "min_rank": 121,
+        "max_rank": 130,
+        "name": "13阶·玄铁神兵",
+        "icon_suffix": "wp_s13",
+        "frame_style": "azure",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 14,
+        "quality": "blue",
+        "min_level": 131,
+        "max_level": 140,
+        "min_rank": 131,
+        "max_rank": 140,
+        "name": "14阶·玄铁神兵",
+        "icon_suffix": "wp_s14",
+        "frame_style": "azure",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 15,
+        "quality": "blue",
+        "min_level": 141,
+        "max_level": 150,
+        "min_rank": 141,
+        "max_rank": 150,
+        "name": "15阶·玄铁神兵",
+        "icon_suffix": "wp_s15",
+        "frame_style": "azure",
+        "vfx_tier": 2
+      },
+      {
+        "tier": 16,
+        "quality": "purple",
+        "min_level": 151,
+        "max_level": 160,
+        "min_rank": 151,
+        "max_rank": 160,
+        "name": "16阶·紫金神兵",
+        "icon_suffix": "wp_s16",
+        "frame_style": "violet",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 17,
+        "quality": "purple",
+        "min_level": 161,
+        "max_level": 170,
+        "min_rank": 161,
+        "max_rank": 170,
+        "name": "17阶·紫金神兵",
+        "icon_suffix": "wp_s17",
+        "frame_style": "violet",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 18,
+        "quality": "purple",
+        "min_level": 171,
+        "max_level": 180,
+        "min_rank": 171,
+        "max_rank": 180,
+        "name": "18阶·紫金神兵",
+        "icon_suffix": "wp_s18",
+        "frame_style": "violet",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 19,
+        "quality": "purple",
+        "min_level": 181,
+        "max_level": 190,
+        "min_rank": 181,
+        "max_rank": 190,
+        "name": "19阶·紫金神兵",
+        "icon_suffix": "wp_s19",
+        "frame_style": "violet",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 20,
+        "quality": "purple",
+        "min_level": 191,
+        "max_level": 200,
+        "min_rank": 191,
+        "max_rank": 200,
+        "name": "20阶·紫金神兵",
+        "icon_suffix": "wp_s20",
+        "frame_style": "violet",
+        "vfx_tier": 3
+      },
+      {
+        "tier": 21,
+        "quality": "orange",
+        "min_level": 201,
+        "max_level": 210,
+        "min_rank": 201,
+        "max_rank": 210,
+        "name": "21阶·炎阳神兵",
+        "icon_suffix": "wp_s21",
+        "frame_style": "amber",
         "vfx_tier": 4
+      },
+      {
+        "tier": 22,
+        "quality": "orange",
+        "min_level": 211,
+        "max_level": 220,
+        "min_rank": 211,
+        "max_rank": 220,
+        "name": "22阶·炎阳神兵",
+        "icon_suffix": "wp_s22",
+        "frame_style": "amber",
+        "vfx_tier": 4
+      },
+      {
+        "tier": 23,
+        "quality": "orange",
+        "min_level": 221,
+        "max_level": 230,
+        "min_rank": 221,
+        "max_rank": 230,
+        "name": "23阶·炎阳神兵",
+        "icon_suffix": "wp_s23",
+        "frame_style": "amber",
+        "vfx_tier": 4
+      },
+      {
+        "tier": 24,
+        "quality": "orange",
+        "min_level": 231,
+        "max_level": 240,
+        "min_rank": 231,
+        "max_rank": 240,
+        "name": "24阶·炎阳神兵",
+        "icon_suffix": "wp_s24",
+        "frame_style": "amber",
+        "vfx_tier": 4
+      },
+      {
+        "tier": 25,
+        "quality": "orange",
+        "min_level": 241,
+        "max_level": 250,
+        "min_rank": 241,
+        "max_rank": 250,
+        "name": "25阶·炎阳神兵",
+        "icon_suffix": "wp_s25",
+        "frame_style": "amber",
+        "vfx_tier": 4
+      },
+      {
+        "tier": 26,
+        "quality": "orange",
+        "min_level": 251,
+        "max_level": 260,
+        "min_rank": 251,
+        "max_rank": 260,
+        "name": "26阶·炎阳神兵",
+        "icon_suffix": "wp_s26",
+        "frame_style": "amber",
+        "vfx_tier": 4
+      },
+      {
+        "tier": 27,
+        "quality": "red",
+        "min_level": 261,
+        "max_level": 270,
+        "min_rank": 261,
+        "max_rank": 270,
+        "name": "27阶·赤霄神兵",
+        "icon_suffix": "wp_s27",
+        "frame_style": "crimson",
+        "vfx_tier": 5
+      },
+      {
+        "tier": 28,
+        "quality": "red",
+        "min_level": 271,
+        "max_level": 280,
+        "min_rank": 271,
+        "max_rank": 280,
+        "name": "28阶·赤霄神兵",
+        "icon_suffix": "wp_s28",
+        "frame_style": "crimson",
+        "vfx_tier": 5
+      },
+      {
+        "tier": 29,
+        "quality": "red",
+        "min_level": 281,
+        "max_level": 290,
+        "min_rank": 281,
+        "max_rank": 290,
+        "name": "29阶·赤霄神兵",
+        "icon_suffix": "wp_s29",
+        "frame_style": "crimson",
+        "vfx_tier": 5
+      },
+      {
+        "tier": 30,
+        "quality": "red",
+        "min_level": 291,
+        "max_level": 300,
+        "min_rank": 291,
+        "max_rank": 300,
+        "name": "30阶·赤霄神兵",
+        "icon_suffix": "wp_s30",
+        "frame_style": "crimson",
+        "vfx_tier": 5
+      },
+      {
+        "tier": 31,
+        "quality": "red",
+        "min_level": 301,
+        "max_level": 310,
+        "min_rank": 301,
+        "max_rank": 310,
+        "name": "31阶·赤霄神兵",
+        "icon_suffix": "wp_s31",
+        "frame_style": "crimson",
+        "vfx_tier": 5
+      },
+      {
+        "tier": 32,
+        "quality": "mythic",
+        "min_level": 311,
+        "max_level": 320,
+        "min_rank": 311,
+        "max_rank": 320,
+        "name": "32阶·乾坤神兵",
+        "icon_suffix": "wp_s32",
+        "frame_style": "mythic",
+        "vfx_tier": 6
+      },
+      {
+        "tier": 33,
+        "quality": "mythic",
+        "min_level": 321,
+        "max_level": 330,
+        "min_rank": 321,
+        "max_rank": 330,
+        "name": "33阶·乾坤神兵",
+        "icon_suffix": "wp_s33",
+        "frame_style": "mythic",
+        "vfx_tier": 6
+      },
+      {
+        "tier": 34,
+        "quality": "mythic",
+        "min_level": 331,
+        "max_level": 340,
+        "min_rank": 331,
+        "max_rank": 340,
+        "name": "34阶·乾坤神兵",
+        "icon_suffix": "wp_s34",
+        "frame_style": "mythic",
+        "vfx_tier": 6
+      },
+      {
+        "tier": 35,
+        "quality": "mythic",
+        "min_level": 341,
+        "max_level": 350,
+        "min_rank": 341,
+        "max_rank": 350,
+        "name": "35阶·乾坤神兵",
+        "icon_suffix": "wp_s35",
+        "frame_style": "mythic",
+        "vfx_tier": 6
+      },
+      {
+        "tier": 36,
+        "quality": "mythic",
+        "min_level": 351,
+        "max_level": 360,
+        "min_rank": 351,
+        "max_rank": 360,
+        "name": "36阶·乾坤神兵",
+        "icon_suffix": "wp_s36",
+        "frame_style": "mythic",
+        "vfx_tier": 6
       }
-    ]
+    ],
+    "max_stage": 36,
+    "levels_per_stage": 10,
+    "max_level": 360
   },
   "bonds": {
     "module_id": 27,

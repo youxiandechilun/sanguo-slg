@@ -1,11 +1,11 @@
 {
-  "version": "3.6",
+  "version": "3.7",
   "scale_mode": "trillion_visual_burst",
   "account_level_system": {
     "min_level": 1,
     "max_level": 200,
     "hero_level_rule": "各品质武将等级上限=min(主公等级,200)，资质影响升级增量。",
-    "equip_level_rule": "min(300, floor(account_level * 1.5))",
+    "equip_level_rule": "min(360, max(10, account_level * 2))",
     "barrack_level_rule": "account_level",
     "exp_per_stamina": 10
   },
@@ -16,7 +16,10 @@
     "max_star": 5,
     "max_hero_aptitude_training": 20,
     "max_hero_divine": 18,
-    "max_hero_awakening": 15
+    "max_hero_awakening": 15,
+    "innate_max_stage": 36,
+    "innate_levels_per_stage": 10,
+    "innate_max_level": 360
   },
   "permanent_quality_caps": {
     "white": {
@@ -78,7 +81,7 @@
       "base_mul": 4.2,
       "max_cultivation_mul": 24.0,
       "unlock_weapon": true,
-      "weapon_cap": 15
+      "weapon_cap": 360
     },
     "gold": {
       "label": "至尊",
@@ -91,7 +94,7 @@
       "base_mul": 8.5,
       "max_cultivation_mul": 60.0,
       "unlock_weapon": true,
-      "weapon_cap": 30
+      "weapon_cap": 360
     }
   },
   "modules": [
@@ -155,7 +158,7 @@
     {
       "id": 7,
       "dim": "hero",
-      "name": "自带装备强化（四件套）",
+      "name": "自带装备强化（36阶×10级）",
       "weight_pct": 4.0,
       "unlock_day": 1,
       "whale_leverage": 1.4,
@@ -164,7 +167,7 @@
     {
       "id": 8,
       "dim": "hero",
-      "name": "自带装备精炼升品（7阶外观）",
+      "name": "自带装备精炼升品（36阶×10级）",
       "weight_pct": 3.2,
       "unlock_day": 3,
       "whale_leverage": 1.95,
@@ -182,7 +185,7 @@
     {
       "id": 10,
       "dim": "hero",
-      "name": "自带灵玉升级（6阶外观）",
+      "name": "自带灵玉升级（36阶×10级）",
       "weight_pct": 2.8,
       "unlock_day": 4,
       "whale_leverage": 2.15,
@@ -192,7 +195,7 @@
     {
       "id": 11,
       "dim": "hero",
-      "name": "自带本命神器（5阶外观）",
+      "name": "自带本命神器（36阶×10级）",
       "weight_pct": 4.8,
       "unlock_day": 11,
       "whale_leverage": 2.6,
@@ -202,7 +205,7 @@
     {
       "id": 12,
       "dim": "hero",
-      "name": "自带将印兵符（5阶外观）",
+      "name": "自带将印兵符（36阶×10级）",
       "weight_pct": 2.4,
       "unlock_day": 12,
       "whale_leverage": 2.0,
@@ -696,7 +699,10 @@
     "collectible_equip_modules": [
       6
     ],
+    "max_stage": 36,
+    "levels_per_stage": 10,
+    "max_level": 360,
     "appearance_evolves_on_upgrade": true,
-    "summary": "武将四件套装备、灵玉、神器、将印均为天生自带，消耗道具直升并演进外观；仅自由锦囊（模块6）需收集并自由给武将装卸。"
+    "summary": "武将自带四件套装备、灵玉、本命神器与将印最高均达36阶×10级（360级），每满10级跨越一阶演进外观；仅自由锦囊（模块6）由玩家收集装卸。"
   }
 }

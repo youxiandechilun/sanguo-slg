@@ -50,7 +50,9 @@ func (s *Service) OpeningMetric(ctx context.Context, role model.Role, day int) (
 		case 6:
 			result = openingBarracks(state.account) + int64(min(10, max(0, state.account.MountRank)/2))
 		case 7:
-			result, err = s.maxCurrentPresetPower(tx, role, state, baker)
+			var powers RankedPowers
+			powers, err = s.currentPresetPowers(tx, role, state, baker)
+			result = powers.Strongest
 		}
 		return err
 	})
@@ -148,11 +150,47 @@ func sumOpeningItems(levels map[string]int) int64 {
 	return sum
 }
 
-func (s *Service) maxCurrentPresetPower(ctx context.Context, role model.Role, state roleState, baker *growth.Baker) (int64, error) {
+type RankedPowers struct {
+	Strongest, Primary int64
+}
+
+func (s *Service) RankCatalogVersion() string {
+	version, _ := s.baker()
+	return version
+}
+
+func (s *Service) RankedPowers(ctx context.Context, role model.Role) (RankedPowers, string, error) {
+	version, baker := s.baker()
+	var result RankedPowers
+	err := s.repo.Within(ctx, func(tx context.Context) error {
+		source, err := s.repo.LockSource(tx, role)
+		if err != nil {
+			return err
+		}
+		source.CatalogVersion = version
+		rows, err := s.repo.Presets(tx, role)
+		if err != nil || len(rows) == 0 {
+			return err
+		}
+		state, err := s.repo.LoadGrowth(tx, role, source)
+		if err != nil {
+			return err
+		}
+		result, err = s.presetPowers(tx, role, rows, state, baker)
+		return err
+	})
+	return result, version, err
+}
+
+func (s *Service) currentPresetPowers(ctx context.Context, role model.Role, state roleState, baker *growth.Baker) (RankedPowers, error) {
 	rows, err := s.repo.Presets(ctx, role)
 	if err != nil {
-		return 0, err
+		return RankedPowers{}, err
 	}
+	return s.presetPowers(ctx, role, rows, state, baker)
+}
+
+func (s *Service) presetPowers(ctx context.Context, role model.Role, rows []Preset, state roleState, baker *growth.Baker) (RankedPowers, error) {
 	usable := make([]Preset, 0, len(rows))
 	stratagemSet := make(map[int64]struct{})
 	for _, row := range rows {
@@ -168,6 +206,7 @@ func (s *Service) maxCurrentPresetPower(ctx context.Context, role model.Role, st
 		usable = append(usable, row)
 	}
 	var owned map[int64]growth.PhysicalStratagem
+	var err error
 	if len(stratagemSet) != 0 && s.stratagems != nil {
 		keys := make([]int64, 0, len(stratagemSet))
 		for id := range stratagemSet {
@@ -175,29 +214,36 @@ func (s *Service) maxCurrentPresetPower(ctx context.Context, role model.Role, st
 		}
 		owned, err = s.stratagems.Stratagems(ctx, role, keys)
 		if err != nil {
-			return 0, err
+			return RankedPowers{}, err
 		}
 	}
-	var best int64
+	var result RankedPowers
+	add := func(team growth.Formation, primary bool) {
+		power := openingTeamPower(baker, state.account, team)
+		result.Strongest = max(result.Strongest, power)
+		if primary {
+			result.Primary = power
+		}
+	}
 	for _, row := range usable {
 		if row.legacy != nil {
 			team, err := resolveLegacy(*row.legacy, state)
 			if err == nil {
-				best = max(best, openingTeamPower(baker, state.account, team))
+				add(team, row.Mode == PVE)
 			}
 			continue
 		}
-		for _, squad := range row.Draft.Squads {
+		for i, squad := range row.Draft.Squads {
 			if len(squad.Members) < s.rules.Grid.Minimum || squad.CommanderInstanceID == 0 {
 				continue
 			}
 			team, err := s.rules.resolve(squad, state, owned)
 			if err == nil {
-				best = max(best, openingTeamPower(baker, state.account, team))
+				add(team, row.Mode == PVE && i == 0)
 			}
 		}
 	}
-	return best, nil
+	return result, nil
 }
 
 func openingTeamPower(baker *growth.Baker, a growth.Account, f growth.Formation) int64 {

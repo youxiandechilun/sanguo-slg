@@ -33,6 +33,8 @@ namespace Sanguo.Editor.UI
         public const string PanelSettingsPath = "Assets/UI/SanguoPanelSettings.asset";
         public const string ThemeUssPath = "Assets/UI/Theme/SanguoTheme.uss";
         public const string MainCityUxmlPath = "Assets/UI/MainCity/MainCityHud.uxml";
+        public const string LoginUxmlPath = "Assets/UI/Login/LoginScreen.uxml";
+        public const string LoginScenePath = "Assets/Scenes/Login.unity";
         public const string MainCityScenePath = "Assets/Scenes/MainCity.unity";
         public const string WorldMapScenePath = "Assets/Scenes/CampaignMap.unity";
 
@@ -55,16 +57,62 @@ namespace Sanguo.Editor.UI
                 throw new InvalidOperationException($"Failed to resolve GUID for {PanelSettingsPath}");
             }
 
+            SetupLoginScene(panelSettings);
             SetupSceneWithUnifiedHud(MainCityScenePath, "MainCityHud", HudSceneMode.MainCity, panelSettings);
             SetupSceneWithUnifiedHud(WorldMapScenePath, "WorldMapHud", HudSceneMode.WorldMap, panelSettings);
             ConfigureBuildSettings();
 
             AssetDatabase.SaveAssets();
-            EnsureScenePanelSettingsGuid(MainCityScenePath, panelSettingsGuid);
-            EnsureScenePanelSettingsGuid(WorldMapScenePath, panelSettingsGuid);
+            string loginUxmlGuid = AssetDatabase.AssetPathToGUID(LoginUxmlPath);
+            string mainUxmlGuid = AssetDatabase.AssetPathToGUID(MainCityUxmlPath);
+            EnsureSceneUiDocumentGuids(LoginScenePath, panelSettingsGuid, loginUxmlGuid);
+            EnsureSceneUiDocumentGuids(MainCityScenePath, panelSettingsGuid, mainUxmlGuid);
+            EnsureSceneUiDocumentGuids(WorldMapScenePath, panelSettingsGuid, mainUxmlGuid);
             AssetDatabase.Refresh();
 
-            Debug.Log($"[SanguoUiBuilder] Completed unified HUD setup for MainCity & CampaignMap. PanelSettings GUID={panelSettingsGuid}");
+            Debug.Log($"[SanguoUiBuilder] Completed Login & unified HUD setup. PanelSettings GUID={panelSettingsGuid}");
+        }
+
+        [MenuItem("Sanguo/UI/Setup Login Scene Only")]
+        public static void SetupLoginSceneOnly()
+        {
+            var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            if (panelSettings == null)
+            {
+                SetupUiToolkitAndScenes();
+                return;
+            }
+            string panelSettingsGuid = AssetDatabase.AssetPathToGUID(PanelSettingsPath);
+            string loginUxmlGuid = AssetDatabase.AssetPathToGUID(LoginUxmlPath);
+            SetupLoginScene(panelSettings);
+            ConfigureBuildSettings();
+            AssetDatabase.SaveAssets();
+            EnsureSceneUiDocumentGuids(LoginScenePath, panelSettingsGuid, loginUxmlGuid);
+            AssetDatabase.Refresh();
+            Debug.Log($"[SanguoUiBuilder] Built Login.unity. PanelSettings GUID={panelSettingsGuid}, UXML GUID={loginUxmlGuid}");
+        }
+
+        private static void SetupLoginScene(PanelSettings panelSettings)
+        {
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(LoginUxmlPath);
+            if (uxml == null) throw new FileNotFoundException($"Missing {LoginUxmlPath}");
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.055f, 0.04f, 0.028f, 1f);
+            cam.orthographic = true;
+
+            var uiGo = new GameObject("LoginUi");
+            var doc = uiGo.AddComponent<UIDocument>();
+            AssignUiDocument(doc, panelSettings, uxml, 200f);
+            uiGo.AddComponent<LoginSceneController>();
+
+            EditorUtility.SetDirty(uiGo);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, LoginScenePath);
         }
 
         private static FontAsset EnsureChineseFontAsset()
@@ -282,26 +330,39 @@ namespace Sanguo.Editor.UI
         {
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(LoginScenePath, true),
                 new EditorBuildSettingsScene(MainCityScenePath, true),
                 new EditorBuildSettingsScene(WorldMapScenePath, true)
             };
         }
 
-        private static void EnsureScenePanelSettingsGuid(string sceneAssetPath, string panelSettingsGuid)
+        private static void EnsureSceneUiDocumentGuids(string sceneAssetPath, string panelSettingsGuid, string uxmlGuid)
         {
             string fullPath = Path.GetFullPath(sceneAssetPath);
             if (!File.Exists(fullPath)) return;
 
             string yaml = File.ReadAllText(fullPath);
-            string replacement = $"m_PanelSettings: {{fileID: 11400000, guid: {panelSettingsGuid}, type: 2}}";
-            if (yaml.Contains("m_PanelSettings: {fileID: 0}"))
+            bool changed = false;
+            if (!string.IsNullOrEmpty(panelSettingsGuid) && yaml.Contains("m_PanelSettings: {fileID: 0}"))
             {
-                string patched = Regex.Replace(
+                yaml = Regex.Replace(
                     yaml,
                     @"m_PanelSettings:\s*\{fileID:\s*0\}",
-                    replacement);
-                File.WriteAllText(fullPath, patched);
-                Debug.Log($"[SanguoUiBuilder] Patched m_PanelSettings GUID in {sceneAssetPath}");
+                    $"m_PanelSettings: {{fileID: 11400000, guid: {panelSettingsGuid}, type: 2}}");
+                changed = true;
+            }
+            if (!string.IsNullOrEmpty(uxmlGuid) && yaml.Contains("sourceAsset: {fileID: 0}"))
+            {
+                yaml = Regex.Replace(
+                    yaml,
+                    @"sourceAsset:\s*\{fileID:\s*0\}",
+                    $"sourceAsset: {{fileID: 9197481963319205126, guid: {uxmlGuid}, type: 3}}");
+                changed = true;
+            }
+            if (changed)
+            {
+                File.WriteAllText(fullPath, yaml);
+                Debug.Log($"[SanguoUiBuilder] Patched UIDocument GUIDs in {sceneAssetPath}");
             }
         }
     }

@@ -1,0 +1,92 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Style src="../../Theme/SanguoTheme.uss" />
+    <ui:Style src="SanguoCampaignPanel.uss" />
+    <ui:VisualElement name="campaignRoot" picking-mode="Ignore" class="campaign-root">
+        <ui:VisualElement name="playbackField" picking-mode="Ignore" class="campaign-field">
+            <ui:VisualElement name="playbackUnits" picking-mode="Ignore" class="campaign-units" />
+        </ui:VisualElement>
+        <ui:VisualElement name="campaignScrim" class="campaign-scrim" />
+        <ui:VisualElement name="modalFrame" class="campaign-modal">
+            <ui:VisualElement class="campaign-header">
+                <ui:Label name="panelTitle" text="征战" class="campaign-title" />
+                <ui:Button name="closeButton" text="关闭" focusable="true" class="campaign-button" />
+            </ui:VisualElement>
+            <ui:Label name="pendingLabel" text="处理中" class="campaign-pending campaign-hidden" />
+            <ui:VisualElement name="stagePage" class="campaign-page">
+                <ui:VisualElement class="campaign-row">
+                    <ui:Label name="stageNumber" text="关卡" class="campaign-title" />
+                    <ui:Label name="stageStars" text="星级" class="campaign-caption" />
+                </ui:VisualElement>
+                <ui:Label name="stageDescription" text="关卡说明" class="campaign-caption" />
+                <ui:VisualElement class="campaign-row">
+                    <ui:Label name="stageCost" text="体力消耗" class="campaign-caption" />
+                    <ui:Label name="stageReward" text="首通奖励" class="campaign-caption" />
+                </ui:VisualElement>
+                <ui:Label name="stageStatus" text="关卡状态" class="campaign-caption" />
+                <ui:VisualElement class="campaign-actions">
+                    <ui:Button name="formationButton" text="布阵" focusable="true" class="campaign-button campaign-primary" />
+                    <ui:Button name="stageReplayButton" text="回放" focusable="true" class="campaign-button" />
+                    <ui:Button name="stageSweepButton" text="扫荡" focusable="true" class="campaign-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="formationPage" class="campaign-page campaign-hidden">
+                <ui:Label name="formationHint" text="选择阵位并指派武将" class="campaign-caption" />
+                <ui:VisualElement class="campaign-row">
+                    <ui:VisualElement class="campaign-column">
+                        <ui:VisualElement name="formationSlots" class="campaign-slots" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="campaign-column">
+                        <ui:ScrollView name="formationHeroes" mode="Vertical" focusable="true" class="campaign-heroes" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="campaign-actions">
+                    <ui:Button name="removeHeroButton" text="下阵" focusable="true" class="campaign-button" />
+                    <ui:Button name="saveFormationButton" text="保存阵容" focusable="true" class="campaign-button" />
+                    <ui:Button name="fightButton" text="出战" focusable="true" class="campaign-button campaign-primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="settlementPage" class="campaign-page campaign-hidden">
+                <ui:VisualElement name="settlementArt" class="campaign-settlement-art" />
+                <ui:VisualElement class="campaign-column">
+                    <ui:Label name="settlementOutcome" text="战斗结算" class="campaign-title" />
+                    <ui:Label name="settlementDetails" text="战绩详情" class="campaign-caption" />
+                    <ui:VisualElement name="settlementRewards" class="campaign-row" />
+                </ui:VisualElement>
+                <ui:VisualElement class="campaign-actions">
+                    <ui:Button name="replayButton" text="回放" focusable="true" class="campaign-button" />
+                    <ui:Button name="battleStatisticsButton" text="伤害统计" focusable="true" class="campaign-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="loadingPage" class="campaign-page campaign-hidden">
+                <ui:Label name="loadingLabel" text="加载中" class="campaign-caption" />
+            </ui:VisualElement>
+            <ui:VisualElement name="errorPage" class="campaign-page campaign-hidden">
+                <ui:Label name="errorLabel" text="加载失败" class="campaign-caption" />
+                <ui:VisualElement class="campaign-actions">
+                    <ui:Button name="retryButton" text="重试" focusable="true" class="campaign-button campaign-primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="onboardingActions" class="campaign-actions campaign-hidden">
+                <ui:Button name="skipTrialButton" text="跳过试炼" focusable="true" class="campaign-button" />
+                <ui:Button name="recruitStarterButton" text="招募初始武将" focusable="true" class="campaign-button campaign-primary" />
+                <ui:Button name="trialButton" text="试玩" focusable="true" class="campaign-button campaign-primary" />
+                <ui:Button name="guidedTenButton" text="引导十连" focusable="true" class="campaign-button campaign-primary" />
+                <ui:Button name="igniteButton" text="点火" focusable="true" class="campaign-button campaign-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="playbackPage" class="campaign-playback campaign-hidden">
+            <ui:VisualElement class="campaign-row">
+                <ui:Label name="playbackTitle" text="战斗回放" class="campaign-title" />
+                <ui:Label name="playbackElapsed" text="00:00" class="campaign-caption" />
+            </ui:VisualElement>
+            <ui:ProgressBar name="playbackProgress" low-value="0" high-value="1" value="0" />
+            <ui:VisualElement class="campaign-actions">
+                <ui:Button name="pauseButton" text="暂停" focusable="true" class="campaign-button" />
+                <ui:Button name="speedButton" text="倍速" focusable="true" class="campaign-button" />
+                <ui:Button name="skipButton" text="跳过" focusable="true" class="campaign-button" />
+                <ui:Button name="playbackCloseButton" text="关闭" focusable="true" class="campaign-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="battleStatisticsHost" picking-mode="Ignore" style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0);" />
+    </ui:VisualElement>
+</ui:UXML>

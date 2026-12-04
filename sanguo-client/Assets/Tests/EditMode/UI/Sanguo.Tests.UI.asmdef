@@ -5,6 +5,8 @@
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
     "Sanguo.UI",
+    "Sanguo.App.Unity",
+    "Sanguo.Config",
     "Sanguo.UI.Editor",
     "Sanguo.MainCity",
     "Sanguo.WorldMap"

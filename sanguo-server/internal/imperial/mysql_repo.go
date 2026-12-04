@@ -129,7 +129,7 @@ func (r *MySQLRepo) Legions(ctx context.Context, server, after int64, limit int)
 }
 
 func (r *MySQLRepo) Members(ctx context.Context, l Legion, limit int) ([]Member, error) {
-	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, `SELECT m.server_id,p.origin_server_id,m.player_id,m.role,p.level,p.power,m.joined_at,
+	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, `SELECT m.server_id,p.origin_server_id,m.player_id,p.nickname,m.role,p.level,p.power,m.joined_at,
 COALESCE(p.last_login_at,m.joined_at) FROM legion_members m JOIN players p ON p.player_id=m.player_id AND p.server_id=m.server_id
 WHERE m.server_id=? AND m.legion_id=? ORDER BY m.joined_at,m.player_id LIMIT ?`, l.ServerID, l.ID, limit)
 	if err != nil {
@@ -139,12 +139,47 @@ WHERE m.server_id=? AND m.legion_id=? ORDER BY m.joined_at,m.player_id LIMIT ?`,
 	var out []Member
 	for rows.Next() {
 		var m Member
-		if err := rows.Scan(&m.ServerID, &m.OriginServerID, &m.RoleID, &m.Office, &m.AccountLevel, &m.Power, &m.Joined, &m.Active); err != nil {
+		if err := rows.Scan(&m.ServerID, &m.OriginServerID, &m.RoleID, &m.Nickname, &m.Office, &m.AccountLevel, &m.Power, &m.Joined, &m.Active); err != nil {
 			return nil, err
 		}
 		out = append(out, m)
 	}
 	return out, rows.Err()
+}
+
+const pendingLegionApplications = ` FROM legion_members officer
+JOIN imperial_state a ON a.server_id=officer.server_id AND a.legion_application_id=officer.legion_id
+JOIN players p ON p.server_id=a.server_id AND p.player_id=a.scope_id
+WHERE officer.server_id=? AND officer.legion_id=? AND officer.player_id=? AND officer.role>=?
+AND p.legion_id=0 AND p.origin_server_id IS NOT NULL`
+
+func (r *MySQLRepo) Applications(ctx context.Context, l Legion, officerRoleID, after int64, limit int) ([]LegionApplication, error) {
+	const query = `SELECT p.server_id,p.origin_server_id,p.player_id,p.nickname,p.level,p.power` + pendingLegionApplications +
+		` AND a.scope_id>? ORDER BY a.scope_id LIMIT ?`
+	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, query, l.ServerID, l.ID, officerRoleID, deputyRole, after, limit)
+	if err != nil {
+		return nil, fmt.Errorf("list legion applications: %w", err)
+	}
+	defer rows.Close()
+	out := make([]LegionApplication, 0)
+	for rows.Next() {
+		var applicant LegionApplication
+		if err := rows.Scan(&applicant.ServerID, &applicant.OriginServerID, &applicant.RoleID, &applicant.Nickname, &applicant.Level, &applicant.Power); err != nil {
+			return nil, err
+		}
+		out = append(out, applicant)
+	}
+	return out, rows.Err()
+}
+
+func (r *MySQLRepo) PendingApplicationCount(ctx context.Context, server, legion, officer int64) (int, error) {
+	const query = `SELECT COUNT(*)` + pendingLegionApplications
+	var count int
+	err := dbtx.Queryer(ctx, r.db).QueryRowContext(ctx, query, server, legion, officer, deputyRole).Scan(&count)
+	if err != nil {
+		return 0, fmt.Errorf("count legion applications: %w", err)
+	}
+	return count, nil
 }
 
 func (r *MySQLRepo) CreateLegion(ctx context.Context, l Legion) error {

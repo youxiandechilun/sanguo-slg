@@ -69,6 +69,92 @@ namespace Sanguo.Tests.Batch4Sandboxes
         }
 
         [Test]
+        public async Task LegionStatusRestoresSelfAndDailyAfterRoleReset()
+        {
+            var service = new ImperialService(Http, Clock, Configs);
+            service.Reset();
+            const string memberStatus = @"{""data"":{""legion"":{""legion_id"":""9007199254740993"",""leader_id"":""9007199254740994""},
+                ""self"":{""office"":2},""daily"":{""day"":20261204,
+                ""checkin"":{""legion_id"":""9007199254740993"",""signed"":true,""progress"":40,""chests"":[
+                    {""index"":1,""required_progress"":20,""claimed"":true,""claimable"":false},
+                    {""index"":2,""required_progress"":40,""claimed"":false,""claimable"":true}]},
+                ""research"":{""donated"":15,""daily_limit"":30,""remaining"":15,""branches"":{""attack"":{""level"":1,""extra"":9007199254740993}}},
+                ""boss"":{""open"":true,""attempts_used"":1,""attempts_limit"":2,""remaining_attempts"":1,""hits"":1,
+                    ""damage"":9007199254740993,""max_hp"":9007199254740994,""remaining_hp"":1,
+                    ""participation_claimed"":true,""clear_claimed"":false,""participation_claimable"":false,""clear_claimable"":false}}}}";
+            await AssertCommand(Route, "{\"action\":\"status\"}", memberStatus, () => service.StatusAsync());
+            var restored = service.Store.Snapshot;
+            Assert.That(restored.Self.CanReviewApplications, Is.True);
+            Assert.That(restored.Daily.Day, Is.EqualTo(20261204));
+            Assert.That(restored.Daily.CheckIn.LegionId, Is.EqualTo(Snowflake));
+            Assert.That(restored.Daily.CheckIn.Signed, Is.True);
+            Assert.That(restored.Daily.CheckIn.Chests[0].Claimed, Is.True);
+            Assert.That(restored.Daily.CheckIn.Chests[1].Claimable, Is.True);
+            Assert.That(restored.CheckInProgress, Is.EqualTo(40L));
+            Assert.That(restored.Daily.Research.Donated, Is.EqualTo(15L));
+            Assert.That(restored.Daily.Research.Remaining, Is.EqualTo(15L));
+            Assert.That(restored.Research["attack"].Level, Is.EqualTo(1));
+            Assert.That(restored.Research["attack"].Extra, Is.EqualTo(Snowflake));
+            Assert.That(restored.Daily.Boss.Open, Is.True);
+            Assert.That(restored.Daily.Boss.RemainingAttempts, Is.EqualTo(1));
+            Assert.That(restored.Daily.Boss.MaxHp, Is.EqualTo(Snowflake + 1));
+            Assert.That(restored.Daily.Boss.Damage, Is.EqualTo(Snowflake));
+            Assert.That(restored.Daily.Boss.ParticipationClaimed, Is.True);
+            Assert.That(restored.RequiresDailyRefresh, Is.False);
+
+            await AssertCommand(Route, "{\"action\":\"claim_checkin\",\"request_id\":\"daily-claim\",\"index\":2}", NoItems,
+                () => service.ClaimCheckInAsync(2, "daily-claim"));
+            Assert.That(service.Store.Snapshot.RequiresDailyRefresh, Is.True);
+            Assert.That(restored.RequiresDailyRefresh, Is.False);
+
+            service.Reset();
+            Assert.That(service.Store.Snapshot.Self, Is.Null);
+            Assert.That(service.Store.Snapshot.Daily, Is.Null);
+            const string formerMemberStatus = @"{""data"":{""legion_id"":0,
+                ""self"":{""office"":0,""application_legion_id"":""9007199254740994"",""join_after"":1796180400},
+                ""daily"":{""day"":20261204,""checkin"":{""legion_id"":""9007199254740993"",""signed"":true,
+                    ""progress"":40,""chests"":[{""index"":2,""required_progress"":40,""claimed"":false,""claimable"":true}]}}}}";
+            await AssertCommand(Route, "{\"action\":\"status\"}", formerMemberStatus, () => service.StatusAsync());
+            var former = service.Store.Snapshot;
+            Assert.That(former.Legion, Is.Null);
+            Assert.That(former.PendingApplicationLegionId, Is.EqualTo(Snowflake + 1));
+            Assert.That(former.Self.JoinAfter, Is.EqualTo(1796180400L));
+            Assert.That(former.Daily.CheckIn.LegionId, Is.EqualTo(Snowflake));
+            Assert.That(former.Daily.CheckIn.Chests[0].Claimable, Is.True);
+            Assert.That(former.Daily.Boss, Is.Null);
+            Assert.That(former.Daily.Research, Is.Null);
+            Assert.That(former.CheckInProgress, Is.EqualTo(40L));
+        }
+
+        [Test]
+        public async Task LegionApplicationsUseExactIdsAndClearWhenOfficeChanges()
+        {
+            var service = new ImperialService(Http, Clock, Configs);
+            const string officerStatus = @"{""data"":{""legion"":{""legion_id"":""9007199254740993"",""leader_id"":""9007199254740994""},""self"":{""office"":2}}}";
+            const string firstPage = @"{""data"":{""applications"":[{""role_id"":""9007199254740993"",""server_id"":1001,
+                ""origin_server_id"":999,""nickname"":""申请者"",""level"":25,""power"":9007199254740994}],""next_after_id"":""9007199254740993""}}";
+            await AssertCommand(Route, "{\"action\":\"status\"}", officerStatus, () => service.StatusAsync());
+            await AssertCommand(Route, "{\"action\":\"applications\"}", firstPage, () => service.ApplicationsAsync());
+            var previous = service.Store.Snapshot;
+            var applicant = previous.ApplicationPage.Applications[0];
+            Assert.That(applicant.RoleId, Is.EqualTo(Snowflake));
+            Assert.That(applicant.OriginServerId, Is.EqualTo(999L));
+            Assert.That(applicant.Power, Is.EqualTo(Snowflake + 1));
+            Assert.That(previous.ApplicationPage.NextAfterId, Is.EqualTo(Snowflake));
+            await AssertCommand(Route, "{\"action\":\"applications\",\"target_role_id\":\"9007199254740993\"}",
+                "{\"data\":{\"applications\":[]}}", () => service.ApplicationsAsync(previous.ApplicationPage.NextAfterId));
+            Assert.That(service.Store.Snapshot.ApplicationPage.Applications, Is.Empty);
+            Assert.That(service.Store.Snapshot.ApplicationPage.NextAfterId, Is.Zero);
+            Assert.That(previous.ApplicationPage.Applications.Count, Is.EqualTo(1));
+
+            await AssertCommand(Route, "{\"action\":\"applications\"}", firstPage, () => service.ApplicationsAsync());
+            await AssertCommand(Route, "{\"action\":\"status\"}", officerStatus.Replace("\"office\":2", "\"office\":1"),
+                () => service.StatusAsync());
+            Assert.That(service.Store.Snapshot.Self.CanReviewApplications, Is.False);
+            Assert.That(service.Store.Snapshot.ApplicationPage, Is.Null);
+        }
+
+        [Test]
         public async Task EveryWarCommandAndAuctionUpdateUsesItsDocumentedShape()
         {
             var service = new ImperialService(Http, Clock, Configs);

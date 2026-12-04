@@ -29,7 +29,13 @@ namespace Sanguo.Tests.Foundation
             Assert.That(config.Stratagems.Count, Is.EqualTo(20));
             Assert.That(config.GrowthModules.Count, Is.EqualTo(32));
             Assert.That(config.MainStages.Count, Is.EqualTo(400));
-            Assert.That(config.EliteStages.Count, Is.EqualTo(160));
+            Assert.That(config.EliteStages.Count, Is.EqualTo(40));
+            for (int chapter = 1; chapter <= config.EliteStages.Count; chapter++)
+            {
+                var elite = config.EliteStages[chapter];
+                Assert.That(elite.Chapter, Is.EqualTo(chapter));
+                Assert.That(elite.UnlockStage, Is.EqualTo(chapter * 10));
+            }
             Assert.That(config.Pve.DailyDungeons.Count, Is.EqualTo(9));
             Assert.That(config.Pve.DailyTiers, Is.EqualTo(12));
             Assert.That(config.Pve.TowerMaxFloors, Is.EqualTo(500));

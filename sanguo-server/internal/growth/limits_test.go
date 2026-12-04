@@ -54,9 +54,9 @@ func TestLateGameBattleUsesPositiveInt64Results(t *testing.T) {
 	team := func(side int, ids ...int) []battle.SquadUnit {
 		f := Formation{Side: side, FormationID: 2, CommanderGeneralID: ids[0]}
 		for i, id := range ids {
-			h := Hero{UnitID: fmt.Sprintf("%d/%d", side, id), GeneralID: id, Slot: i, Level: 200, Stars: 5, Potential: 20, Divine: 18, Awakening: 15, PassiveLevel: 15, UltimateLevel: 15, WeaponForm: "exclusive", WeaponRank: 30, Gems: []string{"gem_ruby_30", "gem_ruby_30", "gem_emerald_30", "gem_emerald_30"}, Equipment: map[string]Piece{}}
+			h := Hero{UnitID: fmt.Sprintf("%d/%d", side, id), GeneralID: id, Slot: i, Level: 200, Stars: 5, Potential: 20, Divine: 18, Awakening: 15, PassiveLevel: 15, UltimateLevel: 15, WeaponForm: "exclusive", WeaponRank: 360, Gems: []string{"gem_ruby_360", "gem_ruby_360", "gem_emerald_360", "gem_emerald_360"}, Equipment: map[string]Piece{}}
 			for slot := range b.detail.Equipment.Slots {
-				h.Equipment[slot] = Piece{Quality: "mythic", Enhance: 300, Refine: 40}
+				h.Equipment[slot] = Piece{Quality: "mythic", Enhance: 360, Refine: 360}
 			}
 			f.Heroes = append(f.Heroes, h)
 		}
@@ -103,7 +103,7 @@ func TestMaximalProgressionAcrossAllGenerals(t *testing.T) {
 			h.Divine = 18
 			h.Awakening = 15
 			h.WeaponForm = "jian"
-			h.WeaponRank = 15
+			h.WeaponRank = 360
 			if cap := b.hero.Artifacts.Caps[g.Quality]; cap > 0 {
 				h.WeaponRank = cap
 				h.WeaponForm = "exclusive"
@@ -113,18 +113,18 @@ func TestMaximalProgressionAcrossAllGenerals(t *testing.T) {
 			f.MountTrait = 1001
 			h.Equipment = map[string]Piece{}
 			for slot := range b.detail.Equipment.Slots {
-				piece := Piece{Quality: "mythic", Enhance: 300, Refine: 40}
+				piece := Piece{Quality: "mythic", Enhance: 360, Refine: 360}
 				for i := 0; i < 4; i++ {
 					piece.Affixes = append(piece.Affixes, Affix{Stat: objective, Tier: 5, Roll: 50})
 				}
 				h.Equipment[slot] = piece
 			}
 			for _, color := range []string{"ruby", "emerald", "sapphire", "sun", "iron", "violet", "amber", "quartz", "moonstone"} {
-				h.Gems = append(h.Gems, "gem_"+color+"_30", "gem_"+color+"_30")
+				h.Gems = append(h.Gems, "gem_"+color+"_360", "gem_"+color+"_360")
 			}
 			h.Talents = map[string][]int{"pojun": {5, 5, 5, 5, 5}, "tiebi": {5, 5, 5, 5, 5}, "qimou": {5, 5, 5, 5, 5}}
 			h.SealID = "vajra"
-			h.SealRank = 5
+			h.SealRank = 360
 			for _, v := range b.detail.Elites {
 				if v.Base == g.Troop {
 					h.EliteTroop = v.Name

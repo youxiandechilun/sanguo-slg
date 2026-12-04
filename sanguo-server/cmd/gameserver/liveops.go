@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"os"
 	"time"
@@ -10,10 +11,12 @@ import (
 	"sanguo-server/internal/activity"
 	"sanguo-server/internal/formation"
 	"sanguo-server/internal/game"
+	"sanguo-server/internal/growth"
 	"sanguo-server/internal/inventory"
 	"sanguo-server/internal/liveops"
 	"sanguo-server/internal/mail"
 	"sanguo-server/internal/model"
+	"sanguo-server/internal/operations"
 	"sanguo-server/internal/pkg/clock"
 	"sanguo-server/internal/pkg/config"
 	"sanguo-server/internal/pkg/snowflake"
@@ -26,13 +29,15 @@ type realmJob struct {
 }
 
 type realmOperations struct {
-	commercial *liveops.Commercial
-	merge      *liveops.MergeService
-	chat       *liveops.ChatDispatcher
-	events     model.EventRecorder
-	tasks      *liveops.TaskService
-	routes     []game.RoleRoutes
-	jobs       []realmJob
+	commercial       *liveops.Commercial
+	merge            *liveops.MergeService
+	chat             *liveops.ChatDispatcher
+	chatNotices      *liveops.ChatService
+	reloadActivities func(context.Context) error
+	events           model.EventRecorder
+	tasks            *liveops.TaskService
+	routes           []game.RoleRoutes
+	jobs             []realmJob
 }
 
 type roleDirectory struct {
@@ -80,6 +85,7 @@ func registerLiveOps(cfg *config.Config, backend *formation.Backend, ids *snowfl
 		return realmOperations{}, errors.New("GAME_CHAT_REVIEW_KEY must contain at least 32 bytes")
 	}
 	commercial := liveops.NewCommercial(commercialRules, liveops.NewCommercialRepo(db, ids), accounts, assets, roster, mailbox, []byte(paymentKey), clock.Now)
+	wireOpeningRankTitles(commercial, db, teams)
 	tasks := liveops.NewTaskService(taskRules, liveops.NewTaskMySQLRepo(db, ids), accounts, assets, mailbox, clock.Now).WithActivitySink(commercial)
 	wireTaskBackfill(tasks, db, ids, assets)
 	chatRepo := liveops.NewChatMySQLRepo(db, ids)
@@ -92,15 +98,28 @@ func registerLiveOps(cfg *config.Config, backend *formation.Backend, ids *snowfl
 		return realmOperations{}, err
 	}
 	merge := liveops.NewMergeService(db, mergeRules, ids, mailbox, clock.Now).WithMergedBoard(commercial.OpenMergedBoard)
-	activities, err := activityService(cfg.ConfigDir, db, ids, accounts, assets, commercial)
+	activities, reloadActivities, err := activityService(cfg.ConfigDir, db, ids, accounts, assets, commercial)
 	if err != nil {
 		return realmOperations{}, err
 	}
 	events := liveops.NewGameEventRecorder(db, tasks, commercial, chat, accounts, teams).WithActivitySink(activities)
+	if os.Getenv("GAME_OPERATIONS_ADDR") != "" {
+		analytics := operations.NewRoleAnalytics(db)
+		events.WithAnalyticsSink(analytics)
+		accounts.WithTutorialTiming(analytics)
+		commercial.WithRechargeRankAnalytics(analytics)
+	}
 	commercial.WithGameEvents(events)
-	return realmOperations{commercial: commercial, merge: merge, chat: dispatcher, events: events, tasks: tasks,
+	return realmOperations{commercial: commercial, merge: merge, chat: dispatcher, chatNotices: chat, reloadActivities: reloadActivities, events: events, tasks: tasks,
 		routes: []game.RoleRoutes{commercial, liveops.NewTaskHandler(tasks), liveops.NewChatHandler(chat, dispatcher, []byte(reviewKey)), activity.NewHandler(activities)},
 		jobs:   []realmJob{{"liveops_tasks", tasks.SettleDue}, {"liveops_commercial", commercial.Tick}}}, nil
+}
+
+func wireOpeningRankTitles(commercial *liveops.Commercial, db *sql.DB, invalidator growth.GrowthInvalidator) {
+	titles := growth.NewMySQLRepo(db)
+	commercial.WithOpeningRankTitles(func(ctx context.Context, role model.Role, ids []string) error {
+		return titles.GrantProfileTitles(ctx, role, ids, invalidator)
+	}, mail.NewMySQLRepo(db).RankedReward)
 }
 
 func wireRedPoints(tasks *liveops.TaskService, accounts *account.Service, mailbox *mail.Service, chatRepo *liveops.ChatMySQLRepo, chat *liveops.ChatService, commercial *liveops.Commercial) error {

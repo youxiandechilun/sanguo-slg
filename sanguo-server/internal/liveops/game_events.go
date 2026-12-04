@@ -18,6 +18,10 @@ type ActivityEventSink interface {
 	RecordActivity(context.Context, model.Role, string, time.Time, []model.ActivityFact) error
 }
 
+type GameAnalyticsSink interface {
+	RecordGameAnalytics(context.Context, model.Role, string, time.Time, model.RoleAnalytics) error
+}
+
 type GameEventRecorder struct {
 	db         *sql.DB
 	tasks      *TaskService
@@ -26,10 +30,16 @@ type GameEventRecorder struct {
 	accounts   taskAccounts
 	formations openingFormationReader
 	activity   ActivityEventSink
+	analytics  GameAnalyticsSink
 }
 
 func (e *GameEventRecorder) WithActivitySink(sink ActivityEventSink) *GameEventRecorder {
 	e.activity = sink
+	return e
+}
+
+func (e *GameEventRecorder) WithAnalyticsSink(sink GameAnalyticsSink) *GameEventRecorder {
+	e.analytics = sink
 	return e
 }
 
@@ -44,6 +54,11 @@ func (e *GameEventRecorder) RecordGameEvent(ctx context.Context, role model.Role
 		at = clock.Now()
 	}
 	return dbtx.Within(ctx, e.db, func(ctx context.Context) error {
+		if e.analytics != nil && event.Analytics != (model.RoleAnalytics{}) {
+			if err := e.analytics.RecordGameAnalytics(ctx, role, event.ID, at, event.Analytics); err != nil {
+				return err
+			}
+		}
 		if len(event.Progress) > 0 {
 			facts := make([]TaskProgress, len(event.Progress))
 			var heroUpgradeDirty bool

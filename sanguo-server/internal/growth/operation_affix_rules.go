@@ -12,6 +12,42 @@ type washPrivileges struct {
 	Batch           int   `json:"wash_batch"`
 }
 
+var washEquipmentSlots = [...]string{"weapon", "helm", "armor", "boots"}
+
+func washReceiptKey(generalID int) string { return idKey(9, idKey(generalID, "paid_wash")) }
+
+func (s *OperationState) unverifiedWash(hero Hero) bool {
+	if s.Numbers[washReceiptKey(hero.GeneralID)] != 0 {
+		return false
+	}
+	for _, slot := range washEquipmentSlots {
+		key := innateEquipmentAffixKey(hero.GeneralID, slot)
+		// The old implementation saved the pity entry even when a red affix reset it to zero.
+		if _, stored := s.Ranks[idKey(9, key)]; stored || len(s.PendingAffixes[key]) != 0 || len(hero.Equipment[slot].Affixes) != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *OperationState) moveWashState(source, target int) {
+	moveWashEntry(s.Numbers, washReceiptKey(source), washReceiptKey(target), target != 0)
+	for _, slot := range washEquipmentSlots {
+		from, to := innateEquipmentAffixKey(source, slot), innateEquipmentAffixKey(target, slot)
+		moveWashEntry(s.Ranks, idKey(9, from), idKey(9, to), target != 0)
+		moveWashEntry(s.PendingAffixes, from, to, target != 0)
+	}
+}
+
+func moveWashEntry[T any](entries map[string]T, source, target string, transfer bool) {
+	if value, exists := entries[source]; exists {
+		delete(entries, source)
+		if transfer {
+			entries[target] = value
+		}
+	}
+}
+
 // 模块 9：武将自带四件套装备词条洗练（直接按 general_id + slot 运作，无需实体装备实例）。
 func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
 	piece, err := r.ensureInnatePiece(s, req.Slot)
@@ -102,10 +138,13 @@ func (r *OperationRules) affix(s *OperationState, req OperationRequest, m opModu
 			pity++
 		}
 	}
+	if !s.unverifiedWash(*s.Hero) {
+		opMap(&s.Numbers)[washReceiptKey(s.Hero.GeneralID)] = 1
+	}
 	opMap(&s.Ranks)[key] = pity
 	opMap(&s.PendingAffixes)[id] = list
 	saveInnatePiece(s, req.Slot, piece)
-	return OperationPlan{Costs: costs}, nil
+	return OperationPlan{Costs: costs, Refundable: true}, nil
 }
 
 func (r *OperationRules) washPrice(module opModule, pity, locks int, discount int64) ([]inventory.Delta, error) {

@@ -35,7 +35,7 @@ func (r *EngineRunner) Run(ctx context.Context, p Player, match Encounter) (Outc
 		if err != nil {
 			return Outcome{}, err
 		}
-		attackers, version = team.Units, team.ConfigVersion
+		attackers, version = slices.Clone(team.Units), team.ConfigVersion
 	}
 	tables, roster := r.catalog()
 	if version != "" && version != tables.Version {
@@ -45,6 +45,7 @@ func (r *EngineRunner) Run(ctx context.Context, p Player, match Encounter) (Outc
 		return Outcome{}, ErrLocked
 	}
 	for i := range attackers {
+		attackers[i].Side = 0
 		if attackers[i].Modifiers == nil {
 			attackers[i].Modifiers = match.Conditional[attackers[i].UnitID]
 		}
@@ -74,6 +75,7 @@ func (r *EngineRunner) Run(ctx context.Context, p Player, match Encounter) (Outc
 		return Outcome{}, ErrInvalid
 	}
 	for i := range defenders {
+		defenders[i].Side = 1
 		if defenders[i].Modifiers == nil {
 			defenders[i].Modifiers = match.Conditional[defenders[i].UnitID]
 		}
@@ -98,7 +100,22 @@ func (r *EngineRunner) Run(ctx context.Context, p Player, match Encounter) (Outc
 	if err := ctx.Err(); err != nil {
 		return Outcome{}, err
 	}
-	return Outcome{Replay: replay, Attackers: attackers, Damage: dealtDamage(replay, attackers, defenders), Won: replay.WinnerSide == 0}, nil
+	initialUnits := make([]BattleInitialUnit, 0, len(attackers)+len(defenders))
+	for _, team := range [][]battle.SquadUnit{attackers, defenders} {
+		for _, u := range team {
+			initialUnits = append(initialUnits, BattleInitialUnit{
+				UnitID: u.UnitID, GeneralID: u.GeneralID, Name: u.Name, Side: u.Side,
+				Row: u.Row, Col: u.Col, Troop: u.Troop,
+			})
+		}
+	}
+	return Outcome{
+		Replay: replay, Attackers: attackers, Damage: dealtDamage(replay, attackers, defenders),
+		Won: replay.WinnerSide == 0,
+		Presentation: &BattlePresentation{
+			SceneType: scene, Terrain: match.Terrain, ConfigVersion: tables.Version, InitialUnits: initialUnits,
+		},
+	}, nil
 }
 
 func (r *EngineRunner) npcTeams(tables gamedata.BattleTables, roster map[int]gamedata.GeneralCfg, match Encounter) ([]battle.SquadUnit, error) {

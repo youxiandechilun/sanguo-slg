@@ -1,6 +1,8 @@
 using System;
+using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Sanguo.Domains.Shared;
 using Sanguo.Network;
 
@@ -40,6 +42,29 @@ namespace Sanguo.Domains.Inventory
         public Task<InventorySnapshot> ExchangeAsync(string from, string to, long quantity, string requestId = null,
             CancellationToken cancellationToken = default) =>
             ApplyAsync((scope, id) => InventoryApi.ExchangeAsync(scope, id, from, to, quantity), requestId, cancellationToken);
+
+        public Task<InventorySnapshot> SalvageAsync(string itemId, long quantity, string requestId = null,
+            CancellationToken cancellationToken = default) =>
+            ApplyAsync((scope, id) => InventoryApi.SalvageAsync(scope, id, itemId, quantity), requestId, cancellationToken);
+
+        public Task<EquipmentSalvageReceipt> SalvageInstanceAsync(string instanceId, string requestId = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (!long.TryParse(instanceId, NumberStyles.None, CultureInfo.InvariantCulture, out long parsed) || parsed <= 0)
+                throw new ArgumentException("装备实例编号无效。", nameof(instanceId));
+
+            string id = requestId ?? _http.NewRequestId();
+            string canonicalInstance = parsed.ToString(CultureInfo.InvariantCulture);
+            return _gate.RunAsync(async scope =>
+            {
+                var receipt = await InventoryApi.SalvageInstanceAsync(scope, id, canonicalInstance);
+                if (receipt?.RequestId != id || receipt.InstanceId != canonicalInstance)
+                    throw new JsonSerializationException("熔炼响应缺少与请求匹配的实例回执。");
+                scope.Commit(Store.Invalidate);
+                await RefreshPageAsync(scope, 0);
+                return receipt;
+            }, cancellationToken);
+        }
 
         public Task<InventorySnapshot> ClaimOverflowAsync(long parcelId, string requestId = null,
             CancellationToken cancellationToken = default) =>

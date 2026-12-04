@@ -1,0 +1,7 @@
+<linker>
+  <assembly fullname="Sanguo.App">
+    <type fullname="Sanguo.App.CompetitiveReportQuery" preserve="all" />
+    <type fullname="Sanguo.App.PlayerLeaderboardSnapshot" preserve="all" />
+    <type fullname="Sanguo.App.PlayerLeaderboardEntry" preserve="all" />
+  </assembly>
+</linker>

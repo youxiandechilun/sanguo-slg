@@ -32,6 +32,7 @@ type characterRules struct {
 	StartGrants    []grant `json:"start_grants"`
 	NameChars      [2]int  `json:"name_chars"`
 	Avatar         string  `json:"default_avatar"`
+	RenameCost     grant   `json:"rename_cost"`
 }
 
 type featureGate struct {
@@ -117,7 +118,7 @@ type Rules struct {
 	cityTarget   int
 }
 
-func readRules[T any](dir, name string, output *T) error {
+func readRules(dir, name string, output any) error {
 	b, err := os.ReadFile(filepath.Join(dir, name))
 	if err == nil {
 		err = json.Unmarshal(b, output)
@@ -165,6 +166,9 @@ func LoadRules(dir string) (*Rules, error) {
 	r := &Rules{character: home.Character, buildings: home.Buildings, features: home.Features, tutorials: home.Tutorials, pve: pve}
 	if home.Clock.Timezone != clock.Location().String() {
 		return nil, fmt.Errorf("account_home.json: unsupported business timezone %q", home.Clock.Timezone)
+	}
+	if home.Character.RenameCost.ItemID != "rename_card" || home.Character.RenameCost.Quantity != 1 {
+		return nil, fmt.Errorf("account_home.json: invalid role rename cost")
 	}
 	for key, gate := range r.features {
 		switch gate.LevelRef {

@@ -34,15 +34,16 @@ type Mailer interface {
 type BattleCatalog func() (gamedata.BattleTables, map[int]gamedata.GeneralCfg)
 
 type Service struct {
-	rules      *Rules
-	repo       Repository
-	accounts   AccountReader
-	formations FormationReader
-	assets     AssetLedger
-	mail       Mailer
-	catalog    BattleCatalog
-	now        func() time.Time
-	events     model.EventRecorder
+	rules          *Rules
+	repo           Repository
+	accounts       AccountReader
+	formations     FormationReader
+	assets         AssetLedger
+	mail           Mailer
+	catalog        BattleCatalog
+	now            func() time.Time
+	events         model.EventRecorder
+	worldAnalytics model.WorldFactSink
 }
 
 func NewService(rules *Rules, repo Repository, accounts AccountReader, formations FormationReader, assets AssetLedger, mail Mailer, catalog BattleCatalog, now func() time.Time) *Service {
@@ -51,6 +52,11 @@ func NewService(rules *Rules, repo Repository, accounts AccountReader, formation
 
 func (s *Service) WithGameEvents(recorder model.EventRecorder) *Service {
 	s.events = recorder
+	return s
+}
+
+func (s *Service) WithWorldAnalytics(recorder model.WorldFactSink) *Service {
+	s.worldAnalytics = recorder
 	return s
 }
 
@@ -160,7 +166,7 @@ func (s *Service) Execute(ctx context.Context, role model.Role, c Command) (Resu
 	result := base
 	var pending bool
 	err = s.repo.Within(ctx, func(tx context.Context) error {
-		state, err := s.repo.Map(tx, key)
+		state, err := s.loadWorldMap(tx, key)
 		if err != nil {
 			return err
 		}
@@ -189,7 +195,7 @@ func (s *Service) Execute(ctx context.Context, role model.Role, c Command) (Resu
 			}
 			pending = !complete
 			if pending {
-				return s.repo.SaveMap(tx, state)
+				return s.saveWorldMap(tx, state)
 			}
 		}
 		result.Shard, result.Seat, result.Revision = state.Number, int(seat), state.Sequence
@@ -212,7 +218,7 @@ func (s *Service) Execute(ctx context.Context, role model.Role, c Command) (Resu
 			result.Player = ownView(state.Seats[seat-1])
 		}
 		if changed || !canRead(c.Action) {
-			if err := s.repo.SaveMap(tx, state); err != nil {
+			if err := s.saveWorldMap(tx, state); err != nil {
 				return err
 			}
 		}
@@ -302,6 +308,13 @@ func (s *Service) register(ctx context.Context, role model.Role, c Command, base
 		}
 		if err := s.repo.SaveSignup(tx, base.Window.Week, signup); err != nil {
 			return err
+		}
+		if s.worldAnalytics != nil && errors.Is(lookupErr, ErrNotFound) {
+			id := model.EventKey("sandtable.signup", fmt.Sprintf("%d:%d:%d", base.Window.Week, role.OriginServerID, role.RoleID))
+			fact := model.WorldFact{ID: id, Role: role, At: at, Payload: model.SandtableRegistration{Season: base.Window.Week}}
+			if err := s.worldAnalytics.RecordWorldFact(tx, fact); err != nil {
+				return err
+			}
 		}
 		result = base
 		result.Registered = true

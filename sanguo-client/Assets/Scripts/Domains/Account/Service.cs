@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Sanguo.Core;
@@ -30,10 +31,32 @@ namespace Sanguo.Domains.Account
         }
 
         public AccountStore Store { get; } = new AccountStore();
+        public ProfileAppearance Appearance { get; private set; }
         public event Action<AccountSession> RoleChanged;
+        public event Action<ProfileAppearance> AppearanceChanged;
 
         public Task<AccountLogin> LoginAsync(string credential, CancellationToken cancellationToken = default) =>
             RunEntryAsync(() => _api.LoginAsync(credential, cancellationToken), Store.SetLogin, cancellationToken);
+
+        public Task<IReadOnlyList<ServerEntry>> ListServersAsync(CancellationToken cancellationToken = default) =>
+            _api.ListServersAsync(cancellationToken);
+
+        public Task<PasswordAccountLogin> RegisterAsync(string account, string password,
+            CancellationToken cancellationToken = default) => PasswordAsync(account, password, true, cancellationToken);
+
+        public Task<PasswordAccountLogin> LoginWithPasswordAsync(string account, string password,
+            CancellationToken cancellationToken = default) => PasswordAsync(account, password, false, cancellationToken);
+
+        private Task<PasswordAccountLogin> PasswordAsync(string account, string password, bool register,
+            CancellationToken cancellationToken) => RunEntryAsync(
+                () => _api.PasswordAsync(account, password, register, cancellationToken), result =>
+                {
+                    if (result == null || string.IsNullOrWhiteSpace(result.Account) ||
+                        string.IsNullOrWhiteSpace(result.Credential) || result.ExpiresAt == default)
+                        throw new InvalidOperationException("账号响应缺少有效的登录凭证。");
+                    ResetRole();
+                    Store.SetLogin(result);
+                }, cancellationToken);
 
         public Task<RoleCard> CreateRoleAsync(string credential, long originServerId, string nickname,
             string requestId = null, CancellationToken cancellationToken = default)
@@ -60,12 +83,69 @@ namespace Sanguo.Domains.Account
         public Task<AccountStatus> RefreshAsync(CancellationToken cancellationToken = default) =>
             _roleGate.RunAsync(RefreshStatusAsync, cancellationToken);
 
+        public Task<RoleCard> RenameAsync(string nickname, string requestId = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(nickname)) throw new ArgumentException("请输入新昵称。", nameof(nickname));
+            var id = requestId ?? _http.NewRequestId();
+            return _roleGate.RunAsync(async scope =>
+            {
+                var role = await _api.RenameAsync(scope, id, nickname);
+                scope.Commit(() => Store.UpsertRole(role));
+                await RefreshStatusAsync(scope);
+                return role;
+            }, cancellationToken);
+        }
+
+        public Task<AvatarOptions> GetAvatarsAsync(CancellationToken cancellationToken = default) =>
+            _roleGate.RunAsync(_api.AvatarsAsync, cancellationToken);
+
+        public Task<ProfileAppearance> GetAppearanceAsync(CancellationToken cancellationToken = default) =>
+            _roleGate.RunAsync(async scope =>
+            {
+                var appearance = await _api.AppearanceAsync(scope);
+                scope.Commit(() => SetAppearance(appearance));
+                return appearance;
+            }, cancellationToken);
+
+        public async Task<ProfileAppearance> RefreshAppearanceIfAvailableAsync(CancellationToken cancellationToken = default)
+        {
+            try { return await GetAppearanceAsync(cancellationToken); }
+            catch (GameApiException error) when (error.HttpStatus == 404 && error.Code == 0) { return null; }
+        }
+
+        public Task<ProfileAppearanceSelection> SetAppearanceAsync(string frameId = null, string titleId = null,
+            string requestId = null, CancellationToken cancellationToken = default)
+        {
+            if (frameId == null && titleId == null) throw new ArgumentException("请选择头像框或展示称号。");
+            var id = requestId ?? _http.NewRequestId();
+            return _roleGate.RunAsync(scope => _api.SetAppearanceAsync(scope, id, frameId, titleId), cancellationToken);
+        }
+
+        public Task<RoleCard> SetAvatarAsync(string avatar, string requestId = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrEmpty(avatar)) throw new ArgumentException("请选择一项头像。", nameof(avatar));
+            var id = requestId ?? _http.NewRequestId();
+            return _roleGate.RunAsync(async scope =>
+            {
+                var role = await _api.SetAvatarAsync(scope, id, avatar);
+                scope.Commit(() => Store.UpsertRole(role));
+                await RefreshStatusAsync(scope);
+                return role;
+            }, cancellationToken);
+        }
+
         public Task<AccountMutation> ClaimMealAsync(int meal, string requestId = null,
             CancellationToken cancellationToken = default) =>
             ApplyAsync((scope, id) => _api.ClaimMealAsync(scope, id, meal), requestId, cancellationToken);
 
         public Task<AccountMutation> BuyStaminaAsync(string requestId = null, CancellationToken cancellationToken = default) =>
-            ApplyAsync(_api.BuyStaminaAsync, requestId, cancellationToken);
+            ApplyAsync((scope, id) => _api.BuyStaminaAsync(scope, id, null), requestId, cancellationToken);
+
+        public Task<AccountMutation> BuyStaminaAtPriceAsync(long expectedGold, string requestId = null,
+            CancellationToken cancellationToken = default) =>
+            ApplyAsync((scope, id) => _api.BuyStaminaAsync(scope, id, expectedGold), requestId, cancellationToken);
 
         public Task<AccountMutation> SkipTutorialAsync(string requestId = null, CancellationToken cancellationToken = default) =>
             ApplyAsync(_api.SkipTutorialAsync, requestId, cancellationToken);
@@ -116,8 +196,15 @@ namespace Sanguo.Domains.Account
             {
                 _http.AccessToken = token;
                 Store.SetSession(session);
+                SetAppearance(null);
             });
             RoleChanged?.Invoke(session);
+        }
+
+        private void SetAppearance(ProfileAppearance appearance)
+        {
+            Appearance = appearance;
+            AppearanceChanged?.Invoke(appearance);
         }
 
         private async Task<T> RunEntryAsync<T>(Func<Task<T>> request, Action<T> commit, CancellationToken ct)

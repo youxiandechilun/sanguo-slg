@@ -1,0 +1,158 @@
+/* 武将详情右侧武器养成面板样式（1920x1080 右侧 700-1000px 局部区） */
+.hero-growth {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 680px;
+    max-width: 980px;
+    padding: 16px 20px;
+    background-color: rgba(28, 20, 15, 0.94);
+    border-width: 1px;
+    border-color: rgba(176, 128, 76, 0.6);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.hero-growth .unity-scroller--vertical,
+.hero-growth .unity-scroller--horizontal,
+.hero-growth .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+.hero-growth-heading {
+    font-size: 21px;
+    -unity-font-style: bold;
+    color: #e8c78e;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(176, 128, 76, 0.45);
+    letter-spacing: 1px;
+}
+.hero-growth-status {
+    font-size: 14px;
+    color: #e6cca0;
+    background-color: rgba(50, 35, 24, 0.92);
+    border-width: 1px;
+    border-color: rgba(176, 128, 76, 0.42);
+    border-radius: 4px;
+    padding: 7px 12px;
+    margin-bottom: 12px;
+    white-space: normal;
+}
+.hero-growth-slots {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    margin-right: -10px;
+    margin-bottom: 4px;
+}
+.hero-growth-slot {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 148px;
+    max-width: 224px;
+    padding: 10px 12px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    background-color: rgba(42, 30, 22, 0.92);
+    border-width: 1px;
+    border-color: rgba(168, 122, 72, 0.5);
+    border-radius: 5px;
+}
+.hero-growth-slot:hover {
+    background-color: rgba(58, 41, 29, 0.96);
+    border-color: rgba(214, 162, 98, 0.82);
+}
+.hero-growth-slot:disabled {
+    opacity: 0.58;
+    background-color: rgba(34, 25, 19, 0.86);
+    border-color: rgba(128, 102, 76, 0.35);
+}
+.hero-growth-slot--selected {
+    padding: 9px 11px;
+    background-color: rgba(74, 51, 32, 0.98);
+    border-width: 2px;
+    border-color: #dfaa62;
+}
+.hero-growth-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    background-color: rgba(22, 16, 11, 0.92);
+    border-width: 1px;
+    border-color: rgba(186, 138, 82, 0.55);
+    border-radius: 4px;
+    align-self: flex-start;
+}
+.hero-growth-label {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #f2e5cc;
+    margin-bottom: 4px;
+    white-space: normal;
+}
+.hero-growth-meta {
+    font-size: 13px;
+    color: #cbb894;
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+.hero-growth-preview {
+    flex-direction: column;
+    flex-grow: 1;
+    min-height: 112px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background-color: rgba(36, 25, 18, 0.95);
+    border-width: 1px;
+    border-color: rgba(176, 128, 76, 0.45);
+    border-radius: 5px;
+    color: #efe0c2;
+    font-size: 14px;
+    white-space: normal;
+}
+.hero-growth-confirm {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    background-color: rgba(66, 45, 24, 0.92);
+    border-width: 1px;
+    border-left-width: 3px;
+    border-color: #c99452;
+    border-radius: 4px;
+    color: #f5e6c8;
+    font-size: 14px;
+    white-space: normal;
+}
+.hero-growth-action-row {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 2px;
+}
+.hero-growth-button {
+    min-width: 116px;
+    height: 38px;
+    padding: 0 16px;
+    margin-left: 10px;
+    background-color: #3b2a1e;
+    border-width: 1px;
+    border-color: #9e7346;
+    border-radius: 4px;
+    color: #efe0c4;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.hero-growth-button:hover { background-color: #4f3928; border-color: #c89658; }
+.hero-growth-button:active { background-color: #2f2117; }
+.hero-growth-button:disabled { opacity: 0.48; color: #a8987e; border-color: rgba(138, 108, 76, 0.4); }
+.hero-growth-primary { background-color: #7d4c24; border-color: #dfb068; color: #fff4dd; }
+.hero-growth-primary:hover { background-color: #965c2c; border-color: #f0c67d; }
+.hero-growth-primary:active { background-color: #633b1b; }
+.hero-growth-primary:disabled { background-color: #4a3525; border-color: rgba(156, 122, 82, 0.45); color: #b5a388; }

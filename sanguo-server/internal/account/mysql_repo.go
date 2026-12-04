@@ -171,6 +171,13 @@ func (r *MySQLRepo) SaveState(ctx context.Context, state State) error {
 	return err
 }
 
+type storedAccountCommandResult struct {
+	*MutationResult
+	RenamedRole *RoleCard            `json:"renamed_role,omitempty"`
+	AvatarRole  *RoleCard            `json:"avatar_role,omitempty"`
+	Appearance  *AppearanceSelection `json:"appearance,omitempty"`
+}
+
 func (r *MySQLRepo) Command(ctx context.Context, role model.Role, requestID string) (commandReceipt, bool, error) {
 	var receipt commandReceipt
 	var fingerprint, body []byte
@@ -184,12 +191,20 @@ func (r *MySQLRepo) Command(ctx context.Context, role model.Role, requestID stri
 		return commandReceipt{}, false, err
 	}
 	copy(receipt.Fingerprint[:], fingerprint)
-	err = json.Unmarshal(body, &receipt.Result)
+	persisted := storedAccountCommandResult{MutationResult: &receipt.Result}
+	err = json.Unmarshal(body, &persisted)
+	receipt.RenamedRole = persisted.RenamedRole
+	receipt.AvatarRole = persisted.AvatarRole
+	receipt.Appearance = persisted.Appearance
 	return receipt, err == nil, err
 }
 
 func (r *MySQLRepo) PutCommand(ctx context.Context, role model.Role, requestID string, receipt commandReceipt) error {
-	body, err := json.Marshal(receipt.Result)
+	persisted := storedAccountCommandResult{RenamedRole: receipt.RenamedRole, AvatarRole: receipt.AvatarRole, Appearance: receipt.Appearance}
+	if receipt.RenamedRole == nil && receipt.AvatarRole == nil && receipt.Appearance == nil {
+		persisted.MutationResult = &receipt.Result
+	}
+	body, err := json.Marshal(persisted)
 	if err != nil {
 		return err
 	}
@@ -197,6 +212,45 @@ func (r *MySQLRepo) PutCommand(ctx context.Context, role model.Role, requestID s
 		(command_id, server_id, origin_server_id, role_id, request_id, fingerprint, result_json) VALUES (?,?,?,?,?,?,?)`,
 		receipt.ID, role.ServerID, role.OriginServerID, role.RoleID, requestID, receipt.Fingerprint[:], body)
 	return err
+}
+
+func (r *MySQLRepo) CheckPasswordSchema(ctx context.Context) error {
+	rows, err := r.db.QueryContext(ctx,
+		`SELECT username, account_id, password_hash, created_at FROM account_credentials LIMIT 0`)
+	if err != nil {
+		return err
+	}
+	return rows.Close()
+}
+
+func (r *MySQLRepo) CreatePasswordAccount(ctx context.Context, record PasswordAccount) error {
+	_, err := dbtx.Queryer(ctx, r.db).ExecContext(ctx,
+		`INSERT INTO account_credentials (username, account_id, password_hash, created_at) VALUES (?,?,?,?)`,
+		record.Username, record.AccountID, record.PasswordHash, record.CreatedAt.UTC())
+	if err != nil {
+		var myErr *mysql.MySQLError
+		if errors.As(err, &myErr) && myErr.Number == 1062 {
+			return ErrAccountExists
+		}
+		return err
+	}
+	return nil
+}
+
+func (r *MySQLRepo) FindPasswordAccount(ctx context.Context, username string) (PasswordAccount, error) {
+	var rec PasswordAccount
+	var created int64
+	err := dbtx.Queryer(ctx, r.db).QueryRowContext(ctx,
+		`SELECT username, account_id, password_hash, UNIX_TIMESTAMP(created_at) FROM account_credentials WHERE username = ?`,
+		username).Scan(&rec.Username, &rec.AccountID, &rec.PasswordHash, &created)
+	if errors.Is(err, sql.ErrNoRows) {
+		return PasswordAccount{}, ErrInvalidCredentials
+	}
+	if err != nil {
+		return PasswordAccount{}, err
+	}
+	rec.CreatedAt = time.Unix(created, 0).UTC()
+	return rec, nil
 }
 
 func missing(err error) error {

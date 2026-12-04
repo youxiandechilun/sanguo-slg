@@ -9,7 +9,7 @@ namespace Sanguo.Domains.Imperial
 {
     public enum SiegeEquipment
     {
-        Ram, Catapult
+        Ram, Catapult, SiegeTower, CrossbowCart
     }
 
     public sealed partial class ImperialService
@@ -72,6 +72,8 @@ namespace Sanguo.Domains.Imperial
             {
                 SiegeEquipment.Ram => "ram",
                 SiegeEquipment.Catapult => "catapult",
+                SiegeEquipment.SiegeTower => "siege_tower",
+                SiegeEquipment.CrossbowCart => "crossbow_cart",
                 _ => throw new ArgumentOutOfRangeException(nameof(equipment))
             };
             return SendTeam("equip", key, requestId, cancellationToken);

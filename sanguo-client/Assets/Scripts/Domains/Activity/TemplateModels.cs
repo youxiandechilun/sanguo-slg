@@ -52,6 +52,9 @@ namespace Sanguo.Domains.Activity
         [JsonProperty("seconds")]
         public long Seconds { get; private set; }
 
+        [JsonProperty("max_step_seconds")]
+        public long MaxStepSeconds { get; private set; }
+
         private IReadOnlyList<OnlineTier> _tiers = Array.Empty<OnlineTier>();
 
         [JsonProperty("tiers")]
@@ -73,7 +76,7 @@ namespace Sanguo.Domains.Activity
                 if (tiers[i].Claimable) claimableCount++;
             }
 
-            return new OnlineRewardDetails { Seconds = seconds, Tiers = tiers };
+            return new OnlineRewardDetails { Seconds = seconds, MaxStepSeconds = MaxStepSeconds, Tiers = tiers };
         }
     }
 

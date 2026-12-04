@@ -125,10 +125,12 @@ func (s *Service) legionCommand(ctx context.Context, p account.State, c Command,
 			if err := s.repo.SetOffice(ctx, l, target.RoleID, deputyRole); err != nil {
 				return Result{}, err
 			}
+			s.markApplicationRole(ctx, target.Role)
 		} else if target.Office == deputyRole {
 			if err := s.repo.SetOffice(ctx, l, target.RoleID, memberRole); err != nil {
 				return Result{}, err
 			}
+			s.markApplicationRole(ctx, target.Role)
 		}
 		return resultData(l)
 	case "announce", "admission":
@@ -165,7 +167,8 @@ func (s *Service) canJoin(ctx context.Context, p account.State, now time.Time) (
 }
 
 func (s *Service) create(ctx context.Context, p account.State, c Command, now time.Time) (Result, error) {
-	if _, err := s.canJoin(ctx, p, now); err != nil {
+	meta, err := s.canJoin(ctx, p, now)
+	if err != nil {
 		return Result{}, err
 	}
 	if p.Level < s.rules.legion.CreateLevel {
@@ -204,6 +207,9 @@ func (s *Service) create(ctx context.Context, p account.State, c Command, now ti
 	if err := store(ctx, s.repo, l.ServerID, l.ID, "info", legionInfo{FreeJoin: c.Open}); err != nil {
 		return Result{}, err
 	}
+	if err := s.clearLegionApplication(ctx, p.Role, meta); err != nil {
+		return Result{}, err
+	}
 	return resultData(l)
 }
 
@@ -234,8 +240,18 @@ func (s *Service) apply(ctx context.Context, p account.State, c Command, now tim
 	if info.FreeJoin {
 		return s.join(ctx, l, p, meta, now)
 	}
+	previous := meta.Application
+	if previous == l.ID {
+		return resultData(meta)
+	}
 	meta.Application = l.ID
 	if err := store(ctx, s.repo, p.ServerID, p.RoleID, "member", meta); err != nil {
+		return Result{}, err
+	}
+	if err := s.markLegionApplications(ctx, p.ServerID, previous); err != nil {
+		return Result{}, err
+	}
+	if err := s.markLegionApplications(ctx, p.ServerID, l.ID); err != nil {
 		return Result{}, err
 	}
 	return resultData(meta)
@@ -268,11 +284,22 @@ func (s *Service) join(ctx context.Context, l Legion, p account.State, meta legi
 	if err := s.accounts.SetLegion(ctx, p.Role, 0, l.ID); err != nil {
 		return Result{}, err
 	}
-	meta.Application = 0
-	if err := store(ctx, s.repo, p.ServerID, p.RoleID, "member", meta); err != nil {
+	if err := s.clearLegionApplication(ctx, p.Role, meta); err != nil {
 		return Result{}, err
 	}
 	return resultData(l)
+}
+
+func (s *Service) clearLegionApplication(ctx context.Context, role model.Role, state legionRole) error {
+	legion := state.Application
+	if legion <= 0 {
+		return nil
+	}
+	state.Application = 0
+	if err := store(ctx, s.repo, role.ServerID, role.RoleID, "member", state); err != nil {
+		return err
+	}
+	return s.markLegionApplications(ctx, role.ServerID, legion)
 }
 
 func (s *Service) leave(ctx context.Context, l Legion, role model.Role, now time.Time) error {
@@ -293,7 +320,11 @@ func (s *Service) leave(ctx context.Context, l Legion, role model.Role, now time
 	}
 	state.JoinAfter = now.Add(time.Duration(s.rules.legion.Cooldown) * time.Hour).Unix()
 	state.Application = 0
-	return store(ctx, s.repo, l.ServerID, role.RoleID, "member", state)
+	if err := store(ctx, s.repo, l.ServerID, role.RoleID, "member", state); err != nil {
+		return err
+	}
+	s.markApplicationRole(ctx, role)
+	return nil
 }
 
 func (s *Service) excludeMember(ctx context.Context, l Legion, role model.Role, now time.Time) error {
@@ -339,6 +370,10 @@ func (s *Service) transfer(ctx context.Context, l Legion, roster []Member, to Me
 	if err := s.repo.SetOffice(ctx, l, to.RoleID, leaderRole); err != nil {
 		return err
 	}
+	if previous, ok := findMember(roster, l.Leader); ok {
+		s.markApplicationRole(ctx, previous.Role)
+	}
+	s.markApplicationRole(ctx, to.Role)
 	l.Leader = to.RoleID
 	if err := s.repo.UpdateLegion(ctx, l); err != nil {
 		return err
@@ -348,7 +383,7 @@ func (s *Service) transfer(ctx context.Context, l Legion, roster []Member, to Me
 	}
 	for _, m := range roster {
 		key := ledgerID("election", strconv.FormatInt(l.ID, 10), strconv.FormatInt(to.RoleID, 10), strconv.FormatInt(to.Active.Unix(), 10))
-		if err := s.mail.Enqueue(ctx, m.Role, key, "军团团长交接", nil); err != nil {
+		if err := s.mail.EnqueueSocial(ctx, m.Role, key, "军团团长交接", nil); err != nil {
 			return err
 		}
 	}

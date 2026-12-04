@@ -15,9 +15,11 @@ type Handler struct{ service *Service }
 func NewHandler(service *Service) *Handler { return &Handler{service: service} }
 
 func (h *Handler) Register(mux *http.ServeMux, authenticated func(http.HandlerFunc) http.HandlerFunc) {
-	for _, action := range []string{"status", "enter", "refresh", "challenge", "practice"} {
+	for _, action := range []string{"status", "enter", "refresh", "challenge", "practice", "spar"} {
 		mux.HandleFunc("POST /api/game/v1/arena."+action, authenticated(func(w http.ResponseWriter, r *http.Request) { h.run(w, r, action) }))
 	}
+	mux.HandleFunc("POST /api/game/v1/arena.reports", authenticated(h.reports))
+	mux.HandleFunc("POST /api/game/v1/arena.report", authenticated(h.report))
 }
 
 func (h *Handler) run(w http.ResponseWriter, r *http.Request, action string) {
@@ -39,6 +41,10 @@ func (h *Handler) run(w http.ResponseWriter, r *http.Request, action string) {
 		response.OK(w, out)
 	case errors.Is(err, ErrInvalid), errors.Is(err, formation.ErrInvalid):
 		response.Fail(w, http.StatusBadRequest, 40061, "校场请求参数无效")
+	case errors.Is(err, ErrSparForbidden):
+		response.Fail(w, http.StatusForbidden, 40361, "仅能和同服好友切磋")
+	case action == "spar" && errors.Is(err, ErrLocked):
+		response.Fail(w, http.StatusConflict, 40961, "请准备出战队伍，并请好友发布校场防守镜像")
 	case errors.Is(err, ErrLocked), errors.Is(err, formation.ErrNotReady):
 		response.Fail(w, http.StatusConflict, 40961, "尚未满足校场挑战或防守编队条件")
 	case errors.Is(err, ErrConflict), errors.Is(err, formation.ErrStale):

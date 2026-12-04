@@ -4,6 +4,7 @@ namespace Sanguo.Core
 {
     public sealed class GameEnvironment
     {
+        public const string BuildEndpointResource = "SanguoBuildEndpoint";
         public static GameEnvironment Dev { get; } = Development("http://127.0.0.1:8080");
 
         public string Name { get; }

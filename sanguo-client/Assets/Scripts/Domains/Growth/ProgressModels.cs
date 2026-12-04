@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Numerics;
 using Newtonsoft.Json;
 using Sanguo.Domains.Shared;
-using Sanguo.Network;
 
 namespace Sanguo.Domains.Growth
 {
@@ -178,10 +179,10 @@ namespace Sanguo.Domains.Growth
         }
 
 
-        private IReadOnlyDictionary<string, long> _technology = DomainCollections.EmptyMap<long>();
+        private IReadOnlyDictionary<string, BigInteger> _technology = DomainCollections.EmptyMap<BigInteger>();
 
-        [JsonProperty("technology", ItemConverterType = typeof(Int64StringConverter))]
-        public IReadOnlyDictionary<string, long> Technology
+        [JsonProperty("technology", ItemConverterType = typeof(AcademyDecimalConverter))]
+        public IReadOnlyDictionary<string, BigInteger> Technology
         {
             get => _technology;
             private set => _technology = DomainCollections.FreezeMap(value);
@@ -333,22 +334,44 @@ namespace Sanguo.Domains.Growth
         public string Target { get; private set; }
 
 
-        private IReadOnlyDictionary<string, long> _quoted = DomainCollections.EmptyMap<long>();
+        private IReadOnlyDictionary<string, BigInteger> _quoted = DomainCollections.EmptyMap<BigInteger>();
 
-        [JsonProperty("quoted", ItemConverterType = typeof(Int64StringConverter))]
-        public IReadOnlyDictionary<string, long> Quoted
+        [JsonProperty("quoted", ItemConverterType = typeof(AcademyDecimalConverter))]
+        public IReadOnlyDictionary<string, BigInteger> Quoted
         {
             get => _quoted;
             private set => _quoted = DomainCollections.FreezeMap(value);
         }
 
-        private IReadOnlyDictionary<string, long> _paid = DomainCollections.EmptyMap<long>();
+        private IReadOnlyDictionary<string, BigInteger> _paid = DomainCollections.EmptyMap<BigInteger>();
 
-        [JsonProperty("paid", ItemConverterType = typeof(Int64StringConverter))]
-        public IReadOnlyDictionary<string, long> Paid
+        [JsonProperty("paid", ItemConverterType = typeof(AcademyDecimalConverter))]
+        public IReadOnlyDictionary<string, BigInteger> Paid
         {
             get => _paid;
             private set => _paid = DomainCollections.FreezeMap(value);
+        }
+    }
+
+    internal sealed class AcademyDecimalConverter : JsonConverter<BigInteger>
+    {
+        public override BigInteger ReadJson(JsonReader reader, Type objectType, BigInteger existingValue,
+            bool hasExistingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.String && reader.Value is string text &&
+                BigInteger.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out BigInteger value) &&
+                value.ToString(CultureInfo.InvariantCulture) == text)
+                return value;
+
+            throw new JsonSerializationException($"太学院字段 {reader.Path} 须为非负十进制整数字符串。");
+        }
+
+        public override void WriteJson(JsonWriter writer, BigInteger value, JsonSerializer serializer)
+        {
+            if (value.Sign < 0)
+                throw new JsonSerializationException($"太学院字段 {writer.Path} 须为非负整数。");
+
+            writer.WriteValue(value.ToString(CultureInfo.InvariantCulture));
         }
     }
 

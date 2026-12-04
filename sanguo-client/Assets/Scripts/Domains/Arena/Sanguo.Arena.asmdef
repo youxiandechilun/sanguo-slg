@@ -5,7 +5,8 @@
     "Sanguo.Core",
     "Sanguo.Network",
     "Sanguo.BattlePlayer",
-    "Sanguo.Domains.Shared"
+    "Sanguo.Domains.Shared",
+    "Sanguo.Pve"
   ],
   "noEngineReferences": true
 }

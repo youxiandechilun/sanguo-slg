@@ -23,6 +23,39 @@ namespace Sanguo.Domains.Inventory
             string to, long quantity) =>
             scope.PostAsync<object>("inventory.exchange", new { request_id = requestId, from, to, quantity });
 
+        public static Task<object> SalvageAsync(RoleOperationGate.Scope scope, string requestId, string itemId, long quantity) =>
+            scope.PostAsync<object>("inventory.salvage", new SalvageRequest(requestId, itemId, quantity));
+
+        public static Task<EquipmentSalvageReceipt> SalvageInstanceAsync(RoleOperationGate.Scope scope, string requestId,
+            string instanceId) =>
+            scope.PostAsync<EquipmentSalvageReceipt>("inventory.salvage", new EquipmentSalvageRequest(requestId, instanceId));
+
+        private readonly struct EquipmentSalvageRequest
+        {
+            public EquipmentSalvageRequest(string requestId, string instanceId)
+            {
+                RequestId = requestId;
+                InstanceId = instanceId;
+            }
+
+            [JsonProperty("request_id")] public string RequestId { get; }
+            [JsonProperty("instance_id")] public string InstanceId { get; }
+        }
+
+        private readonly struct SalvageRequest
+        {
+            public SalvageRequest(string requestId, string itemId, long quantity)
+            {
+                RequestId = requestId;
+                ItemId = itemId;
+                Quantity = quantity;
+            }
+
+            [JsonProperty("request_id")] public string RequestId { get; }
+            [JsonProperty("item_id")] public string ItemId { get; }
+            [JsonProperty("quantity")] public long Quantity { get; }
+        }
+
         public static Task<object> ClaimOverflowAsync(RoleOperationGate.Scope scope, string requestId, long parcelId) =>
             scope.PostAsync<object>("inventory.claim_overflow", new ClaimOverflowRequest(requestId, parcelId));
 

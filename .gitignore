@@ -30,6 +30,10 @@ sanguo-client/*.aab
 
 # Go / Node / Python 本地产物与密钥配置
 sanguo-server/deploy/.env
+sanguo-server/bin/
+sanguo-server/hotfix/
+sanguo-client/HybridCLRData/
+logs/
 sanguo-server/admin-web/node_modules/
 sanguo-server/admin-web/dist/
 sanguo-server/admin-web/.env.local

@@ -297,6 +297,16 @@ func commerceWeek(t time.Time) time.Time {
 func openDay(opened, now time.Time) int {
 	return 1 + int(clock.DayStart(now).Sub(clock.DayStart(opened))/(24*time.Hour))
 }
+
+func passWindow(opened, now time.Time, days int) (time.Time, time.Time, error) {
+	d := openDay(opened, now)
+	if d <= 0 || days <= 0 {
+		return time.Time{}, time.Time{}, ErrCommercialLocked
+	}
+	start := clock.DayStart(opened).AddDate(0, 0, ((d-1)/days)*days)
+	return start, start.AddDate(0, 0, days), nil
+}
+
 func purchasePeriod(kind string, opened, now time.Time, passDays int) (string, error) {
 	switch kind {
 	case "none", "lifetime":
@@ -310,11 +320,11 @@ func purchasePeriod(kind string, opened, now time.Time, passDays int) (string, e
 	case "opening_day":
 		return "opening:" + commerceDay(now), nil
 	case "season":
-		d := openDay(opened, now)
-		if d <= 0 {
-			return "", ErrCommercialLocked
+		start, _, err := passWindow(opened, now, passDays)
+		if err != nil {
+			return "", err
 		}
-		return "pass:" + commerceDay(clock.DayStart(opened).AddDate(0, 0, ((d-1)/passDays)*passDays)), nil
+		return "pass:" + commerceDay(start), nil
 	case "stack_days":
 		return "cards", nil
 	default:

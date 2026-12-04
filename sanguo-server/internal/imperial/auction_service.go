@@ -61,7 +61,7 @@ func (s *Service) bid(ctx context.Context, p account.State, w *warWeek, c Comman
 	}
 	lot.Buyer, lot.Price = p.Role, price
 	if price == profile.Buyout {
-		if err := s.closeLot(ctx, *w, house, pos, lot); err != nil {
+		if err := s.closeLot(ctx, *w, house, pos, lot, now); err != nil {
 			return Result{}, err
 		}
 		lot.Done = true
@@ -166,15 +166,16 @@ func splitAuction(amount int64, eligible []contribution, cfg auctionRules) []div
 	return parts
 }
 
-func (s *Service) closeLot(ctx context.Context, w warWeek, house auctionHouse, index int, lot auctionLot) error {
+func (s *Service) closeLot(ctx context.Context, w warWeek, house auctionHouse, index int, lot auctionLot, at time.Time) error {
 	if lot.Done || lot.Buyer.RoleID == 0 {
 		return nil
 	}
 	profile := s.rules.lot[lot.ID]
 	base := []string{"auction.settlement", strconv.Itoa(w.Week), strconv.FormatInt(house.Legion, 10), strconv.Itoa(index)}
-	if err := s.mail.Enqueue(ctx, lot.Buyer, ledgerID(append(base, "item")...), "军团拍卖成交", []inventory.Delta{{Asset: profile.Item, Amount: profile.Quantity}}); err != nil {
+	if err := s.mail.EnqueuePurchase(ctx, lot.Buyer, ledgerID(append(base, "item")...), "军团拍卖成交", []inventory.Delta{{Asset: profile.Item, Amount: profile.Quantity}}); err != nil {
 		return err
 	}
+	var distributed int64
 	for _, share := range splitAuction(lot.Price, house.Eligible, s.rules.war.Auction) {
 		if share.Amount == 0 {
 			continue
@@ -182,6 +183,12 @@ func (s *Service) closeLot(ctx context.Context, w warWeek, house auctionHouse, i
 		if err := s.mail.Enqueue(ctx, share.Role, ledgerID(append(base, "dividend")...), "军团拍卖分红", []inventory.Delta{{Asset: inventory.Gold, Amount: share.Amount}}); err != nil {
 			return err
 		}
+		distributed += share.Amount
+	}
+	if s.worldAnalytics != nil {
+		fact := model.AuctionSettlement{Season: w.Week, AuctionID: strconv.Itoa(w.Week) + ":" + strconv.FormatInt(house.Legion, 10), LotID: lot.ID,
+			LotSlot: index + 1, PriceGold: lot.Price, TaxGold: lot.Price - distributed, PaidGold: distributed}
+		return s.worldAnalytics.RecordWorldFact(ctx, model.WorldFact{ID: model.EventKey("imperial.auction.settle", ledgerID(base...)), Role: lot.Buyer, At: at, Payload: fact})
 	}
 	return nil
 }

@@ -3,10 +3,12 @@ package growth
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"math"
-	"sanguo-server/internal/battle"
 	"slices"
 	"strings"
+
+	"sanguo-server/internal/battle"
 )
 
 var keys = [battle.StatCount]string{"HP", "ATK", "DEF", "SPD", "CritRate", "CritDmg", "ArmorPen", "HitRate", "LifeSteal", "EffectHit", "CritRes", "CritDmgRes", "ArmorPenRes", "DodgeRate", "BlockRate", "EffectRes", "FinalDmgUp", "FinalDmgDown", "SkillDmgUp", "SkillDmgDown", "RageInit", "HealBonus", "TroopBonus", "TacticPower"}
@@ -44,7 +46,9 @@ func (v *eliteValues) UnmarshalJSON(data []byte) error {
 	return nil
 }
 func sorted[K ~int | ~string, V any](m map[K]V) []K {
-	out := make([]K, 0, len(m))
+	return sortedInto(make([]K, 0, len(m)), m)
+}
+func sortedInto[K ~int | ~string, V any](out []K, m map[K]V) []K {
 	for k := range m {
 		out = append(out, k)
 	}
@@ -56,7 +60,7 @@ func invalid(field string, value any) error { return fmt.Errorf("invalid growth 
 
 type panel struct {
 	flat, ratio battle.StatBlock
-	extra       values
+	extra       panelModifiers
 }
 
 func (p *panel) add(k string, v float64) {
@@ -77,10 +81,7 @@ func (p *panel) add(k string, v float64) {
 		if strings.HasPrefix(k, "afk_") || k == "city_score" || strings.HasPrefix(k, "sweep_") || k == "march_speed" {
 			return
 		}
-		if p.extra == nil {
-			p.extra = values{}
-		}
-		p.extra[k] += v
+		p.extra.add(k, v)
 		return
 	}
 	if flat || i >= 4 {
@@ -90,7 +91,8 @@ func (p *panel) add(k string, v float64) {
 	}
 }
 func (p *panel) bonuses(vals values, scale float64) {
-	for _, k := range sorted(vals) {
+	var keyBuffer [8]string
+	for _, k := range sortedInto(keyBuffer[:0], vals) {
 		p.add(k, vals[k]*scale)
 	}
 }
@@ -100,7 +102,7 @@ func (p *panel) base(v float64) {
 	}
 }
 func (b *Baker) validateTables() error {
-	if len(b.heroes) == 0 || len(b.hero.Level.Curve) != 200 || b.hero.Level.Scale <= 0 || len(b.hero.Divine.Rows) != 18 || len(b.hero.Stars.Rows) != 5 || b.hero.Artifacts.GenericCap < 1 || len(b.lord.Equipment.Slots) != 12 || len(b.lord.Banner.Stages) != 5 || len(b.lord.Soul.Curve.Levels) != 100 || len(b.gems) != 360 {
+	if len(b.heroes) == 0 || len(b.hero.Level.Curve) != 200 || b.hero.Level.Scale <= 0 || len(b.hero.Divine.Rows) != 18 || len(b.hero.Stars.Rows) != 5 || b.hero.Artifacts.GenericCap < 1 || len(b.lord.Equipment.Slots) != 12 || len(b.lord.Banner.Stages) != 5 || len(b.lord.Soul.Curve.Levels) != 100 || len(b.gems) != 4320 {
 		return fmt.Errorf("growth tables: incomplete required rank or item table")
 	}
 	for _, g := range b.heroes {
@@ -149,7 +151,7 @@ func (b *Baker) bake(a Account, f Formation, dst []battle.SquadUnit, includeCond
 	if !between(a.Level, 1, 200) || a.ServerDay < 0 || !between(a.ClearedStage, 0, 400) || !between(f.Side, 0, 1) || !between(len(f.Heroes), 1, 6) {
 		return Result{}, fmt.Errorf("invalid account level, side or team size")
 	}
-	if err := validateInstances(a, f); err != nil {
+	if err := b.validateInstances(a, f); err != nil {
 		return Result{}, err
 	}
 	if err := b.available(a, f); err != nil {
@@ -203,19 +205,21 @@ func (b *Baker) bake(a Account, f Formation, dst []battle.SquadUnit, includeCond
 			return Result{}, fmt.Errorf("general %d: %w", h.GeneralID, err)
 		}
 		b.applyHeroBonds(a, f, h, &individual)
-		if defense := individual.extra["front_DEF"]; defense != 0 {
+		if defense := individual.extra.get("front_DEF"); defense != 0 {
 			if h.Slot%4 >= 2 {
 				individual.add("DEF", defense)
 			}
-			delete(individual.extra, "front_DEF")
+			individual.extra.remove("front_DEF")
 		}
-		squad := global
-		squad.extra = nil
-		squad.bonuses(global.extra, 1)
+		squad := panel{flat: global.flat, ratio: global.ratio}
+		var modifierKeys [8]string
+		for _, key := range global.extra.keys(modifierKeys[:0]) {
+			squad.add(key, global.extra.get(key))
+		}
 		if g.ID != commander {
-			for key := range squad.extra {
+			for _, key := range squad.extra.keys(modifierKeys[:0]) {
 				if b.advisorEffects[key].Target == "own_commander" {
-					delete(squad.extra, key)
+					squad.extra.remove(key)
 				}
 			}
 		}
@@ -249,21 +253,15 @@ func (b *Baker) bake(a Account, f Formation, dst []battle.SquadUnit, includeCond
 		unit := battle.SquadUnit{UnitID: h.UnitID, GeneralID: g.ID, Name: g.Name, Level: h.Level, Side: f.Side, Row: h.Slot / 4, Col: h.Slot % 4, Troop: battle.TroopType(g.Troop), Stats: stats, SoldierCount: soldier, StratagemID: h.StratagemID}
 		unit.IsCommander = h.GeneralID == commander
 		stampSkills(&unit, h)
-		for k, v := range individual.extra {
-			squad.add(k, v)
+		for _, key := range individual.extra.keys(modifierKeys[:0]) {
+			squad.add(key, individual.extra.get(key))
 		}
-		if len(squad.extra) > 0 {
-			unit.Modifiers = squad.extra
-			if includeConditional {
-				if result.Conditional == nil {
-					result.Conditional = make(map[string]map[string]float64, len(f.Heroes))
-				}
-				copyForResult := make(map[string]float64, len(squad.extra))
-				for k, v := range squad.extra {
-					copyForResult[k] = v
-				}
-				result.Conditional[h.UnitID] = copyForResult
+		unit.Modifiers = squad.extra.toMap()
+		if includeConditional && len(unit.Modifiers) != 0 {
+			if result.Conditional == nil {
+				result.Conditional = make(map[string]map[string]float64, len(f.Heroes))
 			}
+			result.Conditional[h.UnitID] = maps.Clone(unit.Modifiers)
 		}
 		result.Units = append(result.Units, unit)
 	}

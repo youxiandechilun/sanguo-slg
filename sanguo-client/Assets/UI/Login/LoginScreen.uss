@@ -1,0 +1,905 @@
+/* ==========================================================================
+   三国霸业 · 1920x1080 横屏动态登录注册与选服界面（暗古铜写实三国体系）
+   ========================================================================== */
+.lg-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgb(14, 10, 7);
+    overflow: hidden;
+}
+
+/* ---------- 1. 电影级多层动态背景 ---------- */
+.lg-bg-viewport {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.lg-bg-image {
+    position: absolute;
+    left: -96px;
+    right: -96px;
+    top: -54px;
+    bottom: -54px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/login_epic_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.lg-smoke-strip {
+    position: absolute;
+    flex-direction: row;
+    width: 3840px;
+    height: 620px;
+}
+
+.lg-smoke-back {
+    bottom: 80px;
+    opacity: 0.34;
+}
+
+.lg-smoke-front {
+    bottom: -60px;
+    height: 540px;
+    opacity: 0.44;
+}
+
+.lg-smoke-tile {
+    width: 1920px;
+    height: 100%;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/login_smoke_layer.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.lg-ember-host {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.lg-ember-dot {
+    position: absolute;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/login_ember_dot.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lg-vignette-top {
+    display: none;
+}
+
+.lg-vignette-bottom {
+    display: none;
+}
+
+/* ---------- 2. 主画面前景交互 ---------- */
+.lg-main-ui {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 26px;
+    padding-bottom: 18px;
+    padding-left: 36px;
+    padding-right: 36px;
+}
+
+.lg-top-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.lg-account-pill {
+    height: 46px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-right: 12px;
+    background-color: rgba(24, 18, 13, 0.82);
+    border-width: 1px;
+    border-color: rgba(176, 146, 94, 0.65);
+    border-radius: 23px;
+    justify-content: center;
+}
+
+.lg-account-pill-txt {
+    font-size: 19px;
+    color: rgb(242, 224, 178);
+    -unity-font-style: bold;
+}
+
+.lg-top-btn {
+    min-width: 128px;
+    height: 48px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-left: 12px;
+    flex-shrink: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 20px;
+    color: rgb(244, 232, 200);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(16, 10, 5);
+    transition-duration: 0.12s;
+}
+
+.lg-top-btn:hover { scale: 1.04 1.04; }
+.lg-top-btn:active { scale: 0.96 0.96; }
+
+.lg-top-btn-gold {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    color: rgb(255, 240, 198);
+}
+
+/* 主标题「三国霸业」与扫光 */
+.lg-hero-header {
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.lg-title-wrap {
+    position: relative;
+    width: 780px;
+    height: 224px;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-title-logo {
+    width: 760px;
+    height: 218px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/login_title_logo.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lg-title-sheen {
+    display: none;
+}
+
+.lg-subtitle-plaque {
+    margin-top: 6px;
+    width: 396px;
+    height: 46px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_title_hex_plaque.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-subtitle-text {
+    font-size: 22px;
+    color: rgb(246, 224, 172);
+    -unity-font-style: bold;
+    letter-spacing: 6px;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(16, 10, 5);
+}
+
+/* 中下：区服条 + 进入游戏大钮 */
+.lg-center-actions {
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+.lg-server-bar {
+    width: 560px;
+    height: 62px;
+    background-color: rgba(24, 18, 14, 0.88);
+    border-width: 2px;
+    border-color: rgba(186, 152, 96, 0.84);
+    border-radius: 31px;
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-bottom: 24px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    transition-duration: 0.12s;
+}
+
+.lg-server-bar:hover {
+    background-color: rgba(44, 33, 23, 0.94);
+    border-color: rgb(242, 206, 128);
+    scale: 1.015 1.015;
+}
+
+.lg-server-bar-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lg-status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    margin-right: 12px;
+    border-width: 2px;
+    border-color: rgba(20, 14, 10, 0.9);
+}
+
+.lg-dot-new    { background-color: rgb(68, 208, 124); }
+.lg-dot-hot    { background-color: rgb(228, 68, 56); }
+.lg-dot-smooth { background-color: rgb(236, 188, 78); }
+.lg-dot-maint  { background-color: rgb(140, 136, 128); }
+
+.lg-server-bar-name {
+    font-size: 24px;
+    color: rgb(248, 236, 204);
+    -unity-font-style: bold;
+    margin-right: 12px;
+}
+
+.lg-server-bar-tag {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    border-radius: 6px;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.lg-tag-hot    { background-color: rgba(178, 42, 34, 0.88); color: rgb(255, 232, 224); }
+.lg-tag-new    { background-color: rgba(42, 134, 78, 0.88); color: rgb(232, 255, 238); }
+.lg-tag-smooth { background-color: rgba(154, 114, 42, 0.88); color: rgb(255, 242, 204); }
+.lg-tag-maint  { background-color: rgba(88, 84, 78, 0.88); color: rgb(220, 216, 208); }
+
+.lg-server-bar-switch {
+    font-size: 20px;
+    color: rgb(238, 202, 126);
+    -unity-font-style: bold;
+}
+
+.lg-enter-wrap {
+    position: relative;
+    width: 396px;
+    height: 92px;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-enter-glow {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -8px;
+    bottom: -8px;
+    border-radius: 18px;
+    border-width: 3px;
+    border-color: rgba(246, 204, 116, 0.55);
+    background-color: rgba(224, 166, 68, 0.14);
+}
+
+.lg-enter-btn {
+    width: 380px;
+    height: 82px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 34px;
+    color: rgb(255, 244, 208);
+    -unity-font-style: bold;
+    letter-spacing: 8px;
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(24, 12, 4);
+    transition-duration: 0.12s;
+}
+
+.lg-enter-btn:hover { scale: 1.03 1.03; }
+.lg-enter-btn:active { scale: 0.97 0.97; }
+
+.lg-footer-bar {
+    align-items: center;
+}
+
+.lg-footer-advice {
+    font-size: 16px;
+    color: rgba(220, 208, 184, 0.82);
+    margin-bottom: 4px;
+}
+
+.lg-footer-ver {
+    font-size: 15px;
+    color: rgba(196, 178, 142, 0.78);
+}
+
+/* ---------- 3. 通用暗古铜横屏弹窗 ---------- */
+.lg-modal-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 6, 4, 0.72);
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-modal-window {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_right_inner_bg.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 3px;
+    border-color: rgb(174, 146, 98);
+    border-radius: 14px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 20px;
+    padding-bottom: 24px;
+    flex-direction: column;
+}
+
+.lg-modal-header {
+    position: relative;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.lg-hex-title-bg {
+    width: 380px;
+    height: 58px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_title_hex_plaque.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-hex-title-text {
+    font-size: 30px;
+    color: rgb(246, 232, 194);
+    -unity-font-style: bold;
+    letter-spacing: 5px;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(16, 10, 5);
+}
+
+.lg-modal-close-btn {
+    position: absolute;
+    right: 0;
+    top: 6px;
+    width: 48px;
+    height: 48px;
+    border-radius: 24px;
+    background-color: rgba(48, 36, 26, 0.94);
+    border-width: 2px;
+    border-color: rgb(176, 148, 102);
+    color: rgb(246, 230, 188);
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.lg-modal-close-btn:hover {
+    background-color: rgba(94, 52, 36, 0.96);
+    scale: 1.06 1.06;
+}
+
+/* ---------- 4. 账号登录 / 注册二合一弹窗 ---------- */
+.lg-auth-window {
+    width: 720px;
+    min-height: 540px;
+}
+
+.lg-auth-tabs {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    background-color: rgba(24, 19, 15, 0.84);
+    border-width: 2px;
+    border-color: rgba(132, 114, 86, 0.68);
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.lg-auth-tab-btn {
+    flex-grow: 1;
+    height: 52px;
+    border-width: 0;
+    border-radius: 7px;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 24px;
+    color: rgb(198, 186, 162);
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+}
+
+.lg-auth-tab-active {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(255, 242, 206);
+}
+
+.lg-auth-form {
+    background-color: rgba(34, 28, 22, 0.82);
+    border-width: 2px;
+    border-color: rgba(132, 116, 90, 0.66);
+    border-radius: 12px;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 22px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.lg-field-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.lg-field-label {
+    width: 112px;
+    font-size: 22px;
+    color: rgb(238, 222, 184);
+    -unity-font-style: bold;
+    flex-shrink: 0;
+}
+
+.lg-field-input {
+    flex-grow: 1;
+    height: 52px;
+    margin: 0;
+}
+
+.lg-field-input .unity-base-text-field__input {
+    background-color: rgba(18, 14, 11, 0.94);
+    border-width: 2px;
+    border-color: rgba(146, 126, 94, 0.78);
+    border-radius: 8px;
+    padding-left: 14px;
+    padding-right: 14px;
+    font-size: 22px;
+    color: rgb(248, 240, 214);
+    -unity-font-style: bold;
+}
+
+.lg-field-input:focus .unity-base-text-field__input {
+    border-color: rgb(238, 198, 116);
+}
+
+.lg-field-input-pwd {
+    margin-right: 10px;
+}
+
+.lg-pwd-toggle-btn {
+    width: 86px;
+    height: 50px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 18px;
+    color: rgb(236, 222, 190);
+    -unity-font-style: bold;
+    flex-shrink: 0;
+}
+
+.lg-auth-opt-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+    margin-bottom: 12px;
+    padding-left: 112px;
+}
+
+.lg-remember-toggle {
+    font-size: 19px;
+    color: rgb(224, 212, 184);
+}
+
+.lg-remember-toggle .unity-toggle__label {
+    color: rgb(224, 212, 184);
+    font-size: 19px;
+    margin-left: 8px;
+}
+
+.lg-link-btn {
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 19px;
+    color: rgb(242, 204, 124);
+    -unity-font-style: bold;
+}
+
+.lg-link-btn:hover {
+    color: rgb(255, 228, 158);
+}
+
+.lg-auth-feedback {
+    padding-left: 112px;
+    font-size: 17px;
+    color: rgb(222, 198, 146);
+    white-space: normal;
+}
+
+.lg-auth-feedback-err {
+    color: rgb(248, 116, 98);
+}
+
+.lg-auth-feedback-ok {
+    color: rgb(118, 222, 146);
+}
+
+.lg-auth-submit-row {
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-gold-action-btn {
+    width: 340px;
+    height: 66px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 27px;
+    color: rgb(255, 242, 206);
+    -unity-font-style: bold;
+    letter-spacing: 5px;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(24, 12, 5);
+    transition-duration: 0.12s;
+}
+
+.lg-gold-action-btn:hover { scale: 1.03 1.03; }
+.lg-gold-action-btn:active { scale: 0.97 0.97; }
+
+/* ---------- 5. 横屏区服选择弹窗 ---------- */
+.lg-server-window {
+    width: 1080px;
+    height: 664px;
+}
+
+.lg-server-body {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: stretch;
+    margin-bottom: 14px;
+}
+
+.lg-server-cats {
+    width: 186px;
+    margin-right: 18px;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.lg-srv-cat-btn {
+    height: 68px;
+    margin-bottom: 12px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 23px;
+    color: rgb(214, 200, 172);
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    transition-duration: 0.12s;
+}
+
+.lg-srv-cat-active {
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    color: rgb(255, 242, 206);
+}
+
+.lg-server-scroll {
+    flex-grow: 1;
+    background-color: rgba(28, 22, 17, 0.78);
+    border-width: 2px;
+    border-color: rgba(132, 114, 86, 0.66);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.lg-server-scroll .unity-scroller--vertical { display: none; width: 0; }
+.lg-server-scroll .unity-scroller--horizontal { display: none; height: 0; }
+
+.lg-server-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-content: flex-start;
+}
+
+.lg-srv-card {
+    width: 364px;
+    height: 82px;
+    margin-bottom: 12px;
+    background-color: rgba(42, 34, 26, 0.90);
+    border-width: 2px;
+    border-color: rgba(136, 118, 88, 0.72);
+    border-radius: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    transition-duration: 0.12s;
+}
+
+.lg-srv-card:hover {
+    border-color: rgb(236, 198, 118);
+    background-color: rgba(64, 50, 34, 0.94);
+    scale: 1.015 1.015;
+}
+
+.lg-srv-card-selected {
+    border-color: rgb(246, 208, 124);
+    background-color: rgba(78, 58, 34, 0.94);
+}
+
+.lg-srv-card-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lg-srv-card-name {
+    font-size: 22px;
+    color: rgb(246, 234, 202);
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.lg-srv-card-role {
+    font-size: 15px;
+    color: rgb(216, 192, 138);
+}
+
+.lg-server-legend {
+    height: 36px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lg-legend-item {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.lg-legend-txt {
+    font-size: 17px;
+    color: rgb(220, 208, 180);
+    -unity-font-style: bold;
+}
+
+/* ---------- 6. 公告弹窗与 Toast ---------- */
+.lg-notice-window {
+    width: 820px;
+    height: 490px;
+}
+
+.lg-notice-content {
+    flex-grow: 1;
+    background-color: rgba(30, 24, 19, 0.84);
+    border-width: 2px;
+    border-color: rgba(132, 114, 86, 0.66);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.lg-notice-title {
+    font-size: 23px;
+    color: rgb(248, 222, 154);
+    -unity-font-style: bold;
+    margin-bottom: 14px;
+}
+
+.lg-notice-line {
+    font-size: 19px;
+    color: rgb(228, 218, 194);
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.lg-toast-host {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.lg-toast {
+    position: absolute;
+    top: 92px;
+    align-self: center;
+    padding-left: 28px;
+    padding-right: 28px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background-color: rgba(26, 19, 13, 0.94);
+    border-width: 2px;
+    border-color: rgb(228, 188, 108);
+    border-radius: 26px;
+}
+
+.lg-toast-txt {
+    font-size: 22px;
+    color: rgb(252, 238, 196);
+    -unity-font-style: bold;
+}
+
+
+/* ---------- 7. 检查更新红点与横屏热更新进度弹窗 ---------- */
+.lg-top-btn-rel {
+    position: relative;
+}
+
+.lg-btn-reddot {
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: rgb(224, 52, 44);
+    border-width: 2px;
+    border-color: rgb(252, 232, 186);
+}
+
+.lg-update-window {
+    width: 840px;
+    min-height: 550px;
+}
+
+.lg-update-window .lg-hex-title-bg {
+    width: 420px;
+}
+
+.lg-update-ver-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.lg-update-ver-box {
+    flex-grow: 1;
+    background-color: rgba(30, 24, 19, 0.88);
+    border-width: 2px;
+    border-color: rgba(132, 114, 86, 0.70);
+    border-radius: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    align-items: center;
+}
+
+.lg-update-ver-box-gold {
+    border-color: rgba(212, 174, 102, 0.88);
+    background-color: rgba(46, 36, 24, 0.90);
+}
+
+.lg-update-ver-k {
+    font-size: 16px;
+    color: rgb(202, 190, 164);
+    margin-bottom: 4px;
+}
+
+.lg-update-ver-v {
+    font-size: 21px;
+    color: rgb(242, 232, 204);
+    -unity-font-style: bold;
+}
+
+.lg-update-ver-v-gold {
+    color: rgb(252, 224, 146);
+}
+
+.lg-update-ver-arrow {
+    font-size: 32px;
+    color: rgb(222, 186, 114);
+    -unity-font-style: bold;
+    margin-left: 14px;
+    margin-right: 14px;
+}
+
+.lg-update-notes-box {
+    flex-grow: 1;
+    background-color: rgba(28, 22, 17, 0.84);
+    border-width: 2px;
+    border-color: rgba(128, 112, 86, 0.66);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.lg-update-headline {
+    font-size: 21px;
+    color: rgb(246, 220, 152);
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+}
+
+.lg-update-notes-list {
+    flex-direction: column;
+}
+
+.lg-update-note-line {
+    font-size: 18px;
+    color: rgb(222, 212, 188);
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.lg-update-progress-wrap {
+    margin-bottom: 18px;
+}
+
+.lg-update-bar-track {
+    position: relative;
+    height: 32px;
+    background-color: rgba(16, 12, 9, 0.94);
+    border-width: 2px;
+    border-color: rgba(154, 134, 96, 0.78);
+    border-radius: 16px;
+    overflow: hidden;
+    justify-content: center;
+}
+
+.lg-update-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background-color: rgba(68, 162, 136, 0.92);
+}
+
+.lg-update-bar-text {
+    font-size: 17px;
+    color: rgb(252, 244, 222);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(14, 10, 6);
+}
+
+.lg-update-btn-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.lg-bronze-action-btn {
+    width: 220px;
+    height: 62px;
+    margin-right: 18px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    font-size: 24px;
+    color: rgb(242, 230, 198);
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.lg-bronze-action-btn:hover { scale: 1.03 1.03; }

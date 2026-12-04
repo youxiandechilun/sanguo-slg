@@ -38,8 +38,9 @@ type onlineTierView struct {
 }
 
 type onlineView struct {
-	Seconds int64            `json:"seconds"`
-	Tiers   []onlineTierView `json:"tiers"`
+	Seconds        int64            `json:"seconds"`
+	MaxStepSeconds int64            `json:"max_step_seconds"`
+	Tiers          []onlineTierView `json:"tiers"`
 }
 
 type onlineHeartbeat struct {
@@ -71,7 +72,7 @@ func (t *onlineReward) View(run *Run) (TemplateView, error) {
 	if err != nil {
 		return TemplateView{}, err
 	}
-	details := onlineView{Seconds: state.Seconds, Tiers: make([]onlineTierView, 0, len(t.Tiers))}
+	details := onlineView{Seconds: state.Seconds, MaxStepSeconds: t.MaxStepSeconds, Tiers: make([]onlineTierView, 0, len(t.Tiers))}
 	view := TemplateView{}
 	for _, tier := range t.Tiers {
 		claimed := state.Claimed[tier.ID]

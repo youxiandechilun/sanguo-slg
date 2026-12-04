@@ -94,11 +94,20 @@ def check_growth(data: dict, heroes: dict, items: dict, skills: dict) -> None:
          exchange["output"] == {"item_id":"wushuang_stone","quantity":1} and exchange["daily_limit"] is None,
          "无双石常驻通用来源缺失")
     artifacts = data["artifacts"]
-    check_costs(artifacts["rank_costs"], 30, {"forge_stone", "weapon_soul"}, items)
+    artifact_cap = artifacts["max_level"]
+    check_costs(artifacts["rank_costs"], artifact_cap, {"forge_stone", "weapon_soul"}, items)
+    trait_thresholds = skills["weapon_trait_rank"]
     need(set(artifacts["allowed_quality"]) == set(QUALITY) and artifacts["slot_per_hero"] == 1 and
-         artifacts["generic_cap"] == 15 and artifacts["exclusive_caps"] == skills["weapon_trait_rank"],
-         "神器穿戴或旧专武满阶不可达")
-    need(len({s["id"] for s in artifacts["generic_shapes"]}) == 4 and
+         artifacts["innate"] and not artifacts["collectible_instances"] and
+         (artifacts["max_stage"], artifacts["levels_per_stage"], artifact_cap) == (36, 10, 360) and
+         artifacts["generic_cap"] == artifact_cap and
+         artifacts["exclusive_caps"] == dict.fromkeys(trait_thresholds, artifact_cap) and
+         all(0 < n <= artifact_cap for n in trait_thresholds.values()),
+         "本命神器成长上限或专武被动解锁不可达")
+    shape_ids = {s["id"] for s in artifacts["generic_shapes"]}
+    defaults = artifacts["default_shape_by_troop"]
+    need(len(shape_ids) == 4 and defaults.keys() == data["troop_level_factors"].keys()
+         and set(defaults.values()) == shape_ids and
          all(s["max_unique"] for s in artifacts["generic_shapes"]), "通用器形缺失")
 
 
@@ -168,13 +177,15 @@ def check_transition(data: dict, items_cfg: dict) -> None:
         first = int(not x["owned"] and x["copies"] > 0)
         need(x["new_star"] == first and x["issued_shards"] == (x["copies"] - first) * 100, "闲置整卡重复发片")
     rb = data["rebirth"]
+    # v3.4 旧背包实例的兼容样例，与 v3.7 运行时自带进度复位分开。
     ledger = rb["ledger"]
     need(set(ledger["retained_tracks"]).isdisjoint(ledger["refundable_tracks"]) and rb["price"] == 0 and
          ledger["consume_each_spend_once"] and ledger["retain_account_mount_and_tack"] and
          "account_mounts_and_four_tack_slots" in rb["retain"] and not any("mount" in x for x in rb["remove_to_bag"]),
          "重生退账与保留状态冲突")
     need("hero_jade_instance_ids" in rb["remove_to_bag"] and "four_equipment_instance_ids" in rb["remove_to_bag"]
-         and rb["reset_to"]["artifact_rank"] == 0 and "stars" not in rb["reset_to"], "灵玉、装备、星级或神器处理错误")
+         and rb["reset_to"]["artifact_rank"] == 0 and "stars" not in rb["reset_to"],
+         "旧版重生样例的灵玉、装备、星级或神器处理错误")
     sample = rb["example"]
     processed = set()
     for expected in [sample["refund"], sample["second_fresh_refund"]]:

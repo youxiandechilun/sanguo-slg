@@ -165,7 +165,9 @@ func (r *ChatMySQLRepo) mute(ctx context.Context, role model.Role, until int64) 
 		return err
 	}
 	_, err = dbtx.Queryer(ctx, r.db).ExecContext(ctx, `INSERT INTO game_chat_mutes(id,server_id,origin_server_id,role_id,until_second)
-		VALUES(?,?,?,?,?) AS incoming ON DUPLICATE KEY UPDATE until_second=GREATEST(until_second,incoming.until_second)`, id, role.ServerID, role.OriginServerID, role.RoleID, until)
+		VALUES(?,?,?,?,?) AS incoming
+		ON DUPLICATE KEY UPDATE until_second=GREATEST(game_chat_mutes.until_second,incoming.until_second)`,
+		id, role.ServerID, role.OriginServerID, role.RoleID, until)
 	return err
 }
 

@@ -11,6 +11,7 @@ namespace Sanguo.Domains.Imperial
         [JsonProperty("week")] public int Week { get; private set; }
         [JsonProperty("registration")] public WarRegistration Registration { get; private set; }
         [JsonProperty("room")] public WarRoom Room { get; private set; }
+        [JsonProperty("final_room")] public ImperialFinalRoomStatus FinalRoom { get; private set; }
         [JsonProperty("auction")] public AuctionHouse Auction { get; private set; }
         [JsonProperty("ranking", NullValueHandling = NullValueHandling.Ignore)]
         public ReadOnlyCollection<long> Ranking { get; private set; } = EmptyList<long>.Value;
@@ -19,6 +20,17 @@ namespace Sanguo.Domains.Imperial
         [JsonProperty("odds_bp", NullValueHandling = NullValueHandling.Ignore)]
         public ReadOnlyDictionary<long, long> OddsBasisPoints { get; private set; } = EmptyMap<long, long>.Value;
         [JsonProperty("remaining_prediction_tickets")] public long RemainingPredictionTickets { get; private set; }
+    }
+
+    public sealed class ImperialFinalRoomStatus
+    {
+        [JsonProperty("index")] public int Index { get; private set; }
+        [JsonProperty("start_rank")] public int StartRank { get; private set; }
+        [JsonProperty("legion_count")] public int LegionCount { get; private set; }
+        [JsonProperty("personal_contribution")] public long? PersonalContribution { get; private set; }
+        [JsonProperty("contribution_threshold")] public long ContributionThreshold { get; private set; }
+        [JsonProperty("settled_rank")] public int? SettledRank { get; private set; }
+        [JsonProperty("auction_eligible")] public bool? AuctionEligible { get; private set; }
     }
 
     public sealed class WarRegistration

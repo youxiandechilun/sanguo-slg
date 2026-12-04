@@ -187,6 +187,10 @@ func (w *testWorld) ApplyWithReason(_ context.Context, role model.Role, key, _ s
 	w.credit[entry] = rows
 	return nil
 }
+func (w *testWorld) EnqueueRanked(ctx context.Context, role model.Role, key, subject string, rows []inventory.Delta) error {
+	return w.Enqueue(ctx, role, key, subject, rows)
+}
+
 func (w *testWorld) Enqueue(_ context.Context, role model.Role, key, _ string, rows []inventory.Delta) error {
 	entry := memoryRoleKey{role, key}
 	if _, ok := w.mail[entry]; ok {

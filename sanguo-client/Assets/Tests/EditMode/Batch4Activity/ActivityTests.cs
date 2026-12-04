@@ -143,6 +143,38 @@ namespace Sanguo.Tests.Batch4.Activity
         }
 
         [Test]
+        public async Task ServerHeartbeatCapOverridesBundledScheduleAfterProgressChanges()
+        {
+            long elapsed = 0;
+            var transport = new ActivityTransport(() => UnixTime + elapsed);
+            var service = await NewServiceAsync(transport, new ServerClock(() => UnixTime, () => elapsed));
+            transport.Expect("{\"action\":\"list\"}", "{\"activities\":[" + OnlineEntry(270, 0, 6) + "],\"claimable_count\":0}");
+            transport.ExpectAutomaticHeartbeat(270, 0);
+            transport.ExpectAutomaticHeartbeat(276, 6);
+            transport.Expect("{\"action\":\"list\"}", "{\"activities\":[" + OnlineEntry(276, 0, 6) + "],\"claimable_count\":0}");
+            transport.ExpectAutomaticHeartbeat(282, 6);
+
+            await service.RefreshAsync();
+            service.Tick();
+            elapsed = 5999;
+            service.Tick();
+            Assert.That(transport.Calls, Is.EqualTo(2));
+            elapsed++;
+            service.Tick();
+            var online = (OnlineRewardDetails)service.Store.Snapshot.Find(OnlineId).Details;
+            Assert.That(online.Seconds, Is.EqualTo(276L));
+            Assert.That(online.MaxStepSeconds, Is.EqualTo(6L));
+            service.Tick();
+            elapsed = 11999;
+            service.Tick();
+            Assert.That(transport.Calls, Is.EqualTo(4));
+            elapsed++;
+            service.Tick();
+            Assert.That(((OnlineRewardDetails)service.Store.Snapshot.Find(OnlineId).Details).Seconds, Is.EqualTo(282L));
+            transport.VerifyComplete();
+        }
+
+        [Test]
         public async Task BackgroundCancelsInFlightAutomaticHeartbeat()
         {
             var transport = new ActivityTransport();
@@ -176,11 +208,12 @@ namespace Sanguo.Tests.Batch4.Activity
             return Task.FromResult(new ActivityService(http, clock, LoadConfigAsync().GetAwaiter().GetResult()));
         }
 
-        private static string OnlineEntry(long seconds, int claimable)
+        private static string OnlineEntry(long seconds, int claimable, int? maxStep = null)
         {
             var ready = claimable > 0 ? "true" : "false";
+            var cap = maxStep.HasValue ? ",\"max_step_seconds\":" + maxStep.Value : string.Empty;
             return "{\"id\":\"daily_online_welfare\",\"template\":\"online_reward\",\"window\":" + Window +
-                ",\"claimable_count\":" + claimable + ",\"data\":{\"seconds\":" + seconds +
+                ",\"claimable_count\":" + claimable + ",\"data\":{\"seconds\":" + seconds + cap +
                 ",\"tiers\":[{\"id\":\"online_5m\",\"seconds\":300,\"rewards\":null,\"claimed\":false,\"claimable\":" + ready + "}]}}";
         }
 

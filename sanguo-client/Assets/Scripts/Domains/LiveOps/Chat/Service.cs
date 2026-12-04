@@ -112,13 +112,16 @@ namespace Sanguo.Domains.LiveOps.Chat
         public void BindStream(GameStreamClient stream)
         {
             if (stream == null) throw new ArgumentNullException(nameof(stream));
-            stream.ChatReceived -= Receive;
+            UnbindStream(stream);
             stream.ChatReceived += Receive;
+            stream.NoticeReceived += Receive;
         }
 
         public void UnbindStream(GameStreamClient stream)
         {
-            if (stream != null) stream.ChatReceived -= Receive;
+            if (stream == null) return;
+            stream.ChatReceived -= Receive;
+            stream.NoticeReceived -= Receive;
         }
 
         private static void RequireRequestId(string id)

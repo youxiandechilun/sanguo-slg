@@ -47,6 +47,8 @@ namespace Sanguo.MainCity
         private MaterialPropertyBlock _mpb;
         private Texture2D _baseTexture;
         private GameObject _baseObject;
+        private GameObject _topExtendObject;
+        private Mesh _topExtendQuad;
 
         private readonly List<BuildingSlot> _slots = new List<BuildingSlot>(12);
         private readonly Dictionary<string, BuildingSlot> _slotsById = new Dictionary<string, BuildingSlot>(12, StringComparer.OrdinalIgnoreCase);
@@ -356,6 +358,20 @@ namespace Sanguo.MainCity
             mr.shadowCastingMode = ShadowCastingMode.Off;
             mr.receiveShadows = false;
             mr.sortingOrder = 0;
+
+            // 顶边无缝延伸带：当镜头向上滚动以完整展示太学院/军团殿/观星沙盘台屋顶时，防止顶部通栏下方出现黑边
+            float extendH = _coord.WorldHeight * 0.28f;
+            _topExtendQuad = CreateTopExtendQuad();
+            _topExtendObject = new GameObject("MainCityBaseMapTopExtend");
+            _topExtendObject.transform.SetParent(transform, false);
+            _topExtendObject.transform.localPosition = new Vector3(_coord.WorldWidth * 0.5f, _coord.WorldHeight + extendH * 0.5f - 0.02f, 0.01f);
+            _topExtendObject.transform.localScale = new Vector3(_coord.WorldWidth, extendH, 1f);
+            _topExtendObject.AddComponent<MeshFilter>().sharedMesh = _topExtendQuad;
+            var extMr = _topExtendObject.AddComponent<MeshRenderer>();
+            extMr.sharedMaterial = _baseMaterial;
+            extMr.shadowCastingMode = ShadowCastingMode.Off;
+            extMr.receiveShadows = false;
+            extMr.sortingOrder = -1;
         }
 
         private void BuildBuildingsLayer()
@@ -584,6 +600,12 @@ namespace Sanguo.MainCity
             _slots.Clear();
             _slotsById.Clear();
 
+            if (_topExtendObject != null) DestroyRuntime(_topExtendObject);
+            _topExtendObject = null;
+
+            if (_topExtendQuad != null) DestroyRuntime(_topExtendQuad);
+            _topExtendQuad = null;
+
             if (_baseObject != null) DestroyRuntime(_baseObject);
             _baseObject = null;
 
@@ -602,6 +624,31 @@ namespace Sanguo.MainCity
             }
             _baseTexture = null;
             _config = null;
+        }
+
+        private static Mesh CreateTopExtendQuad()
+        {
+            var mesh = new Mesh
+            {
+                name = "MainCity_TopExtendQuad",
+                vertices = new[]
+                {
+                    new Vector3(-0.5f, -0.5f, 0f),
+                    new Vector3(0.5f, -0.5f, 0f),
+                    new Vector3(-0.5f, 0.5f, 0f),
+                    new Vector3(0.5f, 0.5f, 0f)
+                },
+                uv = new[]
+                {
+                    new Vector2(0f, 0.992f),
+                    new Vector2(1f, 0.992f),
+                    new Vector2(0f, 0.998f),
+                    new Vector2(1f, 0.998f)
+                },
+                triangles = new[] { 0, 2, 1, 2, 3, 1 }
+            };
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private static Mesh CreateUnitQuad()

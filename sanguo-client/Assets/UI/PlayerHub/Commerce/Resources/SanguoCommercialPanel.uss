@@ -1,0 +1,488 @@
+/* ==========================================================================
+   古风商城精工样式表（参考图 3：飞檐红瓦顶栏 + 左侧竖排木纹分类 + 右侧 4 列货架卡片）
+   ========================================================================== */
+
+.shop-root {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    background-color: rgb(22, 16, 12);
+    border-width: 2px;
+    border-color: rgb(156, 122, 74);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 彻底隐藏商城内全部滚动条 */
+.shop-root .unity-scroller--vertical,
+.shop-root .unity-scroller--horizontal,
+.shop-root .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* 顶部红瓦飞檐风格匾额栏 */
+.shop-eave-header {
+    position: relative;
+    height: 66px;
+    flex-shrink: 0;
+    background-color: rgb(92, 26, 20);
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(196, 154, 84);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+.shop-eave-plaque {
+    padding: 4px 56px;
+    background-color: rgba(46, 30, 18, 0.92);
+    border-width: 1.5px;
+    border-color: rgb(228, 186, 102);
+    border-radius: 6px;
+}
+
+.shop-eave-title {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 40px;
+    color: rgb(252, 224, 146);
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(26, 11, 4);
+}
+
+.shop-refresh-btn {
+    position: absolute;
+    right: 16px;
+    top: 11px;
+    min-width: 102px;
+    height: 44px;
+    border-width: 1.5px;
+    border-color: rgb(214, 174, 96);
+    border-radius: 5px;
+    background-color: rgb(96, 66, 28);
+    color: rgb(255, 242, 204);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.shop-refresh-btn:hover { scale: 1.04 1.04; }
+
+/* 主体左右分栏 */
+.shop-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: row;
+    padding: 10px 12px 10px 10px;
+}
+
+/* 左侧竖排木纹分类页签栏 */
+.shop-nav-scroll {
+    width: 232px;
+    flex-shrink: 0;
+    margin-right: 14px;
+    background-color: rgba(16, 11, 8, 0.86);
+    border-width: 1.5px;
+    border-color: rgba(146, 114, 70, 0.56);
+    border-radius: 7px;
+    padding: 8px 8px;
+}
+
+.shop-nav-tab {
+    height: 68px;
+    margin-bottom: 10px;
+    padding-left: 14px;
+    padding-right: 12px;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(52, 36, 22, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(146, 112, 66, 0.72);
+    border-radius: 6px;
+    color: rgb(236, 218, 178);
+    font-size: 22px;
+    -unity-font-style: bold;
+    transition-duration: 0.12s;
+}
+
+.shop-nav-tab:hover {
+    border-color: rgb(236, 192, 108);
+    background-color: rgba(84, 56, 28, 0.96);
+}
+
+.shop-nav-tab.player-hub-tab--active {
+    background-color: rgb(146, 94, 34);
+    border-width: 2px;
+    border-color: rgb(255, 220, 128);
+    color: rgb(255, 246, 214);
+}
+
+.shop-nav-icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+    border-radius: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.shop-nav-label {
+    font-size: 22px;
+    color: rgb(246, 228, 186);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(20, 10, 4);
+}
+
+/* 右侧货架主区 */
+.shop-main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+}
+
+/* 右上方货币余额黑金条 */
+.shop-wallet-bar {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    background-color: rgba(34, 24, 16, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(154, 122, 74, 0.62);
+    border-radius: 6px;
+    flex-direction: column;
+}
+
+.shop-wallet-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.shop-wallet-left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.shop-wallet-pill {
+    padding: 5px 14px;
+    margin-right: 12px;
+    background-color: rgba(16, 11, 8, 0.92);
+    border-width: 1px;
+    border-color: rgba(186, 146, 82, 0.65);
+    border-radius: 4px;
+    font-size: 20px;
+    color: rgb(255, 226, 128);
+    -unity-font-style: bold;
+}
+
+.shop-vip-pill {
+    padding: 5px 14px;
+    background-color: rgba(118, 36, 18, 0.90);
+    border-width: 1px;
+    border-color: rgb(232, 184, 96);
+    border-radius: 4px;
+    font-size: 19px;
+    color: rgb(255, 238, 182);
+    -unity-font-style: bold;
+}
+
+.shop-section-heading {
+    font-size: 19px;
+    color: rgb(236, 218, 182);
+    -unity-font-style: bold;
+}
+
+.shop-section-sub {
+    margin-top: 5px;
+    font-size: 16px;
+    color: rgb(212, 196, 166);
+    white-space: normal;
+}
+
+/* 4 列古风商品货架卡片网格 */
+.shop-shelf-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    background-color: rgba(18, 13, 9, 0.78);
+    border-width: 1.5px;
+    border-color: rgba(142, 110, 68, 0.52);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.shop-shelf-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.shop-card {
+    width: 23.6%;
+    min-width: 210px;
+    margin: 0.7%;
+    padding: 12px 12px 14px 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(46, 33, 22, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(154, 118, 70, 0.70);
+    border-radius: 8px;
+    transition-duration: 0.12s;
+}
+
+.shop-card:hover {
+    border-color: rgb(242, 198, 110);
+    scale: 1.02 1.02;
+}
+
+.shop-card.player-hub-row--selected {
+    background-color: rgba(84, 56, 26, 0.96);
+    border-width: 2px;
+    border-color: rgb(255, 224, 126);
+}
+
+.shop-card-name {
+    font-size: 20px;
+    color: rgb(250, 222, 138);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.shop-card-icon-frame {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 8px;
+    background-color: rgba(20, 14, 10, 0.94);
+    border-width: 2px;
+    border-color: rgb(212, 166, 84);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.shop-card-icon {
+    width: 80px;
+    height: 80px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.shop-card-qty {
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(14, 8, 4);
+}
+
+.shop-card-price-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.shop-card-currency-ic {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.shop-card-price {
+    font-size: 20px;
+    color: rgb(255, 232, 152);
+    -unity-font-style: bold;
+}
+
+.shop-card-status {
+    font-size: 15px;
+    color: rgb(214, 198, 166);
+    margin-bottom: 8px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.shop-card-cta {
+    width: 92%;
+    height: 40px;
+    background-color: rgb(138, 102, 46);
+    border-width: 1.5px;
+    border-color: rgb(228, 186, 104);
+    border-radius: 5px;
+    color: rgb(255, 244, 210);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* 底部选中详情、回执与交易确认栏 */
+.shop-footer-box {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    background-color: rgba(24, 17, 12, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(164, 128, 76, 0.56);
+    border-radius: 6px;
+    flex-direction: column;
+}
+
+.shop-detail-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.shop-detail-text-col {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 10px;
+}
+
+.shop-detail-title {
+    font-size: 20px;
+    color: rgb(252, 228, 156);
+    -unity-font-style: bold;
+}
+
+.shop-detail-desc {
+    font-size: 16px;
+    color: rgb(222, 208, 180);
+    white-space: normal;
+}
+
+.shop-reward-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.shop-reward-chip {
+    padding: 4px 10px;
+    margin-right: 8px;
+    margin-bottom: 4px;
+    background-color: rgba(46, 33, 22, 0.92);
+    border-width: 1px;
+    border-color: rgba(186, 146, 82, 0.58);
+    border-radius: 4px;
+    font-size: 15px;
+    color: rgb(248, 228, 174);
+}
+
+.shop-receipt-strip {
+    padding: 6px 12px;
+    margin-bottom: 6px;
+    background-color: rgba(34, 62, 28, 0.72);
+    border-width: 1px;
+    border-color: rgba(124, 214, 102, 0.62);
+    border-radius: 4px;
+    font-size: 15px;
+    color: rgb(212, 255, 198);
+}
+
+.shop-confirm-bar {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: rgba(74, 42, 18, 0.96);
+    border-width: 1.5px;
+    border-color: rgb(246, 196, 98);
+    border-radius: 5px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.shop-confirm-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 16px;
+    color: rgb(255, 238, 194);
+    white-space: normal;
+    margin-right: 10px;
+}
+
+.shop-actions-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.shop-action-btn {
+    min-width: 148px;
+    height: 44px;
+    margin-left: 10px;
+    margin-top: 2px;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-width: 1.5px;
+    border-color: rgb(228, 186, 104);
+    border-radius: 5px;
+    background-color: rgb(146, 102, 42);
+    color: rgb(255, 244, 210);
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.shop-action-btn:hover { scale: 1.03 1.03; }
+
+.shop-action-btn--primary {
+    border-color: rgb(248, 188, 96);
+    background-color: rgb(176, 76, 28);
+}
+
+.shop-action-btn--secondary {
+    border-color: rgb(156, 158, 162);
+    background-color: rgb(82, 84, 88);
+}
+
+/* ==========================================================================
+   商城统一占位图标映射区（PLACEHOLDER ICONS - 后期美术统一替换此处）
+   ========================================================================== */
+
+.shop-ic-products  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.shop-ic-vip       { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_lord.png"); }
+.shop-ic-first     { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.shop-ic-monthly   { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+.shop-ic-fund      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_bag.png"); }
+.shop-ic-pass      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_tasks.png"); }
+.shop-ic-ranking   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_legion.png"); }
+
+.shop-item-ic-default { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.shop-item-ic-ingot   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.shop-item-ic-coin    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.shop-item-ic-book    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+.shop-item-ic-gear    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_armor.png"); }
+.shop-cur-ic-ingot    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.shop-cur-ic-coin     { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }

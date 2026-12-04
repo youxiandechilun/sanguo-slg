@@ -28,6 +28,10 @@ func KeyRankPower(serverID int32) string {
 	return fmt.Sprintf("sg:%d:rank:power", serverID)
 }
 
+func KeyRankLegion(serverID int32) string {
+	return fmt.Sprintf("sg:%d:rank:legion", serverID)
+}
+
 // 2. 防并发分布式锁（SET NX EX）
 func KeyLockShejiCity(serverID, cityID int32) string {
 	return fmt.Sprintf("sg:%d:lock:city:%d", serverID, cityID)

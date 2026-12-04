@@ -142,6 +142,26 @@ WHERE origin_server_id=? AND role_id=? AND sku_id IN ('silver_card','supreme_car
 	}
 	return out, rows.Err()
 }
+func (r *CommercialRepo) PaidEntitlements(ctx context.Context, role model.Role, start, end time.Time) (map[string]bool, error) {
+	const query = `SELECT DISTINCT sku_id FROM commercial_orders
+WHERE origin_server_id=? AND role_id=? AND refund_micros=0
+AND (sku_id='growth_fund' OR (sku_id IN ('season_pass_base','season_pass_plus','season_pass_upgrade') AND paid_micros>=? AND paid_micros<?))`
+	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, query, role.OriginServerID, role.RoleID, start.UnixMicro(), end.UnixMicro())
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := make(map[string]bool, 4)
+	for rows.Next() {
+		var sku string
+		if err := rows.Scan(&sku); err != nil {
+			return nil, err
+		}
+		items[sku] = true
+	}
+	return items, rows.Err()
+}
+
 func (r *CommercialRepo) RecentPaidDays(ctx context.Context, role model.Role, start, end time.Time) (map[string]int64, error) {
 	rows, err := dbtx.Queryer(ctx, r.db).QueryContext(ctx, `SELECT paid_fen,paid_micros FROM commercial_orders
 WHERE origin_server_id=? AND role_id=? AND paid_micros>=? AND paid_micros<? AND refund_micros=0 ORDER BY paid_micros`,

@@ -52,6 +52,10 @@ func TestOnlineRewardCreditsOnlyServerTimeAndCapsGaps(t *testing.T) {
 	}`)
 	base := time.Date(2026, 12, 1, 15, 50, 0, 0, time.UTC)
 	run := fixtureTemplateRun(base)
+	view, err := template.View(run)
+	if err != nil || view.Data.(onlineView).MaxStepSeconds != 30 {
+		t.Fatalf("online reward view omits the heartbeat cap: %+v, %v", view, err)
+	}
 	for _, step := range []struct {
 		offset   time.Duration
 		credited int64

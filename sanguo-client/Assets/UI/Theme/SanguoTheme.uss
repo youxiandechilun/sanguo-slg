@@ -35,8 +35,8 @@
 
 .sg-hud-icon-btn {
     position: relative;
-    width: 156px;
-    height: 158px;
+    width: 190px;
+    height: 192px;
     padding: 0;
     margin: 0;
     background-color: rgba(0, 0, 0, 0);
@@ -56,41 +56,41 @@
 
 .sg-icon-ink {
     position: absolute;
-    left: -11px;
-    top: -10px;
-    width: 178px;
-    height: 178px;
+    left: -13px;
+    top: -12px;
+    width: 216px;
+    height: 216px;
     background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ink_backdrop.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .sg-icon-art {
-    width: 124px;
-    height: 124px;
+    width: 152px;
+    height: 152px;
     margin-top: 2px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .sg-icon-label {
-    font-size: 29px;
-    margin-top: -15px;
+    font-size: 35px;
+    margin-top: -18px;
     -unity-text-align: middle-center;
 }
 
 .sg-red-dot-img {
     position: absolute;
-    top: 4px;
-    right: 12px;
-    width: 28px;
-    height: 28px;
+    top: 6px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
     background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_red_dot.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .sg-world-emblem-btn {
     position: relative;
-    width: 256px;
-    height: 96px;
+    width: 266px;
+    height: 102px;
     padding: 0;
     margin: 0;
     background-color: rgba(0, 0, 0, 0);
@@ -110,34 +110,34 @@
 
 .sg-world-char-left {
     position: absolute;
-    left: 64px;
-    top: 8px;
-    font-size: 43px;
+    left: 62px;
+    top: 9px;
+    font-size: 46px;
 }
 
 .sg-world-char-right {
     position: absolute;
     left: 122px;
-    top: 24px;
-    font-size: 43px;
+    top: 26px;
+    font-size: 46px;
 }
 
 .sg-world-stage-badge {
     position: absolute;
-    right: 6px;
-    top: 2px;
-    min-width: 34px;
-    height: 24px;
-    background-color: rgba(16, 22, 32, 0.88);
-    border-width: 1px;
-    border-color: rgb(118, 178, 220);
-    border-radius: 6px;
-    color: rgb(88, 206, 255);
-    font-size: 15px;
+    right: 14px;
+    top: 6px;
+    min-width: 40px;
+    height: 28px;
+    background-color: rgba(12, 18, 28, 0.92);
+    border-width: 1.5px;
+    border-color: rgb(118, 192, 242);
+    border-radius: 7px;
+    color: rgb(112, 224, 255);
+    font-size: 18px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
 }
 
 .sg-drawer-panel {

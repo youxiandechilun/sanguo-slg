@@ -255,21 +255,21 @@ func (r *Rules) drawTerms(req DrawRequest) (hall, tutorialRule, Cost, error) {
 	return h, tutorialRule{}, cost, nil
 }
 
-func (h hall) selectQuality(roll int, pity Pity) quality {
+func (h hall) selectQuality(roll int, pity Pity) (quality, bool) {
 	q := white
 	for roll > h.cumulative[q] {
 		q++
 	}
+	selected := q
 	switch {
 	case h.PityRed > 0 && pity.Red >= h.PityRed-1:
-		return max(q, red)
+		selected = max(q, red)
 	case h.PityPurple > 0 && pity.Purple >= h.PityPurple-1:
-		return max(q, purple)
+		selected = max(q, purple)
 	case h.PityBlue > 0 && pity.Blue >= h.PityBlue-1:
-		return max(q, blue)
-	default:
-		return q
+		selected = max(q, blue)
 	}
+	return selected, selected > q
 }
 
 func advancePity(pity *Pity, h hall, actual quality) {
@@ -291,9 +291,17 @@ func nextPity(current, limit int, floor, actual quality) int {
 	return min(current+1, limit-1)
 }
 
-func applyDailyCopper(state *HallState, now time.Time, quantity, limit int) error {
+func (h hall) initialPity(legacyRed int) Pity {
+	return Pity{Red: max(0, min(legacyRed, h.PityRed-1))}
+}
+
+func copperBusinessDay(now time.Time) int {
 	year, month, day := now.Date()
-	date := year*10000 + int(month)*100 + day
+	return year*10000 + int(month)*100 + day
+}
+
+func applyDailyCopper(state *HallState, now time.Time, quantity, limit int) error {
+	date := copperBusinessDay(now)
 	if date > state.CopperDate {
 		state.CopperDate = date
 		state.CopperUsed = 0

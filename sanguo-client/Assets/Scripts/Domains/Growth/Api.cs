@@ -20,6 +20,9 @@ namespace Sanguo.Domains.Growth
         public static Task<RebirthPreview> RebirthPreviewAsync(RoleOperationGate.Scope scope, int generalId) =>
             scope.PostAsync<RebirthPreview>("growth.rebirthPreview", new { general_id = generalId });
 
+        public static Task<InheritancePreview> InheritancePreviewAsync(RoleOperationGate.Scope scope, int generalId, int targetId) =>
+            scope.PostAsync<InheritancePreview>("growth.inheritancePreview", new { general_id = generalId, target_general_id = targetId });
+
         private sealed class StatusRequest
         {
             public StatusRequest(int generalId, string instanceId)

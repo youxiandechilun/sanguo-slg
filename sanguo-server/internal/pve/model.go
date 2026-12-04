@@ -41,10 +41,28 @@ type Command struct {
 }
 
 type Result struct {
-	Data     json.RawMessage      `json:"data,omitempty"`
-	Rewards  []inventory.Delta    `json:"rewards,omitempty"`
-	Replay   *battle.BattleReplay `json:"replay,omitempty"`
-	progress []model.ProgressFact
+	Data         json.RawMessage      `json:"data,omitempty"`
+	Rewards      []inventory.Delta    `json:"rewards,omitempty"`
+	Replay       *battle.BattleReplay `json:"replay,omitempty"`
+	Presentation *BattlePresentation  `json:"presentation,omitempty"`
+	progress     []model.ProgressFact
+}
+
+type BattlePresentation struct {
+	SceneType     string              `json:"scene_type"`
+	Terrain       string              `json:"terrain,omitempty"`
+	ConfigVersion string              `json:"config_version"`
+	InitialUnits  []BattleInitialUnit `json:"initial_units"`
+}
+
+type BattleInitialUnit struct {
+	UnitID    string           `json:"unit_id"`
+	GeneralID int              `json:"general_id"`
+	Name      string           `json:"name"`
+	Side      int              `json:"side"`
+	Row       int              `json:"row"`
+	Col       int              `json:"col"`
+	Troop     battle.TroopType `json:"troop"`
 }
 
 func ResultData[T any](value T) (Result, error) {
@@ -73,10 +91,11 @@ type Encounter struct {
 }
 
 type Outcome struct {
-	Replay    battle.BattleReplay
-	Attackers []battle.SquadUnit
-	Damage    int64
-	Won       bool
+	Replay       battle.BattleReplay
+	Attackers    []battle.SquadUnit
+	Damage       int64
+	Won          bool
+	Presentation *BattlePresentation
 }
 
 type Team struct {

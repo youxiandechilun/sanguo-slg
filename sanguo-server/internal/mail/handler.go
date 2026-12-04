@@ -75,6 +75,8 @@ func send[T any](w http.ResponseWriter, r *http.Request, data T, err error) {
 		response.Fail(w, http.StatusNotFound, 44004, ErrNotFound.Error())
 	case errors.Is(err, ErrConflict):
 		response.Fail(w, http.StatusConflict, 44009, ErrConflict.Error())
+	case errors.Is(err, ErrCapacity):
+		response.Fail(w, http.StatusConflict, 44010, ErrCapacity.Error())
 	default:
 		slog.ErrorContext(r.Context(), "mail gameplay operation failed", "err", err)
 		response.Fail(w, http.StatusInternalServerError, 54999, "邮件暂不可用")

@@ -46,18 +46,25 @@ func TestQualityBoundariesAndPity(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := rules.halls[tt.hall].selectQuality(tt.roll, tt.pity); got != tt.want {
+			got, forced := rules.halls[tt.hall].selectQuality(tt.roll, tt.pity)
+			base, _ := rules.halls[tt.hall].selectQuality(tt.roll, Pity{})
+			if got != tt.want {
 				t.Fatalf("quality = %q, want %q", qualities[got], qualities[tt.want])
+			}
+			if forced != (tt.want > base) {
+				t.Fatalf("forced = %t for baseline %q and final %q", forced, qualities[base], qualities[tt.want])
 			}
 		})
 	}
 	adv := rules.halls[AdvancedHall]
 	pity := Pity{Purple: 9, Red: 198}
-	advancePity(&pity, adv, adv.selectQuality(1, pity))
+	first, _ := adv.selectQuality(1, pity)
+	advancePity(&pity, adv, first)
 	if pity != (Pity{Red: 199}) {
 		t.Fatalf("purple must reset its own counter only, got %+v", pity)
 	}
-	advancePity(&pity, adv, adv.selectQuality(1, pity))
+	second, _ := adv.selectQuality(1, pity)
+	advancePity(&pity, adv, second)
 	if pity != (Pity{}) {
 		t.Fatalf("red must reset both counters, got %+v", pity)
 	}

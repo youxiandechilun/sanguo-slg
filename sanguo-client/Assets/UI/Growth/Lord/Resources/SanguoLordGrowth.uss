@@ -1,0 +1,1417 @@
+/* ==========================================================================
+   主公养成精工界面（全 17 养成板块统一古风体系）
+   - 左侧竖排圆形大图标导航 + 金光选中环 + 左下琥珀金「显示全部」按钮
+   - 右侧双层古铜主舞台：顶部演进链/多子项/十二装备/藏品网格 + 中部三栏对比
+     + 十格分段式翠绿进度条 + 底部三色按钮与统一占位道具消耗栏
+   - 全 17 板块四大分组总览弹窗 + 二次确认预览弹窗
+   ========================================================================== */
+
+.lord-growth-root {
+    position: relative;
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 0;
+    padding: 8px 8px 8px 6px;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/generals_stage_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* 彻底隐藏主公界面内滚动条 */
+.lord-growth-root .unity-scroller--vertical,
+.lord-growth-root .unity-scroller--horizontal,
+.lord-growth-root .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* ======================== 左侧竖排圆形大图标导航栏 ======================== */
+
+.lord-nav-col {
+    width: 154px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 14px;
+    padding: 4px 4px 2px 4px;
+    background-color: rgba(14, 10, 7, 0.56);
+    border-width: 1px;
+    border-color: rgba(154, 120, 72, 0.42);
+    border-radius: 8px;
+}
+
+.lord-nav-scroll {
+    width: 100%;
+    flex-grow: 1;
+    min-height: 0;
+    margin-bottom: 8px;
+}
+
+.lord-nav-tabs {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.lord-nav-item {
+    position: relative;
+    width: 126px;
+    min-height: 112px;
+    margin-bottom: 10px;
+    padding: 78px 4px 4px 4px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    color: rgb(246, 224, 170);
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 20px;
+    -unity-text-align: lower-center;
+    white-space: normal;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(20, 10, 4);
+    transition-duration: 0.14s;
+}
+
+.lord-nav-item:hover {
+    scale: 1.05 1.05;
+}
+
+.lord-nav-item--active {
+    color: rgb(255, 244, 198);
+}
+
+.lord-nav-item--locked {
+    opacity: 0.72;
+    color: rgb(180, 168, 146);
+    -unity-font-definition: initial;
+    -unity-font: initial;
+    font-size: 12px;
+}
+
+.lord-nav-medallion {
+    position: absolute;
+    left: 20px;
+    top: 2px;
+    width: 86px;
+    height: 86px;
+    border-radius: 43px;
+    background-color: rgba(26, 17, 11, 0.94);
+    border-width: 3px;
+    border-color: rgb(144, 114, 72);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.lord-nav-item--active .lord-nav-medallion {
+    border-width: 3px;
+    border-color: rgb(255, 218, 120);
+    background-color: rgba(86, 52, 22, 0.96);
+}
+
+.lord-nav-item--locked .lord-nav-medallion {
+    border-color: rgba(118, 108, 94, 0.65);
+    background-color: rgba(24, 21, 18, 0.90);
+}
+
+.lord-nav-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lord-nav-item--locked .lord-nav-icon {
+    -unity-background-image-tint-color: rgb(120, 120, 120);
+}
+
+.lord-nav-dot {
+    position: absolute;
+    right: 16px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background-color: rgb(212, 34, 20);
+    border-width: 1.5px;
+    border-color: rgb(255, 220, 146);
+}
+
+/* 左下琥珀金「显示全部 (17)」按钮 */
+.lord-nav-toggle-btn {
+    position: relative;
+    width: 138px;
+    height: 48px;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-color: rgb(232, 184, 104);
+    border-radius: 7px;
+    background-color: rgb(150, 92, 32);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(255, 244, 208);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(24, 11, 3);
+    transition-duration: 0.12s;
+}
+
+.lord-nav-toggle-btn:hover {
+    scale: 1.03 1.03;
+}
+
+/* ======================== 右侧双层古铜大画框主舞台 ======================== */
+
+.lord-stage-frame {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-direction: column;
+    background-color: rgba(30, 22, 16, 0.94);
+    border-width: 2px;
+    border-color: rgb(146, 114, 72);
+    border-radius: 8px;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.lord-stage-inner {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: url("project://database/Assets/GameRes/UI/Panels/generals_detail_bg.png");
+    -unity-background-scale-mode: scale-and-crop;
+    background-color: rgba(18, 13, 10, 0.90);
+    border-width: 1.5px;
+    border-color: rgba(164, 130, 82, 0.68);
+    border-radius: 6px;
+    padding: 10px 18px 12px 18px;
+    overflow: hidden;
+}
+
+/* 顶部模块标题彩带 */
+.lord-header-ribbon {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(164, 128, 76, 0.36);
+}
+
+.lord-header-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lord-header-title {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 26px;
+    color: rgb(252, 224, 152);
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(18, 9, 4);
+    margin-right: 12px;
+}
+
+.lord-header-meta {
+    font-size: 13px;
+    color: rgb(208, 190, 154);
+    white-space: nowrap;
+}
+
+.lord-status-banner {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    margin-bottom: 6px;
+    background-color: rgba(24, 17, 11, 0.86);
+    border-width: 1px;
+    border-color: rgba(178, 140, 82, 0.52);
+    border-radius: 5px;
+    color: rgb(240, 222, 180);
+    font-size: 13px;
+    white-space: normal;
+}
+
+/* ======================== 顶部演化链 / 子项切换条 / 装备格槽 ======================== */
+
+.lord-strip-scroll {
+    height: 118px;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    background-color: rgba(14, 10, 8, 0.62);
+    border-width: 1px;
+    border-color: rgba(146, 116, 74, 0.45);
+    border-radius: 7px;
+    padding: 6px 10px;
+}
+
+.lord-strip-scroll--equip {
+    height: 124px;
+}
+
+.lord-strip-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 102px;
+}
+
+.lord-strip-row--wrap {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* 演化/子项大卡片 */
+.lord-option-card {
+    position: relative;
+    min-width: 124px;
+    max-width: 162px;
+    height: 98px;
+    padding: 6px 10px;
+    margin-right: 4px;
+    background-color: rgba(30, 22, 16, 0.88);
+    border-width: 2px;
+    border-color: rgba(136, 108, 72, 0.56);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition-duration: 0.12s;
+}
+
+.lord-option-card:hover {
+    border-color: rgb(224, 184, 110);
+    scale: 1.03 1.03;
+}
+
+.lord-option-card--selected {
+    background-color: rgba(88, 58, 24, 0.96);
+    border-color: rgb(255, 218, 124);
+}
+
+.lord-option-card--locked {
+    opacity: 0.72;
+    border-color: rgba(112, 104, 94, 0.48);
+}
+
+/* 十二件装备紧凑槽位变体 */
+.lord-option-card--compact {
+    min-width: 136px;
+    max-width: 158px;
+    height: 50px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.lord-option-card--compact .lord-option-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0;
+    margin-right: 8px;
+    border-radius: 4px;
+}
+
+.lord-option-card--compact .lord-option-name {
+    font-size: 13px;
+    -unity-text-align: middle-left;
+}
+
+.lord-option-card--compact .lord-option-progress {
+    font-size: 11px;
+    -unity-text-align: middle-left;
+}
+
+.lord-option-text-col {
+    flex-direction: column;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.lord-option-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 4px;
+    border-radius: 23px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lord-option-card--locked .lord-option-icon {
+    -unity-background-image-tint-color: rgb(125, 125, 125);
+}
+
+.lord-option-skill-badge {
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: rgb(56, 22, 16);
+    border-width: 1.5px;
+    border-color: rgb(212, 108, 82);
+    color: rgb(255, 234, 210);
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.lord-option-name {
+    font-size: 15px;
+    color: rgb(248, 220, 146);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lord-option-progress {
+    font-size: 12px;
+    color: rgb(146, 232, 134);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.lord-strip-arrow {
+    font-size: 26px;
+    color: rgb(104, 224, 78);
+    -unity-font-style: bold;
+    margin-left: 6px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(14, 48, 12);
+}
+
+.lord-strip-arrow--locked {
+    color: rgb(156, 158, 160);
+    -unity-text-outline-color: rgb(32, 34, 36);
+}
+
+/* ======================== 中段三栏核心展示台 ======================== */
+
+.lord-showcase-row {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 156px;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.lord-effect-box {
+    width: 32%;
+    background-color: rgba(18, 14, 12, 0.80);
+    border-width: 1px;
+    border-color: rgba(132, 108, 76, 0.50);
+    border-radius: 7px;
+    padding: 12px 14px;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.lord-effect-title {
+    font-size: 18px;
+    color: rgb(228, 218, 198);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(154, 122, 76, 0.36);
+}
+
+.lord-effect-rank {
+    font-size: 18px;
+    color: rgb(248, 210, 108);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+}
+
+.lord-effect-rank--next {
+    color: rgb(132, 242, 124);
+}
+
+.lord-effect-line {
+    font-size: 14px;
+    color: rgb(232, 222, 200);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 5px;
+}
+
+.lord-effect-line--next {
+    color: rgb(146, 242, 138);
+    -unity-font-style: bold;
+}
+
+.lord-center-pedestal {
+    flex-grow: 1;
+    margin-left: 14px;
+    margin-right: 14px;
+    background-color: rgba(16, 12, 9, 0.42);
+    border-width: 1px;
+    border-color: rgba(176, 138, 80, 0.32);
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.lord-center-aura {
+    width: 136px;
+    height: 136px;
+    border-radius: 68px;
+    background-color: rgba(242, 174, 52, 0.14);
+    border-width: 1.5px;
+    border-color: rgba(252, 206, 102, 0.44);
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.lord-center-halo {
+    width: 112px;
+    height: 112px;
+    border-radius: 56px;
+    background-color: rgba(64, 40, 18, 0.78);
+    border-width: 2.5px;
+    border-color: rgb(246, 202, 108);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.lord-center-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 42px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lord-center-name {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 24px;
+    color: rgb(252, 232, 176);
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(16, 9, 4);
+    margin-bottom: 3px;
+}
+
+.lord-center-badge {
+    padding: 2px 12px;
+    background-color: rgba(96, 62, 24, 0.88);
+    border-width: 1px;
+    border-color: rgb(216, 178, 104);
+    border-radius: 10px;
+    font-size: 12px;
+    color: rgb(252, 238, 194);
+    -unity-font-style: bold;
+}
+
+/* ======================== 十格分段式翠绿祝福进度条 ======================== */
+
+.lord-bless-section {
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-left: 56px;
+    padding-right: 56px;
+}
+
+.lord-bless-hint {
+    font-size: 14px;
+    color: rgb(110, 242, 98);
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(10, 22, 8);
+}
+
+.lord-progress-track {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    flex-shrink: 0;
+    padding: 3px;
+    background-color: rgb(20, 15, 12);
+    border-width: 2px;
+    border-color: rgb(140, 114, 78);
+    border-radius: 5px;
+    overflow: hidden;
+    justify-content: center;
+}
+
+.lord-progress-segments {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 3px;
+    bottom: 3px;
+    flex-direction: row;
+}
+
+.lord-progress-seg {
+    flex-grow: 1;
+    height: 100%;
+    margin-left: 1px;
+    margin-right: 1px;
+    background-color: rgb(96, 98, 100);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.lord-progress-seg-fill {
+    height: 100%;
+    width: 0%;
+    background-color: rgb(74, 206, 46);
+}
+
+.lord-progress-fill {
+    display: none;
+}
+
+.lord-progress-text {
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1.4px;
+    -unity-text-outline-color: rgb(14, 9, 4);
+}
+
+/* ======================== 底部三色雕花操作按钮与消耗栏 ======================== */
+
+.lord-actions-bar {
+    flex-shrink: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    background-color: rgba(18, 13, 10, 0.72);
+    border-width: 1px;
+    border-color: rgba(146, 116, 72, 0.45);
+    border-radius: 7px;
+    padding: 8px 14px;
+}
+
+.lord-action-group {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 14px;
+    margin-right: 14px;
+    margin-bottom: 2px;
+}
+
+.lord-action-btn {
+    min-width: 164px;
+    height: 46px;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-width: 2px;
+    border-color: rgb(216, 174, 98);
+    border-radius: 6px;
+    background-color: rgb(134, 96, 42);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_bronze.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(255, 242, 206);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(18, 10, 4);
+    transition-duration: 0.12s;
+}
+
+.lord-action-btn:hover {
+    scale: 1.03 1.03;
+}
+
+.lord-action-btn--primary {
+    border-color: rgb(238, 174, 96);
+    background-color: rgb(176, 72, 28);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    color: rgb(255, 246, 214);
+}
+
+.lord-action-btn--secondary {
+    border-color: rgb(156, 160, 164);
+    background-color: rgb(88, 92, 96);
+    background-image: none;
+    color: rgb(236, 238, 240);
+}
+
+.lord-action-btn--shortage {
+    -unity-background-image-tint-color: rgba(188, 162, 134, 0.85);
+}
+
+.lord-action-costs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.lord-cost-pill {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 10px 2px 5px;
+    margin-left: 4px;
+    margin-right: 4px;
+    background-color: rgba(28, 20, 14, 0.92);
+    border-width: 1px;
+    border-color: rgba(178, 138, 78, 0.62);
+    border-radius: 4px;
+}
+
+.lord-cost-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 5px;
+    border-radius: 3px;
+    background-color: rgba(46, 24, 12, 0.90);
+    border-width: 1px;
+    border-color: rgb(196, 146, 66);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lord-cost-text {
+    font-size: 13px;
+    color: rgb(246, 228, 176);
+    -unity-font-style: bold;
+}
+
+.lord-cost-reason {
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgb(238, 86, 68);
+    -unity-font-style: bold;
+}
+
+/* ======================== 全 17 板块总览弹窗 & 二次确认浮层弹窗 ======================== */
+
+.lord-modal-mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 5, 3, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lord-overview-window {
+    width: 92%;
+    max-width: 1080px;
+    max-height: 92%;
+    flex-direction: column;
+    background-color: rgb(32, 22, 15);
+    border-width: 2px;
+    border-color: rgb(196, 152, 86);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.lord-modal-head {
+    position: relative;
+    height: 52px;
+    flex-shrink: 0;
+    background-color: rgb(58, 40, 24);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(196, 152, 86, 0.56);
+    align-items: center;
+    justify-content: center;
+}
+
+.lord-modal-title {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 26px;
+    color: rgb(252, 226, 158);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(16, 8, 4);
+}
+
+.lord-modal-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background-color: rgb(28, 17, 10);
+    border-width: 1.5px;
+    border-color: rgb(196, 152, 86);
+    color: rgb(246, 214, 140);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.lord-overview-scroll {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 12px 18px;
+}
+
+.lord-overview-group {
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.lord-overview-group-title {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 20px;
+    color: rgb(246, 214, 134);
+    margin-bottom: 6px;
+}
+
+.lord-overview-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.lord-overview-card {
+    position: relative;
+    width: 192px;
+    height: 64px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(40, 28, 19, 0.94);
+    border-width: 1.5px;
+    border-color: rgba(146, 114, 70, 0.56);
+    border-radius: 7px;
+    transition-duration: 0.12s;
+}
+
+.lord-overview-card:hover {
+    border-color: rgb(244, 198, 112);
+    scale: 1.02 1.02;
+}
+
+.lord-overview-card--active {
+    background-color: rgba(96, 62, 24, 0.96);
+    border-width: 2px;
+    border-color: rgb(255, 224, 128);
+}
+
+.lord-overview-card--locked {
+    opacity: 0.72;
+}
+
+.lord-overview-orb {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    margin-right: 10px;
+    background-color: rgb(24, 15, 9);
+    border-width: 1.5px;
+    border-color: rgb(192, 148, 78);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.lord-overview-orb-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.lord-overview-txt {
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.lord-overview-name {
+    font-size: 15px;
+    color: rgb(252, 232, 184);
+    -unity-font-style: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lord-overview-sub {
+    font-size: 12px;
+    color: rgb(156, 232, 142);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lord-overview-card--locked .lord-overview-sub {
+    color: rgb(228, 134, 112);
+}
+
+.lord-overview-foot {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-top-width: 1px;
+    border-top-color: rgba(184, 142, 82, 0.36);
+    background-color: rgba(24, 16, 11, 0.95);
+}
+
+.lord-overview-foot-btns {
+    flex-direction: row;
+    align-items: center;
+}
+
+.lord-overview-filter-btn {
+    min-width: 132px;
+    height: 38px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.lord-confirm-panel {
+    width: 480px;
+    padding: 18px 22px;
+    background-color: rgb(38, 26, 17);
+    border-width: 2px;
+    border-color: rgb(228, 184, 104);
+    border-radius: 10px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lord-confirm-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 14px;
+}
+
+.lord-confirm-btn {
+    min-width: 132px;
+    height: 42px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   统一占位图标资源映射区（PLACEHOLDER ICONS - 后期美术出正式资源后统一替换此处）
+   ========================================================================== */
+
+/* 17 个主公养成模块圆标占位图 */
+.lord-ic-barracks   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_spear.png"); }
+.lord-ic-elite      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_cav.png"); }
+.lord-ic-siege      { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_weapon.png"); }
+.lord-ic-formation  { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_stratagem.png"); }
+.lord-ic-mount      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_cav.png"); }
+.lord-ic-treasure   { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_evo_next.png"); }
+.lord-ic-advisor    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_skill_ult.png"); }
+.lord-ic-residence  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_beauties.png"); }
+.lord-ic-codex      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_generals.png"); }
+.lord-ic-biography  { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_legion.png"); }
+.lord-ic-nobility   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_lord.png"); }
+.lord-ic-academy    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+.lord-ic-equipment  { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_helm.png"); }
+.lord-ic-banner     { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_weapon.png"); }
+.lord-ic-soul       { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_evo_cur.png"); }
+.lord-ic-artifact   { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_skill_passive.png"); }
+.lord-ic-antique    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_boots.png"); }
+
+/* 四兵营与十二件装备部位细分占位图 */
+.lord-ic-spear      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_spear.png"); }
+.lord-ic-cav        { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_cav.png"); }
+.lord-ic-archer     { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_archer.png"); }
+.lord-ic-shield     { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_troop_icon_shield.png"); }
+.lord-ic-eq-helm    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_helm.png"); }
+.lord-ic-eq-armor   { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_armor.png"); }
+.lord-ic-eq-weapon  { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_weapon.png"); }
+.lord-ic-eq-boots   { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_boots.png"); }
+
+/* 养成消耗道具统一占位图 */
+.lord-cost-ic-default { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.lord-cost-ic-coin    { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.lord-cost-ic-ingot   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.lord-cost-ic-token   { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.lord-cost-ic-book    { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+
+/* ==========================================================================
+   后宫佳丽专属视图样式（去天赋武将与子嗣 · 全部立绘与按钮图标统一占位图）
+   ========================================================================== */
+
+.res-root {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: column;
+}
+
+.res-gallery-layer,
+.res-detail-layer {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.res-topbar,
+.res-detail-top {
+    position: relative;
+    height: 50px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.res-title-plaque {
+    padding: 4px 42px;
+    background-color: rgba(114, 24, 16, 0.88);
+    border-width: 1.5px;
+    border-color: rgb(228, 184, 96);
+    border-radius: 6px;
+}
+
+.res-title-text {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 32px;
+    color: rgb(255, 224, 140);
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgb(42, 10, 4);
+}
+
+.res-detail-top-title {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+    font-size: 26px;
+    color: rgb(252, 224, 152);
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(20, 9, 4);
+}
+
+.res-top-btn {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    min-width: 112px;
+    height: 38px;
+    padding-left: 12px;
+    padding-right: 12px;
+    border-width: 1.5px;
+    border-color: rgb(224, 182, 98);
+    border-radius: 5px;
+    background-color: rgb(118, 82, 34);
+    color: rgb(255, 244, 208);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.res-top-btn:hover { scale: 1.04 1.04; }
+
+.res-scroll-stage {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.res-page-arrow {
+    width: 36px;
+    height: 82px;
+    flex-shrink: 0;
+    border-width: 1.5px;
+    border-color: rgba(196, 154, 88, 0.72);
+    border-radius: 6px;
+    background-color: rgba(42, 28, 18, 0.88);
+    color: rgb(246, 212, 134);
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.res-scroll-row {
+    flex-grow: 1;
+    height: 100%;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* 竖排古风垂挂卷轴卡 */
+.res-scroll-card {
+    width: 22.5%;
+    max-width: 210px;
+    margin-left: 8px;
+    margin-right: 8px;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: rgba(238, 216, 174, 0.96);
+    border-width: 2px;
+    border-color: rgb(164, 114, 60);
+    border-radius: 8px;
+    overflow: hidden;
+    transition-duration: 0.14s;
+}
+
+.res-scroll-card:hover {
+    scale: 1.03 1.03;
+    border-color: rgb(255, 218, 120);
+}
+
+.res-scroll-card--selected {
+    border-width: 3px;
+    border-color: rgb(255, 216, 112);
+}
+
+.res-scroll-card--locked {
+    opacity: 0.80;
+    background-color: rgba(192, 182, 166, 0.92);
+    border-color: rgb(124, 116, 106);
+}
+
+.res-scroll-rod {
+    height: 12px;
+    flex-shrink: 0;
+    background-color: rgb(92, 54, 24);
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(214, 168, 86);
+}
+
+.res-scroll-art-wrap {
+    position: relative;
+    flex-grow: 1;
+    min-height: 160px;
+    background-color: rgb(42, 26, 18);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.res-portrait-art {
+    width: 100%;
+    height: 100%;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.res-scroll-card--locked .res-portrait-art {
+    -unity-background-image-tint-color: rgb(118, 118, 118);
+}
+
+.res-scroll-reddot {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: rgb(214, 30, 18);
+    border-width: 2px;
+    border-color: rgb(255, 224, 148);
+}
+
+.res-scroll-plaque {
+    flex-shrink: 0;
+    padding: 8px 8px 10px 8px;
+    background-color: rgba(244, 224, 186, 0.98);
+    border-top-width: 2px;
+    border-top-color: rgb(186, 134, 72);
+    flex-direction: column;
+    align-items: center;
+}
+
+.res-scroll-name {
+    font-size: 18px;
+    color: rgb(82, 40, 14);
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.res-scroll-sub {
+    font-size: 13px;
+    color: rgb(108, 62, 28);
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.res-scroll-lockbar {
+    width: 90%;
+    padding: 2px 6px;
+    background-color: rgb(32, 24, 18);
+    border-radius: 4px;
+    align-items: center;
+}
+
+.res-scroll-lockbar .res-scroll-sub {
+    color: rgb(236, 222, 192);
+    margin-bottom: 0;
+}
+
+.res-footer-bar {
+    height: 36px;
+    flex-shrink: 0;
+    margin-top: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: rgba(20, 13, 9, 0.84);
+    border-width: 1px;
+    border-color: rgba(164, 128, 74, 0.48);
+    border-radius: 6px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.res-footer-text {
+    font-size: 14px;
+    color: rgb(242, 222, 178);
+    -unity-font-style: bold;
+}
+
+.res-footer-page {
+    font-size: 13px;
+    color: rgb(146, 232, 134);
+    -unity-font-style: bold;
+}
+
+/* 详情与互动视图 */
+.res-detail-body {
+    flex-grow: 1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.res-detail-left {
+    width: 44%;
+    margin-right: 14px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.res-speech-bubble {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    background-color: rgba(22, 16, 11, 0.88);
+    border-width: 1.5px;
+    border-color: rgb(172, 138, 82);
+    border-radius: 6px;
+}
+
+.res-speech-text {
+    font-size: 15px;
+    color: rgb(252, 238, 198);
+    white-space: normal;
+}
+
+.res-detail-portrait-frame {
+    flex-grow: 1;
+    min-height: 220px;
+    background-color: rgba(28, 18, 12, 0.86);
+    border-width: 2px;
+    border-color: rgb(186, 144, 82);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.res-detail-right {
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.res-info-card,
+.res-commission-card {
+    padding: 12px 16px;
+    background-color: rgba(22, 16, 12, 0.88);
+    border-width: 1.5px;
+    border-color: rgba(168, 132, 78, 0.62);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.res-info-namebar {
+    align-self: center;
+    padding: 3px 32px;
+    margin-bottom: 8px;
+    background-color: rgba(68, 46, 22, 0.92);
+    border-width: 1px;
+    border-color: rgb(216, 178, 102);
+    border-radius: 5px;
+}
+
+.res-info-name {
+    font-size: 20px;
+    color: rgb(255, 236, 184);
+    -unity-font-style: bold;
+}
+
+.res-info-bio {
+    font-size: 13px;
+    color: rgb(224, 212, 188);
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.res-info-lvrow {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.res-info-lvtext {
+    font-size: 15px;
+    color: rgb(248, 218, 132);
+    -unity-font-style: bold;
+    margin-right: 10px;
+}
+
+.res-exp-track {
+    position: relative;
+    flex-grow: 1;
+    height: 20px;
+    background-color: rgb(18, 14, 11);
+    border-width: 1px;
+    border-color: rgb(146, 118, 76);
+    border-radius: 4px;
+    overflow: hidden;
+    justify-content: center;
+}
+
+.res-exp-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    background-color: rgb(68, 198, 48);
+}
+
+.res-exp-text {
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.res-stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.res-stat-item {
+    width: 48%;
+    font-size: 14px;
+    color: rgb(242, 232, 206);
+    -unity-font-style: bold;
+}
+
+.res-commission-head {
+    font-size: 16px;
+    color: rgb(250, 218, 132);
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.res-commission-desc {
+    font-size: 13px;
+    color: rgb(216, 204, 180);
+    white-space: normal;
+}
+
+.res-action-orbs-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding-top: 4px;
+}
+
+.res-action-orb {
+    width: 112px;
+    padding: 4px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-direction: column;
+    align-items: center;
+    transition-duration: 0.12s;
+}
+
+.res-action-orb:hover { scale: 1.06 1.06; }
+.res-action-orb--muted { opacity: 0.74; }
+
+.res-action-orb-ring {
+    width: 72px;
+    height: 72px;
+    border-radius: 36px;
+    background-color: rgba(68, 34, 18, 0.94);
+    border-width: 2.5px;
+    border-color: rgb(238, 188, 96);
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    overflow: hidden;
+}
+
+.res-action-orb-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.res-action-orb-label {
+    font-size: 14px;
+    color: rgb(255, 238, 192);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(18, 8, 4);
+}
+
+.res-action-orb-sub {
+    font-size: 11px;
+    color: rgb(164, 232, 150);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 后宫佳丽占位图映射（后期美术统一替换） */
+.lord-res-ic-portrait   { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_beauties.png"); }
+.lord-res-ic-favor      { background-image: url("project://database/Assets/GameRes/UI/HudIcons/icon_beauties.png"); }
+.lord-res-ic-gift       { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.lord-res-ic-commission { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }

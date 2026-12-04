@@ -1,0 +1,792 @@
+/* ==========================================================================
+   邮箱三层弹窗精工样式表（Unity 6.3 UI Toolkit / 1920x1080 基准）
+   层 1：邮箱主弹窗（4 页签 + 列表 + 全选/删除/一键领取）
+   层 2：邮件详情二级弹窗（叠在邮箱上方 + 发件人/主题/正文 + 6 格附件槽）
+   层 3：恭喜获得领取道具奖励弹窗（行楷标题 + 品质道具卡网格 + 确定）
+   ========================================================================== */
+
+.mail-host-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 5, 3, 0.50);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mail-host-overlay .unity-scroller--vertical,
+.mail-host-overlay .unity-scroller--horizontal,
+.mail-host-overlay .unity-scroller {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.mail-xingkai {
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/UI/PlayerHub/Recruit/Resources/SanguoRecruitXingkai.ttf");
+}
+
+/* 通用古风窗体外壳 */
+.mail-win {
+    width: 1220px;
+    height: 820px;
+    max-width: 92%;
+    max-height: 88%;
+    background-color: rgba(42, 31, 22, 0.96);
+    border-width: 2px;
+    border-color: rgb(148, 118, 78);
+    border-radius: 8px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mail-win--detail {
+    width: 1290px;
+    height: 760px;
+    margin-top: 76px;
+}
+
+/* 顶部淡古金左斜切标题栏 + 右上粗金 X */
+.mail-win-header {
+    height: 72px;
+    flex-shrink: 0;
+    background-color: rgb(58, 42, 29);
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(142, 112, 74);
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.mail-win-title-tab {
+    min-width: 256px;
+    padding-left: 34px;
+    padding-right: 48px;
+    background-color: rgb(184, 158, 108);
+    border-right-width: 3px;
+    border-right-color: rgb(124, 96, 58);
+    border-bottom-right-radius: 26px;
+    justify-content: center;
+}
+
+.mail-win-title {
+    color: rgb(32, 20, 11);
+    font-size: 34px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 1px 0 rgba(255, 240, 198, 0.5);
+}
+
+.mail-win-close {
+    width: 86px;
+    padding: 0;
+    margin: 0;
+    border-width: 0;
+    border-left-width: 2px;
+    border-left-color: rgba(152, 118, 72, 0.55);
+    background-color: rgb(28, 20, 13);
+    color: rgb(246, 212, 138);
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+}
+
+.mail-win-close:hover {
+    background-color: rgb(74, 34, 22);
+    color: rgb(255, 242, 198);
+}
+
+.mail-win-body {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 16px 24px 18px 24px;
+    flex-direction: column;
+}
+
+/* 状态提示栏（加载 / 报错 / 重试） */
+.mail-status-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    margin-bottom: 10px;
+    background-color: rgba(34, 24, 16, 0.92);
+    border-width: 1px;
+    border-color: rgb(158, 118, 68);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.mail-status-bar--error {
+    background-color: rgba(88, 28, 20, 0.94);
+    border-color: rgb(214, 102, 80);
+}
+
+.mail-status-text {
+    color: rgb(244, 226, 192);
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+/* 顶部 4 页签栏 */
+.mail-tabbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.mail-tabs {
+    flex-direction: row;
+    align-items: flex-end;
+    padding-left: 10px;
+}
+
+.mail-tab {
+    position: relative;
+    min-width: 192px;
+    height: 54px;
+    margin-right: 6px;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-width: 2px;
+    border-bottom-width: 0;
+    border-color: rgb(125, 98, 66);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    background-color: rgba(38, 28, 20, 0.94);
+    color: rgb(194, 178, 152);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.12s;
+}
+
+.mail-tab:hover {
+    color: rgb(244, 226, 194);
+    background-color: rgba(58, 42, 30, 0.96);
+}
+
+.mail-tab--active {
+    height: 58px;
+    border-color: rgb(198, 154, 92);
+    background-color: rgb(124, 62, 38);
+    color: rgb(255, 234, 182);
+}
+
+.mail-tab-badge {
+    position: absolute;
+    right: -8px;
+    top: -12px;
+    min-width: 34px;
+    height: 34px;
+    padding-left: 6px;
+    padding-right: 6px;
+    border-radius: 17px;
+    background-color: rgb(42, 30, 18);
+    border-width: 2px;
+    border-color: rgb(181, 146, 93);
+    color: rgb(243, 220, 171);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* 列表容器与三列表头 */
+.mail-table-panel {
+    flex-grow: 1;
+    min-height: 0;
+    background-color: rgba(24, 17, 12, 0.78);
+    border-width: 2px;
+    border-color: rgb(125, 98, 66);
+    border-radius: 6px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mail-table-head {
+    height: 54px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: rgba(56, 42, 30, 0.86);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(146, 115, 74, 0.52);
+}
+
+.mail-head-sender {
+    width: 38%;
+    color: rgb(232, 199, 129);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mail-head-subject {
+    width: 36%;
+    color: rgb(232, 199, 129);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mail-head-time {
+    width: 26%;
+    color: rgb(232, 199, 129);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mail-list {
+    flex-grow: 1;
+    min-height: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.mail-row {
+    height: 62px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-bottom: 4px;
+    background-color: rgba(64, 50, 36, 0.42);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+    transition-duration: 0.12s;
+}
+
+.mail-row:hover {
+    background-color: rgba(112, 82, 52, 0.56);
+    border-color: rgba(196, 152, 92, 0.62);
+}
+
+.mail-row-sender-col {
+    width: 38%;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 6px;
+}
+
+.mail-radio-btn {
+    width: 34px;
+    height: 34px;
+    margin-right: 12px;
+    padding: 0;
+    border-radius: 17px;
+    border-width: 2px;
+    border-color: rgb(150, 119, 77);
+    background-color: rgb(20, 14, 9);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mail-radio-btn--checked {
+    border-color: rgb(248, 210, 125);
+    background-color: rgb(186, 130, 44);
+}
+
+.mail-envelope-ico {
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_mail.png");
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.mail-sender-text {
+    color: rgb(232, 216, 188);
+    font-size: 20px;
+    -unity-font-style: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mail-gift-badge {
+    margin-left: 10px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: rgb(186, 36, 22);
+    border-width: 1px;
+    border-color: rgb(252, 210, 116);
+    border-radius: 4px;
+    color: rgb(255, 242, 198);
+    font-size: 14px;
+    -unity-font-style: bold;
+    flex-shrink: 0;
+}
+
+.mail-subject-text {
+    width: 36%;
+    color: rgb(224, 210, 184);
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.mail-time-text {
+    width: 26%;
+    color: rgb(172, 156, 132);
+    font-size: 18px;
+    -unity-text-align: middle-center;
+}
+
+.mail-empty-box {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.mail-empty-text {
+    color: rgb(164, 146, 120);
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.mail-load-more-bar {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* 邮箱底部栏：全选 / 删除 / 一键领取 */
+.mail-footer {
+    padding-top: 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.mail-footer-left {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 14px;
+}
+
+.mail-checkall-wrap {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 26px;
+}
+
+.mail-checkall-text {
+    color: rgb(228, 212, 183);
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+/* 古风鎏金按钮与橘红「一键领取」按钮 */
+.mail-btn-gold {
+    min-width: 176px;
+    height: 54px;
+    padding-left: 22px;
+    padding-right: 22px;
+    border-width: 2px;
+    border-color: rgb(201, 159, 88);
+    border-radius: 5px;
+    background-color: rgb(118, 86, 40);
+    background-image: url("project://database/Assets/GameRes/UI/Panels/detail_btn_gold.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    color: rgb(252, 238, 202);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(16, 8, 3, 0.95);
+    transition-duration: 0.12s;
+}
+
+.mail-btn-gold:hover {
+    scale: 1.03 1.03;
+}
+
+.mail-btn-gold:disabled {
+    opacity: 0.45;
+}
+
+.mail-btn-crimson {
+    min-width: 184px;
+    height: 54px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-width: 2px;
+    border-color: rgb(226, 164, 92);
+    border-radius: 5px;
+    background-color: rgb(176, 74, 34);
+    color: rgb(255, 242, 206);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 1px 2px rgba(16, 8, 3, 0.95);
+    transition-duration: 0.12s;
+}
+
+.mail-btn-crimson:hover {
+    background-color: rgb(198, 88, 42);
+    scale: 1.03 1.03;
+}
+
+.mail-btn-crimson:disabled {
+    opacity: 0.45;
+}
+
+/* ==========================================================================
+   层 2：邮件详情二级弹窗（叠在邮箱上方）
+   ========================================================================== */
+
+.mail-detail-mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 5, 3, 0.40);
+    align-items: center;
+    justify-content: center;
+}
+
+.mail-detail-box {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 22px 26px;
+    background-color: rgba(24, 17, 12, 0.68);
+    border-width: 2px;
+    border-color: rgb(124, 98, 65);
+    border-radius: 6px;
+    flex-direction: column;
+}
+
+.mail-meta-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+.mail-meta-label {
+    width: 118px;
+    color: rgb(216, 198, 168);
+    font-size: 22px;
+    -unity-font-style: bold;
+    flex-shrink: 0;
+}
+
+.mail-meta-value-box {
+    min-width: 480px;
+    flex-shrink: 1;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    background-color: rgba(16, 11, 8, 0.84);
+    border-width: 1px;
+    border-color: rgba(114, 90, 60, 0.45);
+    border-radius: 4px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.mail-meta-value {
+    color: rgb(228, 213, 188);
+    font-size: 21px;
+    -unity-font-style: bold;
+}
+
+.mail-category-pill {
+    margin-left: 12px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    background-color: rgba(128, 86, 42, 0.42);
+    border-width: 1px;
+    border-color: rgb(186, 144, 84);
+    border-radius: 4px;
+    color: rgb(246, 224, 172);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.mail-content-box {
+    flex-grow: 1;
+    min-height: 180px;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    padding: 18px 22px;
+    background-color: rgba(20, 14, 10, 0.78);
+    border-width: 1px;
+    border-color: rgba(118, 92, 60, 0.48);
+    border-radius: 4px;
+    flex-direction: column;
+}
+
+.mail-content-text {
+    color: rgb(226, 211, 184);
+    font-size: 22px;
+    white-space: normal;
+    margin-bottom: 10px;
+}
+
+.mail-content-meta {
+    color: rgb(172, 156, 130);
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+/* 6 格附件道具槽 */
+.mail-attach-row {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.mail-attach-label {
+    width: 82px;
+    color: rgb(216, 198, 168);
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.mail-slots-row {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mail-slot {
+    width: 122px;
+    height: 122px;
+    padding: 6px;
+    background-color: rgba(18, 13, 10, 0.88);
+    border-width: 2px;
+    border-color: rgb(107, 86, 60);
+    border-radius: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mail-slot-empty-inner {
+    flex-grow: 1;
+    width: 100%;
+    background-color: rgba(46, 44, 43, 0.74);
+    border-width: 1px;
+    border-color: rgba(92, 84, 76, 0.44);
+    border-radius: 3px;
+}
+
+.mail-slot-inner {
+    position: relative;
+    flex-grow: 1;
+    width: 100%;
+    border-width: 2px;
+    border-color: rgb(172, 92, 246);
+    border-radius: 4px;
+    background-color: rgb(42, 20, 56);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.mail-slot-inner--gold {
+    border-color: rgb(247, 201, 84);
+    background-color: rgb(62, 42, 18);
+}
+
+.mail-slot-inner--blue {
+    border-color: rgb(92, 184, 255);
+    background-color: rgb(24, 52, 76);
+}
+
+.mail-slot-inner--green {
+    border-color: rgb(102, 222, 116);
+    background-color: rgb(24, 58, 30);
+}
+
+.mail-slot-inner--claimed {
+    opacity: 0.56;
+}
+
+.mail-slot-icon {
+    width: 78px;
+    height: 78px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.mail-slot-name {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 3px;
+    color: rgb(250, 238, 210);
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: upper-center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.96);
+}
+
+.mail-slot-qty {
+    position: absolute;
+    right: 5px;
+    bottom: 2px;
+    color: rgb(255, 246, 224);
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.2px;
+    -unity-text-outline-color: rgb(12, 6, 3);
+}
+
+.mail-slot-claimed-stamp {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(12, 8, 5, 0.52);
+    color: rgb(244, 214, 148);
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.mail-detail-footer {
+    padding-top: 18px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mail-detail-btn-gap {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+/* ==========================================================================
+   层 3：恭喜获得 / 领取道具奖励弹窗
+   ========================================================================== */
+
+.mail-reward-mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(6, 4, 2, 0.74);
+    align-items: center;
+    justify-content: center;
+}
+
+.mail-reward-win {
+    width: 960px;
+    max-width: 88%;
+    padding: 36px 46px 32px 46px;
+    background-color: rgba(34, 23, 15, 0.98);
+    border-width: 2px;
+    border-color: rgb(212, 166, 90);
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mail-reward-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.mail-reward-line {
+    width: 112px;
+    height: 2px;
+    background-color: rgba(242, 200, 114, 0.78);
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+.mail-reward-title {
+    color: rgb(252, 218, 128);
+    font-size: 62px;
+    letter-spacing: 8px;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(38, 16, 4);
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.92);
+}
+
+.mail-reward-sub {
+    color: rgb(203, 183, 150);
+    font-size: 19px;
+    margin-bottom: 24px;
+}
+
+.mail-reward-grid {
+    width: 100%;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    background-color: rgba(14, 9, 6, 0.62);
+    border-width: 1px;
+    border-color: rgba(176, 138, 78, 0.42);
+    border-radius: 8px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.mail-reward-card {
+    width: 136px;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mail-reward-card-box {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 8px;
+}
+
+.mail-reward-card-name {
+    color: rgb(242, 223, 185);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* 道具图标映射 */
+.mail-item-ingot { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_ingot.png"); }
+.mail-item-coin { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_coin.png"); }
+.mail-item-stamina { background-image: url("project://database/Assets/GameRes/UI/HudIcons/kit_stamina.png"); }
+.mail-item-token { background-image: url("project://database/Assets/GameRes/UI/Panels/recruit_token.png"); }
+.mail-item-expbook { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_expbook.png"); }
+.mail-item-stratagem { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_stratagem.png"); }
+.mail-item-weapon { background-image: url("project://database/Assets/GameRes/UI/Panels/detail_ic_gear_weapon.png"); }

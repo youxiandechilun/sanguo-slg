@@ -9,13 +9,7 @@ import (
 )
 
 func (r *OperationRules) gemSlotCapacity(accountLevel, legacyFloor int) int {
-	capacity := legacyFloor
-	for _, row := range r.gems.Sockets.Capacity {
-		if accountLevel >= row.Level {
-			capacity = max(capacity, row.Slots)
-		}
-	}
-	return capacity
+	return r.gems.Sockets.capacity(accountLevel, legacyFloor)
 }
 
 func (r *OperationRules) defaultGemTypeForSlot(slot int) string {
@@ -39,13 +33,18 @@ func (r *OperationRules) gemItemID(typeID string, level int) (string, bool) {
 	return "", false
 }
 
+func hasPhysicalGemSlots(slots []GemSlot) bool {
+	return slices.ContainsFunc(slots, func(slot GemSlot) bool { return slot.InstanceID != "" })
+}
+
 // 模块 10：武将天生自带 8~18 个灵玉槽，无需收集实体宝石与三合一；
-// 仅支持 upgrade（直耗研磨砂与铜钱升至 Lv.30，每 5 级外观演进）与 switch（免费切换流派且同类最多 2 槽）。
+// 研磨砂与铜钱用于升至 Lv.360，免费切换流派保留等级，每类最多 2 槽。
 func (r *OperationRules) jade(s *OperationState, req OperationRequest, _ opModule) (OperationPlan, error) {
 	if s.Hero == nil {
 		return OperationPlan{}, ErrGrowthOwner
 	}
-	if len(s.Hero.Gems) != 0 {
+	// A slot with a legacy physical item must keep its original owner and item identity until reconciled.
+	if len(s.Hero.Gems) != 0 || hasPhysicalGemSlots(s.Hero.GemSlots) {
 		return OperationPlan{}, ErrOperationConflict
 	}
 	slot, err := loadID(req.Slot)
@@ -135,7 +134,7 @@ func (r *OperationRules) jade(s *OperationState, req OperationRequest, _ opModul
 		} else {
 			s.Hero.GemSlots = append(s.Hero.GemSlots, GemSlot{Slot: slot, ItemID: newID})
 		}
-		return OperationPlan{Costs: costs, Refundable: true}, nil
+		return OperationPlan{Costs: costs, TargetRank: target, Refundable: true}, nil
 
 	default:
 		return OperationPlan{}, ErrOperationInvalid
@@ -298,5 +297,5 @@ func (r *OperationRules) weapon(s *OperationState, req OperationRequest, m opMod
 		return OperationPlan{}, err
 	}
 	s.Hero.WeaponRank = target
-	return OperationPlan{Costs: costs, Refundable: true}, nil
+	return OperationPlan{Costs: costs, TargetRank: target, Refundable: true}, nil
 }

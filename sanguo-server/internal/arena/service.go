@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"time"
@@ -16,15 +17,18 @@ import (
 )
 
 type Service struct {
-	rules    *Rules
-	repo     Repository
-	teams    TeamSnapshots
-	accounts AccountProgress
-	assets   AssetLedger
-	mailbox  Mailbox
-	source   func() (string, *battle.RuleSet)
-	now      func() time.Time
-	events   model.EventRecorder
+	rules           *Rules
+	repo            Repository
+	teams           TeamSnapshots
+	accounts        AccountProgress
+	assets          AssetLedger
+	mailbox         Mailbox
+	source          func() (string, *battle.RuleSet)
+	now             func() time.Time
+	events          model.EventRecorder
+	friendMirror    func(context.Context, model.Role, int64) (model.Role, error)
+	reportRetention time.Duration
+	reportLimit     int
 }
 
 func (s *Service) WithGameEvents(events model.EventRecorder) *Service {
@@ -56,7 +60,7 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Re
 	if err != nil {
 		return Result{}, err
 	}
-	if state.Level < s.rules.Level {
+	if cmd.Action != "spar" && state.Level < s.rules.Level {
 		return Result{}, ErrLocked
 	}
 	if cmd.Action == "status" {
@@ -90,6 +94,9 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Re
 			return Result{}, ErrInvalid
 		}
 		defense, err := s.teams.Defense(ctx, role, formation.Arena)
+		if errors.Is(err, formation.ErrNotFound) {
+			return Result{}, ErrLocked
+		}
 		if err != nil {
 			return Result{}, err
 		}
@@ -113,6 +120,8 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Re
 		return s.challenge(ctx, role, cmd, hash)
 	case "practice":
 		return s.practice(ctx, role, cmd, hash)
+	case "spar":
+		return s.spar(ctx, role, cmd, hash)
 	default:
 		return Result{}, ErrInvalid
 	}

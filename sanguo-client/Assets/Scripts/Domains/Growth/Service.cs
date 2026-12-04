@@ -40,6 +40,13 @@ namespace Sanguo.Domains.Growth
         public Task<RebirthPreview> PreviewRebirthAsync(int generalId, CancellationToken cancellationToken = default) =>
             _gate.RunAsync(scope => GrowthApi.RebirthPreviewAsync(scope, generalId), cancellationToken);
 
+        public Task<InheritancePreview> PreviewInheritanceAsync(int generalId, int targetId, CancellationToken cancellationToken = default)
+        {
+            if (generalId <= 0 || targetId <= 0 || generalId == targetId)
+                throw new ArgumentException("请选择另一名已拥有的武将。");
+            return _gate.RunAsync(scope => GrowthApi.InheritancePreviewAsync(scope, generalId, targetId), cancellationToken);
+        }
+
         public Task<GrowthReceipt> ApplyAsync(GrowthOperation operation, string requestId = null,
             CancellationToken cancellationToken = default)
         {

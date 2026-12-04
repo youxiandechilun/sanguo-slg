@@ -196,7 +196,7 @@ func (s *Service) sendWeeklyRanks(ctx context.Context, serverID int64, week int)
 				return ErrInvalid
 			}
 			key := fmt.Sprintf("sheji.rank:%d", week)
-			if err := s.mail.Enqueue(ctx, standing.Role, key, "社稷百城周榜奖励", grants); err != nil {
+			if err := s.mail.EnqueueRanked(ctx, standing.Role, key, "社稷百城周榜奖励", grants); err != nil {
 				return err
 			}
 			if err := s.repo.MarkRank(ctx, standing.Role, week, standing.Rank); err != nil {

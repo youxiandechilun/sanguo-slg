@@ -17,6 +17,8 @@ import (
 
 type Service struct {
 	repo     Repository
+	reports  reportRepository
+	window   ReportSettings
 	accounts AccountProgress
 	battles  BattleRunner
 	now      func() time.Time
@@ -117,8 +119,11 @@ func (s *Service) Execute(ctx context.Context, role model.Role, cmd Command) (Re
 		if err != nil {
 			return err
 		}
-		if outcome != nil && result.Replay == nil {
-			result.Replay = &outcome.Replay
+		if outcome != nil {
+			if result.Replay == nil {
+				result.Replay = &outcome.Replay
+			}
+			result.Presentation = outcome.Presentation
 		}
 		if readOnly {
 			return nil

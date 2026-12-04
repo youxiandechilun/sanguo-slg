@@ -15,7 +15,7 @@ import (
 
 type MergeIDGenerator interface{ Next() (int64, error) }
 type MergeMailer interface {
-	Enqueue(context.Context, model.Role, string, string, []inventory.Delta) error
+	EnqueueMerge(context.Context, model.Role, string, string, []inventory.Delta) error
 }
 
 type MergeService struct {
@@ -285,6 +285,7 @@ func (s *MergeService) applyFrozen(ctx context.Context, req MergeRequest, hash [
 		}
 		plan.AppliedAt = &at
 		plan.Stage = "committed"
+		plan.ConfigVersion = s.rules.configVersion
 		return s.saveBatch(tx, mergeRecord{Plan: plan, Hash: hash, Status: mergeCommitted})
 	})
 	return plan, err

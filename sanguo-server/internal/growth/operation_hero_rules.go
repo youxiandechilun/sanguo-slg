@@ -24,7 +24,7 @@ func (r *OperationRules) divine(s *OperationState, req OperationRequest, m opMod
 		return OperationPlan{}, err
 	}
 	s.Hero.Divine = target
-	return OperationPlan{Costs: costs, Refundable: true}, nil
+	return OperationPlan{Costs: costs, TargetRank: target, Refundable: true}, nil
 }
 
 func (r *OperationRules) awakening(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
@@ -58,7 +58,7 @@ func (r *OperationRules) awakening(s *OperationState, req OperationRequest, m op
 	s.Hero.Awakening = target
 	peak := opMap(&s.Account.PeakAwakening)
 	peak[s.Hero.GeneralID] = max(peak[s.Hero.GeneralID], target)
-	return OperationPlan{Costs: costs, Refundable: true}, nil
+	return OperationPlan{Costs: costs, TargetRank: target, Refundable: true}, nil
 }
 
 func (r *OperationRules) heroSkill(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
@@ -106,7 +106,7 @@ func (r *OperationRules) potential(s *OperationState, req OperationRequest, m op
 		return OperationPlan{}, err
 	}
 	s.Hero.Potential = target
-	return OperationPlan{Costs: costs, Refundable: true}, nil
+	return OperationPlan{Costs: costs, TargetRank: target, Refundable: true}, nil
 }
 
 func (r *OperationRules) stars(s *OperationState, req OperationRequest, m opModule) (OperationPlan, error) {
@@ -128,5 +128,5 @@ func (r *OperationRules) stars(s *OperationState, req OperationRequest, m opModu
 	}
 	s.Hero.Stars = target
 	opMap(&s.Account.OwnedStars)[s.Hero.GeneralID] = target
-	return OperationPlan{Costs: []inventory.Delta{{Asset: asset, Amount: -cost}}}, nil
+	return OperationPlan{Costs: []inventory.Delta{{Asset: asset, Amount: -cost}}, TargetRank: target}, nil
 }

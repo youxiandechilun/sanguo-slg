@@ -358,13 +358,13 @@ func (b *Baker) teamBonuses(a Account, f Formation, h Hero, g general, p *panel)
 	n := float64(a.Barracks[g.Troop])
 	p.add("ATK", .004*n)
 	p.add("HP", .004*n)
-	if p.extra != nil {
+	if !p.extra.empty() {
 		for _, troop := range []string{"spear", "shield", "cav", "archer"} {
 			key := troop + "_base"
 			if troop == g.Troop {
-				p.base(p.extra[key])
+				p.base(p.extra.get(key))
 			}
-			delete(p.extra, key)
+			p.extra.remove(key)
 		}
 	}
 	if f.FormationID != 0 {

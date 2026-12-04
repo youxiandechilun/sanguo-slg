@@ -19,10 +19,12 @@ import (
 	"sanguo-server/internal/formation"
 	"sanguo-server/internal/game"
 	"sanguo-server/internal/growth"
+	"sanguo-server/internal/imperial"
 	"sanguo-server/internal/inventory"
 	"sanguo-server/internal/liveops"
 	"sanguo-server/internal/mail"
 	"sanguo-server/internal/model"
+	"sanguo-server/internal/operations"
 	"sanguo-server/internal/pkg/clock"
 	"sanguo-server/internal/pkg/config"
 	"sanguo-server/internal/pkg/gamedata"
@@ -66,6 +68,12 @@ func run() (err error) {
 	if err != nil {
 		return err
 	}
+	schemaCtx, cancelSchema := context.WithTimeout(context.Background(), 5*time.Second)
+	err = account.NewMySQLRepo(battleStore.DB).CheckPasswordSchema(schemaCtx)
+	cancelSchema()
+	if err != nil {
+		return fmt.Errorf("check password account schema (migration 0009): %w", err)
+	}
 	if len(os.Args) > 1 {
 		if os.Args[1] != "merge" {
 			return fmt.Errorf("unknown gameserver subcommand %q", os.Args[1])
@@ -89,12 +97,26 @@ func run() (err error) {
 			}
 			return battleStore.Sessions.Ping(ctx).Err()
 		}).WithGameplay(components.accounts, account.ErrUnauthorized, components.routes...)
+	workers := []func(context.Context) error{components.chat.Run, components.reloadActivities}
+	routes := srv.Routes()
+	var handler http.Handler = routes
+	ops, err := startPrivateOperations(components.operations, battleStore, cfg.MySQLDSN)
+	if err != nil {
+		return err
+	}
+	if ops != nil {
+		defer ops.listener.Close()
+		defer ops.reports.Close()
+		handler = ops.metrics.Wrap(routes)
+		ops.observeJobs(components.jobs)
+		workers = append(workers, ops.run)
+	}
 	log.Printf("[gameserver] server_id=%d listening on %s (configs=%v)", cfg.ServerID, cfg.GameAddr, store.Summary())
 	server := &http.Server{
-		Addr: cfg.GameAddr, Handler: srv.Routes(), ReadHeaderTimeout: 5 * time.Second,
+		Addr: cfg.GameAddr, Handler: handler, ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout: 15 * time.Second, WriteTimeout: 20 * time.Second, IdleTimeout: 90 * time.Second,
 	}
-	return serve(server, components.jobs, components.chat.Run)
+	return serve(server, components.jobs, workers...)
 }
 
 func serve(server *http.Server, jobs []game.Job, workers ...func(context.Context) error) error {
@@ -170,16 +192,26 @@ func gameIDs(serverID int32, db *sql.DB) (*snowflake.Generator, error) {
 }
 
 type gameplayComponents struct {
-	accounts *account.Service
-	routes   []game.RoleRoutes
-	jobs     []game.Job
-	merge    *liveops.MergeService
-	chat     *liveops.ChatDispatcher
+	operations       *operations.Service
+	accounts         *account.Service
+	routes           []game.RoleRoutes
+	jobs             []game.Job
+	merge            *liveops.MergeService
+	chat             *liveops.ChatDispatcher
+	reloadActivities func(context.Context) error
 }
 
 func gameplay(cfg *config.Config, store *gamedata.Store, backend *formation.Backend, ids *snowflake.Generator) (gameplayComponents, error) {
 	db := backend.DB
 	accountRules, err := account.LoadRules(cfg.ConfigDir)
+	if err != nil {
+		return gameplayComponents{}, err
+	}
+	appearanceRules, err := account.LoadAppearanceRules(cfg.ConfigDir)
+	if err != nil {
+		return gameplayComponents{}, err
+	}
+	mailRules, err := mail.LoadRules(cfg.ConfigDir)
 	if err != nil {
 		return gameplayComponents{}, err
 	}
@@ -199,25 +231,38 @@ func gameplay(cfg *config.Config, store *gamedata.Store, backend *formation.Back
 	if err != nil {
 		return gameplayComponents{}, err
 	}
-	var provider account.IdentityProvider
-	if key := os.Getenv("GAME_CHANNEL_SIGNING_KEY"); key != "" {
-		provider, err = account.NewSignedIdentityProvider([]byte(key), clock.Now)
-		if err != nil {
-			return gameplayComponents{}, err
-		}
-	} else {
-		log.Print("[gameserver] GAME_CHANNEL_SIGNING_KEY is missing; channel login is unavailable")
+	provider, err := account.NewSignedIdentityProvider([]byte(os.Getenv("GAME_CHANNEL_SIGNING_KEY")), clock.Now)
+	if err != nil {
+		return gameplayComponents{}, fmt.Errorf("invalid GAME_CHANNEL_SIGNING_KEY: %w", err)
 	}
 	assets := inventory.NewService(inventory.NewMySQLRepo(db, ids), items)
-	mailbox := mail.NewService(mail.NewMySQLRepo(db), assets, ids, clock.Now)
+	mailbox := mail.NewService(mail.NewMySQLRepo(db), assets, ids, clock.Now).WithRules(mailRules)
 	accountRepo := account.NewMySQLRepo(db)
-	accounts := account.NewService(accountRepo, assets, provider, ids, clock.Now, accountRules)
+	accounts := account.NewService(accountRepo, assets, provider, ids, clock.Now, accountRules).
+		WithPasswordAuth(accountRepo, provider).
+		WithNicknameWriter(accountRepo)
 	recruitment := recruit.NewService(recruitRules, recruit.NewMySQLRepo(db), assets, ids, clock.Now, accountTutorial{accounts})
 	growthRepo := growth.NewMySQLRepo(db)
+	assets.WithLegacyEquipmentSalvage(growth.NewLegacyEquipmentSalvage(growthRepo, growthRules))
+	accounts.WithAppearanceProfile(appearanceRules, accountRepo, growthRepo.ReadProfileTitles, imperial.NewMySQLRepo(db, ids).WonTopDivision)
 	formations := formation.NewService(formation.NewMySQLRepo(db), formationRules, func() (string, *growth.Baker) {
 		published := store.Battle()
 		return published.Version, published.Baker
 	}, ids, growthRepo)
+	accounts.WithAvatarProfile(accountRepo, func(ctx context.Context, role model.Role) ([]int, error) {
+		owned, err := formations.Owned(ctx, role)
+		if err != nil {
+			return nil, err
+		}
+		catalog := store.Roster()
+		generals := make([]int, 0, len(owned))
+		for _, general := range owned {
+			if _, exists := catalog[general.GeneralID]; exists {
+				generals = append(generals, general.GeneralID)
+			}
+		}
+		return generals, nil
+	})
 	progression := growth.NewService(growthRules, growthRepo, assets, ids, formations, clock.Now)
 	progression.WithStaminaCap(func(ctx context.Context, role model.Role, requestID string, bonus int64) error {
 		_, err := accounts.SetStaminaBonus(ctx, role, requestID, bonus)
@@ -256,7 +301,12 @@ func gameplay(cfg *config.Config, store *gamedata.Store, backend *formation.Back
 	routes = append(routes, live.routes...)
 	jobs = append(jobs, warJobs...)
 	live.merge.WithBoundary(mergeBoundary(jobs))
-	return gameplayComponents{accounts: accounts, routes: routes, jobs: bindRealmJobs(live, int64(cfg.ServerID), append(jobs, live.jobs...)), merge: live.merge, chat: live.chat}, nil
+	ops := operations.NewService(db, accountRepo, mailbox, recruitment, live.chatNotices, assets.CanMoveAsset, func(id int) bool {
+		_, ok := store.Roster()[id]
+		return ok
+	}, clock.Now)
+	return gameplayComponents{accounts: accounts, routes: routes, jobs: bindRealmJobs(live, int64(cfg.ServerID), append(jobs, live.jobs...)),
+		merge: live.merge, chat: live.chat, operations: ops, reloadActivities: live.reloadActivities}, nil
 }
 
 type inventoryRoster struct {

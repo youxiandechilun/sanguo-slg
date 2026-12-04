@@ -35,7 +35,7 @@ func (s *Server) WithReadiness(check func(context.Context) error) *Server {
 	return s
 }
 
-func (s *Server) Routes() http.Handler {
+func (s *Server) Routes() *http.ServeMux {
 	mux := http.NewServeMux()
 
 	// 健康检查

@@ -1,0 +1,278 @@
+.stamina-root {
+    flex-direction: column;
+    flex-grow: 1;
+    min-height: 0;
+    padding: 8px 10px;
+    color: #F2E5CE;
+}
+
+.stamina-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: #2B2118;
+    border-width: 1px;
+    border-color: #8C6A3E;
+    border-radius: 4px;
+}
+
+.stamina-stat-block {
+    flex-direction: column;
+    flex-shrink: 1;
+    margin-right: 8px;
+}
+
+.stamina-stat-primary {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #F6E7C8;
+}
+
+.stamina-stat-sub {
+    font-size: 12px;
+    color: #C7B28F;
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.stamina-gold-badge {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #F2C96B;
+    padding: 4px 10px;
+    background-color: #3A2C1E;
+    border-width: 1px;
+    border-color: #A87F43;
+    border-radius: 3px;
+}
+
+.stamina-receipt {
+    flex-direction: column;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+    background-color: #2A251B;
+    border-width: 1px;
+    border-color: #B68B4C;
+    border-radius: 4px;
+}
+
+.stamina-receipt-title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #E7C278;
+    margin-bottom: 4px;
+}
+
+.stamina-receipt-metrics {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.stamina-receipt-item {
+    font-size: 12px;
+    color: #F2E5CE;
+    margin-right: 14px;
+}
+
+.stamina-card {
+    flex-direction: column;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background-color: #221A13;
+    border-width: 1px;
+    border-color: #705330;
+    border-radius: 4px;
+}
+
+.stamina-section-title {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #E6C78B;
+    margin-bottom: 6px;
+}
+
+.stamina-meal-list {
+    max-height: 170px;
+    flex-shrink: 1;
+}
+
+.stamina-empty {
+    font-size: 12px;
+    color: #B49F7E;
+    padding: 8px 4px;
+    -unity-text-align: middle-center;
+}
+
+.stamina-meal-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    background-color: #2C2219;
+    border-width: 1px;
+    border-color: #543E25;
+    border-radius: 3px;
+}
+
+.stamina-meal-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #F2E5CE;
+    white-space: normal;
+}
+
+.stamina-meal-window {
+    width: 96px;
+    font-size: 12px;
+    color: #C7B28F;
+    -unity-text-align: middle-center;
+    margin-left: 6px;
+}
+
+.stamina-meal-amount {
+    width: 78px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #E6BE6C;
+    -unity-text-align: middle-right;
+    margin-right: 8px;
+}
+
+.stamina-meal-status {
+    width: 68px;
+    font-size: 12px;
+    padding: 4px 6px;
+    -unity-text-align: middle-center;
+    border-radius: 3px;
+    border-width: 1px;
+}
+
+.stamina-meal-status.is-claimed {
+    color: #B9C79B;
+    background-color: #2A3122;
+    border-color: #5D6E48;
+}
+
+.stamina-meal-status.is-inactive {
+    color: #A8967B;
+    background-color: #241D17;
+    border-color: #4D3D2B;
+}
+
+.stamina-buy-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stamina-quota {
+    font-size: 12px;
+    color: #C7B28F;
+    margin-bottom: 6px;
+}
+
+.stamina-buy-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stamina-buy-details {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 10px;
+}
+
+.stamina-buy-amount {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #F4E6CA;
+}
+
+.stamina-buy-cost {
+    font-size: 12px;
+    color: #F2C96B;
+    margin-top: 2px;
+}
+
+.stamina-buy-reason {
+    font-size: 12px;
+    color: #D98B6C;
+    white-space: normal;
+    margin-top: 3px;
+}
+
+.stamina-confirm {
+    flex-direction: column;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background-color: #322519;
+    border-width: 1px;
+    border-color: #B68B4C;
+    border-radius: 3px;
+}
+
+.stamina-confirm-text {
+    font-size: 12px;
+    color: #F6E7C8;
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.stamina-confirm-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.stamina-btn-claim,
+.stamina-btn-primary,
+.stamina-btn-confirm,
+.stamina-btn-cancel {
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: 3px;
+    border-width: 1px;
+    padding: 5px 12px;
+}
+
+.stamina-btn-claim,
+.stamina-btn-primary,
+.stamina-btn-confirm {
+    color: #FFF4DC;
+    background-color: #8E6028;
+    border-color: #C9984F;
+}
+
+.stamina-btn-claim {
+    width: 68px;
+    padding: 4px 6px;
+}
+
+.stamina-btn-cancel {
+    color: #E2D2B6;
+    background-color: #3A2E23;
+    border-color: #7A6040;
+    margin-left: 8px;
+}
+
+.stamina-btn-claim:hover:enabled,
+.stamina-btn-primary:hover:enabled,
+.stamina-btn-confirm:hover:enabled {
+    background-color: #A87332;
+}
+
+.stamina-btn-cancel:hover:enabled {
+    background-color: #4A3B2D;
+}
+
+.stamina-btn-claim:disabled,
+.stamina-btn-primary:disabled,
+.stamina-btn-confirm:disabled,
+.stamina-btn-cancel:disabled {
+    opacity: 0.45;
+}

@@ -8,7 +8,7 @@ namespace Sanguo.Arena
 {
     internal enum ArenaAction
     {
-        Status, Enter, Refresh, Challenge, Practice
+        Status, Enter, Refresh, Challenge, Practice, Spar
     }
 
     internal static class ArenaApi
@@ -23,11 +23,12 @@ namespace Sanguo.Arena
                 ArenaAction.Refresh => "arena.refresh",
                 ArenaAction.Challenge => "arena.challenge",
                 ArenaAction.Practice => "arena.practice",
+                ArenaAction.Spar => "arena.spar",
                 _ => throw new ArgumentOutOfRangeException(nameof(action))
             };
             if (action != ArenaAction.Status)
                 ValidateRequestId(requestId);
-            if ((action == ArenaAction.Challenge && targetRoleId <= 0) || targetRoleId < 0)
+            if (((action is ArenaAction.Challenge or ArenaAction.Spar) && targetRoleId <= 0) || targetRoleId < 0)
                 throw new ArgumentOutOfRangeException(nameof(targetRoleId));
 
             return scope.PostAsync<ArenaResult>(route, new ArenaRequest(requestId, targetRoleId));

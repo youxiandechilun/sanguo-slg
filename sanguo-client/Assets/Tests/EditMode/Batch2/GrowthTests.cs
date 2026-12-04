@@ -1,5 +1,9 @@
 using System;
+using System.Globalization;
+using System.Numerics;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Sanguo.Domains.Growth;
 
@@ -26,16 +30,68 @@ namespace Sanguo.Tests.Batch2
             Assert.That(result.Version, Is.EqualTo(42L));
             Assert.That(result.Growth.Hero.UnitId, Is.EqualTo("g701234567890123456"));
             Assert.That(result.Growth.Hero.Talents["branch"], Is.Empty);
-            Assert.That(result.Growth.Account.Technology["economy_1"], Is.EqualTo(9007199254740993L));
+            Assert.That(result.Growth.Account.Technology["economy_1"], Is.EqualTo(new BigInteger(9007199254740993L)));
             Assert.That(result.Growth.Account.Titles, Is.Empty);
             Assert.That(result.Growth.PendingAffixes["helm"][0].Roll, Is.EqualTo(3));
-            Assert.That(result.Growth.AcademyProjects["economy_1"].Quoted["copper"], Is.EqualTo(9007199254740992L));
+            Assert.That(result.Growth.AcademyProjects["economy_1"].Quoted["copper"], Is.EqualTo(new BigInteger(9007199254740992L)));
             Assert.That(result.Growth.AcademyProjects["economy_1"].Paid, Is.Empty);
             Assert.That(result.Growth.Items, Is.Empty);
             Assert.That(new HeroGrowthLimit(25).CanReach(26), Is.False);
             Assert.That(new HeroGrowthLimit(210).LevelCap, Is.EqualTo(200));
             Assert.That(new HeroGrowthLimit(25).CanUpgradeQuality, Is.False);
             transport.VerifyComplete();
+        }
+
+        [Test]
+        public async Task AcademyStatusRoundTripsExactDecimalStringsBeyondInt64()
+        {
+            const string level = "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999";
+            const string target = "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+            const string quoted = "18446744073709551617";
+            const string paid = "9223372036854775808";
+            var transport = new ScriptedTransport();
+            var service = new GrowthService(transport.CreateClient());
+            transport.Expect("growth.status", "{}",
+                "{\"version\":42,\"growth\":{\"account\":{\"level\":25,\"technology\":{\"economy_1\":\"" + level + "\",\"economy_2\":\"0\"}}," +
+                "\"academy_projects\":{\"economy_1\":{\"target\":\"" + target + "\",\"quoted\":{\"copper\":\"" + quoted +
+                "\"},\"paid\":{\"copper\":\"" + paid + "\"}}}}}");
+
+            var status = await service.RefreshAsync();
+            var technology = status.Growth.Account.Technology;
+            var project = status.Growth.AcademyProjects["economy_1"];
+            Assert.That(technology["economy_1"] + BigInteger.One, Is.EqualTo(BigInteger.Parse(target, CultureInfo.InvariantCulture)));
+            Assert.That(technology["economy_2"], Is.EqualTo(BigInteger.Zero));
+            Assert.That(project.Target, Is.EqualTo(target));
+            Assert.That(project.Quoted["copper"] - project.Paid["copper"],
+                Is.EqualTo(new BigInteger(long.MaxValue) + 2));
+
+            var json = JObject.Parse(JsonConvert.SerializeObject(status));
+            var serializedTechnology = json["growth"]["account"]["technology"];
+            var serializedProject = json["growth"]["academy_projects"]["economy_1"];
+            Assert.That(serializedTechnology["economy_1"].Type, Is.EqualTo(JTokenType.String));
+            Assert.That((string)serializedTechnology["economy_1"], Is.EqualTo(level));
+            Assert.That((string)serializedTechnology["economy_2"], Is.EqualTo("0"));
+            Assert.That((string)serializedProject["target"], Is.EqualTo(target));
+            Assert.That(serializedProject["quoted"]["copper"].Type, Is.EqualTo(JTokenType.String));
+            Assert.That((string)serializedProject["quoted"]["copper"], Is.EqualTo(quoted));
+            Assert.That(serializedProject["paid"]["copper"].Type, Is.EqualTo(JTokenType.String));
+            Assert.That((string)serializedProject["paid"]["copper"], Is.EqualTo(paid));
+            transport.VerifyComplete();
+        }
+
+        [TestCase("\"\"")]
+        [TestCase("\"-1\"")]
+        [TestCase("\"+1\"")]
+        [TestCase("\"01\"")]
+        [TestCase("\" 1\"")]
+        [TestCase("\"1.5\"")]
+        [TestCase("\"1e3\"")]
+        [TestCase("1")]
+        [TestCase("null")]
+        public void AcademyStatusRejectsInvalidDecimalTokens(string token)
+        {
+            var json = "{\"technology\":{\"economy_1\":" + token + "}}";
+            Assert.Throws<JsonSerializationException>(() => JsonConvert.DeserializeObject<AccountGrowth>(json));
         }
 
         [Test]
@@ -151,15 +207,23 @@ namespace Sanguo.Tests.Batch2
             Assert.That(GrowthOperation.Supports(11, GrowthAction.Equip), Is.False);
             Assert.That(GrowthOperation.Supports(12, GrowthAction.Equip), Is.False);
 
-            // 升级/进阶驱动外观阶位演进
-            Assert.That(InnateAppearanceResolver.ResolveEquipment("white").Tier, Is.EqualTo(1));
-            Assert.That(InnateAppearanceResolver.ResolveEquipment("mythic").Tier, Is.EqualTo(7));
+            // 升级/进阶驱动 36 阶 × 10 级（共 360 级）外观阶位演进
+            Assert.That(InnateAppearanceResolver.MaxStage, Is.EqualTo(36));
+            Assert.That(InnateAppearanceResolver.LevelsPerStage, Is.EqualTo(10));
+            Assert.That(InnateAppearanceResolver.MaxLevel, Is.EqualTo(360));
+            Assert.That(InnateAppearanceResolver.ToStageAndSubLevel(1), Is.EqualTo((1, 1)));
+            Assert.That(InnateAppearanceResolver.ToStageAndSubLevel(10), Is.EqualTo((1, 10)));
+            Assert.That(InnateAppearanceResolver.ToStageAndSubLevel(11), Is.EqualTo((2, 1)));
+            Assert.That(InnateAppearanceResolver.ToStageAndSubLevel(360), Is.EqualTo((36, 10)));
+
+            Assert.That(InnateAppearanceResolver.ResolveEquipment(0).Tier, Is.EqualTo(1));
+            Assert.That(InnateAppearanceResolver.ResolveEquipment(360).Tier, Is.EqualTo(36));
             Assert.That(InnateAppearanceResolver.ResolveGem(1).Tier, Is.EqualTo(1));
-            Assert.That(InnateAppearanceResolver.ResolveGem(26).Tier, Is.EqualTo(6));
+            Assert.That(InnateAppearanceResolver.ResolveGem(360).Tier, Is.EqualTo(36));
             Assert.That(InnateAppearanceResolver.ResolveWeapon(0).Tier, Is.EqualTo(1));
-            Assert.That(InnateAppearanceResolver.ResolveWeapon(16).Tier, Is.EqualTo(5));
+            Assert.That(InnateAppearanceResolver.ResolveWeapon(360).Tier, Is.EqualTo(36));
             Assert.That(InnateAppearanceResolver.ResolveSeal(1).Tier, Is.EqualTo(1));
-            Assert.That(InnateAppearanceResolver.ResolveSeal(5).Tier, Is.EqualTo(5));
+            Assert.That(InnateAppearanceResolver.ResolveSeal(360).Tier, Is.EqualTo(36));
         }
     }
 }

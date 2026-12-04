@@ -8,6 +8,38 @@ import (
 	"sanguo-server/internal/model"
 )
 
+type TutorialTiming interface {
+	RecordTutorialStep(context.Context, model.Role, string, string, time.Time) error
+}
+
+func (s *Service) WithTutorialTiming(timing TutorialTiming) *Service {
+	s.tutorialTiming = timing
+	return s
+}
+
+func (s *Service) recordTutorialTransition(ctx context.Context, before, after State, at time.Time) error {
+	if s.tutorialTiming == nil || before.RoleID == after.RoleID && before.Level == after.Level &&
+		before.MainClears == after.MainClears && before.TutorialFlags == after.TutorialFlags {
+		return nil
+	}
+	var previous Tutorial
+	if before.RoleID != 0 {
+		previous = s.rules.tutorial(before)
+	}
+	current := s.rules.tutorial(after)
+	var completed, started string
+	if previous.Step != current.Step {
+		completed = previous.Step
+	}
+	if current.Available && (previous.Step != current.Step || !previous.Available) {
+		started = current.Step
+	}
+	if completed == "" && started == "" {
+		return nil
+	}
+	return s.tutorialTiming.RecordTutorialStep(ctx, after.Role, completed, started, at)
+}
+
 // CompleteTutorialTrial is called by the tutorial battle or by the player's valid skip action.
 func (state State) TutorialTrialPending() bool { return state.TutorialFlags&trialDone == 0 }
 
@@ -43,8 +75,12 @@ func (s *Service) CompleteRecruitTutorial(ctx context.Context, role model.Role, 
 		if err != nil {
 			return err
 		}
+		before := state
 		state.TutorialFlags |= flag
-		return s.repo.SaveState(tx, state)
+		if err := s.repo.SaveState(tx, state); err != nil {
+			return err
+		}
+		return s.recordTutorialTransition(tx, before, state, s.now())
 	})
 }
 

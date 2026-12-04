@@ -1,0 +1,233 @@
+.sanguo-salvage-root {
+    flex-grow: 1;
+    flex-direction: column;
+    background-color: #17120e;
+    color: #efe4cf;
+    padding: 10px;
+}
+
+.sanguo-salvage-notice {
+    background-color: #241c15;
+    border-width: 1px;
+    border-color: #6d5334;
+    border-radius: 3px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    color: #d8c096;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.sanguo-salvage-columns {
+    flex-grow: 1;
+    flex-direction: row;
+    min-height: 0;
+}
+
+.sanguo-salvage-left {
+    width: 42%;
+    min-width: 240px;
+    flex-direction: column;
+    background-color: #1e1712;
+    border-width: 1px;
+    border-color: #6b5235;
+    border-radius: 4px;
+    padding: 8px;
+    margin-right: 10px;
+}
+
+.sanguo-salvage-list {
+    flex-grow: 1;
+}
+
+.sanguo-salvage-row {
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 8px;
+    border-bottom-width: 1px;
+    border-bottom-color: #36291e;
+}
+
+.sanguo-salvage-row-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sanguo-salvage-row-name {
+    color: #f3e8d2;
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.sanguo-salvage-row-meta {
+    color: #b5a38b;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.sanguo-salvage-row-status {
+    color: #88b896;
+    font-size: 11px;
+}
+
+.sanguo-salvage-row-locked .sanguo-salvage-row-status {
+    color: #d1705e;
+}
+
+.sanguo-salvage-right {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.sanguo-salvage-card {
+    background-color: #1f1813;
+    border-width: 1px;
+    border-color: #7d613e;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.sanguo-salvage-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #f4dfae;
+    margin-bottom: 8px;
+}
+
+.sanguo-salvage-subtitle {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #dfc38d;
+    margin-bottom: 6px;
+}
+
+.sanguo-salvage-meta-row {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 5px;
+}
+
+.sanguo-salvage-key {
+    width: 72px;
+    color: #aa967b;
+    font-size: 12px;
+}
+
+.sanguo-salvage-val,
+.sanguo-salvage-id {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 12px;
+    color: #efe4cf;
+    white-space: normal;
+}
+
+.sanguo-salvage-id {
+    color: #e9c983;
+    -unity-font-style: bold;
+}
+
+.sanguo-salvage-lock {
+    margin-top: 8px;
+    padding: 6px 8px;
+    background-color: #321b17;
+    border-width: 1px;
+    border-color: #9e473a;
+    border-radius: 3px;
+    color: #f0a497;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.sanguo-salvage-confirm {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #291b14;
+    border-width: 1px;
+    border-color: #b56642;
+    border-radius: 4px;
+}
+
+.sanguo-salvage-confirm-text {
+    color: #f5d8b8;
+    font-size: 12px;
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.sanguo-salvage-actions {
+    flex-direction: row;
+}
+
+.sanguo-salvage-btn {
+    height: 30px;
+    padding: 0 12px;
+    margin-top: 8px;
+    margin-right: 8px;
+    background-color: #35291e;
+    border-width: 1px;
+    border-color: #8c6e47;
+    border-radius: 3px;
+    color: #f1e5ce;
+    font-size: 12px;
+}
+
+.sanguo-salvage-btn-primary {
+    background-color: #543e24;
+    border-color: #b99359;
+}
+
+.sanguo-salvage-btn-danger {
+    background-color: #6b291f;
+    border-color: #c25b4a;
+}
+
+.sanguo-salvage-btn:disabled {
+    opacity: 0.45;
+}
+
+.sanguo-salvage-load-more {
+    margin-right: 0;
+}
+
+.sanguo-salvage-receipt {
+    border-color: #5d846c;
+}
+
+.sanguo-salvage-reward-group {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top-width: 1px;
+    border-top-color: #3a2d22;
+}
+
+.sanguo-salvage-reward-heading {
+    color: #c8b28e;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.sanguo-salvage-reward-item {
+    color: #dce8db;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.sanguo-salvage-empty,
+.sanguo-salvage-muted {
+    color: #9e8d77;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.sanguo-salvage-list .unity-collection-view__item--selected {
+    background-color: #513925;
+}
+
+.sanguo-salvage-list .unity-collection-view__item--selected .sanguo-salvage-row {
+    background-color: #513925;
+    border-bottom-color: #9f774c;
+}
